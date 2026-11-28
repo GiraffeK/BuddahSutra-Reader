@@ -1438,23 +1438,13 @@ function curateVoicesByGender(allVoices, gender) {
     }));
   }
 
-  // 若未能自動辨識出指定性別語音，列出全部去重後的中文語音並如實標示（絕不誤標成「男聲｜美佳」）
-  const fallbackItems = sortedZh.slice(0, 12).map((v) => {
+  // 若未能自動辨識出指定性別語音，列出全部去重後的中文語音並如實標示
+  return sortedZh.slice(0, 12).map((v) => {
     const clean = normalizeVoiceDisplayName(v.name);
     const inferred = inferVoiceGender(v.name);
-    const prefix = inferred === "male" ? "男聲" : gender === "male" ? "系統" : "女聲";
+    const prefix = inferred === "male" ? "男聲" : "女聲";
     return { voice: v, value: v.name, label: `${prefix}｜${clean}` };
   });
-
-  if (gender === "male") {
-    // 方法 1：不強制指定 voice，讓 iOS 依 zh-CN / zh-TW 嘗試呼叫使用者在系統設定打勾的預設男聲（如李牧）
-    return [
-      { voice: null, value: "__sys_zh-CN", label: "系統預設（國語・如李牧）" },
-      { voice: null, value: "__sys_zh-TW", label: "系統預設（台灣中文）" },
-      ...fallbackItems,
-    ];
-  }
-  return fallbackItems;
 }
 
 function initSutraTts() {
@@ -1511,6 +1501,19 @@ function populateTtsVoices() {
   if (!els.ttsVoiceSelect || !("speechSynthesis" in window)) return;
   const all = window.speechSynthesis.getVoices() || [];
   if (!all.length) return;
+
+  // 若此裝置（如 iOS）完全未提供任何中文男聲，自動隱藏男女聲切換鈕並切回女聲
+  const zhAll = all.filter(
+    (v) => /^zh(?:[-_]|$)/i.test(v.lang || "") || /chinese|mandarin|中文|國語|普通話|台灣|臺灣/i.test(v.name || "")
+  );
+  const hasAnyMale = zhAll.some((v) => inferVoiceGender(v.name) === "male");
+  if (els.ttsGenderToggle) {
+    els.ttsGenderToggle.style.display = hasAnyMale ? "" : "none";
+  }
+  if (!hasAnyMale && ttsState.gender === "male") {
+    ttsState.gender = "female";
+    syncGenderToggleUi();
+  }
 
   const curated = curateVoicesByGender(all, ttsState.gender);
   ttsState.voices = curated.filter((c) => c.voice).map((c) => c.voice);
@@ -1640,22 +1643,15 @@ function speakQueueIndex(index, runId, shouldCancelFirst = true) {
     const utter = new SpeechSynthesisUtterance(normalizeSutraPronunciation(item.text));
     utter.rate = parseFloat(els.ttsRateSelect?.value || "1.0") || 1.0;
     utter.volume = 1.0;
-    // 若手機完全未安裝男聲語音包，略降音調作為區隔
-    utter.pitch = ttsState.gender === "male" && ttsState.hasMatchedGender === false ? 0.78 : 1.0;
+    utter.pitch = 1.0;
 
     const selectedName = els.ttsVoiceSelect?.value || "";
-    if (selectedName.startsWith("__sys_")) {
-      // 不指定 voice，交由系統依 lang 呼叫使用者在 iOS/Android 設定打勾的預設語音（如李牧）
-      utter.lang = selectedName.slice("__sys_".length) || "zh-CN";
-      utter.pitch = 1.0;
+    const voice = ttsState.voices.find((v) => v.name === selectedName) || ttsState.voices[0] || null;
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang || "zh-TW";
     } else {
-      const voice = ttsState.voices.find((v) => v.name === selectedName) || ttsState.voices[0] || null;
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang || "zh-TW";
-      } else {
-        utter.lang = "zh-TW";
-      }
+      utter.lang = "zh-TW";
     }
 
     // 保留參照避免手機瀏覽器 GC 回收 utter 導致無聲或中斷

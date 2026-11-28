@@ -1332,3 +1332,8 @@
 
 ## Session 79 — 2026-11-28 手機男聲加入「系統預設（國語・如李牧）」選項（方法 1 實測）
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：當手機未在 `getVoices()` 回報男聲清單時，男聲預設改為不指定 `utter.voice`、僅送 `utter.lang = "zh-CN"`（`系統預設（國語・如李牧）`），嘗試觸發 iOS 改用使用者於系統設定中打勾的預設語音；並更新 `app.js?v=20261128m16`、推送 GitHub 與部署 Firebase Hosting。
+
+
+## Session 80 — 2026-11-28 移除手機男聲測試項；無男聲裝置自動隱藏性別切換並維持女聲
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：移除方法 1 虛擬選項；於 `populateTtsVoices()` 偵測裝置是否提供中文男聲，若無（如 iOS WebKit）則自動隱藏「女聲｜男聲」切換鈕並維持女聲（美佳／婷婷），桌機 Edge 保留完整男女聲切換。
+- 更新 `app.js?v=20261128m17`，推送 GitHub 並部署 Firebase Hosting。
