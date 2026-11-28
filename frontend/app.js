@@ -2229,7 +2229,7 @@ async function loadCatalog() {
 
   // 純前端模式：讀取 ./data/catalog.json（帶版本號避免命中舊版 1 小時 CDN/瀏覽器快取）
   try {
-    const res = await fetch("./data/catalog.json?v=20261128w", { cache: "no-cache" });
+    const res = await fetch("./data/catalog.json?v=20261128m8", { cache: "no-cache" });
     state.catalog = await res.json();
     renderCatalogTree("");
   } catch (err) {
@@ -2249,83 +2249,99 @@ function renderCatalogTree(query) {
     const divMatch = !q || div.name.toLowerCase().includes(q) || matchingSutras.length > 0;
     if (!divMatch) return;
 
+    const sutrasToShow = q && !div.name.toLowerCase().includes(q) ? matchingSutras : div.sutras;
+    const isCurrentDiv = div.sutras.some((s) => s.sutra_id === state.currentSutraId);
+    const shouldOpen = Boolean(isCurrentDiv || q);
+
     const divEl = document.createElement("div");
-    const hasAvail = div.sutras.some((s) => s.status === "available" || s.sutra_id === state.currentSutraId);
-    divEl.className = "division-item" + (hasAvail || q ? " open" : "");
+    divEl.className = "division-item" + (shouldOpen ? " open" : "");
 
     const btn = document.createElement("button");
     btn.className = "division-btn";
-    btn.innerHTML = `<span>▸ ${escapeHtml(div.name)}</span><span class="division-vol">${escapeHtml(div.volumes)}</span>`;
-    btn.addEventListener("click", () => divEl.classList.toggle("open"));
-    divEl.appendChild(btn);
+    btn.innerHTML = `<span>▸ ${escapeHtml(div.name)} <small style="opacity:0.7;font-weight:500;">(${sutrasToShow.length})</small></span><span class="division-vol">${escapeHtml(div.volumes)}</span>`;
 
     const listEl = document.createElement("div");
     listEl.className = "sutra-list";
+    let rendered = false;
 
-    const sutrasToShow = q && !div.name.toLowerCase().includes(q) ? matchingSutras : div.sutras;
-    if (sutrasToShow.length === 0) {
-      const empty = document.createElement("div");
-      empty.style.cssText = "font-size:12px;color:#8b8172;padding:3px 8px;";
-      empty.textContent = "（目錄結構已預留）";
-      listEl.appendChild(empty);
-    }
-
-    sutrasToShow.forEach((sutra) => {
-      const node = document.createElement("div");
-      node.className = "sutra-node";
-
-      const sBtn = document.createElement("button");
-      const hasCbetaId = /^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "");
-      const isAvail = sutra.status === "available" || (sutra.local_fascicles?.length > 0);
-      sBtn.className =
-        "sutra-btn" +
-        (isAvail || hasCbetaId ? "" : " planned") +
-        (sutra.sutra_id === state.currentSutraId ? " active" : "");
-
-      const badge = isAvail
-        ? `<span class="badge-avail">可閱讀</span>`
-        : hasCbetaId
-          ? `<span class="badge-cbeta">CBETA</span>`
-          : `<span class="badge-planned">建置中</span>`;
-
-      const isActiveSutra = sutra.sutra_id === state.currentSutraId;
-      const cbetaLabel = isActiveSutra
-        ? `${sutra.sutra_id}_${String(state.currentFascicle).padStart(3, "0")}`
-        : sutra.sutra_id;
-      sBtn.innerHTML = `<span>${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
-      sBtn.title = `${sutra.sutra_id}｜${sutra.translator}（共 ${sutra.fascicle_count} 卷）`;
-
-      sBtn.addEventListener("click", () => {
-        if (!isAvail && !/^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "")) {
-          alert(`《${sutra.title}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
-          return;
-        }
-        loadFascicle(sutra.sutra_id, 1);
-      });
-      node.appendChild(sBtn);
-
-      if (isAvail && sutra.available_fascicles?.length) {
-        const fList = document.createElement("div");
-        fList.className = "fascicle-list";
-        const localNums = sutra.local_fascicles?.length
-          ? [...sutra.local_fascicles].sort((a, b) => a - b)
-          : [1];
-        localNums.forEach((fNum) => {
-          const fBtn = document.createElement("button");
-          fBtn.className =
-            "fascicle-btn" +
-            (sutra.sutra_id === state.currentSutraId && fNum === state.currentFascicle ? " active" : "");
-          fBtn.textContent = `卷第 ${fNum}（已入庫）`;
-          fBtn.addEventListener("click", () => loadFascicle(sutra.sutra_id, fNum));
-          fList.appendChild(fBtn);
-        });
-        node.appendChild(fList);
+    const populateDivisionList = () => {
+      if (rendered) return;
+      rendered = true;
+      if (sutrasToShow.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "font-size:12px;color:#8b8172;padding:3px 8px;";
+        empty.textContent = "（目錄結構已預留）";
+        listEl.appendChild(empty);
+        return;
       }
 
-      listEl.appendChild(node);
+      const listFrag = document.createDocumentFragment();
+      sutrasToShow.forEach((sutra) => {
+        const node = document.createElement("div");
+        node.className = "sutra-node";
+
+        const sBtn = document.createElement("button");
+        const hasCbetaId = /^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "");
+        const isAvail = sutra.status === "available" || (sutra.local_fascicles?.length > 0);
+        sBtn.className =
+          "sutra-btn" +
+          (isAvail || hasCbetaId ? "" : " planned") +
+          (sutra.sutra_id === state.currentSutraId ? " active" : "");
+
+        const badge = isAvail
+          ? `<span class="badge-avail">可閱讀</span>`
+          : hasCbetaId
+            ? `<span class="badge-cbeta">CBETA</span>`
+            : `<span class="badge-planned">建置中</span>`;
+
+        const isActiveSutra = sutra.sutra_id === state.currentSutraId;
+        const cbetaLabel = isActiveSutra
+          ? `${sutra.sutra_id}_${String(state.currentFascicle).padStart(3, "0")}`
+          : sutra.sutra_id;
+        sBtn.innerHTML = `<span>${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
+        sBtn.title = `${sutra.sutra_id}｜${sutra.translator}（共 ${sutra.fascicle_count} 卷）`;
+
+        sBtn.addEventListener("click", () => {
+          if (!isAvail && !/^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "")) {
+            alert(`《${sutra.title}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
+            return;
+          }
+          loadFascicle(sutra.sutra_id, 1);
+        });
+        node.appendChild(sBtn);
+
+        if (isAvail && sutra.available_fascicles?.length) {
+          const fList = document.createElement("div");
+          fList.className = "fascicle-list";
+          const localNums = sutra.local_fascicles?.length
+            ? [...sutra.local_fascicles].sort((a, b) => a - b)
+            : [1];
+          localNums.forEach((fNum) => {
+            const fBtn = document.createElement("button");
+            fBtn.className =
+              "fascicle-btn" +
+              (sutra.sutra_id === state.currentSutraId && fNum === state.currentFascicle ? " active" : "");
+            fBtn.textContent = `卷第 ${fNum}（已入庫）`;
+            fBtn.addEventListener("click", () => loadFascicle(sutra.sutra_id, fNum));
+            fList.appendChild(fBtn);
+          });
+          node.appendChild(fList);
+        }
+
+        listFrag.appendChild(node);
+      });
+      listEl.appendChild(listFrag);
+    };
+
+    btn.addEventListener("click", () => {
+      const opening = !divEl.classList.contains("open");
+      if (opening) populateDivisionList();
+      divEl.classList.toggle("open");
     });
 
+    divEl.appendChild(btn);
     divEl.appendChild(listEl);
+    if (shouldOpen) populateDivisionList();
     frag.appendChild(divEl);
   });
 

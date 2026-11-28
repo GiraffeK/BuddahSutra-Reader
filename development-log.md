@@ -1272,3 +1272,11 @@
   - 建立 [frontend/data/cbeta_commentaries_index.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/cbeta_commentaries_index.json)（僅 **72.5 KB**，涵蓋 **999 部**經 `cbeta-git/xml-p5a` 實測驗證存在的全大藏經註疏／講記／箋註，含 `X`、`T`、`G`、`YP`、`J`、`P` 等藏經）。
   - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `findDynamicCommentariesForSutra()` 並接入 `loadFascicle()`；當使用者點選任何未在 `masters_registry.json` 預錄的經文（如《無量義經》《勝鬘經》《盂蘭盆經》《仁王經》《維摩詰經》等），系統會**自動**即時配對最相關的古大德註疏並直接從 CBETA GitHub 載入全文，無須手動點擊亦不受 CORS 阻擋。
   - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261128m7`），推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 71 — 2026-11-28 補齊《大正新脩大藏經》25 部全藏目錄（2,400+ 部經論）＋ 側邊欄延遲渲染優化
+- **全藏目錄補齊**：
+  - 由 CBETA 官方 `CBReader2X/Bookcase/CBETA/catalog.txt` 與 `cbeta-git/xml-p5a` 交叉驗證，將全部 25 部（阿含、本緣、般若、法華、華嚴、寶積、涅槃、大集、經集、密教、律、釋經論、毘曇、中觀、瑜伽、論集、經疏、律疏、論疏、諸宗、史傳、事彙、外教、目錄、古逸・疑似）2,400+ 部《大正藏》經論完整補入 [frontend/data/catalog.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/catalog.json) 與 [translation_kb/catalog/taisho_tree.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/translation_kb/catalog/taisho_tree.json)，並保留所有既有已入庫經卷設定。
+  - 點選目錄中任一部未預載經文，即自動從 CBETA GitHub 下載經文並同時由 999 部全藏註疏索引自動配對古大德註疏。
+- **側邊欄效能優化**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - `renderCatalogTree()` 改為延遲渲染（僅展開中或搜尋命中之部別才建立 DOM），預設僅展開目前閱讀經文所屬部別，並於各部標題顯示收錄部數（如 `般若部 (42)`），確保數千部目錄仍瞬間開啟流暢捲動。
