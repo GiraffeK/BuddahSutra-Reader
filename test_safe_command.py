@@ -7,18 +7,9 @@ def run(cmd):
         sys.exit(r.returncode)
 
 run(["node", "--check", "frontend/app.js"])
-run([sys.executable, "-m", "py_compile", "backend/main.py"])
-run([
-    "git", "add",
-    "backend/main.py",
-    "frontend/app.js",
-    "frontend/styles.css",
-    "frontend/index.html",
-    "development-log.md",
-    "test_safe_command.py",
-])
+run(["git", "add", "frontend/app.js", "frontend/index.html", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "feat(sidebar): add In-Stock Sutras section, rename badges to 雲端/已入庫, and allow deleting local sutras back to cloud"])
+    run(["git", "commit", "-m", "ui(sidebar): collapse fascicle sub-lists by default and expand only on click"])
 run(["git", "push", "origin", "main"])
 run([
     "npx.cmd", "-y", "firebase-tools@latest",

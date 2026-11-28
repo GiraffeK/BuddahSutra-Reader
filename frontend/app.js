@@ -23,6 +23,7 @@ const state = {
   catalog: null,
   currentSutraId: "T10n0279",
   currentFascicle: 1,
+  expandedFascicleSutraId: null,
   bundle: null, // { sutra, masters, commentaries, translations, fascicle_count, local_fascicles }
   selectedMasterId: null,
   commFull: null, // { master, juan, total_juans, paragraphs, local_juans, fetched_from_cbeta }
@@ -2405,10 +2406,12 @@ function createSutraNodeEl(sutra) {
       : `<span class="badge-planned">建置中</span>`;
 
   const isActiveSutra = sutra.sutra_id === state.currentSutraId;
+  const isExpanded = inStock && state.expandedFascicleSutraId === sutra.sutra_id;
   const cbetaLabel = isActiveSutra
     ? `${sutra.sutra_id}_${String(state.currentFascicle).padStart(3, "0")}`
     : sutra.sutra_id;
-  sBtn.innerHTML = `<span>${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
+  const caretHtml = inStock ? `<span style="opacity:0.65;margin-right:3px;">${isExpanded ? "▾" : "▸"}</span>` : "";
+  sBtn.innerHTML = `<span>${caretHtml}${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
   sBtn.title = `${sutra.sutra_id}｜${sutra.translator}（共 ${sutra.fascicle_count} 卷）`;
 
   sBtn.addEventListener("click", () => {
@@ -2416,6 +2419,12 @@ function createSutraNodeEl(sutra) {
       alert(`《${sutra.title}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
       return;
     }
+    if (inStock && sutra.sutra_id === state.currentSutraId) {
+      state.expandedFascicleSutraId = state.expandedFascicleSutraId === sutra.sutra_id ? null : sutra.sutra_id;
+      renderCatalogTree(els.searchInput.value.trim());
+      return;
+    }
+    state.expandedFascicleSutraId = sutra.sutra_id;
     loadFascicle(sutra.sutra_id, 1);
   });
   rowWrap.appendChild(sBtn);
@@ -2436,7 +2445,7 @@ function createSutraNodeEl(sutra) {
 
   node.appendChild(rowWrap);
 
-  if (inStock && (sutra.available_fascicles?.length || sutra.local_fascicles?.length)) {
+  if (isExpanded && (sutra.available_fascicles?.length || sutra.local_fascicles?.length)) {
     const fList = document.createElement("div");
     fList.className = "fascicle-list";
     const localNums = sutra.local_fascicles?.length

@@ -1303,3 +1303,7 @@
   - 每部已入庫經文右側新增 `🗑` 按鈕（點擊前跳出確認視窗）。
   - 純前端模式：透過 `dbHelper.deleteSutraData()` 清除 IndexedDB 該經全部 `custom_fascicles` 與 `translations`，並針對預載經典支援退回雲端（紀錄於 `localStorage` 隱藏清單，日後重選即自動恢復入庫）。
   - 本機後端模式（[backend/main.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/backend/main.py)）：新增 `DELETE /api/sutras/{sutra_id}/local`，安全刪除 `translation_kb/canons/` 中該經本機檔案並同步重建 SQLite 索引以釋放硬碟空間。
+
+
+## Session 75 — 2026-11-28 側邊欄各經卷次子選單預設收合、點擊才展開
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 新增 `state.expandedFascicleSutraId`（預設 `null`），載入時全部已入庫經文的「卷第 1、卷第 2…」子選單預設收合，避免佔據側邊欄高度；點擊經名後才展開對應卷次清單（再次點擊目前經名可收起），並更新 `app.js?v=20261128m12`、推送 GitHub 與部署 Firebase Hosting。
