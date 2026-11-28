@@ -1256,3 +1256,11 @@
 
 ## Session 68 — 2026-11-28 更新使用者新增之破音字詞典並推送部署
 - 驗證使用者於 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst) 新增之破音字規則格式無誤，提交推送至 GitHub `origin/main` 並部署至 Firebase Hosting。
+
+
+## Session 69 — 2026-11-28 補收錄《六祖大師法寶壇經》（`T48n2008`）3 部 CBETA 註疏／講記
+- 經 CBETA API 與 `cbeta-git/xml-p5a` 逐一實測驗證（均 HTTP 200），於 [translation_kb/commentaries/masters_registry.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/translation_kb/commentaries/masters_registry.json) 與 [frontend/data/masters_registry.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/masters_registry.json) 新增《六祖壇經》（`T48n2008`）3 部名家註解（總計 54 部／18 部核心經論）：
+  1. 民國・丁福保居士《六祖大師法寶壇經箋註》（`G155n2590`，13 卷，預設選中）
+  2. 民國・演培法師《六祖壇經講記》（`YP11n0017`，11 卷）
+  3. 民國・許聖可居士《法寶壇經解義》（`G155n2589`，2 卷）
+- 同步更新 `masters_registry.json?v=20261128m6` 與 `app.js?v=20261128m6`，推送 GitHub 並部署 Firebase Hosting。

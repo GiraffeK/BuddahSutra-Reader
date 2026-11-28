@@ -2506,7 +2506,7 @@ let _mastersRegistryCache = null;
 async function getMastersRegistryClient() {
   if (_mastersRegistryCache) return _mastersRegistryCache;
   try {
-    const res = await fetch("./data/masters_registry.json?v=20261128w", { cache: "no-cache" });
+    const res = await fetch("./data/masters_registry.json?v=20261128m6", { cache: "no-cache" });
     if (res.ok) {
       _mastersRegistryCache = await res.json();
       return _mastersRegistryCache;

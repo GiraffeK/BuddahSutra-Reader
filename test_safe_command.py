@@ -1,5 +1,4 @@
-import re, subprocess, sys
-from pathlib import Path
+import json, subprocess, sys
 
 def run(cmd):
     print(f"=== {' '.join(cmd)} ===", flush=True)
@@ -7,36 +6,31 @@ def run(cmd):
     if r.returncode != 0:
         sys.exit(r.returncode)
 
-# 1. Validate 佛經高頻破音詞典-設定.lst format
-lst_path = Path("frontend/data/佛經高頻破音詞典-設定.lst")
-rules = []
-bad_lines = []
-for lineno, raw in enumerate(lst_path.read_text(encoding="utf-8").splitlines(), start=1):
-    line = raw.strip()
-    if not line or line.startswith("#"):
-        continue
-    m = re.match(r"^(.+?)\s*(?:=|→)\s*(.+)$", line)
-    if not m or not m.group(1).strip() or not m.group(2).strip():
-        bad_lines.append((lineno, raw))
-    else:
-        rules.append((m.group(1).strip(), m.group(2).strip()))
+# 1. Validate both masters_registry.json & app.js
+for p in ["translation_kb/commentaries/masters_registry.json", "frontend/data/masters_registry.json"]:
+    with open(p, "r", encoding="utf-8") as f:
+        d = json.load(f)
+    tanjing = [m for m in d["masters"] if m.get("sutra_id") == "T48n2008"]
+    assert len(tanjing) == 3, f"expected 3 T48n2008 masters in {p}, got {len(tanjing)}"
+    print(f"{p} OK: total={len(d['masters'])}, T48n2008={len(tanjing)}")
 
-if bad_lines:
-    print(f"ERROR: invalid lines in {lst_path.name}: {bad_lines}")
-    sys.exit(1)
-print(f"Validated {len(rules)} rules in {lst_path.name} OK")
+run(["node", "--check", "frontend/app.js"])
 
-# 2. Check git status & diff
-run(["git", "status", "--short"])
-run(["git", "diff", "--stat", "frontend/data/佛經高頻破音詞典-設定.lst"])
-
-# 3. Commit & push
-run(["git", "add", "frontend/data/佛經高頻破音詞典-設定.lst", "development-log.md", "test_safe_command.py"])
+# 2. Commit & push
+run([
+    "git", "add",
+    "translation_kb/commentaries/masters_registry.json",
+    "frontend/data/masters_registry.json",
+    "frontend/app.js",
+    "frontend/index.html",
+    "development-log.md",
+    "test_safe_command.py",
+])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", f"chore(tts): update Buddhist pronunciation dict ({len(rules)} rules)"])
+    run(["git", "commit", "-m", "feat(commentaries): add 3 verified CBETA commentaries for Platform Sutra (T48n2008)"])
 run(["git", "push", "origin", "main"])
 
-# 4. Deploy Firebase Hosting
+# 3. Deploy Firebase Hosting
 run([
     "npx.cmd", "-y", "firebase-tools@latest",
     "deploy", "--only", "hosting",

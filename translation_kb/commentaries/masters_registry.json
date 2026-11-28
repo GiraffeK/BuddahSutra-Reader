@@ -768,6 +768,51 @@
       "target_edition_label": "大乘起信論",
       "description": "《起信論》古疏三大名著之首，架構嚴謹、法義圓融。",
       "default_selected": false
+    },
+    {
+      "master_id": "dingfubao_tanjing_jianzhu",
+      "sutra_id": "T48n2008",
+      "sutra_family": "chan",
+      "dynasty": "民國",
+      "name": "丁福保居士",
+      "work_title": "《六祖大師法寶壇經箋註》",
+      "cbeta_id": "G155n2590",
+      "primary_work": "G2590",
+      "total_juans": 13,
+      "target_edition": "T48n2008",
+      "target_edition_label": "六祖壇經（宗寶本）",
+      "description": "《六祖壇經》最權威經典箋註，逐句訓詁考釋、廣引經論與蓮池諸師法義，初學精研皆宜。",
+      "default_selected": true
+    },
+    {
+      "master_id": "yanpei_tanjing_jiangji",
+      "sutra_id": "T48n2008",
+      "sutra_family": "chan",
+      "dynasty": "民國",
+      "name": "演培法師",
+      "work_title": "《六祖壇經講記》",
+      "cbeta_id": "YP11n0017",
+      "primary_work": "YP0017",
+      "total_juans": 11,
+      "target_edition": "T48n2008",
+      "target_edition_label": "六祖壇經（宗寶本）",
+      "description": "當代高僧逐品詳盡白話講解，深入淺出剖析頓悟心法與禪宗公案。",
+      "default_selected": false
+    },
+    {
+      "master_id": "xushengke_tanjing_jieyi",
+      "sutra_id": "T48n2008",
+      "sutra_family": "chan",
+      "dynasty": "民國",
+      "name": "許聖可居士",
+      "work_title": "《法寶壇經解義》",
+      "cbeta_id": "G155n2589",
+      "primary_work": "G2589",
+      "total_juans": 2,
+      "target_edition": "T48n2008",
+      "target_edition_label": "六祖壇經（宗寶本）",
+      "description": "言簡意賅解說《壇經》宗趣與各品要義，篇幅精練易於通讀。",
+      "default_selected": false
     }
   ]
 }
