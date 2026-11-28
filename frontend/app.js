@@ -2751,7 +2751,7 @@ let _cbetaToastTimer = null;
 
 function hideCbetaToast() {
   if (_cbetaToastTimer) {
-    clearInterval(_cbetaToastTimer);
+    clearTimeout(_cbetaToastTimer);
     _cbetaToastTimer = null;
   }
   if (els.cbetaToast) els.cbetaToast.style.display = "none";
@@ -2760,17 +2760,13 @@ function hideCbetaToast() {
 function showCbetaToast(baseMsg, seconds = 5) {
   hideCbetaToast();
   if (!els.cbetaToast) return;
-  let remaining = seconds;
-  els.cbetaToast.textContent = `${baseMsg}（${remaining} 秒後自動關閉）`;
+  els.cbetaToast.textContent = baseMsg;
   els.cbetaToast.style.display = "block";
-  _cbetaToastTimer = setInterval(() => {
-    remaining -= 1;
-    if (remaining <= 0) {
+  if (seconds && seconds > 0) {
+    _cbetaToastTimer = setTimeout(() => {
       hideCbetaToast();
-    } else if (els.cbetaToast) {
-      els.cbetaToast.textContent = `${baseMsg}（${remaining} 秒後自動關閉）`;
-    }
-  }, 1000);
+    }, seconds * 1000);
+  }
 }
 
 // ---------- 載入經卷 ----------

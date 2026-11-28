@@ -1288,3 +1288,7 @@
   1. 將 `indexedDB.open("BuddhaSutraReaderDB", 2)` 升版至 v2，自動補建 `custom_fascicles`（既有譯文與註疏導讀完整保留）。
   2. 新增 `dbHelper.listAllCustomFascicles()`，並於 `loadCatalog()` 啟動時自動疊加至側邊欄目錄樹，重新整理後仍維持「可閱讀／已入庫」且點擊 0ms 秒開。
   3. 更新 `app.js?v=20261128m9`，推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 73 — 2026-11-28 CBETA 下載提示改為靜默倒數關閉（不顯示倒數秒數文字）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `showCbetaToast()` 僅顯示提示訊息本身，背景以 `setTimeout` 靜默自動關閉，並更新 `app.js?v=20261128m10`、推送 GitHub 與部署 Firebase Hosting。
