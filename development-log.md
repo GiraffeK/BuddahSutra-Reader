@@ -1264,3 +1264,11 @@
   2. 民國・演培法師《六祖壇經講記》（`YP11n0017`，11 卷）
   3. 民國・許聖可居士《法寶壇經解義》（`G155n2589`，2 卷）
 - 同步更新 `masters_registry.json?v=20261128m6` 與 `app.js?v=20261128m6`，推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 70 — 2026-11-28 真正實現「任意未收錄經文」零 CORS 自動動態配對古大德註疏（999 部全藏索引）
+- **根因解決**：原方案 B 在純前端瀏覽器直接呼叫 `cbdata.dila.edu.tw/stable/works?q=...` 受限於 CORS 且端點格式錯誤導致失敗。
+- **新架構（零 CORS、0ms 秒搜、全藏自動配對）**：
+  - 建立 [frontend/data/cbeta_commentaries_index.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/cbeta_commentaries_index.json)（僅 **72.5 KB**，涵蓋 **999 部**經 `cbeta-git/xml-p5a` 實測驗證存在的全大藏經註疏／講記／箋註，含 `X`、`T`、`G`、`YP`、`J`、`P` 等藏經）。
+  - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `findDynamicCommentariesForSutra()` 並接入 `loadFascicle()`；當使用者點選任何未在 `masters_registry.json` 預錄的經文（如《無量義經》《勝鬘經》《盂蘭盆經》《仁王經》《維摩詰經》等），系統會**自動**即時配對最相關的古大德註疏並直接從 CBETA GitHub 載入全文，無須手動點擊亦不受 CORS 阻擋。
+  - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261128m7`），推送 GitHub 並部署 Firebase Hosting。

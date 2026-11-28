@@ -2598,6 +2598,86 @@ async function fetchSutraFascicleFromGitHubClient(sutraId, fascicle) {
   };
 }
 
+let _cbetaCommIndexCache = null;
+
+async function getCbetaCommentariesIndex() {
+  if (_cbetaCommIndexCache) return _cbetaCommIndexCache;
+  try {
+    const res = await fetch("./data/cbeta_commentaries_index.json?v=20261128m7", { cache: "no-cache" });
+    if (res.ok) {
+      _cbetaCommIndexCache = await res.json();
+      return _cbetaCommIndexCache;
+    }
+  } catch {}
+  _cbetaCommIndexCache = { items: [] };
+  return _cbetaCommIndexCache;
+}
+
+function buildSutraTitleKeywords(sutraTitle) {
+  const raw = String(sutraTitle || "").replace(/（.*?）|\(.*?\)/g, "").trim();
+  const stripped = raw
+    .replace(/^(?:佛說|大方廣佛|大方廣|大佛頂如來密因修證了義諸菩薩萬行首|大佛頂|大方等大集|大方等|佛垂般|大乘|聖|御製|六祖大師法寶|六祖大師)/, "")
+    .trim();
+  const noSuffix = stripped.replace(/(?:經|論|律|戒本|陀羅尼經)$/, "").trim();
+  const candidates = [];
+  for (const k of [raw, stripped, noSuffix, noSuffix.slice(0, 4), noSuffix.slice(0, 3), noSuffix.slice(0, 2)]) {
+    if (k && k.length >= 2 && !candidates.includes(k)) candidates.push(k);
+  }
+  return candidates;
+}
+
+async function findDynamicCommentariesForSutra(sutraId, sutraTitle) {
+  const idx = await getCbetaCommentariesIndex();
+  const items = idx.items || [];
+  if (!items.length) return [];
+
+  const keywords = buildSutraTitleKeywords(sutraTitle);
+  if (!keywords.length) return [];
+
+  const selfWork = String(sutraId || "").replace(/^([A-Z]+)\d+n/, "$1");
+  const scored = [];
+  for (const row of items) {
+    const [cbetaId, workCode, title, byline, juans, dynasty] = row;
+    if (!cbetaId || workCode === selfWork || cbetaId === sutraId) continue;
+
+    let score = 0;
+    for (let i = 0; i < keywords.length; i++) {
+      const kw = keywords[i];
+      if (title.includes(kw)) {
+        // 越接近完整經名得分越高
+        score = Math.max(score, (keywords.length - i) * 20 + kw.length * 4);
+        break;
+      }
+    }
+    if (!score) continue;
+
+    // 偏好主流註疏／直解／箋註／講記，略降純科文／摘要權重
+    if (/(?:直解|箋註|要解|講記|大疏|義疏|通義|玄贊|文句|疏|註|注)/.test(title)) score += 12;
+    if (/(?:科文|科|摘要|略|目錄|序)/.test(title)) score -= 10;
+    scored.push({ score, row });
+  }
+
+  scored.sort((a, b) => b.score - a.score || b.row[4] - a.row[4]);
+  return scored.slice(0, 12).map(({ row }, i) => {
+    const [cbetaId, workCode, title, byline, juans, dynasty] = row;
+    const cleanByline = (byline || "古大德").replace(/^(?:唐|宋|元|明|清|隋|晉|梁|陳|陳隋|北魏|北齊|新羅|民國)\s*/, "");
+    return {
+      master_id: `cbeta_auto_${workCode}`,
+      sutra_id: sutraId,
+      dynasty: dynasty || "",
+      name: cleanByline || "古大德",
+      work_title: title.startsWith("《") ? title : `《${title}》`,
+      cbeta_id: cbetaId,
+      primary_work: workCode,
+      total_juans: Number(juans) || 1,
+      target_edition: sutraId,
+      target_edition_label: "CBETA 自動檢索",
+      description: `自動檢索自 CBETA 全藏註疏索引（${cbetaId}）並由 GitHub 鏡像即時載入。`,
+      default_selected: i === 0,
+    };
+  });
+}
+
 async function buildClientBundleFromSutra(sutraId, fascicle, sutraObj, fetchedFromCbeta) {
   const meta = findCatalogSutraMeta(sutraId);
   const registry = await getMastersRegistryClient();
@@ -2736,6 +2816,14 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
   // 以本次 bundle 回傳的最新已入庫卷次，即時同步左側目錄樹
   syncCatalogLocalFascicles(sutraId, bundle.local_fascicles);
 
+  // 若本經未在預錄名錄（masters_registry.json）中，自動從 CBETA 全藏註疏索引（999 部）動態配對古大德註疏
+  if (!(bundle.masters && bundle.masters.length)) {
+    const autoMasters = await findDynamicCommentariesForSutra(sutraId, bundle.sutra?.sutra_title || sutraId);
+    if (autoMasters.length) {
+      bundle.masters = autoMasters;
+    }
+  }
+
   // 決定預設精讀的單一古大德
   const validIds = new Set((bundle.masters || []).map((m) => m.master_id));
   if (sutraChanged || !state.selectedMasterId || !validIds.has(state.selectedMasterId)) {
@@ -2809,42 +2897,18 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
   if (!listEl) return;
   if (btn) {
     btn.disabled = true;
-    btn.textContent = "搜尋 CBETA 註疏中...";
+    btn.textContent = "檢索 CBETA 全藏註疏索引中...";
   }
 
-  // 擷取經名核心關鍵字（去掉括號、佛說、大方廣等前綴以提高命中率）
-  const keyword = String(sutraTitle || "")
-    .replace(/（.*?）|\(.*?\)/g, "")
-    .replace(/^(?:佛說|大方廣|大佛頂|大方等|佛垂般)/, "")
-    .replace(/經$/, "")
-    .trim()
-    .slice(0, 6);
-
   try {
-    const url = `https://cbdata.dila.edu.tw/stable/works?q=${encodeURIComponent(keyword || sutraTitle)}&rows=30`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`CBETA 檢索失敗（HTTP ${res.status}）`);
-    const data = await res.json();
-    const rawList = data.results || [];
-    const filtered = rawList.filter((w) => {
-      const wid = w.work || "";
-      const title = w.title || "";
-      if (wid === sutraId.replace(/^[A-Z]+\d+n/, (m) => m[0])) return false;
-      const isCommCanon = /^X/.test(wid) || /^T1[6-9]\d\d|^T2[0-9]\d\d/.test(wid);
-      const isCommTitle = /(?:疏|註|注|解|記|論|義|鈔|直說|要解|通義|玄贊|文句|科註|略疏)/.test(title);
-      return isCommCanon && isCommTitle;
-    });
-
-    if (!filtered.length) {
-      listEl.innerHTML = `<p style="font-size:12.5px;color:#766a59;text-align:center;">CBETA 未檢索到「${escapeHtml(keyword)}」相關古註疏，您仍可直接點選左側經句使用 AI 白話翻譯。</p>`;
+    const found = await findDynamicCommentariesForSutra(sutraId, sutraTitle);
+    if (!found.length) {
+      listEl.innerHTML = `<p style="font-size:12.5px;color:#766a59;text-align:center;">CBETA 全藏註疏索引（999 部）中未查獲《${escapeHtml(sutraTitle)}》專屬註疏，您仍可直接點選左側經句使用 AI 白話翻譯與法義解析。</p>`;
       return;
     }
 
-    listEl.innerHTML = `<div style="font-size:12px;color:#6b411c;font-weight:600;margin-bottom:6px;">找到 ${filtered.length} 部相關古註疏（點選立即載入）：</div>`;
-    filtered.slice(0, 12).forEach((w) => {
-      const workCode = w.work || "";
-      const vol = w.vol || "";
-      const cbetaId = vol && workCode ? `${vol}n${workCode.replace(/^[A-Z]+/, "").padStart(4, "0")}` : workCode;
+    listEl.innerHTML = `<div style="font-size:12px;color:#6b411c;font-weight:600;margin-bottom:6px;">找到 ${found.length} 部相關古註疏（點選立即載入）：</div>`;
+    found.forEach((dynMaster) => {
       const itemBtn = document.createElement("button");
       itemBtn.type = "button";
       itemBtn.className = "master-popup-item";
@@ -2853,23 +2917,10 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
       itemBtn.style.background = "#fffdf8";
       itemBtn.innerHTML = `
         <div class="master-popup-row1">
-          <span>${escapeHtml(w.byline || "古大德")} 《${escapeHtml(w.title || workCode)}》</span>
-          <span class="chip-tag">${escapeHtml(cbetaId)}・${escapeHtml(w.juan || 1)}卷</span>
+          <span>${escapeHtml(dynMaster.dynasty ? `${dynMaster.dynasty}・` : "")}${escapeHtml(dynMaster.name)} ${escapeHtml(dynMaster.work_title)}</span>
+          <span class="chip-tag">${escapeHtml(dynMaster.cbeta_id)}・${escapeHtml(dynMaster.total_juans)}卷</span>
         </div>`;
       itemBtn.addEventListener("click", () => {
-        const dynMaster = {
-          master_id: `cbeta_dyn_${workCode}`,
-          sutra_id: sutraId,
-          dynasty: "",
-          name: w.byline || "古大德",
-          work_title: `《${w.title || workCode}》`,
-          cbeta_id: cbetaId,
-          primary_work: workCode,
-          total_juans: Number(w.juan) || 1,
-          target_edition: sutraId,
-          target_edition_label: "CBETA 動態檢索",
-          description: "即時檢索自 CBETA 線上典籍庫",
-        };
         state.bundle.masters = state.bundle.masters || [];
         if (!state.bundle.masters.some((m) => m.master_id === dynMaster.master_id)) {
           state.bundle.masters.push(dynMaster);
@@ -2881,10 +2932,7 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
       listEl.appendChild(itemBtn);
     });
   } catch (err) {
-    const msg = /failed to fetch|networkerror/i.test(err?.message || "")
-      ? "CBETA 線上檢索端點（cbdata.dila.edu.tw）目前不允許純前端瀏覽器跨域查詢（CORS）或暫時無回應；已收錄之 17 部核心經論（含法華、華嚴、楞嚴、金剛、心經、淨土三經等）古大德皆會自動從 GitHub 鏡像載入。"
-      : err.message;
-    listEl.innerHTML = `<div class="error-box">⚠️ ${escapeHtml(msg)}</div>`;
+    listEl.innerHTML = `<div class="error-box">⚠️ ${escapeHtml(err.message)}</div>`;
   } finally {
     if (btn) {
       btn.disabled = false;
