@@ -1307,3 +1307,7 @@
 
 ## Session 75 — 2026-11-28 側邊欄各經卷次子選單預設收合、點擊才展開
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 新增 `state.expandedFascicleSutraId`（預設 `null`），載入時全部已入庫經文的「卷第 1、卷第 2…」子選單預設收合，避免佔據側邊欄高度；點擊經名後才展開對應卷次清單（再次點擊目前經名可收起），並更新 `app.js?v=20261128m12`、推送 GitHub 與部署 Firebase Hosting。
+
+
+## Session 76 — 2026-11-28 朗讀中點擊任意經句立即跳轉並從該句開始朗讀
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `handleSentenceClick()`：當 `ttsState.playing` 為真（含朗讀中與暫停中）時，點擊任一正文經句即自動跳轉至該句索引並立即從該句開始朗讀；並更新 `app.js?v=20261128m13`、推送 GitHub 與部署 Firebase Hosting。

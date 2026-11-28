@@ -9,7 +9,7 @@ def run(cmd):
 run(["node", "--check", "frontend/app.js"])
 run(["git", "add", "frontend/app.js", "frontend/index.html", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "ui(sidebar): collapse fascicle sub-lists by default and expand only on click"])
+    run(["git", "commit", "-m", "feat(tts): jump and resume reading from clicked sentence while TTS is active"])
 run(["git", "push", "origin", "main"])
 run([
     "npx.cmd", "-y", "firebase-tools@latest",

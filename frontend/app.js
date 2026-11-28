@@ -3797,6 +3797,17 @@ function handleSentenceClick(sentenceId) {
   if (clickToTranslate && state.lockedSentenceId === sentenceId && isUntranslated) {
     triggerTranslateSentence(sentenceId, false);
   }
+
+  // 若正在朗讀（或暫停朗讀中），點擊其他經句即立刻跳轉至該句並從頭續讀
+  if (ttsState.playing && ttsState.queue.length) {
+    const targetIdx = ttsState.queue.findIndex((q) => q.sentence_id === sentenceId);
+    if (targetIdx !== -1) {
+      ttsState.paused = false;
+      ttsState.runId += 1;
+      updateTtsButtons();
+      speakQueueIndex(targetIdx, ttsState.runId, true);
+    }
+  }
 }
 
 function findSentenceText(sentenceId) {
