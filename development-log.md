@@ -1319,3 +1319,12 @@
   - [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：擴充 `inferVoiceGender()` 完整辨識 iOS / Android 中文男聲、依 `zh-TW > zh-CN > zh-HK` 排序並保留最多 4 組語音；若裝置確實未安裝任何男聲則自動微調 `pitch = 0.78`。
   - [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)：手機版重新顯示精簡語音下拉選單（`max-width: 118px`），方便直接檢視與切換實際語音。
   - 更新 `styles.css?v=20261128m14` 與 `app.js?v=20261128m14`，推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 78 — 2026-11-28 手機語音選單去重、補齊 iOS 繁中男聲譯名並顯示全部已裝中文語音
+- **根因**：iOS 重複回傳「美佳」「婷婷」佔滿原先 `.slice(0, 4)` 上限，導致其他已下載的中文語音被截掉看不到；且未對 iOS 繁中譯名（艾迪／里德／洛可／爺爺／祖父）做男聲判斷。
+- **修正**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 新增 `dedupeVoicesByName()` 去除重複語音項（優先保留進階／優化版）。
+  - 擴充 `inferVoiceGender()` 涵蓋 iOS 繁中男聲譯名。
+  - 若未能自動匹配男聲，列出最多 12 個去重後的全部中文語音供直接選取，並以「`系統｜美佳`」如實標示、不再誤標為「`男聲｜美佳`」。
+  - 更新 `app.js?v=20261128m15`，推送 GitHub 並部署 Firebase Hosting。

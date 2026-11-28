@@ -1349,7 +1349,7 @@ const CURATED_TTS_VOICES = [
 function inferVoiceGender(name) {
   const n = String(name || "");
   if (
-    /雲|云|男|李牧|斌斌|波波|yunjhe|yunjian|yunxi|yunyang|yunxia|wanlung|kangkang|danny|zhiwei|eddy|reed|rocko|grandpa|li-?mu|binbin|bobo|yu-?shu|\bmale\b|ctd|ccd/i.test(
+    /雲|云|男|李牧|斌斌|波波|艾迪|里德|洛可|爺爺|祖父|yunjhe|yunjian|yunxi|yunyang|yunxia|wanlung|kangkang|danny|zhiwei|eddy|reed|rocko|grandpa|li-?mu|binbin|bobo|yu-?shu|\bmale\b|ctd|ccd/i.test(
       n
     )
   ) {
@@ -1358,12 +1358,46 @@ function inferVoiceGender(name) {
   return "female";
 }
 
+function normalizeVoiceDisplayName(name) {
+  return String(name || "")
+    .replace(/^Microsoft\s+/i, "")
+    .replace(/\s*-\s*Chinese.*$/i, "")
+    .replace(/\s*[\(（]中文[^\)）]*[\)）]/g, "")
+    .trim();
+}
+
 function scoreZhVoiceLang(voice) {
   const lang = String(voice?.lang || "").toLowerCase().replace("_", "-");
   if (lang === "zh-tw" || lang.startsWith("zh-hant")) return 3;
   if (lang === "zh-cn" || lang.startsWith("zh-hans")) return 2;
   if (lang.startsWith("zh")) return 1;
   return 0;
+}
+
+function dedupeVoicesByName(voices) {
+  // 依清理後名稱去重複（避免 iOS 出現兩個「美佳」、兩個「婷婷」）；優先保留進階/優化/本機語音
+  const bestByKey = new Map();
+  for (const v of voices) {
+    const clean = normalizeVoiceDisplayName(v.name || "");
+    const key = `${clean.toLowerCase()}|${String(v.lang || "").toLowerCase().replace("_", "-")}`;
+    const isEnhanced = /enhanced|premium|進階|優化|高品質/i.test(v.name || "");
+    const prev = bestByKey.get(key);
+    if (!prev) {
+      bestByKey.set(key, { voice: v, enhanced: isEnhanced });
+    } else if (isEnhanced && !prev.enhanced) {
+      bestByKey.set(key, { voice: v, enhanced: true });
+    }
+  }
+  // 再依純名稱去重（同語言只留一個）
+  const seenName = new Set();
+  const out = [];
+  for (const { voice } of bestByKey.values()) {
+    const clean = normalizeVoiceDisplayName(voice.name || "").toLowerCase();
+    if (seenName.has(clean)) continue;
+    seenName.add(clean);
+    out.push(voice);
+  }
+  return out;
 }
 
 function curateVoicesByGender(allVoices, gender) {
@@ -1387,21 +1421,30 @@ function curateVoicesByGender(allVoices, gender) {
     return [];
   }
   // 優先：本機離線可用 (localService) ＞ 台灣中文 (zh-TW) ＞ 大陸中文 (zh-CN) ＞ 粵語 (zh-HK)
-  const sortedZh = [...zh].sort(
-    (a, b) =>
-      Number(Boolean(b.localService)) - Number(Boolean(a.localService)) ||
-      scoreZhVoiceLang(b) - scoreZhVoiceLang(a)
+  const sortedZh = dedupeVoicesByName(
+    [...zh].sort(
+      (a, b) =>
+        Number(Boolean(b.localService)) - Number(Boolean(a.localService)) ||
+        scoreZhVoiceLang(b) - scoreZhVoiceLang(a)
+    )
   );
   const sameGender = sortedZh.filter((v) => inferVoiceGender(v.name) === gender);
   ttsState.hasMatchedGender = sameGender.length > 0;
-  const fallbackPool = sameGender.length ? sameGender : sortedZh;
-  return fallbackPool.slice(0, 4).map((v) => ({
-    voice: v,
-    label: `${gender === "male" ? "男聲" : "女聲"}｜${(v.name || "")
-      .replace(/^Microsoft\s+/i, "")
-      .replace(/\s*-\s*Chinese.*$/i, "")
-      .replace(/\s*[\(（]中文[^\)）]*[\)）]/g, "")}`,
-  }));
+
+  if (sameGender.length) {
+    return sameGender.slice(0, 8).map((v) => ({
+      voice: v,
+      label: `${gender === "male" ? "男聲" : "女聲"}｜${normalizeVoiceDisplayName(v.name)}`,
+    }));
+  }
+
+  // 若未能自動辨識出指定性別語音，列出全部去重後的中文語音並如實標示（絕不誤標成「男聲｜美佳」）
+  return sortedZh.slice(0, 12).map((v) => {
+    const clean = normalizeVoiceDisplayName(v.name);
+    const inferred = inferVoiceGender(v.name);
+    const prefix = inferred === "male" ? "男聲" : gender === "male" ? "系統" : "女聲";
+    return { voice: v, label: `${prefix}｜${clean}` };
+  });
 }
 
 function initSutraTts() {
