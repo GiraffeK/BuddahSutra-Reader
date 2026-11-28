@@ -165,7 +165,8 @@ const dbHelper = {
   async open() {
     if (this._db) return this._db;
     return new Promise((resolve, reject) => {
-      const req = indexedDB.open("BuddhaSutraReaderDB", 1);
+      // v2：確保既有瀏覽器升級時自動建立 custom_fascicles 資料表（修正重新整理後須重抓的問題）
+      const req = indexedDB.open("BuddhaSutraReaderDB", 2);
       req.onupgradeneeded = (e) => {
         const db = e.target.result;
         if (!db.objectStoreNames.contains("translations")) {
@@ -330,6 +331,32 @@ const dbHelper = {
         resolve(Array.from(new Set(nums)).sort((a, b) => a - b));
       };
       req.onerror = () => resolve([]);
+    });
+  },
+
+  async listAllCustomFascicles() {
+    const db = await this.open();
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction("custom_fascicles", "readonly");
+        const req = tx.objectStore("custom_fascicles").getAll();
+        req.onsuccess = () => {
+          const map = {};
+          for (const item of req.result || []) {
+            if (!item?.sutra_id || !Number.isInteger(item.fascicle)) continue;
+            if (!map[item.sutra_id]) map[item.sutra_id] = new Set();
+            map[item.sutra_id].add(item.fascicle);
+          }
+          const out = {};
+          for (const [sid, set] of Object.entries(map)) {
+            out[sid] = Array.from(set).sort((a, b) => a - b);
+          }
+          resolve(out);
+        };
+        req.onerror = () => resolve({});
+      } catch {
+        resolve({});
+      }
     });
   },
 };
@@ -2231,6 +2258,11 @@ async function loadCatalog() {
   try {
     const res = await fetch("./data/catalog.json?v=20261128m8", { cache: "no-cache" });
     state.catalog = await res.json();
+    // 疊加本機 IndexedDB 已下載入庫的自載經卷，確保重新整理後側邊欄仍顯示「可閱讀 / 已入庫」
+    const savedMap = await dbHelper.listAllCustomFascicles().catch(() => ({}));
+    for (const [sid, nums] of Object.entries(savedMap)) {
+      syncCatalogLocalFascicles(sid, nums);
+    }
     renderCatalogTree("");
   } catch (err) {
     els.catalogTree.innerHTML = `<div class="error-box">⚠️ 載入目錄失敗：${escapeHtml(err.message)}</div>`;

@@ -1280,3 +1280,11 @@
   - 點選目錄中任一部未預載經文，即自動從 CBETA GitHub 下載經文並同時由 999 部全藏註疏索引自動配對古大德註疏。
 - **側邊欄效能優化**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
   - `renderCatalogTree()` 改為延遲渲染（僅展開中或搜尋命中之部別才建立 DOM），預設僅展開目前閱讀經文所屬部別，並於各部標題顯示收錄部數（如 `般若部 (42)`），確保數千部目錄仍瞬間開啟流暢捲動。
+
+
+## Session 72 — 2026-11-28 修復重新整理後自載經卷須重複下載的 IndexedDB 升級 Bug
+- **根因**：先前的 `BuddhaSutraReaderDB` 維持在版本 `1`，對先前已開啟過網站的瀏覽器而言，`onupgradeneeded` 不會觸發，導致 `custom_fascicles` object store 從未建立，寫入時靜默失敗；重新整理後因此必須重抓，且側邊欄啟動時未疊加 IndexedDB 已下載紀錄。
+- **修正**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  1. 將 `indexedDB.open("BuddhaSutraReaderDB", 2)` 升版至 v2，自動補建 `custom_fascicles`（既有譯文與註疏導讀完整保留）。
+  2. 新增 `dbHelper.listAllCustomFascicles()`，並於 `loadCatalog()` 啟動時自動疊加至側邊欄目錄樹，重新整理後仍維持「可閱讀／已入庫」且點擊 0ms 秒開。
+  3. 更新 `app.js?v=20261128m9`，推送 GitHub 並部署 Firebase Hosting。
