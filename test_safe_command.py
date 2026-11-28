@@ -9,7 +9,7 @@ def run(cmd):
 run(["node", "--check", "frontend/app.js"])
 run(["git", "add", "frontend/app.js", "frontend/index.html", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "fix(mobile-tts): deduplicate iOS voices, recognize zh-Hant male names, avoid mislabeling fallback as 男聲"])
+    run(["git", "commit", "-m", "feat(mobile-tts): add system-default zh-CN/zh-TW voice option (voice=null) to let iOS use user-checked male voice"])
 run(["git", "push", "origin", "main"])
 run([
     "npx.cmd", "-y", "firebase-tools@latest",

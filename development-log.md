@@ -1328,3 +1328,7 @@
   - 擴充 `inferVoiceGender()` 涵蓋 iOS 繁中男聲譯名。
   - 若未能自動匹配男聲，列出最多 12 個去重後的全部中文語音供直接選取，並以「`系統｜美佳`」如實標示、不再誤標為「`男聲｜美佳`」。
   - 更新 `app.js?v=20261128m15`，推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 79 — 2026-11-28 手機男聲加入「系統預設（國語・如李牧）」選項（方法 1 實測）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：當手機未在 `getVoices()` 回報男聲清單時，男聲預設改為不指定 `utter.voice`、僅送 `utter.lang = "zh-CN"`（`系統預設（國語・如李牧）`），嘗試觸發 iOS 改用使用者於系統設定中打勾的預設語音；並更新 `app.js?v=20261128m16`、推送 GitHub 與部署 Firebase Hosting。
