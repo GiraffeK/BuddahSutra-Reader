@@ -1311,3 +1311,11 @@
 
 ## Session 76 — 2026-11-28 朗讀中點擊任意經句立即跳轉並從該句開始朗讀
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `handleSentenceClick()`：當 `ttsState.playing` 為真（含朗讀中與暫停中）時，點擊任一正文經句即自動跳轉至該句索引並立即從該句開始朗讀；並更新 `app.js?v=20261128m13`、推送 GitHub 與部署 Firebase Hosting。
+
+
+## Session 77 — 2026-11-28 修復手機（iOS / Android）切換男聲仍唸女聲問題
+- **根因**：`inferVoiceGender()` 原本只匹配 Edge 桌機男聲名稱，未涵蓋 iOS 內建中文男聲（`Eddy`、`Reed`、`Rocko`、`Grandpa`、`Li-mu`、`Binbin`、`Bobo` 等）與 Android 中文男聲，導致選「男聲」時匹配不到而退回預設女聲（`Meijia`）；且手機版原先隱藏語音選單。
+- **修正**：
+  - [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：擴充 `inferVoiceGender()` 完整辨識 iOS / Android 中文男聲、依 `zh-TW > zh-CN > zh-HK` 排序並保留最多 4 組語音；若裝置確實未安裝任何男聲則自動微調 `pitch = 0.78`。
+  - [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)：手機版重新顯示精簡語音下拉選單（`max-width: 118px`），方便直接檢視與切換實際語音。
+  - 更新 `styles.css?v=20261128m14` 與 `app.js?v=20261128m14`，推送 GitHub 並部署 Firebase Hosting。

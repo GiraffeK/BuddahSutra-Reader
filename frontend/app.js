@@ -1348,10 +1348,22 @@ const CURATED_TTS_VOICES = [
 
 function inferVoiceGender(name) {
   const n = String(name || "");
-  if (/雲|云|男|yunjhe|yunjian|yunxi|yunyang|yunxia|wanlung|kangkang|danny|zhiwei/i.test(n)) {
+  if (
+    /雲|云|男|李牧|斌斌|波波|yunjhe|yunjian|yunxi|yunyang|yunxia|wanlung|kangkang|danny|zhiwei|eddy|reed|rocko|grandpa|li-?mu|binbin|bobo|yu-?shu|\bmale\b|ctd|ccd/i.test(
+      n
+    )
+  ) {
     return "male";
   }
   return "female";
+}
+
+function scoreZhVoiceLang(voice) {
+  const lang = String(voice?.lang || "").toLowerCase().replace("_", "-");
+  if (lang === "zh-tw" || lang.startsWith("zh-hant")) return 3;
+  if (lang === "zh-cn" || lang.startsWith("zh-hans")) return 2;
+  if (lang.startsWith("zh")) return 1;
+  return 0;
 }
 
 function curateVoicesByGender(allVoices, gender) {
@@ -1361,18 +1373,34 @@ function curateVoicesByGender(allVoices, gender) {
     const hit = allVoices.find((v) => spec.match.test(v.name || ""));
     if (hit) curated.push({ voice: hit, label: spec.label });
   }
-  if (curated.length) return curated;
+  if (curated.length) {
+    ttsState.hasMatchedGender = true;
+    return curated;
+  }
 
-  // 非 Edge 瀏覽器備援：只保留中文語音（切勿退回英文語音，否則朗讀中文會完全無聲）
-  const zh = allVoices.filter((v) => /^zh(?:[-_]|$)/i.test(v.lang || "") || /chinese|mandarin|中文|國語|普通話|台灣|臺灣/i.test(v.name || ""));
-  if (!zh.length) return [];
-  // 優先本機離線可用語音（localService），避免手機選到連不上的遠端語音而無聲
-  const sortedZh = [...zh].sort((a, b) => Number(Boolean(b.localService)) - Number(Boolean(a.localService)));
+  // 非 Edge 瀏覽器（如 iOS Safari / Android Chrome）：只保留中文語音（切勿退回英文語音）
+  const zh = allVoices.filter(
+    (v) => /^zh(?:[-_]|$)/i.test(v.lang || "") || /chinese|mandarin|中文|國語|普通話|台灣|臺灣/i.test(v.name || "")
+  );
+  if (!zh.length) {
+    ttsState.hasMatchedGender = false;
+    return [];
+  }
+  // 優先：本機離線可用 (localService) ＞ 台灣中文 (zh-TW) ＞ 大陸中文 (zh-CN) ＞ 粵語 (zh-HK)
+  const sortedZh = [...zh].sort(
+    (a, b) =>
+      Number(Boolean(b.localService)) - Number(Boolean(a.localService)) ||
+      scoreZhVoiceLang(b) - scoreZhVoiceLang(a)
+  );
   const sameGender = sortedZh.filter((v) => inferVoiceGender(v.name) === gender);
+  ttsState.hasMatchedGender = sameGender.length > 0;
   const fallbackPool = sameGender.length ? sameGender : sortedZh;
-  return fallbackPool.slice(0, 2).map((v) => ({
+  return fallbackPool.slice(0, 4).map((v) => ({
     voice: v,
-    label: `${gender === "male" ? "男聲" : "女聲"}｜${(v.name || "").replace(/^Microsoft\s+/i, "").replace(/\s*-\s*Chinese.*$/i, "")}`,
+    label: `${gender === "male" ? "男聲" : "女聲"}｜${(v.name || "")
+      .replace(/^Microsoft\s+/i, "")
+      .replace(/\s*-\s*Chinese.*$/i, "")
+      .replace(/\s*[\(（]中文[^\)）]*[\)）]/g, "")}`,
   }));
 }
 
@@ -1558,7 +1586,8 @@ function speakQueueIndex(index, runId, shouldCancelFirst = true) {
     const utter = new SpeechSynthesisUtterance(normalizeSutraPronunciation(item.text));
     utter.rate = parseFloat(els.ttsRateSelect?.value || "1.0") || 1.0;
     utter.volume = 1.0;
-    utter.pitch = 1.0;
+    // 若手機完全未安裝男聲語音包，略降音調作為區隔
+    utter.pitch = ttsState.gender === "male" && ttsState.hasMatchedGender === false ? 0.78 : 1.0;
 
     const selectedName = els.ttsVoiceSelect?.value;
     const voice = ttsState.voices.find((v) => v.name === selectedName) || ttsState.voices[0] || null;
