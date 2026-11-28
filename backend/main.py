@@ -138,11 +138,56 @@ async def get_catalog() -> dict[str, Any]:
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
-    # 動態附加每部經在本地 translation_kb/sutras/ 已入庫的卷次清單
+    # 動態附加每部經在本地 translation_kb/ 已入庫的卷次清單
     for div in cat.get("divisions", []):
         for s in div.get("sutras", []):
-            s["local_fascicles"] = kb.list_local_fascicles(s["sutra_id"])
+            local_f = kb.list_local_fascicles(s["sutra_id"])
+            s["local_fascicles"] = local_f
+            if local_f:
+                s["status"] = "available"
+                s["available_fascicles"] = local_f
+            else:
+                s["status"] = "planned"
+                s["available_fascicles"] = []
     return cat
+
+
+@app.delete("/api/sutras/{sutra_id}/local")
+async def delete_local_sutra(sutra_id: str) -> dict[str, Any]:
+    import re as _re
+    import shutil as _shutil
+
+    if not _re.fullmatch(r"[A-Z]+\d+n\d+[A-Za-z]?", sutra_id):
+        raise HTTPException(status_code=400, detail=f"無效的經號格式：{sutra_id}")
+
+    removed_paths: list[str] = []
+    canons_root = (KB_DIR / "canons").resolve()
+    if canons_root.exists():
+        for div_dir in canons_root.iterdir():
+            if not div_dir.is_dir():
+                continue
+            for cand in div_dir.iterdir():
+                if cand.is_dir() and (cand.name == sutra_id or cand.name.startswith(f"{sutra_id}_")):
+                    resolved = cand.resolve()
+                    if canons_root in resolved.parents:
+                        _shutil.rmtree(resolved, ignore_errors=True)
+                        removed_paths.append(str(resolved))
+
+    for legacy_sub in ("sutras", "translations"):
+        legacy_dir = (KB_DIR / legacy_sub / sutra_id).resolve()
+        legacy_root = (KB_DIR / legacy_sub).resolve()
+        if legacy_dir.exists() and legacy_dir.is_dir() and legacy_root in legacy_dir.parents:
+            _shutil.rmtree(legacy_dir, ignore_errors=True)
+            removed_paths.append(str(legacy_dir))
+
+    kb.clear_dir_cache()
+    if kb.index is not None:
+        try:
+            kb.index.rebuild_from_json(kb)
+        except Exception:
+            pass
+
+    return {"deleted": True, "sutra_id": sutra_id, "removed_dirs": len(removed_paths)}
 
 
 @app.get("/api/kb/stats")

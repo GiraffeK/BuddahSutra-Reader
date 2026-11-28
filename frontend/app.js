@@ -359,7 +359,63 @@ const dbHelper = {
       }
     });
   },
+
+  async deleteSutraData(sutraId) {
+    const db = await this.open();
+    return new Promise((resolve, reject) => {
+      const stores = [];
+      if (db.objectStoreNames.contains("custom_fascicles")) stores.push("custom_fascicles");
+      if (db.objectStoreNames.contains("translations")) stores.push("translations");
+      if (!stores.length) {
+        resolve();
+        return;
+      }
+      const tx = db.transaction(stores, "readwrite");
+      for (const storeName of stores) {
+        const store = tx.objectStore(storeName);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          for (const item of req.result || []) {
+            if (item?.sutra_id === sutraId) {
+              store.delete(item.id);
+            }
+          }
+        };
+      }
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e.target.error);
+    });
+  },
 };
+
+const HIDDEN_PRELOADED_KEY = "buddhasutra_hidden_preloaded_sutras";
+
+function getHiddenPreloadedSet() {
+  try {
+    const raw = localStorage.getItem(HIDDEN_PRELOADED_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function addHiddenPreloaded(sutraId) {
+  const s = getHiddenPreloadedSet();
+  s.add(sutraId);
+  try {
+    localStorage.setItem(HIDDEN_PRELOADED_KEY, JSON.stringify(Array.from(s)));
+  } catch {}
+}
+
+function removeHiddenPreloaded(sutraId) {
+  const s = getHiddenPreloadedSet();
+  if (!s.has(sutraId)) return;
+  s.delete(sutraId);
+  try {
+    localStorage.setItem(HIDDEN_PRELOADED_KEY, JSON.stringify(Array.from(s)));
+  } catch {}
+}
 
 // ==================== 純前端 BYOK Gemini 呼叫器 ====================
 function buildSentencePrompt(sutraTitle, edition, targetText, prevSentences, nextSentences, commentaries) {
@@ -2258,7 +2314,18 @@ async function loadCatalog() {
   try {
     const res = await fetch("./data/catalog.json?v=20261128m8", { cache: "no-cache" });
     state.catalog = await res.json();
-    // 疊加本機 IndexedDB 已下載入庫的自載經卷，確保重新整理後側邊欄仍顯示「可閱讀 / 已入庫」
+    // 套用使用者已手動退回雲端之預載經典
+    const hiddenSet = getHiddenPreloadedSet();
+    for (const div of state.catalog.divisions || []) {
+      for (const s of div.sutras || []) {
+        if (hiddenSet.has(s.sutra_id)) {
+          s.status = "planned";
+          s.local_fascicles = [];
+          s.available_fascicles = [];
+        }
+      }
+    }
+    // 疊加本機 IndexedDB 已下載入庫的自載經卷，確保重新整理後側邊欄仍顯示「已入庫」
     const savedMap = await dbHelper.listAllCustomFascicles().catch(() => ({}));
     for (const [sid, nums] of Object.entries(savedMap)) {
       syncCatalogLocalFascicles(sid, nums);
@@ -2269,10 +2336,166 @@ async function loadCatalog() {
   }
 }
 
+function isSutraInStock(sutra) {
+  return sutra.status === "available" || (Array.isArray(sutra.local_fascicles) && sutra.local_fascicles.length > 0);
+}
+
+async function deleteLocalSutra(sutra) {
+  const ok = window.confirm(
+    `確定要將《${sutra.title}》（${sutra.sutra_id}）從本機移除並退回「雲端」嗎？\n\n將連同清除此經已下載的經文原文與已生成的 AI 白話翻譯（日後隨時可再點選從雲端重新下載）。`
+  );
+  if (!ok) return;
+
+  try {
+    if (state.isBackendAvailable) {
+      await apiJson(`/api/sutras/${encodeURIComponent(sutra.sutra_id)}/local`, { method: "DELETE" });
+    } else {
+      await dbHelper.deleteSutraData(sutra.sutra_id);
+      addHiddenPreloaded(sutra.sutra_id);
+    }
+  } catch (err) {
+    alert(`刪除《${sutra.title}》失敗：${err.message}`);
+    return;
+  }
+
+  // 清除記憶體快取並將目錄中的該經狀態改回「雲端」
+  _githubXmlCache.delete(sutra.sutra_id);
+  for (const div of state.catalog?.divisions || []) {
+    for (const item of div.sutras || []) {
+      if (item.sutra_id === sutra.sutra_id) {
+        item.status = "planned";
+        item.local_fascicles = [];
+        item.available_fascicles = [];
+      }
+    }
+  }
+
+  if (state.currentSutraId === sutra.sutra_id && state.bundle) {
+    state.bundle.local_fascicles = [];
+    state.bundle.translations = {};
+    renderFascicleSwitcher();
+    updateKbStats();
+    syncSentenceHighlight();
+    renderAnalysisPanel();
+  }
+
+  renderCatalogTree(els.searchInput.value.trim());
+  showCbetaToast(`✓ 已將《${sutra.title}》退回雲端並清除本機快取與 AI 翻譯。`, 4);
+}
+
+function createSutraNodeEl(sutra) {
+  const node = document.createElement("div");
+  node.className = "sutra-node";
+
+  const rowWrap = document.createElement("div");
+  rowWrap.className = "sutra-row-wrap";
+
+  const sBtn = document.createElement("button");
+  const hasCbetaId = /^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "");
+  const inStock = isSutraInStock(sutra);
+  sBtn.className =
+    "sutra-btn" +
+    (inStock || hasCbetaId ? "" : " planned") +
+    (sutra.sutra_id === state.currentSutraId ? " active" : "");
+
+  const badge = inStock
+    ? `<span class="badge-avail">已入庫</span>`
+    : hasCbetaId
+      ? `<span class="badge-cbeta">雲端</span>`
+      : `<span class="badge-planned">建置中</span>`;
+
+  const isActiveSutra = sutra.sutra_id === state.currentSutraId;
+  const cbetaLabel = isActiveSutra
+    ? `${sutra.sutra_id}_${String(state.currentFascicle).padStart(3, "0")}`
+    : sutra.sutra_id;
+  sBtn.innerHTML = `<span>${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
+  sBtn.title = `${sutra.sutra_id}｜${sutra.translator}（共 ${sutra.fascicle_count} 卷）`;
+
+  sBtn.addEventListener("click", () => {
+    if (!inStock && !hasCbetaId) {
+      alert(`《${sutra.title}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
+      return;
+    }
+    loadFascicle(sutra.sutra_id, 1);
+  });
+  rowWrap.appendChild(sBtn);
+
+  if (inStock) {
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "sutra-del-btn";
+    delBtn.textContent = "🗑";
+    delBtn.title = "刪除此經本機原文與 AI 翻譯，退回雲端";
+    delBtn.setAttribute("aria-label", `刪除 ${sutra.title} 並退回雲端`);
+    delBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      deleteLocalSutra(sutra);
+    });
+    rowWrap.appendChild(delBtn);
+  }
+
+  node.appendChild(rowWrap);
+
+  if (inStock && (sutra.available_fascicles?.length || sutra.local_fascicles?.length)) {
+    const fList = document.createElement("div");
+    fList.className = "fascicle-list";
+    const localNums = sutra.local_fascicles?.length
+      ? [...sutra.local_fascicles].sort((a, b) => a - b)
+      : [1];
+    localNums.forEach((fNum) => {
+      const fBtn = document.createElement("button");
+      fBtn.className =
+        "fascicle-btn" +
+        (sutra.sutra_id === state.currentSutraId && fNum === state.currentFascicle ? " active" : "");
+      fBtn.textContent = `卷第 ${fNum}（已入庫）`;
+      fBtn.addEventListener("click", () => loadFascicle(sutra.sutra_id, fNum));
+      fList.appendChild(fBtn);
+    });
+    node.appendChild(fList);
+  }
+
+  return node;
+}
+
 function renderCatalogTree(query) {
   if (!state.catalog) return;
   const q = query.toLowerCase();
   const frag = document.createDocumentFragment();
+
+  // 頂部集結區：「已入庫佛經」（置於阿含部之前，方便快速選讀與管理）
+  const inStockSutras = [];
+  for (const div of state.catalog.divisions || []) {
+    for (const s of div.sutras || []) {
+      if (!isSutraInStock(s)) continue;
+      if (!q || s.title.toLowerCase().includes(q) || s.sutra_id.toLowerCase().includes(q)) {
+        inStockSutras.push(s);
+      }
+    }
+  }
+  if (!q || inStockSutras.length > 0) {
+    const stockDiv = document.createElement("div");
+    stockDiv.className = "division-item instock-division open";
+
+    const stockBtn = document.createElement("button");
+    stockBtn.className = "division-btn";
+    stockBtn.innerHTML = `<span>📚 已入庫佛經 <small style="opacity:0.75;font-weight:500;">(${inStockSutras.length})</small></span><span class="division-vol">本機已存</span>`;
+    stockBtn.addEventListener("click", () => stockDiv.classList.toggle("open"));
+
+    const stockList = document.createElement("div");
+    stockList.className = "sutra-list";
+    if (!inStockSutras.length) {
+      const empty = document.createElement("div");
+      empty.style.cssText = "font-size:12px;color:#8b8172;padding:4px 8px;";
+      empty.textContent = "尚無已入庫佛經，點選下方「雲端」經典即自動入庫。";
+      stockList.appendChild(empty);
+    } else {
+      inStockSutras.forEach((s) => stockList.appendChild(createSutraNodeEl(s)));
+    }
+
+    stockDiv.appendChild(stockBtn);
+    stockDiv.appendChild(stockList);
+    frag.appendChild(stockDiv);
+  }
 
   state.catalog.divisions.forEach((div) => {
     const matchingSutras = div.sutras.filter(
@@ -2308,60 +2531,7 @@ function renderCatalogTree(query) {
       }
 
       const listFrag = document.createDocumentFragment();
-      sutrasToShow.forEach((sutra) => {
-        const node = document.createElement("div");
-        node.className = "sutra-node";
-
-        const sBtn = document.createElement("button");
-        const hasCbetaId = /^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "");
-        const isAvail = sutra.status === "available" || (sutra.local_fascicles?.length > 0);
-        sBtn.className =
-          "sutra-btn" +
-          (isAvail || hasCbetaId ? "" : " planned") +
-          (sutra.sutra_id === state.currentSutraId ? " active" : "");
-
-        const badge = isAvail
-          ? `<span class="badge-avail">可閱讀</span>`
-          : hasCbetaId
-            ? `<span class="badge-cbeta">CBETA</span>`
-            : `<span class="badge-planned">建置中</span>`;
-
-        const isActiveSutra = sutra.sutra_id === state.currentSutraId;
-        const cbetaLabel = isActiveSutra
-          ? `${sutra.sutra_id}_${String(state.currentFascicle).padStart(3, "0")}`
-          : sutra.sutra_id;
-        sBtn.innerHTML = `<span>${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
-        sBtn.title = `${sutra.sutra_id}｜${sutra.translator}（共 ${sutra.fascicle_count} 卷）`;
-
-        sBtn.addEventListener("click", () => {
-          if (!isAvail && !/^[A-Z]+\d+n\d+[A-Za-z]?$/.test(sutra.sutra_id || "")) {
-            alert(`《${sutra.title}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
-            return;
-          }
-          loadFascicle(sutra.sutra_id, 1);
-        });
-        node.appendChild(sBtn);
-
-        if (isAvail && sutra.available_fascicles?.length) {
-          const fList = document.createElement("div");
-          fList.className = "fascicle-list";
-          const localNums = sutra.local_fascicles?.length
-            ? [...sutra.local_fascicles].sort((a, b) => a - b)
-            : [1];
-          localNums.forEach((fNum) => {
-            const fBtn = document.createElement("button");
-            fBtn.className =
-              "fascicle-btn" +
-              (sutra.sutra_id === state.currentSutraId && fNum === state.currentFascicle ? " active" : "");
-            fBtn.textContent = `卷第 ${fNum}（已入庫）`;
-            fBtn.addEventListener("click", () => loadFascicle(sutra.sutra_id, fNum));
-            fList.appendChild(fBtn);
-          });
-          node.appendChild(fList);
-        }
-
-        listFrag.appendChild(node);
-      });
+      sutrasToShow.forEach((sutra) => listFrag.appendChild(createSutraNodeEl(sutra)));
       listEl.appendChild(listFrag);
     };
 
@@ -2798,19 +2968,21 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
   }
 
   if (!bundle) {
-    // Tier 1：優先讀取已預載的靜態 Bundle
-    try {
-      const res = await fetch(`./data/bundles/${sutraId}_${fascicle}.json`);
-      if (res.ok) {
-        bundle = await res.json();
-        const customNums = await dbHelper.listCustomFascicles(sutraId).catch(() => []);
-        if (customNums.length) {
-          bundle.local_fascicles = Array.from(
-            new Set([...(bundle.local_fascicles || []), ...customNums])
-          ).sort((a, b) => a - b);
+    // Tier 1：優先讀取已預載的靜態 Bundle（若使用者已手動刪除退回雲端則略過預載檔）
+    if (!getHiddenPreloadedSet().has(sutraId)) {
+      try {
+        const res = await fetch(`./data/bundles/${sutraId}_${fascicle}.json`);
+        if (res.ok) {
+          bundle = await res.json();
+          const customNums = await dbHelper.listCustomFascicles(sutraId).catch(() => []);
+          if (customNums.length) {
+            bundle.local_fascicles = Array.from(
+              new Set([...(bundle.local_fascicles || []), ...customNums])
+            ).sort((a, b) => a - b);
+          }
         }
-      }
-    } catch {}
+      } catch {}
+    }
 
     // Tier 2：讀取瀏覽器 IndexedDB 已快取的自載經卷（parser_version < 2 者自動重抓以清除舊版梵音標註）
     if (!bundle) {
@@ -2832,6 +3004,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
           </div>`;
         const fetchedSutra = await fetchSutraFascicleFromGitHubClient(sutraId, fascicle);
         await dbHelper.saveCustomFascicle(sutraId, fascicle, fetchedSutra).catch(() => {});
+        removeHiddenPreloaded(sutraId);
         bundle = await buildClientBundleFromSutra(sutraId, fascicle, fetchedSutra, true);
       } catch (err) {
         els.sutraContent.innerHTML = `<div class="error-box">⚠️ 載入第 ${fascicle} 卷失敗：${escapeHtml(err.message)}</div>`;

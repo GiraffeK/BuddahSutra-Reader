@@ -1292,3 +1292,14 @@
 
 ## Session 73 — 2026-11-28 CBETA 下載提示改為靜默倒數關閉（不顯示倒數秒數文字）
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `showCbetaToast()` 僅顯示提示訊息本身，背景以 `setTimeout` 靜默自動關閉，並更新 `app.js?v=20261128m10`、推送 GitHub 與部署 Firebase Hosting。
+
+
+## Session 74 — 2026-11-28 側邊欄新增「已入庫佛經」集結區、改標「雲端／已入庫」並支援刪除退回雲端
+- **側邊欄「📚 已入庫佛經」集結區**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)）：
+  - 於阿含部最上方新增「📚 已入庫佛經 (N)」區塊，自動集結全部已入庫經典入口與卷次，方便一鍵直達。
+- **狀態標註統一更名**：
+  - 將全目錄 `CBETA` 改標為「**雲端**」，`可閱讀` 改標為「**已入庫**」；點選雲端經文下載後立即轉為「已入庫」並同步出現在頂部集結區。
+- **一鍵刪除退回雲端（連同清除原文與 AI 翻譯）**：
+  - 每部已入庫經文右側新增 `🗑` 按鈕（點擊前跳出確認視窗）。
+  - 純前端模式：透過 `dbHelper.deleteSutraData()` 清除 IndexedDB 該經全部 `custom_fascicles` 與 `translations`，並針對預載經典支援退回雲端（紀錄於 `localStorage` 隱藏清單，日後重選即自動恢復入庫）。
+  - 本機後端模式（[backend/main.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/backend/main.py)）：新增 `DELETE /api/sutras/{sutra_id}/local`，安全刪除 `translation_kb/canons/` 中該經本機檔案並同步重建 SQLite 索引以釋放硬碟空間。
