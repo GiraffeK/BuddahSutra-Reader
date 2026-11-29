@@ -1337,3 +1337,8 @@
 ## Session 80 — 2026-11-28 移除手機男聲測試項；無男聲裝置自動隱藏性別切換並維持女聲
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：移除方法 1 虛擬選項；於 `populateTtsVoices()` 偵測裝置是否提供中文男聲，若無（如 iOS WebKit）則自動隱藏「女聲｜男聲」切換鈕並維持女聲（美佳／婷婷），桌機 Edge 保留完整男女聲切換。
 - 更新 `app.js?v=20261128m17`，推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 81 — 2026-11-29 朗讀佛經時自動啟用 Screen Wake Lock 防止手機休眠熄屏中斷語音
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `acquireScreenWakeLock()` 與 `releaseScreenWakeLock()`（使用標準 `navigator.wakeLock.request("screen")` API），於開始／繼續／點句跳轉朗讀時保持螢幕常亮避免熄屏中斷語音，並於暫停、停止、整卷讀完時自動釋放省電；另監聽 `visibilitychange` 於切回瀏覽器時自動重新鎖定。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261129m1`），推送 GitHub 並部署 Firebase Hosting。

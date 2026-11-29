@@ -1558,6 +1558,36 @@ function syncSpeakingHighlight(sentenceId) {
   }
 }
 
+let _screenWakeLock = null;
+
+async function acquireScreenWakeLock() {
+  if (!("wakeLock" in navigator) || !navigator.wakeLock?.request) return;
+  if (_screenWakeLock && !_screenWakeLock.released) return;
+  try {
+    _screenWakeLock = await navigator.wakeLock.request("screen");
+    _screenWakeLock.addEventListener("release", () => {
+      _screenWakeLock = null;
+    });
+  } catch {
+    // 低耗電模式或部分 App 內建瀏覽器可能拒絕 Wake Lock，靜默略過
+  }
+}
+
+function releaseScreenWakeLock() {
+  if (!_screenWakeLock) return;
+  const lock = _screenWakeLock;
+  _screenWakeLock = null;
+  try {
+    lock.release().catch(() => {});
+  } catch {}
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && ttsState.playing && !ttsState.paused) {
+    acquireScreenWakeLock();
+  }
+});
+
 function toggleSutraTts() {
   if (!("speechSynthesis" in window)) {
     showCbetaToast("⚠️ 此手機瀏覽器不支援網頁語音朗讀，建議改用 Chrome 或 Safari 開啟。", false);
@@ -1566,6 +1596,7 @@ function toggleSutraTts() {
   const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
   if (ttsState.playing && !ttsState.paused) {
     ttsState.paused = true;
+    releaseScreenWakeLock();
     if (isTouch) {
       // 手機瀏覽器 pause()/resume() 常失效，改為中止當前句並保留進度
       ttsState.runId += 1;
@@ -1578,6 +1609,7 @@ function toggleSutraTts() {
   }
   if (ttsState.playing && ttsState.paused) {
     ttsState.paused = false;
+    acquireScreenWakeLock();
     updateTtsButtons();
     if (isTouch) {
       ttsState.runId += 1;
@@ -1615,6 +1647,7 @@ function startSutraTts() {
   ttsState.paused = false;
   ttsState.runId += 1;
   ttsState.consecutiveErrors = 0;
+  acquireScreenWakeLock();
   updateTtsButtons();
   // 首次啟動切勿先呼叫 cancel()，避免 Android Chrome / iOS Safari 吞掉隨後的 speak()
   speakQueueIndex(startIdx, ttsState.runId, false);
@@ -1702,6 +1735,7 @@ function stopSutraTts() {
   ttsState.playing = false;
   ttsState.paused = false;
   ttsState.queue = [];
+  releaseScreenWakeLock();
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
@@ -3888,6 +3922,7 @@ function handleSentenceClick(sentenceId) {
     if (targetIdx !== -1) {
       ttsState.paused = false;
       ttsState.runId += 1;
+      acquireScreenWakeLock();
       updateTtsButtons();
       speakQueueIndex(targetIdx, ttsState.runId, true);
     }

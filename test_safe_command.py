@@ -9,7 +9,7 @@ def run(cmd):
 run(["node", "--check", "frontend/app.js"])
 run(["git", "add", "frontend/app.js", "frontend/index.html", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "ui(mobile-tts): auto-hide gender toggle when device exposes no Chinese male voice and remove test option"])
+    run(["git", "commit", "-m", "feat(mobile-tts): keep phone screen awake during sutra TTS using Screen Wake Lock API"])
 run(["git", "push", "origin", "main"])
 run([
     "npx.cmd", "-y", "firebase-tools@latest",
