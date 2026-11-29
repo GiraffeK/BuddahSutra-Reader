@@ -1664,11 +1664,13 @@ function speakQueueIndex(index, runId, shouldCancelFirst = true) {
   const item = ttsState.queue[index];
   syncSpeakingHighlight(item.sentence_id);
 
-  // 同步顯示右側句子的既有譯文與古大德註疏（不觸發自動 AI 翻譯）
-  state.activeSentenceId = item.sentence_id;
-  syncSentenceHighlight();
-  renderAnalysisPanel();
-  alignCommentaryToSentence(item.sentence_id);
+  // 方案 A：尊重「📌 已鎖定點擊之經文」——僅在未鎖定時，右側 AI 譯文與古大德註疏才跟著朗讀句同步跳動
+  if (!state.lockedSentenceId) {
+    state.activeSentenceId = item.sentence_id;
+    syncSentenceHighlight();
+    renderAnalysisPanel();
+    alignCommentaryToSentence(item.sentence_id);
+  }
 
   const synth = window.speechSynthesis;
   const doSpeak = () => {

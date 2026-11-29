@@ -1358,3 +1358,8 @@
 
 ## Session 85 — 2026-11-29 「翻譯中」狀態膠囊新增慢閃呼吸動畫
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)：於翻譯進行時替 `⏳ 翻譯中` 膠囊加上 `.is-translating` 類別與 2.2 秒柔和呼吸動畫（`@keyframes aiBreathPulse`），並支援 `prefers-reduced-motion`；更新版號 `20261129m2`，推送 GitHub（自動觸發 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 86 — 2026-11-29 朗讀經文尊重「已鎖定點擊之經文」（方案 A）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `speakQueueIndex()`：若 `state.lockedSentenceId` 有鎖定經句，朗讀僅於左側推進綠框，不覆寫右側 AI 翻譯與古大德註疏；解除鎖定後即恢復隨朗讀句同步跳動。
+- 更新 `app.js?v=20261129m3`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

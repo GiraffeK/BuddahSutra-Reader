@@ -7,9 +7,9 @@ def run(cmd):
         sys.exit(r.returncode)
 
 run(["node", "--check", "frontend/app.js"])
-run(["git", "add", "frontend/app.js", "frontend/styles.css", "frontend/index.html", "development-log.md", "test_safe_command.py"])
+run(["git", "add", "frontend/app.js", "frontend/index.html", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "ui(ai): add gentle breathing pulse animation to translating status pill"])
+    run(["git", "commit", "-m", "fix(tts): respect locked sentence in right panel while TTS advances on left"])
 run(["git", "push", "origin", "main"])
 run([
     "npx.cmd", "-y", "firebase-tools@latest",
