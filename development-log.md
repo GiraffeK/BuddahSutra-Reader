@@ -1346,3 +1346,7 @@
 
 ## Session 82 — 2026-11-29 新增 GitHub Pages 自動部署工作流（`.github/workflows/deploy-pages.yml`）
 - 新增 [.github/workflows/deploy-pages.yml](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/.github/workflows/deploy-pages.yml)，每次推送 `frontend/**` 至 `main`（或手動觸發 `workflow_dispatch`）即自動透過 GitHub Actions 部署 `frontend/` 至 GitHub Pages（`https://giraffek.github.io/BuddahSutra-Reader/`），與 Firebase Hosting 雙站並存。
+
+
+## Session 83 — 2026-11-29 Cloudflare Worker CORS 白名單新增 GitHub Pages（`https://giraffek.github.io`）
+- 修改 [cloudflare-worker/nvidia-proxy.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/cloudflare-worker/nvidia-proxy.js) 的 `ALLOWED_ORIGINS`，補入 `https://giraffek.github.io` 與本機測試位址，讓 GitHub Pages 部署站可正常透過 Cloudflare Worker 存取 NVIDIA NIM API，並推送至 GitHub。
