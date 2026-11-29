@@ -1342,3 +1342,7 @@
 ## Session 81 — 2026-11-29 朗讀佛經時自動啟用 Screen Wake Lock 防止手機休眠熄屏中斷語音
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `acquireScreenWakeLock()` 與 `releaseScreenWakeLock()`（使用標準 `navigator.wakeLock.request("screen")` API），於開始／繼續／點句跳轉朗讀時保持螢幕常亮避免熄屏中斷語音，並於暫停、停止、整卷讀完時自動釋放省電；另監聽 `visibilitychange` 於切回瀏覽器時自動重新鎖定。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261129m1`），推送 GitHub 並部署 Firebase Hosting。
+
+
+## Session 82 — 2026-11-29 新增 GitHub Pages 自動部署工作流（`.github/workflows/deploy-pages.yml`）
+- 新增 [.github/workflows/deploy-pages.yml](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/.github/workflows/deploy-pages.yml)，每次推送 `frontend/**` 至 `main`（或手動觸發 `workflow_dispatch`）即自動透過 GitHub Actions 部署 `frontend/` 至 GitHub Pages（`https://giraffek.github.io/BuddahSutra-Reader/`），與 Firebase Hosting 雙站並存。

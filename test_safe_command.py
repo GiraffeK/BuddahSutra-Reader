@@ -6,14 +6,8 @@ def run(cmd):
     if r.returncode != 0:
         sys.exit(r.returncode)
 
-run(["node", "--check", "frontend/app.js"])
-run(["git", "add", "frontend/app.js", "frontend/index.html", "development-log.md", "test_safe_command.py"])
+run(["git", "add", ".github/workflows/deploy-pages.yml", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "feat(mobile-tts): keep phone screen awake during sutra TTS using Screen Wake Lock API"])
+    run(["git", "commit", "-m", "ci(pages): add GitHub Actions workflow to auto-deploy frontend to GitHub Pages"])
 run(["git", "push", "origin", "main"])
-run([
-    "npx.cmd", "-y", "firebase-tools@latest",
-    "deploy", "--only", "hosting",
-    "--project", "buddahsutra-reader",
-])
 print("ALL DONE")
