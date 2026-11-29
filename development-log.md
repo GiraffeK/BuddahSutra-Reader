@@ -1354,3 +1354,7 @@
 
 ## Session 84 — 2026-11-29 移除 Cloudflare Worker 白名單多餘之 localhost 項目
 - 自 [cloudflare-worker/nvidia-proxy.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/cloudflare-worker/nvidia-proxy.js) 移除多餘的 `http://localhost:8000` 與 `http://127.0.0.1:8000`（本機模式直接由 FastAPI 後端呼叫 NVIDIA NIM，不經 Cloudflare Worker），僅保留 Firebase Hosting 與 GitHub Pages 三個線上網域並推送。
+
+
+## Session 85 — 2026-11-29 「翻譯中」狀態膠囊新增慢閃呼吸動畫
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)：於翻譯進行時替 `⏳ 翻譯中` 膠囊加上 `.is-translating` 類別與 2.2 秒柔和呼吸動畫（`@keyframes aiBreathPulse`），並支援 `prefers-reduced-motion`；更新版號 `20261129m2`，推送 GitHub（自動觸發 GitHub Pages）並同步部署 Firebase Hosting。

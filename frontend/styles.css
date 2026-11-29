@@ -2256,3 +2256,25 @@ mark.comm-hit {
   color: var(--text-muted);
 }
 
+/* AI 翻譯中慢閃呼吸動畫 */
+@keyframes aiBreathPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(37, 91, 138, 0.28);
+  }
+  50% {
+    opacity: 0.42;
+    box-shadow: 0 0 0 5px rgba(37, 91, 138, 0);
+  }
+}
+
+.ai-header-status.is-translating {
+  animation: aiBreathPulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-header-status.is-translating {
+    animation: none;
+  }
+}
+

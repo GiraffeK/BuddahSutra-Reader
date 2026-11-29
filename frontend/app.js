@@ -4212,7 +4212,7 @@ function renderAnalysisPanel(errorMsg = null) {
         : p === "ollama"
           ? "Ollama"
           : state.userModel;
-    setAiHeaderStatus(`⏳ 翻譯中 · ${shortModel}`, "badge-ai", `AI 翻譯中（${p} / ${shortModel}）`);
+    setAiHeaderStatus(`⏳ 翻譯中 · ${shortModel}`, "badge-ai is-translating", `AI 翻譯中（${p} / ${shortModel}）`);
     aiBodyHtml = `<p style="color:#766a59;font-size:13.5px;margin:0;">正在結合前後文與古大德法義翻譯，完成後自動存入 <code>${escapeHtml(transPath)}</code>...</p>`;
   } else if (entry) {
     const activeVer =

@@ -6,8 +6,14 @@ def run(cmd):
     if r.returncode != 0:
         sys.exit(r.returncode)
 
-run(["git", "add", "cloudflare-worker/nvidia-proxy.js", "development-log.md", "test_safe_command.py"])
+run(["node", "--check", "frontend/app.js"])
+run(["git", "add", "frontend/app.js", "frontend/styles.css", "frontend/index.html", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "chore(worker): remove unnecessary localhost origins from Cloudflare Worker whitelist"])
+    run(["git", "commit", "-m", "ui(ai): add gentle breathing pulse animation to translating status pill"])
 run(["git", "push", "origin", "main"])
+run([
+    "npx.cmd", "-y", "firebase-tools@latest",
+    "deploy", "--only", "hosting",
+    "--project", "buddahsutra-reader",
+])
 print("ALL DONE")
