@@ -11,8 +11,6 @@ const ALLOWED_ORIGINS = new Set([
   "https://buddahsutra-reader.web.app",
   "https://buddahsutra-reader.firebaseapp.com",
   "https://giraffek.github.io",
-  "http://localhost:8000",
-  "http://127.0.0.1:8000",
 ]);
 
 function corsHeaders(origin) {

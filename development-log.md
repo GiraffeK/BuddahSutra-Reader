@@ -1350,3 +1350,7 @@
 
 ## Session 83 — 2026-11-29 Cloudflare Worker CORS 白名單新增 GitHub Pages（`https://giraffek.github.io`）
 - 修改 [cloudflare-worker/nvidia-proxy.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/cloudflare-worker/nvidia-proxy.js) 的 `ALLOWED_ORIGINS`，補入 `https://giraffek.github.io` 與本機測試位址，讓 GitHub Pages 部署站可正常透過 Cloudflare Worker 存取 NVIDIA NIM API，並推送至 GitHub。
+
+
+## Session 84 — 2026-11-29 移除 Cloudflare Worker 白名單多餘之 localhost 項目
+- 自 [cloudflare-worker/nvidia-proxy.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/cloudflare-worker/nvidia-proxy.js) 移除多餘的 `http://localhost:8000` 與 `http://127.0.0.1:8000`（本機模式直接由 FastAPI 後端呼叫 NVIDIA NIM，不經 Cloudflare Worker），僅保留 Firebase Hosting 與 GitHub Pages 三個線上網域並推送。
