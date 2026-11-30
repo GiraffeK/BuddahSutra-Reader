@@ -1404,3 +1404,8 @@
 - **框 1（目錄抽屜內 `#mobileSearchInput`）**：改為專搜佛經目錄（部別、經名、經號），不再聯動干擾本卷經文高亮。
 - **框 2（閱讀頁頂部 `🔍` `#mobileSearchTriggerBtn`）**：改為展開精簡「本卷內文搜尋列」（`#mobileInTextSearchBar`），輸入關鍵字即時高亮本卷命中經句，顯示 `目前/總數` 計數並提供 `▲ 上一筆`、`▼ 下一筆`、Enter 捲動跳轉與 `✕` 一鍵清除關閉。
 - 更新版號 `20261130m5`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 93 — 2026-11-30 破音詞典改為動態防快取載入並部署最新「佛經高頻破音詞典-設定.lst」
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `loadBuiltinPronunciationDict()`：將固定 `?v=20261128m5` 改為 `?v=${Date.now()}` 與 `cache: "no-store"`，日後更新 `.lst` 無須再手動改版號即可即時載入。
+- 一併提交並部署使用者新增之 `地 = 弟`、`其地堅固 = 其弟堅固`（[frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)，共 80 條），同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

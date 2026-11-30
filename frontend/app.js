@@ -1199,7 +1199,7 @@ function parsePronunciationLst(text) {
 
 async function loadBuiltinPronunciationDict() {
   try {
-    const res = await fetch(`${encodeURI(BUILTIN_PRONUNCIATION_FILE)}?v=20261128m5`, { cache: "no-cache" });
+    const res = await fetch(`${encodeURI(BUILTIN_PRONUNCIATION_FILE)}?v=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     BUDDHIST_PRONUNCIATION_MAP = parsePronunciationLst(await res.text());
   } catch (err) {
