@@ -1444,3 +1444,9 @@
   - 新增 `🗑️ 清除雲端入庫佛經`（僅清 `custom_fascicles`）與 `🗑️ 清除全部 IndexedDB 資料`（清 `translations` / `commentary_guides` / `custom_fascicles`，保留 API 金鑰與正音表，附二次確認視窗）。
   - 移除易誤導的 `/ 配額 10.00 GB` 顯示，改為直接顯示「瀏覽器實際占用空間（壓縮後）」並將瀏覽器理論上限移入懸停提示。
 - 更新 `app.js?v=20261130m11`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub。
+
+
+## Session 99 — 2026-11-30 設定彈窗儲存統計計入內建預載佛經與譯文總數
+- 新增 [frontend/data/builtin_stats.json](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/builtin_stats.json)：記錄內建預載 2 部經（17 卷）、44 句預載譯文與靜態資料大小（1.25 MB）。
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `updateKbModalStats()`：頂部新增「📊 目前可用合計」（與側邊欄「已入庫佛經」部數／卷數完全一致，並將內建 44 句譯文計入總數），下方分列「☁️ 內建預載資料（不佔本機）」與「🗄️ 本機 IndexedDB（個人新增）」。
+- 更新 `app.js?v=20261130m12`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub。

@@ -2495,20 +2495,54 @@ function getLocalStorageStats() {
   return { keys, bytes };
 }
 
+let _builtinStatsCache = null;
+
+async function getBuiltinStats() {
+  if (_builtinStatsCache) return _builtinStatsCache;
+  try {
+    const res = await fetch("./data/builtin_stats.json", { cache: "no-cache" });
+    if (res.ok) {
+      _builtinStatsCache = await res.json();
+      return _builtinStatsCache;
+    }
+  } catch {}
+  return { sutra_count: 0, fascicle_count: 0, translation_count: 0, total_bytes: 0 };
+}
+
 async function updateKbModalStats() {
   if (!els.kbStorageStats) return;
   els.kbStorageStats.innerHTML = `<div class="storage-card-loading">計算本機儲存空間中...</div>`;
 
-  const [idb, quotaInfo, diskStats] = await Promise.all([
+  const [idb, quotaInfo, builtin, diskStats] = await Promise.all([
     dbHelper.getStats(),
     navigator.storage?.estimate ? navigator.storage.estimate().catch(() => null) : Promise.resolve(null),
+    getBuiltinStats(),
     state.isBackendAvailable ? apiJson("/api/kb/stats").catch(() => null) : Promise.resolve(null),
   ]);
   const ls = getLocalStorageStats();
 
+  // 計算與側邊欄「已入庫佛經」完全一致的部數與卷數
+  let inStockSutraCount = 0;
+  let inStockFascicleCount = 0;
+  for (const div of state.catalog?.divisions || []) {
+    for (const s of div.sutras || []) {
+      if (!isSutraInStock(s)) continue;
+      inStockSutraCount += 1;
+      inStockFascicleCount += Array.isArray(s.local_fascicles) ? s.local_fascicles.length : 0;
+    }
+  }
+  const totalTranslations = (builtin.translation_count || 0) + idb.translations;
+
   const rows = [];
   rows.push(
-    `<div class="storage-row"><span>🗄️ IndexedDB（經句譯文 ${idb.translations}、導讀 ${idb.commentary_guides}、雲端入庫 ${idb.custom_fascicles} 卷）</span><strong>${formatBytes(idb.total_bytes)}</strong></div>`
+    `<div class="storage-row storage-row-total" style="border-top:none;padding-top:0;"><span>📊 目前可用合計：已入庫 ${inStockSutraCount} 部經（${inStockFascicleCount} 卷）、譯文 ${totalTranslations} 句、導讀 ${idb.commentary_guides} 筆</span></div>`
+  );
+  rows.push(
+    `<div class="storage-row storage-row-muted"><span>☁️ 內建預載資料（${builtin.sutra_count} 部／${builtin.fascicle_count} 卷、預載譯文 ${builtin.translation_count} 句，不佔本機）</span><span>${formatBytes(builtin.total_bytes)}</span></div>`
+  );
+  rows.push(`<div class="storage-divider"></div>`);
+  rows.push(
+    `<div class="storage-row"><span>🗄️ 本機 IndexedDB（新增譯文 ${idb.translations} 句、導讀 ${idb.commentary_guides} 筆、雲端入庫 ${idb.custom_fascicles} 卷）</span><strong>${formatBytes(idb.total_bytes)}</strong></div>`
   );
   rows.push(
     `<div class="storage-row"><span>🔧 localStorage（API 金鑰、模型、正音表等 ${ls.keys} 項）</span><strong>${formatBytes(ls.bytes)}</strong></div>`
