@@ -284,17 +284,41 @@ const dbHelper = {
 
   async getStats() {
     const db = await this.open();
+    const stores = ["translations", "commentary_guides"];
+    if (db.objectStoreNames.contains("custom_fascicles")) stores.push("custom_fascicles");
     return new Promise((resolve) => {
-      const tx = db.transaction(["translations", "commentary_guides"], "readonly");
-      const transReq = tx.objectStore("translations").count();
-      const commReq = tx.objectStore("commentary_guides").count();
+      const tx = db.transaction(stores, "readonly");
+      const transReq = tx.objectStore("translations").getAll();
+      const commReq = tx.objectStore("commentary_guides").getAll();
+      const fascReq = stores.includes("custom_fascicles") ? tx.objectStore("custom_fascicles").getAll() : null;
       tx.oncomplete = () => {
+        const transArr = transReq.result || [];
+        const commArr = commReq.result || [];
+        const fascArr = fascReq?.result || [];
+        const byteLen = (obj) => new Blob([JSON.stringify(obj)]).size;
+        const transBytes = byteLen(transArr);
+        const commBytes = byteLen(commArr);
+        const fascBytes = byteLen(fascArr);
         resolve({
-          translations: transReq.result || 0,
-          commentary_guides: commReq.result || 0,
+          translations: transArr.length,
+          translations_bytes: transBytes,
+          commentary_guides: commArr.length,
+          commentary_guides_bytes: commBytes,
+          custom_fascicles: fascArr.length,
+          custom_fascicles_bytes: fascBytes,
+          total_bytes: transBytes + commBytes + fascBytes,
         });
       };
-      tx.onerror = () => resolve({ translations: 0, commentary_guides: 0 });
+      tx.onerror = () =>
+        resolve({
+          translations: 0,
+          translations_bytes: 0,
+          commentary_guides: 0,
+          commentary_guides_bytes: 0,
+          custom_fascicles: 0,
+          custom_fascicles_bytes: 0,
+          total_bytes: 0,
+        });
     });
   },
 
@@ -2409,10 +2433,81 @@ function hideByokStatus() {
   if (els.byokStatusMsg) els.byokStatusMsg.style.display = "none";
 }
 
+function formatBytes(bytes) {
+  const n = Number(bytes) || 0;
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  if (n < 1024 * 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  return `${(n / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+function getLocalStorageStats() {
+  let keys = 0;
+  let bytes = 0;
+  try {
+    keys = localStorage.length;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || "";
+      const v = localStorage.getItem(k) || "";
+      bytes += new Blob([k, v]).size;
+    }
+  } catch {}
+  return { keys, bytes };
+}
+
 async function updateKbModalStats() {
   if (!els.kbStorageStats) return;
-  const stats = await dbHelper.getStats();
-  els.kbStorageStats.textContent = `本機 IndexedDB 目前已存：${stats.translations} 筆經句翻譯、${stats.commentary_guides} 筆古大德白話導讀。`;
+  els.kbStorageStats.innerHTML = `<div class="storage-card-loading">計算本機儲存空間中...</div>`;
+
+  const [idb, quotaInfo, diskStats] = await Promise.all([
+    dbHelper.getStats(),
+    navigator.storage?.estimate ? navigator.storage.estimate().catch(() => null) : Promise.resolve(null),
+    state.isBackendAvailable ? apiJson("/api/kb/stats").catch(() => null) : Promise.resolve(null),
+  ]);
+  const ls = getLocalStorageStats();
+
+  const rows = [];
+  rows.push(
+    `<div class="storage-row"><span>🗄️ IndexedDB（經句譯文 ${idb.translations}、導讀 ${idb.commentary_guides}、雲端入庫 ${idb.custom_fascicles} 卷）</span><strong>${formatBytes(idb.total_bytes)}</strong></div>`
+  );
+  rows.push(
+    `<div class="storage-row"><span>🔧 localStorage（API 金鑰、模型、正音表等 ${ls.keys} 項）</span><strong>${formatBytes(ls.bytes)}</strong></div>`
+  );
+  if (quotaInfo && typeof quotaInfo.usage === "number") {
+    const quotaStr = quotaInfo.quota ? ` / 配額 ${formatBytes(quotaInfo.quota)}` : "";
+    rows.push(
+      `<div class="storage-row"><span>🌐 瀏覽器總長駐空間（含 IndexedDB 索引與快取）</span><strong>${formatBytes(quotaInfo.usage)}${quotaStr}</strong></div>`
+    );
+  }
+
+  if (diskStats?.disk_usage) {
+    const d = diskStats.disk_usage;
+    rows.push(`<div class="storage-divider"></div>`);
+    rows.push(
+      `<div class="storage-row"><span>📁 <code>translation_kb/canons/</code>（${d.canons.files} 檔）</span><strong>${formatBytes(d.canons.bytes)}</strong></div>`
+    );
+    rows.push(
+      `<div class="storage-row"><span>📜 <code>translation_kb/commentary_fulltext/</code>（${d.commentary_fulltext.files} 檔）</span><strong>${formatBytes(d.commentary_fulltext.bytes)}</strong></div>`
+    );
+    rows.push(
+      `<div class="storage-row"><span>🔎 <code>translation_kb/.index/</code>（SQLite 索引，${d.index.files} 檔）</span><strong>${formatBytes(d.index.bytes)}</strong></div>`
+    );
+    if (d.other.bytes > 0) {
+      rows.push(
+        `<div class="storage-row"><span>📚 目錄與大德名錄等其他檔（${d.other.files} 檔）</span><strong>${formatBytes(d.other.bytes)}</strong></div>`
+      );
+    }
+    rows.push(
+      `<div class="storage-row storage-row-total"><span>💾 本機硬碟 <code>translation_kb/</code> 合計（${d.total.files} 檔）</span><strong>${formatBytes(d.total.bytes)}</strong></div>`
+    );
+  } else {
+    rows.push(`<div class="storage-divider"></div>`);
+    rows.push(
+      `<div class="storage-row storage-row-muted"><span>📁 本機硬碟 <code>translation_kb/canons/</code></span><span>雲端純前端模式未掛載硬碟</span></div>`
+    );
+  }
+
+  els.kbStorageStats.innerHTML = `<div class="storage-stats-card">${rows.join("")}</div>`;
 }
 
 function toggleMasterPopup() {

@@ -190,10 +190,38 @@ async def delete_local_sutra(sutra_id: str) -> dict[str, Any]:
     return {"deleted": True, "sutra_id": sutra_id, "removed_dirs": len(removed_paths)}
 
 
+def _dir_usage(path: Path) -> dict[str, int]:
+    if not path.exists():
+        return {"files": 0, "bytes": 0}
+    files = 0
+    total_bytes = 0
+    for p in path.rglob("*"):
+        if p.is_file():
+            files += 1
+            try:
+                total_bytes += p.stat().st_size
+            except OSError:
+                pass
+    return {"files": files, "bytes": total_bytes}
+
+
 @app.get("/api/kb/stats")
 async def get_kb_stats() -> dict[str, Any]:
     index_stats = kb.index.get_stats() if kb.index is not None else None
-    return {"storage": kb.get_storage_summary(), "index": index_stats}
+    canons_u = _dir_usage(KB_DIR / "canons")
+    comm_ft_u = _dir_usage(KB_DIR / "commentary_fulltext")
+    idx_u = _dir_usage(KB_DIR / ".index")
+    total_u = _dir_usage(KB_DIR)
+    other_bytes = max(0, total_u["bytes"] - canons_u["bytes"] - comm_ft_u["bytes"] - idx_u["bytes"])
+    other_files = max(0, total_u["files"] - canons_u["files"] - comm_ft_u["files"] - idx_u["files"])
+    disk_usage = {
+        "canons": canons_u,
+        "commentary_fulltext": comm_ft_u,
+        "index": idx_u,
+        "other": {"files": other_files, "bytes": other_bytes},
+        "total": total_u,
+    }
+    return {"storage": kb.get_storage_summary(), "index": index_stats, "disk_usage": disk_usage}
 
 
 @app.get("/api/kb/search")

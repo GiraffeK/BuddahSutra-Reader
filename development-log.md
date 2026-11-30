@@ -1429,3 +1429,11 @@
   - 自 `#byokModal` 移除「朗讀正音」分頁，使 `⚙️ 設定` 專注管理 Gemini / NVIDIA API Key 與本機知識庫備份。
   - 新增獨立彈窗 `#ttsDictModal`（「📖 佛經朗讀正音詞典」），點擊朗讀列 `📖 正音` 直接開啟獨立視窗，支援點遮罩或按 Esc 關閉。
 - 更新 `app.js?v=20261130m9`，通過 `node -c` 語法檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 97 — 2026-11-30 設定彈窗顯示所有長駐儲存空間明細（IndexedDB / localStorage / 瀏覽器配額 / `translation_kb/` 硬碟空間）
+- 修改 [backend/main.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/backend/main.py) `/api/kb/stats`：新增 `disk_usage` 統計，回傳 `translation_kb/canons/`、`commentary_fulltext/`、`.index/`、其他檔案與總計檔案數／位元組大小。
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) 與 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：
+  - `dbHelper.getStats()` 實測 `translations`、`commentary_guides`、`custom_fascicles` 三個 IndexedDB 儲存區筆數與實際大小。
+  - `updateKbModalStats()` 於設定彈窗內以明細卡完整列出 IndexedDB、localStorage、`navigator.storage.estimate()` 瀏覽器總長駐空間，以及本機後端模式下的 `translation_kb/` 各目錄硬碟占用空間（純前端模式明確標示未掛載本機硬碟）。
+- 更新版號 `20261130m10`，通過 `node -c` 與 Python 語法檢查，同步部署至 Firebase Hosting 並推送 GitHub。

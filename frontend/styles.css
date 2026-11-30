@@ -1588,6 +1588,52 @@ mark.comm-hit {
   border: 1px solid #f2b4b4;
 }
 
+.storage-stats-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid #e4dccb;
+  border-radius: 8px;
+  background: #faf6ec;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.storage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.storage-row strong {
+  color: var(--accent-dark);
+  white-space: nowrap;
+}
+
+.storage-row-total {
+  padding-top: 4px;
+  border-top: 1px dashed #d8cbb3;
+  font-weight: 700;
+}
+
+.storage-row-muted {
+  color: var(--text-muted);
+}
+
+.storage-divider {
+  border-top: 1px solid #e6decb;
+  margin: 3px 0;
+}
+
+.storage-card-loading {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
 .card-topbar-left {
   display: inline-flex;
   align-items: center;
