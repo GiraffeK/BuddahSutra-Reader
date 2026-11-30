@@ -1277,12 +1277,34 @@ function renderTtsCustomDictList() {
   });
 }
 
+function openTtsDictModal() {
+  const modal = document.getElementById("ttsDictModal");
+  if (!modal) return;
+  renderTtsCustomDictList();
+  if (els.ttsDictStatusMsg) els.ttsDictStatusMsg.style.display = "none";
+  modal.style.display = "flex";
+}
+
+function closeTtsDictModal() {
+  const modal = document.getElementById("ttsDictModal");
+  if (modal) modal.style.display = "none";
+}
+
 function initTtsDictUi() {
   renderTtsCustomDictList();
-  els.openTtsDictBtn?.addEventListener("click", () => {
-    openByokModal("tts");
+  const modal = document.getElementById("ttsDictModal");
+  const closeBtn = document.getElementById("closeTtsDictModalBtn");
+
+  els.openTtsDictBtn?.addEventListener("click", openTtsDictModal);
+  closeBtn?.addEventListener("click", closeTtsDictModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeTtsDictModal();
   });
-  els.tabTtsDictBtn?.addEventListener("click", () => switchApiModalTab("tts"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && modal.style.display !== "none") {
+      closeTtsDictModal();
+    }
+  });
 
   els.ttsDictAddBtn?.addEventListener("click", () => {
     const src = (els.ttsDictSrcInput?.value || "").trim();
@@ -2075,14 +2097,12 @@ function bindEvents() {
 }
 
 function switchApiModalTab(tab) {
-  const target = tab === "nvidia" ? "nvidia" : tab === "tts" ? "tts" : "gemini";
+  const target = tab === "nvidia" ? "nvidia" : "gemini";
   state.activeApiTab = target;
   if (els.tabGeminiBtn) els.tabGeminiBtn.classList.toggle("active", target === "gemini");
   if (els.tabNvidiaBtn) els.tabNvidiaBtn.classList.toggle("active", target === "nvidia");
-  if (els.tabTtsDictBtn) els.tabTtsDictBtn.classList.toggle("active", target === "tts");
   if (els.geminiSettingsPane) els.geminiSettingsPane.style.display = target === "gemini" ? "block" : "none";
   if (els.nvidiaSettingsPane) els.nvidiaSettingsPane.style.display = target === "nvidia" ? "block" : "none";
-  if (els.ttsDictSettingsPane) els.ttsDictSettingsPane.style.display = target === "tts" ? "block" : "none";
 }
 
 function showNvidiaStatus(msg, type = "ok") {

@@ -1422,3 +1422,10 @@
 - 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)：將 `#openTtsDictBtn`（`📖 正音`）移至 `#ttsPlayBtn`（`🔊 朗讀原文`）緊鄰右側。
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：強化 `.tts-play-btn`（深棕實底白字粗體）與 `.tts-dict-btn`（暖金高對比邊框粗體），讓兩顆核心朗讀功能鈕在工具列上一目了然。
 - 更新 `styles.css?v=20261130m8`，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 96 — 2026-11-30 將「📖 正音」與「⚙️ 設定」拆分為兩個獨立彈窗（方案 A）
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 自 `#byokModal` 移除「朗讀正音」分頁，使 `⚙️ 設定` 專注管理 Gemini / NVIDIA API Key 與本機知識庫備份。
+  - 新增獨立彈窗 `#ttsDictModal`（「📖 佛經朗讀正音詞典」），點擊朗讀列 `📖 正音` 直接開啟獨立視窗，支援點遮罩或按 Esc 關閉。
+- 更新 `app.js?v=20261130m9`，通過 `node -c` 語法檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
