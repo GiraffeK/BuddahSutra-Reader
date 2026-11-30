@@ -1416,3 +1416,9 @@
 - **框 2（LLM 選單）**：[frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) 移除「（預設）」等冗長字眼，精簡為 `Gemini API`、`NVIDIA NIM`、`Ollama 本機`。
 - **框 3（設定鈕）**：[frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `updateLlmBadge()` 統一顯示精簡的 `⚙️ 設定`（保留綠／琥珀狀態色與完整懸停 `title` 模型資訊）。
 - 更新版號 `20261130m7`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 95 — 2026-11-30 將「朗讀原文」與「正音」按鈕相鄰排列並強化視覺對比
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)：將 `#openTtsDictBtn`（`📖 正音`）移至 `#ttsPlayBtn`（`🔊 朗讀原文`）緊鄰右側。
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：強化 `.tts-play-btn`（深棕實底白字粗體）與 `.tts-dict-btn`（暖金高對比邊框粗體），讓兩顆核心朗讀功能鈕在工具列上一目了然。
+- 更新 `styles.css?v=20261130m8`，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

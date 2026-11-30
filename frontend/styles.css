@@ -2286,6 +2286,30 @@ mark.comm-hit {
 }
 
 /* 佛經朗讀正音設定分頁 */
+.tts-play-btn {
+  background: var(--accent) !important;
+  color: #fffdf8 !important;
+  border: 1.5px solid var(--accent-dark) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 4px rgba(107, 65, 28, 0.25);
+}
+
+.tts-play-btn:hover {
+  background: var(--accent-dark) !important;
+}
+
+.tts-dict-btn {
+  background: #f5e6c4 !important;
+  color: #5c3817 !important;
+  border: 1.5px solid #b58642 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 1px 3px rgba(107, 65, 28, 0.14);
+}
+
+.tts-dict-btn:hover {
+  background: #ecd39c !important;
+}
+
 .tts-dict-form {
   display: flex;
   align-items: center;
