@@ -1488,3 +1488,9 @@
 - **三段切換與 Ruby 排版**（[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)、[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
   - 工具列新增 `注音:關` → `注音:難字` → `注音:全字` 切換鈕並記憶設定於 `localStorage`；支援合併使用者「正音」自訂規則。
   - `<rt>` 設定 `user-select: none`（反白複製不夾雜注音），朗讀、AI 翻譯、註疏對齊與本卷搜尋皆維持使用純原文 `s.text` / `dataset.rawText`，零干擾。
+
+
+## Session 90 — 2026-11-30 修正注音「難字」過濾誤標常見字並增加全字注音字距留白（`feat/bopomofo-ruby`）
+- **難字精準化**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：移除誤將日常常用字（如 `三、生、無、十、地、利、真、鬼`）納入 `rare` 的問題，僅保留真正生僻／佛經難字與 Big5 一級常用字（5,401 字）之外的罕用字。
+- **全字注音可讀性優化**（[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)）：為每個 `ruby.sutra-ruby` 增加左右留白（`margin: 0 0.24em`）並調整注音字級（`0.46em`）與行距（`2.65`），消除相鄰注音互黏問題。
+- 更新版號 `20261130b2`，推送 `feat/bopomofo-ruby` 並更新 `bopomofo-preview` 預覽頻道。

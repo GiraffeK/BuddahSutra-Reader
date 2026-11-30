@@ -2567,21 +2567,23 @@ mark.comm-hit {
 }
 
 .sutra-pane.bopomofo-on .para-text {
-  line-height: 2.55;
+  line-height: 2.65;
 }
 
 .sutra-pane ruby.sutra-ruby {
   ruby-position: over;
   ruby-align: center;
+  margin: 0 0.24em;
 }
 
 .sutra-pane ruby.sutra-ruby rt {
   font-family: var(--font-sans);
-  font-size: 0.52em;
+  font-size: 0.46em;
   font-weight: 500;
   color: #7d5b32;
   letter-spacing: 0;
   line-height: 1.05;
+  padding: 0 2px;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -2593,9 +2595,12 @@ mark.comm-hit {
 
 @media (max-width: 900px) {
   .sutra-pane.bopomofo-on .para-text {
-    line-height: 2.45;
+    line-height: 2.55;
+  }
+  .sutra-pane ruby.sutra-ruby {
+    margin: 0 0.2em;
   }
   .sutra-pane ruby.sutra-ruby rt {
-    font-size: 0.5em;
+    font-size: 0.45em;
   }
 }

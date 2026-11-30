@@ -2036,7 +2036,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b1", { cache: "force-cache" })
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b2", { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
