@@ -1371,3 +1371,9 @@
   - `frontend/app.js`：`updateMobileSentenceBar()` 同步切換手機快捷列按鈕 `#mobileGoAiBtn` 與固定底部導覽列「AI 翻譯」分頁按鈕 `[data-mobile-tab="ai"]` 的 `.is-translating` 狀態。
   - `frontend/styles.css`：補上 `-webkit-keyframes aiBreathPulse` 與 `-webkit-animation`，為 `.mobile-quick-btn.is-translating` 及 `.mobile-nav-btn.is-translating` 套用藍色呼吸閃爍，並於 `prefers-reduced-motion: reduce` 下改為柔和透明度慢閃而非完全關閉。
 - 更新版號 `20261130m1`，通過 `node -c` 語法檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動觸發 GitHub Pages）。
+
+
+## Session 88 — 2026-11-30 補齊《大方廣佛華嚴經（八十華嚴）》卷一完整經文並全面巡檢
+- **全面巡檢 17 份靜態 Bundle**：確認 `T10n0279_1.json` 為最後一份初期樣本檔（原僅 8 段、569 漢字），其餘 16 卷皆為完整全文（5,388～9,943 漢字）。
+- **補齊《八十華嚴》卷一（`T10n0279_001`）**：自 CBETA 重新下載完整卷一（52 段、205 句、6,123 漢字），以精準＋異體字相似度對應無損遷移既有 21 筆 AI 翻譯，同步更新 `translation_kb/`、`frontend/data/canons/` 與 `frontend/data/bundles/T10n0279_1.json`。
+- 同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

@@ -2,12 +2,12 @@
   "schema_version": "1.0",
   "sutra_id": "T10n0279",
   "fascicle": 1,
-  "updated_at": "2026-11-24T10:27:21+08:00",
+  "updated_at": "2026-11-28T15:58:49+08:00",
   "entries": {
-    "T10n0279_001_p0004_s001": {
-      "sentence_id": "T10n0279_001_p0004_s001",
+    "T10n0279_001_p0009_s001": {
+      "sentence_id": "T10n0279_001_p0009_s001",
       "source_text": "如是我聞：",
-      "source_hash": "seed_v1",
+      "source_hash": "sha256:37e23269047f",
       "active_version_id": "v_seed_001",
       "locked_by_human": false,
       "versions": [
@@ -35,10 +35,10 @@
         }
       ]
     },
-    "T10n0279_001_p0005_s001": {
-      "sentence_id": "T10n0279_001_p0005_s001",
+    "T10n0279_001_p0010_s001": {
+      "sentence_id": "T10n0279_001_p0010_s001",
       "source_text": "一時，佛在摩竭提國阿蘭若法菩提場中，始成正覺。",
-      "source_hash": "seed_v1",
+      "source_hash": "sha256:d242d49e2ba9",
       "active_version_id": "v_seed_002",
       "locked_by_human": false,
       "versions": [
@@ -71,10 +71,10 @@
         }
       ]
     },
-    "T10n0279_001_p0005_s002": {
-      "sentence_id": "T10n0279_001_p0005_s002",
-      "source_text": "其地堅固，金剛所成，上妙寶輪及眾寶華，清淨摩尼以為嚴飾；",
-      "source_hash": "sha256:90bce157a81d",
+    "T10n0279_001_p0010_s002": {
+      "sentence_id": "T10n0279_001_p0010_s002",
+      "source_text": "其地堅固，金剛所成；",
+      "source_hash": "sha256:452291ba932f",
       "active_version_id": "v_20261123_113744_gemini",
       "locked_by_human": false,
       "versions": [
@@ -115,10 +115,10 @@
         }
       ]
     },
-    "T10n0279_001_p0005_s003": {
-      "sentence_id": "T10n0279_001_p0005_s003",
-      "source_text": "諸色相海，無邊顯現；摩尼為幢，常放光明，恆出妙音；眾寶羅網，周匝覆上；",
-      "source_hash": "sha256:f524a6efc256",
+    "T10n0279_001_p0010_s004": {
+      "sentence_id": "T10n0279_001_p0010_s004",
+      "source_text": "諸色相海，無邊顯現；",
+      "source_hash": "sha256:18576c25f66f",
       "active_version_id": "v_20261123_113820_gemini",
       "locked_by_human": false,
       "versions": [
@@ -153,8 +153,8 @@
         }
       ]
     },
-    "T10n0279_001_p0001_s001": {
-      "sentence_id": "T10n0279_001_p0001_s001",
+    "T10n0279_001_p0052_s001": {
+      "sentence_id": "T10n0279_001_p0052_s001",
       "source_text": "大方廣佛華嚴經卷第一",
       "source_hash": "sha256:c861c97af2c4",
       "active_version_id": "v_20261123_113911_gemini",
@@ -189,10 +189,10 @@
         }
       ]
     },
-    "T10n0279_001_p0005_s007": {
-      "sentence_id": "T10n0279_001_p0005_s007",
-      "source_text": "其樹周圓，咸放光明，於光明中，雨摩尼寶，摩尼寶內，有諸菩薩，其眾如雲，俱時出現。",
-      "source_hash": "sha256:a88eb4d3903e",
+    "T10n0279_001_p0010_s013": {
+      "sentence_id": "T10n0279_001_p0010_s013",
+      "source_text": "其樹周圍咸放光明，於光明中雨摩尼寶，摩尼寶內，有諸菩薩，其眾如雲，俱時出現。",
+      "source_hash": "sha256:b16ed5fe8c68",
       "active_version_id": "v_20261123_121015_gemini",
       "locked_by_human": false,
       "versions": [
@@ -231,10 +231,10 @@
         }
       ]
     },
-    "T10n0279_001_p0005_s008": {
-      "sentence_id": "T10n0279_001_p0005_s008",
-      "source_text": "又以如來威神力故，其菩提樹恆出妙音，說種種法，無有盡極。",
-      "source_hash": "sha256:c543ff83c2f0",
+    "T10n0279_001_p0010_s014": {
+      "sentence_id": "T10n0279_001_p0010_s014",
+      "source_text": "又以如來威神力故，其菩提樹恒出妙音，說種種法，無有盡極。",
+      "source_hash": "sha256:38e47c74f0d7",
       "active_version_id": "v_20261123_121023_gemini",
       "locked_by_human": false,
       "versions": [
@@ -274,38 +274,498 @@
         }
       ]
     },
-    "T10n0279_001_p0005_s004": {
-      "sentence_id": "T10n0279_001_p0005_s004",
-      "source_text": "妙華雜樹，莊嚴寶林，香風四起，周遍無量；",
-      "source_hash": "sha256:c130e5f7e1e6",
-      "active_version_id": "v_20261124_102721_gemini",
+    "T10n0279_001_p0007_s001": {
+      "sentence_id": "T10n0279_001_p0007_s001",
+      "source_text": "于闐國三藏實叉難陀奉制譯",
+      "source_hash": "sha256:21bcf9513e55",
+      "active_version_id": "v_20261128_131643_gemini",
       "locked_by_human": false,
       "versions": [
         {
-          "version_id": "v_20261124_102721_gemini",
+          "version_id": "v_20261128_131643_gemini",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "prompt_version": "v1.0",
+          "referenced_masters": [],
+          "created_at": "2026-11-28T13:16:43+08:00",
+          "content": {
+            "literal_translation": "于闐國精通三藏的沙門實叉難陀，奉遵皇帝詔命所翻譯。",
+            "colloquial_translation": "這部經典是由來自于闐國、通達經律論三藏的實叉難陀法師，遵照朝廷（武則天）的聖旨所翻譯的。",
+            "dharma_analysis": "本句為《八十華嚴》的譯者題署。「奉制譯」顯發了唐代武則天時期朝廷對大乘法寶譯經事業的高度護持與尊重，具足極其莊嚴的歷史與法義背景。譯者實叉難陀大師通達三藏，遠涉絲路將完備的梵本帶至漢地並進行主持翻譯，使圓頓大教的《華嚴經》得以更加完整地廣宣流布。",
+            "terms": [
+              {
+                "term": "于闐國",
+                "explanation": "古代西域大乘佛教重鎮（位於今新疆和田一帶），亦為八十卷《華嚴經》梵本之出處。"
+              },
+              {
+                "term": "三藏沙門",
+                "explanation": "指通達經、律、論三藏聖教，且勤修戒定慧的出家修行者。"
+              },
+              {
+                "term": "實叉難陀",
+                "explanation": "唐代西域譯經高僧，華譯為「學喜」，受武則天禮請至洛陽主譯八十卷本《華嚴經》。"
+              },
+              {
+                "term": "奉制譯",
+                "explanation": "奉遵皇帝（此指武則天）的詔敕與命令進行經典翻譯，標誌著國家級譯場的隆重與權威。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0008_s001": {
+      "sentence_id": "T10n0279_001_p0008_s001",
+      "source_text": "世主妙嚴品第一之一",
+      "source_hash": "sha256:f1635f9669ec",
+      "active_version_id": "v_20261128_131656_gemini",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_131656_gemini",
           "provider": "gemini",
           "model": "gemini-3.5-flash",
           "prompt_version": "v1.0",
           "referenced_masters": [
             "chengguan_shuchao"
           ],
-          "created_at": "2026-11-24T10:27:21+08:00",
+          "created_at": "2026-11-28T13:16:56+08:00",
           "content": {
-            "literal_translation": "勝妙的花朵與各式樹木，莊嚴著珍寶樹林；帶有香氣的風向四方吹起，周遍瀰漫於無量無邊之處。",
-            "colloquial_translation": "各式奇妙美好的花朵與繁茂寶樹，將整片珍寶樹林襯托得無比莊嚴。陣陣清香的微風從四面八方吹起，將馥郁的香氣擴散並籠罩了無量無邊的空間。",
-            "dharma_analysis": "此句延續澄觀大師對道場莊嚴「皆從如來無漏善根所現」之開示。「妙華雜樹」象徵菩薩廣修萬行開敷之因華與度化眾生之多元善巧；「莊嚴寶林」表功德與智慧聚結成林；「香風四起，周遍無量」則表佛陀大悲無漏之戒定真香隨風普薰法界，無遠弗屆地化導並利益無量無邊的眾生。",
+            "literal_translation": "世間之主妙麗莊嚴品，第一品之第一部分。",
+            "colloquial_translation": "《華嚴經》第一品〈世主妙嚴品〉的第一部分。",
+            "dharma_analysis": "依唐代澄觀大師《華嚴經疏》解，本品為全經三十九品之首。「世主」兼指導師佛陀與護持海會之諸天世王；「妙嚴」則指所通達之萬德法門，以及依報國土、正報身心皆具足不思議之妙麗莊嚴。本品劃分義類以彰顯品名，並冠於群篇之首，故稱為「世主妙嚴品第一」。",
             "terms": [
               {
-                "term": "妙華",
-                "explanation": "勝妙之花。在華嚴法義中，華常象徵菩薩修集六度萬行之「因華」，能導向圓滿佛果。"
+                "term": "世主",
+                "explanation": "世間之主。據清涼國師疏解，兼指徹底覺悟的佛陀（法王）以及隨喜護持的諸天王、神王等世間領袖。"
               },
               {
-                "term": "莊嚴",
-                "explanation": "以功德、智慧、福德等無漏善根裝飾佛國淨土或法身，使其達到清淨微妙、圓滿殊勝之狀態。"
+                "term": "妙嚴",
+                "explanation": "妙麗莊嚴。指佛法萬德法門、依報（國土環境）與正報（身心果報）皆達到微妙圓融、無礙殊勝之境界。"
               },
               {
-                "term": "香風",
-                "explanation": "帶有妙香之風。比喻佛陀之大悲心與戒定真香，能吹動並普薰一切法界眾生，使其斷惑證真。"
+                "term": "品",
+                "explanation": "佛經的分章單位（梵語 Varga），將義理類聚的文句彙編為同一章篇段落。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s009": {
+      "sentence_id": "T10n0279_001_p0010_s009",
+      "source_text": "其菩提樹高顯殊特：金剛為身，瑠璃為幹；",
+      "source_hash": "sha256:aba252315f41",
+      "active_version_id": "v_20261128_134730_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_134730_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T13:47:30+08:00",
+          "content": {
+            "literal_translation": "其菩提樹，高顯殊特，金剛為身，瑠璃為幹，眾雜妙寶以為枝條；",
+            "colloquial_translation": "這棵菩提樹高聳顯著、殊勝特異，樹身由金剛寶構成，樹幹以瑠璃寶所成，枝條則以各種微妙寶物莊嚴。",
+            "dharma_analysis": "澄觀大師釋云：樹身高顯表佛果德高出九界；金剛為身表法身堅固不壞；瑠璃為幹表內外明徹、智慧通達；枝條華果表萬行果德圓滿。依報樹林亦能演說妙法，顯華嚴法界情與無情同圓種智。",
+            "terms": [
+              {
+                "term": "菩提樹",
+                "explanation": "佛陀成道之處，象徵覺悟果德；此處指道場莊嚴中表法身智慧之寶樹。"
+              },
+              {
+                "term": "金剛為身",
+                "explanation": "喻如來法身堅固不可破壞，猶如金剛寶性堅硬無比。"
+              },
+              {
+                "term": "瑠璃為幹",
+                "explanation": "喻佛智內外明徹、清淨透徹，如瑠璃寶光潔通透。"
+              },
+              {
+                "term": "眾雜妙寶",
+                "explanation": "指種種微妙寶物，象徵菩薩萬行莊嚴、福智雙修之相。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s012": {
+      "sentence_id": "T10n0279_001_p0010_s012",
+      "source_text": "寶華雜色，分枝布影，復以摩尼而為其果，含輝發焰，與華間列。",
+      "source_hash": "sha256:21449aa41048",
+      "active_version_id": "v_20261128_134800_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_134800_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T13:48:00+08:00",
+          "content": {
+            "literal_translation": "寶葉稀疏茂盛，垂下的蔭涼像雲一樣，寶花顏色雜雜，分開枝條佈滿影子，又用摩尼珠作為它的果實，包含光輝發出焰光，與花交互排列。",
+            "colloquial_translation": "寶葉繁茂疏密有致，垂蔭如雲朵般覆蓋；寶花色彩繽紛，枝條分佈下斑駁光影；更以摩尼寶珠為果，蘊含光輝綻放焰光，與花朵交相間列。",
+            "dharma_analysis": "清涼疏釋枝條花果表萬行果德，此句摩尼為果、含暉發焰、與華間列，正是顯示佛果智慧光明（摩尼果）與悲智萬行（寶華）圓融無礙。依報菩提樹能放光雨寶、出音說法，證成華嚴法界情與無情同圓種智、依正不二之勝義莊嚴。",
+            "terms": [
+              {
+                "term": "扶疎",
+                "explanation": "形容樹木枝葉茂盛而疏密得宜，喻菩薩萬行莊嚴圓滿、自在不礙。"
+              },
+              {
+                "term": "摩尼",
+                "explanation": "梵語 Maṇi 譯為「無垢珠」或「如意珠」，象徵如來清淨法身與圓滿無礙智慧。"
+              },
+              {
+                "term": "含暉發焰",
+                "explanation": "蘊含光輝、發出焰光，喻佛果智慧內證外照、顯密雙運、自利利他。"
+              },
+              {
+                "term": "間列",
+                "explanation": "交互排列，象徵福慧雙修、萬行莊嚴與果德圓滿無礙共融。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s015": {
+      "sentence_id": "T10n0279_001_p0010_s015",
+      "source_text": "如來所處宮殿樓閣，廣博嚴麗充遍十方，眾色摩尼之所集成，種種寶華以為莊校；",
+      "source_hash": "sha256:05e3ad3a3844",
+      "active_version_id": "v_20261128_134858_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_134858_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T13:48:58+08:00",
+          "content": {
+            "literal_translation": "如來所住處之宮殿樓閣，寬廣博大莊嚴美麗，充滿遍滿十方，由各種顏色之摩尼寶所集合成就，以種種寶華作為莊嚴飾校。",
+            "colloquial_translation": "佛陀所居住的宮殿樓閣極其寬廣莊嚴，遍滿十方世界，全都是由各色摩尼寶珠聚集而成，並以各種寶花作為裝飾點綴。",
+            "dharma_analysis": "清涼疏釋此段顯示法身無礙，「不離當處而遍一切處」，一念之間即包攝法界。此正彰顯華嚴十玄門中「十世隔法異成門」與「一多相容不同門」之義，念劫圓融、塵剎互攝，宮殿即是法界莊嚴之表現。",
+            "terms": [
+              {
+                "term": "宮殿樓閣",
+                "explanation": "表表法身佛之依果莊嚴，非世間實體建築，乃如來願力與功德所顯現之無礙道場。"
+              },
+              {
+                "term": "充遍十方",
+                "explanation": "形容法身無邊際，不離當處而普遍一切處，體現「一即一切、一切即一」之圓融無礙。"
+              },
+              {
+                "term": "摩尼寶",
+                "explanation": "梵語 Maṇi 譯音，意為「無垢寶」或「如意珠」，象淨除煩惱垢染、隨願滿足眾生所求之佛法功德。"
+              },
+              {
+                "term": "莊校",
+                "explanation": "即莊嚴、飾校，指以寶華等妙物嚴飾道場，表彰萬行莊嚴成就之果德。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s016": {
+      "sentence_id": "T10n0279_001_p0010_s016",
+      "source_text": "諸莊嚴具流光如雲，從宮殿間萃影成幢。",
+      "source_hash": "sha256:586487aa3ef0",
+      "active_version_id": "v_20261128_134930_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_134930_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T13:49:30+08:00",
+          "content": {
+            "literal_translation": "諸莊嚴具，流光如雲，從宮殿間，萃影成幢；無邊菩薩，道場眾會，咸集其所。",
+            "colloquial_translation": "各種莊嚴的寶具散發出如雲般的光芒，從宮殿樓閣之間聚集影像形成寶幢；無數無邊的菩薩，以及道場中的大眾集會，全都聚集在菩提樹下這個道場之中。",
+            "dharma_analysis": "此段描繪果海依報莊嚴之相，光影交映表『一多相容不同門』與『十世隔法異成門』。宮殿充遍十方即法身無礙，光影聚幢顯塵剎互攝，無邊菩薩咸集證『一念之間悉包法界』之圓融境界。",
+            "terms": [
+              {
+                "term": "莊嚴具",
+                "explanation": "指莊嚴道場之寶具，即前文所列眾色摩尼、寶華等依報莊嚴之總稱。"
+              },
+              {
+                "term": "流光如雲",
+                "explanation": "光明流動遍滿猶如雲霧，喻佛果智慧光無礙遍照、柔和普被之相。"
+              },
+              {
+                "term": "萃影成幢",
+                "explanation": "眾多光影聚集形成寶幢，表『一多相容』：一一光影互為因緣，不壞自相而成總相。"
+              },
+              {
+                "term": "無邊菩薩",
+                "explanation": "指十方剎海極微塵數等無邊際之菩薩眾，證得法界緣起、同時赴感之果位大士。"
+              },
+              {
+                "term": "道場眾會",
+                "explanation": "菩提道場中之聖賢大眾集會，包含菩薩、聲聞、天龍八部等一切得益有情。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s019": {
+      "sentence_id": "T10n0279_001_p0010_s019",
+      "source_text": "又以諸佛神力所加，一念之間，悉包法界。",
+      "source_hash": "sha256:203d8989fb21",
+      "active_version_id": "v_20261128_142518_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_142518_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T14:25:18+08:00",
+          "content": {
+            "literal_translation": "又 以 諸佛 神力 所 加，一念 之間，悉 包 法界。",
+            "colloquial_translation": "又承諸佛神力加持，在一念心瞬間，就能圓滿包容整個法界。",
+            "dharma_analysis": "清涼大師依十玄門判釋：此句正顯「十世隔法異成門」中念劫圓融、一念即含十世，及「一多相容不同門」中一念（一）與法界（多）互攝無礙。不離當念當處，而遍周法界塵剎，證成法身無礙莊嚴。",
+            "terms": [
+              {
+                "term": "諸佛神力所加",
+                "explanation": "指諸佛如來以大悲願力與神通威德，加持護念行者或莊嚴道場，使有情機感相應，顯現不可思議境界。"
+              },
+              {
+                "term": "一念",
+                "explanation": "極短時間單位，約一彈指頃六十刹那；華嚴宗以此表「念念無生」之真心當體，含攝過去、現在、未來三世（十世）。"
+              },
+              {
+                "term": "法界",
+                "explanation": "一切法之總稱，即真如緣起之總體；包含事法界、理法界、理事無礙法界、事事無礙法界四種，此處指事事無礙之重重無盡剎海。"
+              },
+              {
+                "term": "十玄門",
+                "explanation": "華嚴宗判教核心綱領，由智儼大師創立、清涼大師發揚；十門互攝，圓融無礙，用以詮釋《華嚴經》「一即一切、一切即一」之玄旨。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s018": {
+      "sentence_id": "T10n0279_001_p0010_s018",
+      "source_text": "一切眾生居處屋宅，皆於此中現其影像。",
+      "source_hash": "sha256:dc1d26a4546e",
+      "active_version_id": "v_20261128_142740_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_142740_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T14:27:40+08:00",
+          "content": {
+            "literal_translation": "一切眾生居住處所之室，悉皆於此中顯現其影像。",
+            "colloquial_translation": "所有眾生所居住的房舍，全都在這寶網宮殿之中顯現出它們的倒影。",
+            "dharma_analysis": "此句顯示「依報莊嚴」與「正報莊嚴」互融無礙：眾生各別業感之室（依報），不離當處而全體現於摩尼寶網（正報莊嚴）之中。澄觀大師釋「宮殿充遍十方，表法身無礙」，此即「一多相容不同門」與「十世隔法異成門」之現前境界，塵剎互攝、念劫圓融，不動道場而遍現一切眾生界。",
+            "terms": [
+              {
+                "term": "影像",
+                "explanation": "指摩尼寶網（因陀羅網）中所現之倒影。華嚴喻顯「緣起性空、互融無礙」之理：一寶含萬寶，一室攝一切室，影像雖現而無實體，表法界緣起之虛妙不思議。"
+              },
+              {
+                "term": "居處之室",
+                "explanation": "眾生業力所感之依報環境（器世間）。經文意指十法界一切眾生、一切處所之室舍，皆不出華藏世界海一塵一剎之內。"
+              },
+              {
+                "term": "此中",
+                "explanation": "指上文「摩尼寶王而為其網」所成之宮殿樓閣、師子座及道場眾會之總體。即毘盧遮那佛法身所現之莊嚴境界，亦即一真法界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s020": {
+      "sentence_id": "T10n0279_001_p0010_s020",
+      "source_text": "其師子座，高廣妙好：摩尼為臺，蓮華為網，清淨妙寶以為其輪，眾色雜華而作瓔珞。",
+      "source_hash": "sha256:d00d422e8ef4",
+      "active_version_id": "v_20261128_153259_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_153259_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [],
+          "created_at": "2026-11-28T15:32:59+08:00",
+          "content": {
+            "literal_translation": "其師子座，高廣妙好，摩尼為臺，蓮華為網，清淨妙寶以為其輪，眾色雜華而作瓔珞；",
+            "colloquial_translation": "那師子座高大寬廣、微妙莊嚴，以摩尼寶珠作為座臺，以蓮花作為網羅，用清淨微妙的寶物作為輪飾，以各種顏色雜花編作瓔珞莊嚴；",
+            "dharma_analysis": "此句描繪華藏世界中師子座的莊嚴相，象徵佛果位中的智慧座（師子座）與悲願行（蓮華、瓔珞）圓融無礙。摩尼寶珠表淨妙真心，蓮華表因地修行出離生死，眾寶莊嚴表萬行莊嚴法界身。座相高廣妙好，顯示佛德廣大無邊，能容納法界眾生。",
+            "terms": [
+              {
+                "term": "師子座",
+                "explanation": "佛坐之座，象徵佛無畏說法、威德自在，亦表真如佛性堅固不壞、獨步無畏之義。"
+              },
+              {
+                "term": "摩尼",
+                "explanation": "梵語 Maṇi 譯音，意為『無垢寶』或『如意珠』，喻淨妙真心、如來藏性，能隨願顯現一切法。"
+              },
+              {
+                "term": "蓮華為網",
+                "explanation": "以蓮花交絡成網狀莊嚴，蓮華表因地修行出污泥而不染，網表圓融無礙、重重無盡之緣起。"
+              },
+              {
+                "term": "清淨妙寶以為其輪",
+                "explanation": "輪指輪輻狀飾物，清淨妙寶喻佛果圓滿之智慧與功德，莊嚴法輪常轉、利樂有情。"
+              },
+              {
+                "term": "眾色雜華而作瓔珞",
+                "explanation": "瓔珞為頸飾，眾色雜華表萬行莊嚴、差別性相，絲貫寶珠喻理事無礙、事事無礙之華嚴境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0011_s001": {
+      "sentence_id": "T10n0279_001_p0011_s001",
+      "source_text": "爾時，世尊處于此座，於一切法成最正覺，智入三世悉皆平等，其身充滿一切世間，其音普順十方國土。",
+      "source_hash": "sha256:03ae8bd40f67",
+      "active_version_id": "v_20261128_153415_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_153415_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "chengguan_shuchao"
+          ],
+          "created_at": "2026-11-28T15:34:15+08:00",
+          "content": {
+            "literal_translation": "智慧 進入 三世，悉 皆 平等；其身 充滿 一切 世間，其音 普遍 順應 十方 國土。",
+            "colloquial_translation": "佛的智慧通達過去、現在、未來三世，三世平等無二；佛的法身遍滿一切世間，佛的音聲普遍順應十方所有國土眾生的根機而響應。",
+            "dharma_analysis": "此句顯示毘盧遮那佛意業無礙智，智契法性故三世平等；身業周遍法界故身充滿世間，語業隨機應化故音順十方。澄觀大師釋云：如虛空含像而無分別，喻法身非緣起而普周一切，猶如日輪出現，破除眾生無明長夜。",
+            "terms": [
+              {
+                "term": "智入三世",
+                "explanation": "佛的根本智（如實智）通達過去、現在、未來三世，非歷緣分別，而是證得三世同一法性（真如），故說平等。"
+              },
+              {
+                "term": "身充滿一切世間",
+                "explanation": "指毘盧遮那佛的報身、化身（或法身所起之用）遍滿十方剎海微塵數世界，無處不在，顯示身業無礙。"
+              },
+              {
+                "term": "音普順十方國土",
+                "explanation": "佛的語業隨順十方國土眾生語言、根機、樂欲而演說妙法，音聲無盡、無礙，普遍饒益。"
+              },
+              {
+                "term": "三世平等",
+                "explanation": "過去、現在、未來三世時間在佛智慧中無前後差別，同一法性，非世間時間觀念可測。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0011_s003": {
+      "sentence_id": "T10n0279_001_p0011_s003",
+      "source_text": "又如虛空普遍一切，於諸國土平等隨入。",
+      "source_hash": "sha256:6549407a3d06",
+      "active_version_id": "v_20261128_153620_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_153620_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "litongxuan_lun"
+          ],
+          "created_at": "2026-11-28T15:36:20+08:00",
+          "content": {
+            "literal_translation": "又好像虛空，普遍一切，在諸國土中，平等隨順而入。",
+            "colloquial_translation": "又好比虛空無所不在，能平等地隨緣入於一切國土之中。",
+            "dharma_analysis": "李通玄大師釋此句顯示普賢行願如虛空般無往不在，非屬往來動靜之質，乃以智慧通達萬法，如影隨形、響應聲般，於有眾生處普現色身，平等隨機饒益，究竟無依無作。",
+            "terms": [
+              {
+                "term": "虛空",
+                "explanation": "喻真如本體或菩薩法身，遍一切處、無形礙、無分別、不生不滅。"
+              },
+              {
+                "term": "普遍一切",
+                "explanation": "菩薩智悲行願周遍法界、十方三世，無處不在、無時不現。"
+              },
+              {
+                "term": "平等隨入",
+                "explanation": "不揀擇淨穢貴賤，隨須機緣平等入於諸國土中現身利生，無取捨分別心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T10n0279_001_p0010_s021": {
+      "sentence_id": "T10n0279_001_p0010_s021",
+      "source_text": "堂榭、樓閣、階砌、戶牖，凡諸物像，備體莊嚴；",
+      "source_hash": "sha256:d89a6300ada1",
+      "active_version_id": "v_20261128_155849_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_155849_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [],
+          "created_at": "2026-11-28T15:58:49+08:00",
+          "content": {
+            "literal_translation": "堂榭 樓閣，階砌 戶牖，凡 諸 物像，備 體 莊嚴，寶樹 枝果，周迴 間列，摩尼 光雲，互相 照耀。",
+            "colloquial_translation": "堂皇樓閣、台階門窗，所有的建築形像，無不周全具足地莊嚴；寶樹的枝葉花果，圍繞間錯排列，摩尼寶珠發出的光雲，彼此交互照耀。",
+            "dharma_analysis": "此句描繪師子座上樓閣建築與寶樹光雲的極致莊嚴，表顯『依正雙美』之果德。建築『備體莊嚴』表法身功德圓滿，寶樹『周迴間列』表般若枝條普被，摩尼『互相照耀』則象徵理事無礙、事事無礙之華嚴法界，皆由佛神力持故得現前。",
+            "terms": [
+              {
+                "term": "堂榭樓閣",
+                "explanation": "指宮殿式的高大建築，此處表莊嚴國土、安住法身的依報莊嚴。"
+              },
+              {
+                "term": "階砌戶牖",
+                "explanation": "台階、門檻與門窗，建築細節的具足，象徵波羅蜜行門次第圓滿、無缺漏。"
+              },
+              {
+                "term": "備體莊嚴",
+                "explanation": "形體、相好、威儀一切具足，表果地萬德圓融、隨緣現相而無不備。"
+              },
+              {
+                "term": "摩尼光雲",
+                "explanation": "摩尼寶珠所放光明如雲霧般遍布，喻如來藏性德光明普照法界。"
+              },
+              {
+                "term": "互相照耀",
+                "explanation": "光光相入、重重無盡，直指華嚴『理事無礙、事事無礙』之緣起法門。"
               }
             ]
           }
