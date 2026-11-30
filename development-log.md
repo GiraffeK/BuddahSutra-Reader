@@ -1391,3 +1391,10 @@
   - [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：補上手機搜尋按鈕與抽屜內搜尋欄樣式（桌面版隱藏不重複顯示）。
   - [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：點擊頂部 `🔍` 自動滑出目錄並聚焦輸入框，輸入關鍵字即時篩選 2,457 部大正藏經名／部別／經號並自動展開符合部別。
 - 更新版號 `20261130m3`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 91 — 2026-11-30 移除「本卷知識庫 X/Y 句」標籤，直接於原位改為手機搜尋佛經框
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 移除 `#kbStatsBadge`（「本卷知識庫 X / Y 句」膠囊），在 `.sidebar-header` 原位置直接嵌入圓角手機搜尋框 `#mobileSearchInput`（節省一整列垂直高度，與「大正新脩大藏經」及關閉鈕 `✕` 同列顯示）。
+  - `updateKbStats()` 加上 `!els.kbStatsBadge` 防護。
+- 更新版號 `20261130m4`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

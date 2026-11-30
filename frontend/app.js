@@ -3356,7 +3356,7 @@ function renderFascicleSwitcher() {
 }
 
 function updateKbStats() {
-  if (!state.bundle) return;
+  if (!state.bundle || !els.kbStatsBadge) return;
   let totalSent = 0;
   (state.bundle.sutra?.paragraphs || []).forEach((p) => {
     if (p.type === "prose") totalSent += (p.sentences || []).length;

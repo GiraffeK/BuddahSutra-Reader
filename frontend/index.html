@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261130m3" />
+  <link rel="stylesheet" href="./styles.css?v=20261130m4" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -60,18 +60,17 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <h2>大正新脩大藏經</h2>
-        <span class="kb-count" id="kbStatsBadge">知識庫載入中</span>
+        <div class="mobile-sidebar-search">
+          <input
+            id="mobileSearchInput"
+            class="mobile-search-input"
+            type="search"
+            placeholder="🔍 搜尋佛經、部別..."
+            autocomplete="off"
+          />
+          <button id="mobileSearchClearBtn" type="button" class="mobile-search-clear" style="display:none;" aria-label="清除搜尋">✕</button>
+        </div>
         <button id="mobileSidebarCloseBtn" type="button" class="mobile-only-btn mobile-drawer-close" aria-label="關閉目錄">✕</button>
-      </div>
-      <div class="mobile-sidebar-search">
-        <input
-          id="mobileSearchInput"
-          class="mobile-search-input"
-          type="search"
-          placeholder="🔍 搜尋部別、經名或經號（如 金剛、楞嚴）..."
-          autocomplete="off"
-        />
-        <button id="mobileSearchClearBtn" type="button" class="mobile-search-clear" style="display:none;" aria-label="清除搜尋">✕</button>
       </div>
       <div id="catalogTree" class="catalog-tree"></div>
     </aside>
@@ -380,6 +379,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261130m3"></script>
+  <script src="./app.js?v=20261130m4"></script>
 </body>
 </html>

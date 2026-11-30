@@ -1792,25 +1792,35 @@ mark.comm-hit {
     cursor: pointer;
   }
 
+  .sidebar-header {
+    gap: 6px;
+    padding: 10px 10px 8px;
+  }
+
+  .sidebar-header h2 {
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .mobile-sidebar-search {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 10px 6px;
-    border-bottom: 1px solid var(--border);
-    background: #faf5e8;
-    flex-shrink: 0;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
   }
 
   .mobile-search-input {
     flex: 1;
     min-width: 0;
-    padding: 7px 10px;
+    width: 100%;
+    padding: 5px 9px;
     border: 1px solid #d4c5ab;
-    border-radius: 8px;
+    border-radius: 999px;
     background: #fffdf8;
     color: var(--text-main);
-    font-size: 14px;
+    font-size: 13px;
     outline: none;
   }
 
@@ -1820,15 +1830,16 @@ mark.comm-hit {
   }
 
   .mobile-search-clear {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 50%;
     background: #fffdf8;
     color: var(--text-muted);
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
     flex-shrink: 0;
+    padding: 0;
   }
 
   .brand-icon {
