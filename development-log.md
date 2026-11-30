@@ -1377,3 +1377,8 @@
 - **全面巡檢 17 份靜態 Bundle**：確認 `T10n0279_1.json` 為最後一份初期樣本檔（原僅 8 段、569 漢字），其餘 16 卷皆為完整全文（5,388～9,943 漢字）。
 - **補齊《八十華嚴》卷一（`T10n0279_001`）**：自 CBETA 重新下載完整卷一（52 段、205 句、6,123 漢字），以精準＋異體字相似度對應無損遷移既有 21 筆 AI 翻譯，同步更新 `translation_kb/`、`frontend/data/canons/` 與 `frontend/data/bundles/T10n0279_1.json`。
 - 同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 89 — 2026-11-30 側邊欄所有部別預設收合（僅顯示部別名稱）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `renderCatalogTree()`：移除 `isCurrentDiv` 自動展開條件，讓「已入庫佛經」下方全部 25 個部別（含華嚴部）在預設載入時皆收合僅顯示部別名稱；僅在使用者輸入搜尋詞或手動點擊部別時展開。
+- 更新 `app.js?v=20261130m2`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

@@ -2642,8 +2642,7 @@ function renderCatalogTree(query) {
     if (!divMatch) return;
 
     const sutrasToShow = q && !div.name.toLowerCase().includes(q) ? matchingSutras : div.sutras;
-    const isCurrentDiv = div.sutras.some((s) => s.sutra_id === state.currentSutraId);
-    const shouldOpen = Boolean(isCurrentDiv || q);
+    const shouldOpen = Boolean(q);
 
     const divEl = document.createElement("div");
     divEl.className = "division-item" + (shouldOpen ? " open" : "");
