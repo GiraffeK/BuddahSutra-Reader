@@ -1506,3 +1506,9 @@
 
 ## Session 92 — 2026-11-30 合併 `feat/bopomofo-ruby` 回 `main` 並雙站部署上線
 - 台灣正統字右側直排注音（三段切換：`關`／`難字`／`全字`）預覽測試通過，將 `feat/bopomofo-ruby` 以 `--no-ff` 合併回 `main`、推送至 GitHub（自動觸發 GitHub Pages 部署）、清理已合併分支，並同步部署 Firebase Hosting 正式站。
+
+
+## Session 93 — 2026-11-30 朗讀語音聯動注音字典：難字／生僻字自動依注音轉同音常用字發聲
+- 於 [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 新增 `bopo_to_common`（1,200+ 組注音音節 → 單一無歧義 Big5 一級常用字反查表）。
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 的 `normalizeSutraPronunciation()`：在套用使用者自訂「正音」與 `佛經高頻破音詞典-設定.lst` 後，自動將所有難字／生僻字（`rareSet`）依其注音轉為無歧義常用同音字再送朗讀（例如 `摶→團`、`祇→奇`、`鉢→波`、`耨→糯`、`閦→處`、`硨→車`、`磲→渠`、`筏→罰`、`覃→談`），確保朗讀發音與注音一致；啟動朗讀時亦自動背景載入注音字典。
+- 更新 `app.js?v=20261130b4`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

@@ -1276,6 +1276,21 @@ function normalizeSutraPronunciation(text) {
   for (const [src, read] of BUDDHIST_PRONUNCIATION_MAP) {
     if (out.includes(src)) out = out.split(src).join(read);
   }
+  // 3. 注音聯動：凡屬難字／生僻字（bopomofo_dict.json 的 rareSet），自動依其標準注音轉為無歧義常用同音字再朗讀
+  const dict = bopomofoState.dict;
+  if (dict && dict.bopoToCommon && dict.rareSet) {
+    const mapped = [];
+    for (const ch of Array.from(out)) {
+      if (dict.rareSet.has(ch)) {
+        const bp = dict.chars[ch];
+        const commonChar = bp ? dict.bopoToCommon[bp] : "";
+        mapped.push(commonChar || ch);
+      } else {
+        mapped.push(ch);
+      }
+    }
+    out = mapped.join("");
+  }
   return out;
 }
 
@@ -1694,8 +1709,9 @@ function startSutraTts() {
   }
   if (!queue.length) return;
 
-  // 若手機啟動時尚未載入 voices，點擊當下再抓一次
+  // 若手機啟動時尚未載入 voices，點擊當下再抓一次；並確保注音字典已載入供難字按注音發音
   if (!ttsState.voices.length) populateTtsVoices();
+  if (!bopomofoState.dict) ensureBopomofoDictLoaded();
 
   const anchorId = state.lockedSentenceId || state.activeSentenceId;
   const startIdx = anchorId ? Math.max(0, queue.findIndex((q) => q.sentence_id === anchorId)) : 0;
@@ -2036,7 +2052,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b3", { cache: "no-cache" })
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b4", { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -2048,6 +2064,7 @@ async function ensureBopomofoDictLoaded() {
           phrases: {},
           sortedPhrases: [],
           rareSet: new Set(Array.from(data.rare || "")),
+          bopoToCommon: data.bopo_to_common || {},
         };
         rebuildBopomofoPhraseIndex();
         return bopomofoState.dict;
