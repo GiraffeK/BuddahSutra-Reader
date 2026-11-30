@@ -1782,12 +1782,43 @@ mark.comm-hit {
    手機版專用元件（桌機 > 900px 預設完全隱藏，零影響）
    ========================================================= */
 .mobile-only-btn,
+.mobile-brand-sutra,
 .mobile-drawer-backdrop,
 .mobile-sentence-bar,
 .mobile-bottom-nav,
 .mobile-sidebar-search,
 .mobile-intext-search-bar {
   display: none;
+}
+
+.modal-provider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f6eedc;
+  border: 1px solid #e2d4b8;
+}
+
+.modal-provider-row label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.modal-provider-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: 13px;
+  border: 1px solid #d4c5ab;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: var(--text-main);
 }
 
 .sentence.search-hit-current {
@@ -1832,7 +1863,8 @@ mark.comm-hit {
   }
 
   .mobile-menu-btn,
-  .mobile-search-trigger-btn {
+  .mobile-search-trigger-btn,
+  .mobile-settings-btn {
     width: 34px;
     height: 34px;
     flex-shrink: 0;
@@ -1843,6 +1875,18 @@ mark.comm-hit {
     font-size: 16px;
     line-height: 1;
     cursor: pointer;
+  }
+
+  .mobile-settings-btn.status-ok {
+    background: rgba(230, 244, 236, 0.92);
+    border-color: #7ab892;
+    color: #2c6e49;
+  }
+
+  .mobile-settings-btn.status-warn {
+    background: rgba(254, 243, 220, 0.92);
+    border-color: #d6a456;
+    color: #9a5b13;
   }
 
   .sidebar-header {
@@ -1939,22 +1983,26 @@ mark.comm-hit {
   }
 
   .brand-title {
-    font-size: 14px;
+    display: none;
+  }
+
+  .mobile-brand-sutra {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: #fffdf8;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     flex: 1;
     min-width: 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   }
 
-  .search-box-wrap {
-    display: none;
-  }
-
+  .search-box-wrap,
   .topbar-right {
-    width: 100%;
-    justify-content: space-between;
-    gap: 6px;
+    display: none;
   }
 
   .topbar .topbar-hint,

@@ -1935,6 +1935,22 @@ function initMobileUi() {
     document.querySelectorAll(".sentence.search-hit-current").forEach((el) => el.classList.remove("search-hit-current"));
   }
 
+  const mobileSettingsBtn = document.getElementById("mobileSettingsBtn");
+  const modalProviderSelect = document.getElementById("modalProviderSelect");
+  mobileSettingsBtn?.addEventListener("click", () => {
+    const p = els.providerSelect?.value;
+    openByokModal(p === "nvidia" ? "nvidia" : "gemini");
+  });
+  modalProviderSelect?.addEventListener("change", () => {
+    if (els.providerSelect) {
+      els.providerSelect.value = modalProviderSelect.value;
+      els.providerSelect.dispatchEvent(new Event("change"));
+    }
+    if (modalProviderSelect.value === "nvidia" || modalProviderSelect.value === "gemini") {
+      switchApiModalTab(modalProviderSelect.value);
+    }
+  });
+
   mobileSearchTriggerBtn?.addEventListener("click", () => {
     if (!mobileInTextBar) return;
     const isOpen = mobileInTextBar.style.display !== "none";
@@ -2637,6 +2653,16 @@ async function loadLlmStatus() {
 
 function updateLlmBadge() {
   const p = els.providerSelect.value;
+  const mobileSettingsBtn = document.getElementById("mobileSettingsBtn");
+  const modalProviderSelect = document.getElementById("modalProviderSelect");
+  if (modalProviderSelect && modalProviderSelect.value !== p) {
+    modalProviderSelect.value = p;
+  }
+  const syncMobileSettings = (isOk, tip) => {
+    if (!mobileSettingsBtn) return;
+    mobileSettingsBtn.className = `mobile-only-btn mobile-settings-btn ${isOk ? "status-ok" : "status-warn"}`;
+    mobileSettingsBtn.title = tip;
+  };
 
   if (p === "nvidia") {
     const shortNvModel = (state.nvidiaModel || state.llmStatus?.nvidia?.model || "nemotron-3-ultra-550b-a55b")
@@ -2647,10 +2673,12 @@ function updateLlmBadge() {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `NVIDIA NIM 就緒（${shortNvModel}），點擊管理 API 金鑰、切換模型與知識庫`;
+      syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "尚未設定 NVIDIA API Key，點擊開啟設定";
+      syncMobileSettings(false, els.llmStatusBadge.title);
     }
     return;
   }
@@ -2660,16 +2688,19 @@ function updateLlmBadge() {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "雲端純前端模式無法連線本機 Ollama，點擊可設定 Gemini 或 NVIDIA 金鑰";
+      syncMobileSettings(false, els.llmStatusBadge.title);
       return;
     }
     if (state.userApiKey) {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `Gemini 就緒（${state.userModel}・BYOK），點擊管理金鑰、切換模型或備份知識庫`;
+      syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "尚未設定 Gemini API Key，點擊開啟設定";
+      syncMobileSettings(false, els.llmStatusBadge.title);
     }
     return;
   }
@@ -2682,10 +2713,12 @@ function updateLlmBadge() {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `Gemini 就緒（${m}），點擊管理 API Key、切換模型與備份知識庫`;
+      syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "尚未設定 Gemini API Key，點擊開啟設定";
+      syncMobileSettings(false, els.llmStatusBadge.title);
     }
   } else {
     if (state.llmStatus.ollama.reachable) {
@@ -2693,10 +2726,12 @@ function updateLlmBadge() {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `Ollama 就緒（${m}），點擊管理 API 設定與本機知識庫`;
+      syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
       els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "本機 Ollama 未啟動，點擊可改設定 Gemini / NVIDIA API Key";
+      syncMobileSettings(false, els.llmStatusBadge.title);
     }
   }
 }
@@ -2776,7 +2811,10 @@ async function deleteLocalSutra(sutra) {
   if (state.currentSutraId === sutra.sutra_id && state.bundle) {
     state.bundle.local_fascicles = [];
     state.bundle.translations = {};
-    renderFascicleSwitcher();
+    const mobileBrandSutra = document.getElementById("mobileBrandSutraTitle");
+  if (mobileBrandSutra) mobileBrandSutra.textContent = bundle.sutra?.sutra_title || "大正新脩大藏經";
+
+  renderFascicleSwitcher();
     updateKbStats();
     syncSentenceHighlight();
     renderAnalysisPanel();
@@ -3457,6 +3495,9 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
     const defMaster = (bundle.masters || []).find((m) => m.default_selected) || (bundle.masters || [])[0];
     state.selectedMasterId = defMaster ? defMaster.master_id : null;
   }
+
+  const mobileBrandSutra = document.getElementById("mobileBrandSutraTitle");
+  if (mobileBrandSutra) mobileBrandSutra.textContent = bundle.sutra?.sutra_title || "大正新脩大藏經";
 
   renderFascicleSwitcher();
   updateKbStats();

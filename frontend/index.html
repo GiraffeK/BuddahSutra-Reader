@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261130m13" />
+  <link rel="stylesheet" href="./styles.css?v=20261130m14" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -18,7 +18,9 @@
       <button id="mobileMenuBtn" type="button" class="mobile-only-btn mobile-menu-btn" aria-label="開啟大藏經目錄">☰</button>
       <span class="brand-icon">🪷</span>
       <span class="brand-title">大正新脩大藏經・AI 翻譯與古大德註疏</span>
+      <span id="mobileBrandSutraTitle" class="mobile-brand-sutra">大正新脩大藏經</span>
       <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
+      <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫">⚙️</button>
       <div class="search-box-wrap" id="searchBoxWrap">
         <input
           id="searchInput"
@@ -230,6 +232,15 @@
           Gemini 與 NVIDIA NIM 各自使用獨立的 API Key；所有個人金鑰與翻譯記錄僅儲存於您本機瀏覽器（LocalStorage / IndexedDB），絕不上傳至第三方伺服器。
         </p>
 
+        <div class="modal-provider-row">
+          <label for="modalProviderSelect">目前啟用 AI 引擎：</label>
+          <select id="modalProviderSelect">
+            <option value="gemini">Gemini API</option>
+            <option value="nvidia">NVIDIA NIM</option>
+            <option value="ollama">Ollama 本機</option>
+          </select>
+        </div>
+
         <div class="api-provider-tabs">
           <button id="tabGeminiBtn" type="button" class="api-tab-btn active">✨ Gemini API</button>
           <button id="tabNvidiaBtn" type="button" class="api-tab-btn">🟢 NVIDIA NIM</button>
@@ -405,6 +416,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261130m12"></script>
+  <script src="./app.js?v=20261130m14"></script>
 </body>
 </html>

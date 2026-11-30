@@ -1455,3 +1455,11 @@
 ## Session 100 — 2026-11-30 縮小手機端「⚙️ 設定」按鈕寬度為緊湊貼字尺寸
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 手機版 `@media (max-width: 900px)`：將 `.status-pill.status-btn` 由 `flex: 1` 改為 `flex: 0 0 auto; padding: 4px 12px;`，不再拉長佔滿半條螢幕寬度，並取消 `.llm-picker select` 的 `max-width: 52%` 限制。
 - 更新 `styles.css?v=20261130m13`，同步部署至 Firebase Hosting 並推送 GitHub。
+
+
+## Session 101 — 2026-11-30 手機頂部改為單列極簡標題列（方案 A：動態經名＋搜尋＋齒輪設定，引擎切換收進設定彈窗）
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 手機端（`<= 900px`）隱藏 `.topbar-right` 整第二列，將頂部合併為單列：`[☰] 🪷 目前經名 [🔍] [⚙️]`，大幅增加經文閱讀高度。
+  - `#mobileBrandSutraTitle` 隨切換經卷動態顯示目前經名；`#mobileSettingsBtn` 保留綠／琥珀金鑰就緒狀態底色。
+  - 於 `#byokModal` 內新增 `#modalProviderSelect`（「目前啟用 AI 引擎」）並與桌機 `#providerSelect` 雙向同步，手機端可於設定視窗內隨時切換 Gemini / NVIDIA。
+- 更新版號 `20261130m14`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub。
