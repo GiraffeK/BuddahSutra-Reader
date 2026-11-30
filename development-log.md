@@ -1450,3 +1450,8 @@
 - 新增 [frontend/data/builtin_stats.json](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/builtin_stats.json)：記錄內建預載 2 部經（17 卷）、44 句預載譯文與靜態資料大小（1.25 MB）。
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `updateKbModalStats()`：頂部新增「📊 目前可用合計」（與側邊欄「已入庫佛經」部數／卷數完全一致，並將內建 44 句譯文計入總數），下方分列「☁️ 內建預載資料（不佔本機）」與「🗄️ 本機 IndexedDB（個人新增）」。
 - 更新 `app.js?v=20261130m12`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub。
+
+
+## Session 100 — 2026-11-30 縮小手機端「⚙️ 設定」按鈕寬度為緊湊貼字尺寸
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 手機版 `@media (max-width: 900px)`：將 `.status-pill.status-btn` 由 `flex: 1` 改為 `flex: 0 0 auto; padding: 4px 12px;`，不再拉長佔滿半條螢幕寬度，並取消 `.llm-picker select` 的 `max-width: 52%` 限制。
+- 更新 `styles.css?v=20261130m13`，同步部署至 Firebase Hosting 並推送 GitHub。

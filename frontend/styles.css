@@ -1972,19 +1972,16 @@ mark.comm-hit {
   .llm-picker select {
     flex: 1;
     min-width: 0;
-    max-width: 52%;
+    max-width: none;
     font-size: 12.5px;
-    padding: 4px 6px;
+    padding: 4px 8px;
   }
 
   .status-pill.status-btn {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex: 0 0 auto;
     white-space: nowrap;
-    font-size: 12px;
-    padding: 4px 8px;
+    font-size: 12.5px;
+    padding: 4px 12px;
   }
 
   /* 主容器：扣除頂部與底部導覽列，內部獨立捲動 */
