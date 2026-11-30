@@ -1463,3 +1463,8 @@
   - `#mobileBrandSutraTitle` 隨切換經卷動態顯示目前經名；`#mobileSettingsBtn` 保留綠／琥珀金鑰就緒狀態底色。
   - 於 `#byokModal` 內新增 `#modalProviderSelect`（「目前啟用 AI 引擎」）並與桌機 `#providerSelect` 雙向同步，手機端可於設定視窗內隨時切換 Gemini / NVIDIA。
 - 更新版號 `20261130m14`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub。
+
+
+## Session 102 — 2026-11-30 微調手機單列頂部高度更窄、經名字級放大 20%
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：手機 `.topbar` 上下內距縮至 `4px`、按鈕縮至 `30×30px`；`.mobile-brand-sutra` 字級由 `15px` 放大 20% 至 `18px`。
+- 更新 `styles.css?v=20261130m15`，同步部署至 Firebase Hosting 並推送 GitHub。
