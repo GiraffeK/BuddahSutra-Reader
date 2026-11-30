@@ -1468,3 +1468,10 @@
 ## Session 102 — 2026-11-30 微調手機單列頂部高度更窄、經名字級放大 20%
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：手機 `.topbar` 上下內距縮至 `4px`、按鈕縮至 `30×30px`；`.mobile-brand-sutra` 字級由 `15px` 放大 20% 至 `18px`。
 - 更新 `styles.css?v=20261130m15`，同步部署至 Firebase Hosting 並推送 GitHub。
+
+
+## Session 87 — 2026-11-30 手機版工具列緊湊化：消除多餘留白並防止朗讀列折行
+- 修改 [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)（`@media (max-width: 900px)`）：
+  1. 消除 `.sutra-header` 繼承自桌機的 `margin-bottom: 10px` 與多餘內外距，並將 `.main-area` 上距與間距收緊至 `4px`，大幅縮減紅框 1 的多餘留白。
+  2. 將 `.tts-bar` 改為 `flex-wrap: nowrap` 搭配緊湊按鈕／選單尺寸，讓「⏸ 暫停朗讀｜⏹ 停止｜正音｜1.0x｜女聲｜美佳」在朗讀中永遠穩穩維持單排不折行。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`styles.css?v=20261130m16`），推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
