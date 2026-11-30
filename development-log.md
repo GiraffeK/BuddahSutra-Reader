@@ -1512,3 +1512,12 @@
 - 於 [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 新增 `bopo_to_common`（1,200+ 組注音音節 → 單一無歧義 Big5 一級常用字反查表）。
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 的 `normalizeSutraPronunciation()`：在套用使用者自訂「正音」與 `佛經高頻破音詞典-設定.lst` 後，自動將所有難字／生僻字（`rareSet`）依其注音轉為無歧義常用同音字再送朗讀（例如 `摶→團`、`祇→奇`、`鉢→波`、`耨→糯`、`閦→處`、`硨→車`、`磲→渠`、`筏→罰`、`覃→談`），確保朗讀發音與注音一致；啟動朗讀時亦自動背景載入注音字典。
 - 更新 `app.js?v=20261130b4`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 94 — 2026-11-30 開啟注音時讓畫面上所有破音字與難字皆嚴格依注音發聲（修正如「唯長貪」長唸常）
+- **原因**：上一版注音聯動僅對生僻／難字（`rareSet`）轉換同音常用字，常見破音字（如 `長`）送給瀏覽器 TTS 時仍為原字，導致畫面標示 `ㄓㄤˇ` 卻被語音引擎自行讀成 `ㄔㄤˊ`。
+- **字典升級**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：
+  - 新增 `poly`（128 個常見多音／破音字清單），並修正 `bopo_to_common` 中數個易誤判音節之同音字（如 `ㄔㄣ→琛`、`ㄋㄧㄢˋ→念`、`ㄨㄟˊ→維`、`ㄕㄨˋ→樹`、`ㄨˋ→務`）。
+- **朗讀正音聯動升級**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 改寫 `normalizeSutraPronunciation()`，以區段鎖定保護第 1 層（使用者自訂正音）與第 2 層（`佛經高頻破音詞典-設定.lst`）不被覆寫；第 3 層在開啟「注音:難字」或「注音:全字」時，依與畫面完全相同的詞組優先標音規則，將畫面上有注音的**破音字＋難字**一律轉為無歧義同音常用字（如 `唯長貪、瞋、嫉、妬` → `唯掌貪、琛、嫉、杜`），單音常用字則保留原字以維持自然語調。
+- 更新 `app.js?v=20261130b5` 與 `bopomofo_dict.json?v=20261130b5`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

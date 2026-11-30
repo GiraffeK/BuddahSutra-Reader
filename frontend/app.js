@@ -1264,34 +1264,90 @@ function saveCustomPronunciations(list) {
 }
 
 function normalizeSutraPronunciation(text) {
-  let out = String(text || "").replace(/\[\*\]|\[＊\]/g, "");
-  // 1. 使用者自訂正音優先（依原詞長度由長到短套用）
-  const custom = loadCustomPronunciations().sort((a, b) => b.src.length - a.src.length);
-  for (const { src, read } of custom) {
-    if (src && out.includes(src)) {
-      out = out.split(src).join(read);
-    }
-  }
-  // 2. 內建佛經破音詞組表（來自 佛經高頻破音詞典-設定.lst，已長詞組優先排序）
-  for (const [src, read] of BUDDHIST_PRONUNCIATION_MAP) {
-    if (out.includes(src)) out = out.split(src).join(read);
-  }
-  // 3. 注音聯動：凡屬難字／生僻字（bopomofo_dict.json 的 rareSet），自動依其標準注音轉為無歧義常用同音字再朗讀
-  const dict = bopomofoState.dict;
-  if (dict && dict.bopoToCommon && dict.rareSet) {
-    const mapped = [];
-    for (const ch of Array.from(out)) {
-      if (dict.rareSet.has(ch)) {
-        const bp = dict.chars[ch];
-        const commonChar = bp ? dict.bopoToCommon[bp] : "";
-        mapped.push(commonChar || ch);
-      } else {
-        mapped.push(ch);
+  const clean = String(text || "").replace(/\[\*\]|\[＊\]/g, "");
+  // 以區段陣列保留「已正音」標記，避免第 1、2 層規則被第 3 層注音反查覆寫
+  let segs = [{ text: clean, locked: false }];
+
+  const applyRules = (rules) => {
+    for (const [src, read] of rules) {
+      if (!src) continue;
+      const next = [];
+      for (const seg of segs) {
+        if (seg.locked || !seg.text.includes(src)) {
+          next.push(seg);
+          continue;
+        }
+        const parts = seg.text.split(src);
+        for (let p = 0; p < parts.length; p++) {
+          if (parts[p]) next.push({ text: parts[p], locked: false });
+          if (p < parts.length - 1) next.push({ text: read, locked: true });
+        }
       }
+      segs = next;
     }
-    out = mapped.join("");
+  };
+
+  // 1. 使用者自訂正音優先（依原詞長度由長到短套用）
+  const custom = loadCustomPronunciations()
+    .sort((a, b) => b.src.length - a.src.length)
+    .map(({ src, read }) => [src, read]);
+  applyRules(custom);
+
+  // 2. 內建佛經破音詞組表（來自 佛經高頻破音詞典-設定.lst，已長詞組優先排序）
+  applyRules(BUDDHIST_PRONUNCIATION_MAP);
+
+  // 3. 注音聯動：
+  //    - 開啟「注音:難字」或「注音:全字」時，依與畫面相同的注音規則，將畫面上有注音的破音字／難字轉為無歧義同音常用字發聲
+  //    - 關閉注音時，仍自動將難字／生僻字（rareSet）依注音轉為同音常用字發聲
+  const dict = bopomofoState.dict;
+  if (!dict || !dict.bopoToCommon) {
+    return segs.map((s) => s.text).join("");
   }
-  return out;
+
+  const mode = bopomofoState.mode || "off";
+  const convertSegmentByBopomofo = (str) => {
+    const chars = Array.from(str);
+    const out = [];
+    let i = 0;
+    while (i < chars.length) {
+      if (mode !== "off" && dict.sortedPhrases?.length) {
+        let matchedPhrase = null;
+        const rem = chars.slice(i, i + 6).join("");
+        for (const ph of dict.sortedPhrases) {
+          if (rem.startsWith(ph)) {
+            matchedPhrase = ph;
+            break;
+          }
+        }
+        if (matchedPhrase) {
+          const bopos = dict.phrases[matchedPhrase] || [];
+          const phChars = Array.from(matchedPhrase);
+          for (let k = 0; k < phChars.length; k++) {
+            const ch = phChars[k];
+            const defaultBp = dict.chars[ch] || "";
+            const bp = bopos[k] || defaultBp;
+            const isPolyChar = Boolean(bp && defaultBp && bp !== defaultBp);
+            const isRareChar = dict.rareSet.has(ch);
+            const isShown = Boolean(bp && (mode === "all" || isPolyChar || isRareChar));
+            const shouldMap = isRareChar || (isShown && (isPolyChar || dict.polySet?.has(ch)));
+            out.push((shouldMap && bp && dict.bopoToCommon[bp]) || ch);
+          }
+          i += phChars.length;
+          continue;
+        }
+      }
+
+      const ch = chars[i];
+      const bp = dict.chars[ch];
+      const isRareChar = dict.rareSet.has(ch);
+      const shouldMap = isRareChar || (mode === "all" && dict.polySet?.has(ch));
+      out.push((shouldMap && bp && dict.bopoToCommon[bp]) || ch);
+      i += 1;
+    }
+    return out.join("");
+  };
+
+  return segs.map((s) => (s.locked ? s.text : convertSegmentByBopomofo(s.text))).join("");
 }
 
 function showTtsDictStatus(msg, type = "ok") {
@@ -2052,7 +2108,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b4", { cache: "no-cache" })
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b5", { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -2064,6 +2120,7 @@ async function ensureBopomofoDictLoaded() {
           phrases: {},
           sortedPhrases: [],
           rareSet: new Set(Array.from(data.rare || "")),
+          polySet: new Set(Array.from(data.poly || "")),
           bopoToCommon: data.bopo_to_common || {},
         };
         rebuildBopomofoPhraseIndex();
