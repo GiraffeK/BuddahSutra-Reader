@@ -79,6 +79,7 @@ const els = {
   ttsGenderToggle: document.getElementById("ttsGenderToggle"),
   ttsVoiceSelect: document.getElementById("ttsVoiceSelect"),
   openTtsDictBtn: document.getElementById("openTtsDictBtn"),
+  bopomofoToggleBtn: document.getElementById("bopomofoToggleBtn"),
   tabTtsDictBtn: document.getElementById("tabTtsDictBtn"),
   ttsDictSettingsPane: document.getElementById("ttsDictSettingsPane"),
   ttsDictSrcInput: document.getElementById("ttsDictSrcInput"),
@@ -1999,6 +2000,157 @@ function initMobileUi() {
   });
 }
 
+// ==================== 經文注音顯示（三段切換：關 / 難字與破音 / 全字） ====================
+const BOPOMOFO_MODE_KEY = "buddhasutra_bopomofo_mode";
+const bopomofoState = {
+  mode: localStorage.getItem(BOPOMOFO_MODE_KEY) || "off", // "off" | "rare" | "all"
+  dict: null, // { chars, phrases, rareSet, sortedPhrases }
+  loadingPromise: null,
+};
+
+function updateBopomofoButtonUi() {
+  const btn = els.bopomofoToggleBtn;
+  if (!btn) return;
+  const labelMap = { off: "注音:關", rare: "注音:難字", all: "注音:全字" };
+  btn.textContent = labelMap[bopomofoState.mode] || "注音:關";
+  btn.classList.toggle("active", bopomofoState.mode !== "off");
+  els.sutraContent?.classList.toggle("bopomofo-on", bopomofoState.mode !== "off");
+}
+
+function rebuildBopomofoPhraseIndex() {
+  if (!bopomofoState.dict) return;
+  const merged = { ...(bopomofoState.dict.rawPhrases || {}) };
+  // 合併使用者在「正音」自訂的詞組（自動依 chars 表轉為注音，優先覆寫）
+  for (const { src, read } of loadCustomPronunciations()) {
+    if (src && read && src.length === read.length) {
+      const bopos = Array.from(read).map((c) => bopomofoState.dict.chars[c] || "");
+      if (bopos.every(Boolean)) {
+        merged[src] = bopos;
+      }
+    }
+  }
+  bopomofoState.dict.phrases = merged;
+  bopomofoState.dict.sortedPhrases = Object.keys(merged).sort((a, b) => b.length - a.length);
+}
+
+async function ensureBopomofoDictLoaded() {
+  if (bopomofoState.dict) return bopomofoState.dict;
+  if (!bopomofoState.loadingPromise) {
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b1", { cache: "force-cache" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        bopomofoState.dict = {
+          chars: data.chars || {},
+          rawPhrases: data.phrases || {},
+          phrases: {},
+          sortedPhrases: [],
+          rareSet: new Set(Array.from(data.rare || "")),
+        };
+        rebuildBopomofoPhraseIndex();
+        return bopomofoState.dict;
+      })
+      .catch((err) => {
+        bopomofoState.loadingPromise = null;
+        console.warn("載入注音字典失敗：", err);
+        return null;
+      });
+  }
+  return bopomofoState.loadingPromise;
+}
+
+function buildBopomofoRubyHtml(text, mode) {
+  const dict = bopomofoState.dict;
+  if (!dict || mode === "off") return escapeHtml(text);
+
+  const chars = Array.from(String(text || ""));
+  const out = [];
+  let i = 0;
+  while (i < chars.length) {
+    // 1. 優先比對佛經破音詞組（長詞組優先）
+    let matchedPhrase = null;
+    const rem = chars.slice(i, i + 6).join("");
+    for (const ph of dict.sortedPhrases) {
+      if (rem.startsWith(ph)) {
+        matchedPhrase = ph;
+        break;
+      }
+    }
+    if (matchedPhrase) {
+      const bopos = dict.phrases[matchedPhrase];
+      const phChars = Array.from(matchedPhrase);
+      for (let k = 0; k < phChars.length; k++) {
+        const ch = phChars[k];
+        const bp = bopos[k] || dict.chars[ch] || "";
+        if (bp) {
+          out.push(`<ruby class="sutra-ruby polyphone">${escapeHtml(ch)}<rt>${escapeHtml(bp)}</rt></ruby>`);
+        } else {
+          out.push(escapeHtml(ch));
+        }
+      }
+      i += phChars.length;
+      continue;
+    }
+
+    // 2. 單字處理
+    const ch = chars[i];
+    const bp = dict.chars[ch];
+    if (bp && (mode === "all" || dict.rareSet.has(ch))) {
+      out.push(`<ruby class="sutra-ruby">${escapeHtml(ch)}<rt>${escapeHtml(bp)}</rt></ruby>`);
+    } else {
+      out.push(escapeHtml(ch));
+    }
+    i += 1;
+  }
+  return out.join("");
+}
+
+function rerenderSutraPreservingScroll() {
+  const prevTop = els.sutraContent ? els.sutraContent.scrollTop : 0;
+  renderSutraContent();
+  syncSentenceHighlight();
+  if (ttsState.speakingSentenceId) {
+    const el = document.querySelector(`.sentence[data-sentence-id="${ttsState.speakingSentenceId}"]`);
+    if (el) el.classList.add("speaking");
+  }
+  if (els.sutraContent) els.sutraContent.scrollTop = prevTop;
+}
+
+function initBopomofoUi() {
+  if (!["off", "rare", "all"].includes(bopomofoState.mode)) {
+    bopomofoState.mode = "off";
+  }
+  updateBopomofoButtonUi();
+  if (bopomofoState.mode !== "off") {
+    ensureBopomofoDictLoaded().then((dict) => {
+      if (dict && state.bundle?.sutra) rerenderSutraPreservingScroll();
+    });
+  }
+
+  els.bopomofoToggleBtn?.addEventListener("click", async () => {
+    const order = ["off", "rare", "all"];
+    const next = order[(order.indexOf(bopomofoState.mode) + 1) % order.length];
+    bopomofoState.mode = next;
+    try {
+      localStorage.setItem(BOPOMOFO_MODE_KEY, next);
+    } catch {}
+    updateBopomofoButtonUi();
+
+    if (next !== "off" && !bopomofoState.dict) {
+      els.bopomofoToggleBtn.textContent = "載入中...";
+      const dict = await ensureBopomofoDictLoaded();
+      updateBopomofoButtonUi();
+      if (!dict) {
+        showCbetaToast("⚠️ 載入注音字典失敗，請稍後再試。", 4);
+        return;
+      }
+    }
+    rerenderSutraPreservingScroll();
+  });
+}
+
 // ---------- 初始化 ----------
 async function init() {
   bindEvents();
@@ -2006,6 +2158,7 @@ async function init() {
   initSutraTts();
   initTtsDictUi();
   loadBuiltinPronunciationDict();
+  initBopomofoUi();
   initMobileUi();
   await checkBackendAvailability();
   await Promise.all([loadLlmStatus(), loadCatalog()]);
@@ -4154,7 +4307,12 @@ function renderSutraContent() {
       const span = document.createElement("span");
       span.className = "sentence" + (isCached ? " cached" : "");
       span.dataset.sentenceId = sent.sentence_id;
-      span.textContent = sent.text;
+      span.dataset.rawText = sent.text;
+      if (bopomofoState.mode !== "off" && bopomofoState.dict && p.type === "prose") {
+        span.innerHTML = buildBopomofoRubyHtml(sent.text, bopomofoState.mode);
+      } else {
+        span.textContent = sent.text;
+      }
 
       span.addEventListener("mouseenter", () => handleSentenceHover(sent.sentence_id));
       span.addEventListener("mouseleave", () => {
@@ -4175,7 +4333,8 @@ function renderSutraContent() {
 
 function highlightSearchInSutra(query) {
   document.querySelectorAll(".sentence").forEach((el) => {
-    const hit = query && el.textContent.includes(query);
+    const raw = el.dataset.rawText || el.textContent || "";
+    const hit = query && raw.includes(query);
     el.classList.toggle("search-hit", Boolean(hit));
   });
 }

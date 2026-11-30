@@ -2556,3 +2556,46 @@ mark.comm-hit {
   }
 }
 
+
+
+/* 經文注音（Ruby 標注：三段切換 關 / 難字與破音 / 全字） */
+.bopomofo-btn.active {
+  background: #f3e4c2;
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.sutra-pane.bopomofo-on .para-text {
+  line-height: 2.55;
+}
+
+.sutra-pane ruby.sutra-ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.sutra-pane ruby.sutra-ruby rt {
+  font-family: var(--font-sans);
+  font-size: 0.52em;
+  font-weight: 500;
+  color: #7d5b32;
+  letter-spacing: 0;
+  line-height: 1.05;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sutra-pane ruby.sutra-ruby.polyphone rt {
+  color: #9e4718;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .sutra-pane.bopomofo-on .para-text {
+    line-height: 2.45;
+  }
+  .sutra-pane ruby.sutra-ruby rt {
+    font-size: 0.5em;
+  }
+}

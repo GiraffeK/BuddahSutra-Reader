@@ -1479,3 +1479,12 @@
 
 ## Session 88 — 2026-11-30 修復 GitHub Pages Actions `Found 0 artifact(s)` 部署錯誤
 - 修改 [.github/workflows/deploy-pages.yml](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/.github/workflows/deploy-pages.yml)：升級 `actions/upload-pages-artifact@v4` 並拆分 `build` → `deploy` 兩階段 job（`needs: build`），避免單一 job 內上傳與部署競態導致 `No artifacts named "github-pages" were found`，並推送至 `origin/main` 自動觸發部署。
+
+
+## Session 89 — 2026-11-30 經文注音（方案 1+2+3 三段切換：`關`／`難字與破音`／`全字`）（`feat/bopomofo-ruby` 分支）
+- 建立新分支 `feat/bopomofo-ruby` 並以 Firebase Preview Channel（`bopomofo-preview`）供桌機與手機實測，完全不影響 `main` 正式站。
+- **台灣標準注音字典與佛經破音詞組**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：
+  - 收錄 26,712 個漢字標準台灣注音、21,498 個生僻／佛經難字標記與 84 組佛經破音詞組（含 `祇樹給孤獨`、`還至本處`、`著衣`、`著地`、`般若`、`南無`、`阿耨多羅三藐三菩提` 等），採延遲載入（預設關閉時零流量消耗）。
+- **三段切換與 Ruby 排版**（[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)、[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 工具列新增 `注音:關` → `注音:難字` → `注音:全字` 切換鈕並記憶設定於 `localStorage`；支援合併使用者「正音」自訂規則。
+  - `<rt>` 設定 `user-select: none`（反白複製不夾雜注音），朗讀、AI 翻譯、註疏對齊與本卷搜尋皆維持使用純原文 `s.text` / `dataset.rawText`，零干擾。
