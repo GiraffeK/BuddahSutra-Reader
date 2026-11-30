@@ -2811,10 +2811,7 @@ async function deleteLocalSutra(sutra) {
   if (state.currentSutraId === sutra.sutra_id && state.bundle) {
     state.bundle.local_fascicles = [];
     state.bundle.translations = {};
-    const mobileBrandSutra = document.getElementById("mobileBrandSutraTitle");
-  if (mobileBrandSutra) mobileBrandSutra.textContent = bundle.sutra?.sutra_title || "大正新脩大藏經";
-
-  renderFascicleSwitcher();
+    renderFascicleSwitcher();
     updateKbStats();
     syncSentenceHighlight();
     renderAnalysisPanel();
