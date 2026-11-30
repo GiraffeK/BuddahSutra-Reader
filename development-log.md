@@ -1363,3 +1363,11 @@
 ## Session 86 — 2026-11-29 朗讀經文尊重「已鎖定點擊之經文」（方案 A）
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `speakQueueIndex()`：若 `state.lockedSentenceId` 有鎖定經句，朗讀僅於左側推進綠框，不覆寫右側 AI 翻譯與古大德註疏；解除鎖定後即恢復隨朗讀句同步跳動。
 - 更新 `app.js?v=20261129m3`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 87 — 2026-11-30 補齊《楞嚴經》卷一完整經文並修正手機端「AI 翻譯中」呼吸閃爍動畫
+- **補齊《楞嚴經》卷一（`T19n0945_001`）**：自 CBETA 重新抓取完整卷一（103 段、368 句、6,081 漢字，取代原 466 字樣本檔），無損對應遷移既有 8 筆 AI 翻譯（8/8 命中），並同步更新 `translation_kb/` 與 `frontend/data/bundles/T19n0945_1.json`（預設古大德維持憨山大師《楞嚴經通議》）。
+- **修正手機端呼吸閃爍動畫**：
+  - `frontend/app.js`：`updateMobileSentenceBar()` 同步切換手機快捷列按鈕 `#mobileGoAiBtn` 與固定底部導覽列「AI 翻譯」分頁按鈕 `[data-mobile-tab="ai"]` 的 `.is-translating` 狀態。
+  - `frontend/styles.css`：補上 `-webkit-keyframes aiBreathPulse` 與 `-webkit-animation`，為 `.mobile-quick-btn.is-translating` 及 `.mobile-nav-btn.is-translating` 套用藍色呼吸閃爍，並於 `prefers-reduced-motion: reduce` 下改為柔和透明度慢閃而非完全關閉。
+- 更新版號 `20261130m1`，通過 `node -c` 語法檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動觸發 GitHub Pages）。

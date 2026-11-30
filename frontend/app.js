@@ -1778,6 +1778,13 @@ function setMobileTab(tab) {
 }
 
 function updateMobileSentenceBar() {
+  // 同步手機底部導覽列「AI 翻譯」分頁的呼吸閃爍狀態（不論目前停在哪個分頁）
+  const anyTranslating = state.translatingSet.size > 0;
+  const aiTabBtn = els.mobileBottomNav?.querySelector('[data-mobile-tab="ai"]');
+  if (aiTabBtn) {
+    aiTabBtn.classList.toggle("is-translating", anyTranslating);
+  }
+
   if (!els.mobileSentenceBar) return;
   const sid = state.lockedSentenceId || state.activeSentenceId;
   if (!isMobileViewport() || mobileUiState.tab !== "sutra" || !sid || mobileUiState.sentenceBarDismissedId === sid) {
@@ -1798,6 +1805,7 @@ function updateMobileSentenceBar() {
       : hasTrans
         ? "✨ 看 AI 翻譯（已就緒）"
         : "✨ 看 AI 翻譯";
+    els.mobileGoAiBtn.classList.toggle("is-translating", isTranslating);
   }
   els.mobileSentenceBar.style.display = "flex";
 }

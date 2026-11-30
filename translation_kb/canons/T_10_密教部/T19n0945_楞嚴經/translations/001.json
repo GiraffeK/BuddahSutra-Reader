@@ -4,10 +4,10 @@
   "fascicle": 1,
   "updated_at": "2026-11-24T09:54:20+08:00",
   "entries": {
-    "T19n0945_001_p0007_s001": {
-      "sentence_id": "T19n0945_001_p0007_s001",
-      "source_text": "佛言：「善哉，阿難！汝等當知，一切眾生從無始來生死相續，皆由不知常住真心性淨明體，用諸妄想，此想不真，故有輪轉。」",
-      "source_hash": "seed_v1",
+    "T19n0945_001_p0018_s001": {
+      "sentence_id": "T19n0945_001_p0018_s001",
+      "source_text": "佛言：「善哉！",
+      "source_hash": "sha256:9fc96e2a9ecf",
       "active_version_id": "v_seed_003",
       "locked_by_human": false,
       "versions": [
@@ -41,56 +41,56 @@
         }
       ]
     },
-    "T19n0945_001_p0004_s001": {
-      "sentence_id": "T19n0945_001_p0004_s001",
-      "source_text": "一時，佛在室羅筏城祇桓精舍，與大比丘眾千二百五十人俱。",
-      "source_hash": "sha256:c7f6c0593eba",
-      "active_version_id": "v_20261123_121922_gemini",
+    "T19n0945_001_p0013_s001": {
+      "sentence_id": "T19n0945_001_p0013_s001",
+      "source_text": "一時，佛在室羅筏城祇桓精舍，與大比丘眾千二百五十人俱，皆是無漏大阿羅漢——佛子住持，善超諸有，能於國土成就威儀；",
+      "source_hash": "sha256:5e3848dc3f3a",
+      "active_version_id": "v_20261123_130842_gemini",
       "locked_by_human": false,
       "versions": [
         {
-          "version_id": "v_20261123_121922_gemini",
+          "version_id": "v_20261123_130842_gemini",
           "provider": "gemini",
           "model": "gemini-3.5-flash",
           "prompt_version": "v1.0",
           "referenced_masters": [
-            "zixuan_yishu"
+            "hanshan_tongyi"
           ],
-          "created_at": "2026-11-23T12:19:22+08:00",
+          "created_at": "2026-11-23T13:08:42+08:00",
           "content": {
-            "literal_translation": "在某一個時刻，佛陀住在室羅筏城的祇桓精舍，與一千二百五十名大比丘大眾聚集在一起。",
-            "colloquial_translation": "有一次，佛陀親自在舍衛城的祇樹給孤獨園精舍，與一千二百五十位大比丘常隨弟子們聚會在一處。",
-            "dharma_analysis": "本句具足證信序中的時、主、處、眾四種成就。依長水子璿大師《首楞嚴義疏注經》所釋，「室羅筏城」譯為「聞物」，顯發如來智慧德相遠播十方；「祇桓精舍」為福德與智慧雙重莊嚴之聖地；「千二百五十人」為佛陀常隨大眾，彰顯佛法化導之盛德感召。",
+            "literal_translation": "【這些大比丘】全部都是證得無漏煩惱的大阿羅漢，作為佛陀之子能荷擔住持正法，善於超越三界種種生死諸有，並能於諸佛國土中成就種種莊嚴威儀；",
+            "colloquial_translation": "他們全都是斷盡一切煩惱、證得無漏智慧的大阿羅漢；作為佛陀真正的法嗣弟子，能夠荷擔並延續正法，善於超越種種生死輪迴的界局，並能在世間各個地方展現圓滿肅穆的莊嚴表率。",
+            "dharma_analysis": "此句經文旨在彰顯與會大眾之尊貴位次與自行化他之圓滿功德。依古德註疏，「無漏大阿羅漢」乃顯其極果位次，內冥中道而不落二邊；「佛子住持，善超諸有」讚其自行功德，謂能紹隆佛種、住持正法，並以無漏智超脫三界二十五有之繫縛；「能於國土成就威儀」則讚其化他之德，於諸國土隨機示現莊嚴儀軌，起立表率以助佛揚化、攝受眾生。",
             "terms": [
               {
-                "term": "一時",
-                "explanation": "六成就之一的「時成就」。指教化機緣成熟、師弟說聽契合的特定時間。"
+                "term": "無漏",
+                "explanation": "指斷盡見思等煩惱，不使清淨本性流漏於生死輪迴。疏解亦指內冥中道、不落空有二邊之大智慧。"
               },
               {
-                "term": "室羅筏城",
-                "explanation": "即舍衛城（Śrāvastī），譯為「聞物」或「豐德」，因該城名聲遠播、五欲財寶與人才豐碩而得名。"
+                "term": "大阿羅漢",
+                "explanation": "梵語 Arhat。譯為殺賊、應供、無生。此處指斷盡煩惱、德高望重之大比丘，註疏常指大權示現之十地菩薩。"
               },
               {
-                "term": "祇桓精舍",
-                "explanation": "即祇樹給孤獨園，由祇陀太子施樹、給孤獨長者買地布金所共同建立，表福慧雙嚴之聖處。"
+                "term": "佛子住持",
+                "explanation": "指從佛法化生、能紹繼佛陀法脈，並住持護航正法使之永不斷絕的真正佛弟子。"
               },
               {
-                "term": "大比丘眾",
-                "explanation": "指受持具足戒、德高望重且多已證得無漏阿羅漢果位的出家修道大眾。"
+                "term": "善超諸有",
+                "explanation": "善於超越欲界、色界、無色界等三界生死輪迴（諸有/二十五有）之繫縛。"
               },
               {
-                "term": "千二百五十人俱",
-                "explanation": "指佛陀成道初期先後度化之三迦葉、舍利弗、目犍連、耶舍等弟子及其徒眾共1250人，感念佛恩而常隨佛身邊，稱為「常隨眾」。"
+                "term": "威儀",
+                "explanation": "指行、住、坐、臥等四威儀，身口意三業符合法度、端嚴肅穆，能令見者生起敬信之心。"
               }
             ]
           }
         }
       ]
     },
-    "T19n0945_001_p0004_s003": {
-      "sentence_id": "T19n0945_001_p0004_s003",
-      "source_text": "從佛轉輪，妙堪遺囑，嚴淨毘尼，弘範三界，應身無量，度脫眾生，拔濟未來，越諸塵累。",
-      "source_hash": "sha256:1b43158395e1",
+    "T19n0945_001_p0013_s002": {
+      "sentence_id": "T19n0945_001_p0013_s002",
+      "source_text": "從佛轉輪，妙堪遺囑，嚴淨毘尼，弘範三界；",
+      "source_hash": "sha256:54c06be5e32c",
       "active_version_id": "v_20261123_130740_gemini",
       "locked_by_human": false,
       "versions": [
@@ -137,10 +137,10 @@
         }
       ]
     },
-    "T19n0945_001_p0005_s001": {
-      "sentence_id": "T19n0945_001_p0005_s001",
-      "source_text": "爾時，世尊自恣日，諸方比丘休夏自恣，十方菩薩咨決心疑，欽奉慈嚴，將求密義。",
-      "source_hash": "sha256:2dd8facdfce2",
+    "T19n0945_001_p0024_s001": {
+      "sentence_id": "T19n0945_001_p0024_s001",
+      "source_text": "「世尊！",
+      "source_hash": "sha256:79860f4c7fc2",
       "active_version_id": "v_20261123_130818_gemini",
       "locked_by_human": false,
       "versions": [
@@ -183,56 +183,10 @@
         }
       ]
     },
-    "T19n0945_001_p0004_s002": {
-      "sentence_id": "T19n0945_001_p0004_s002",
-      "source_text": "皆是無漏大阿羅漢，佛子住持，善超諸有，能於國土成就威儀；",
-      "source_hash": "sha256:3e2aad3396d9",
-      "active_version_id": "v_20261123_130842_gemini",
-      "locked_by_human": false,
-      "versions": [
-        {
-          "version_id": "v_20261123_130842_gemini",
-          "provider": "gemini",
-          "model": "gemini-3.5-flash",
-          "prompt_version": "v1.0",
-          "referenced_masters": [
-            "hanshan_tongyi"
-          ],
-          "created_at": "2026-11-23T13:08:42+08:00",
-          "content": {
-            "literal_translation": "【這些大比丘】全部都是證得無漏煩惱的大阿羅漢，作為佛陀之子能荷擔住持正法，善於超越三界種種生死諸有，並能於諸佛國土中成就種種莊嚴威儀；",
-            "colloquial_translation": "他們全都是斷盡一切煩惱、證得無漏智慧的大阿羅漢；作為佛陀真正的法嗣弟子，能夠荷擔並延續正法，善於超越種種生死輪迴的界局，並能在世間各個地方展現圓滿肅穆的莊嚴表率。",
-            "dharma_analysis": "此句經文旨在彰顯與會大眾之尊貴位次與自行化他之圓滿功德。依古德註疏，「無漏大阿羅漢」乃顯其極果位次，內冥中道而不落二邊；「佛子住持，善超諸有」讚其自行功德，謂能紹隆佛種、住持正法，並以無漏智超脫三界二十五有之繫縛；「能於國土成就威儀」則讚其化他之德，於諸國土隨機示現莊嚴儀軌，起立表率以助佛揚化、攝受眾生。",
-            "terms": [
-              {
-                "term": "無漏",
-                "explanation": "指斷盡見思等煩惱，不使清淨本性流漏於生死輪迴。疏解亦指內冥中道、不落空有二邊之大智慧。"
-              },
-              {
-                "term": "大阿羅漢",
-                "explanation": "梵語 Arhat。譯為殺賊、應供、無生。此處指斷盡煩惱、德高望重之大比丘，註疏常指大權示現之十地菩薩。"
-              },
-              {
-                "term": "佛子住持",
-                "explanation": "指從佛法化生、能紹繼佛陀法脈，並住持護航正法使之永不斷絕的真正佛弟子。"
-              },
-              {
-                "term": "善超諸有",
-                "explanation": "善於超越欲界、色界、無色界等三界生死輪迴（諸有/二十五有）之繫縛。"
-              },
-              {
-                "term": "威儀",
-                "explanation": "指行、住、坐、臥等四威儀，身口意三業符合法度、端嚴肅穆，能令見者生起敬信之心。"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "T19n0945_001_p0005_s002": {
-      "sentence_id": "T19n0945_001_p0005_s002",
-      "source_text": "即時如來敷座宴安，為諸會中宣示深奧，法筵清眾，得未曾有。",
-      "source_hash": "sha256:532edc3ade41",
+    "T19n0945_001_p0013_s007": {
+      "sentence_id": "T19n0945_001_p0013_s007",
+      "source_text": "即時如來敷座宴安，為諸會中宣示深奧。",
+      "source_hash": "sha256:3a5936a0deba",
       "active_version_id": "v_20261123_130933_gemini",
       "locked_by_human": false,
       "versions": [
@@ -271,10 +225,10 @@
         }
       ]
     },
-    "T19n0945_001_p0007_s002": {
-      "sentence_id": "T19n0945_001_p0007_s002",
-      "source_text": "「汝今欲研無上菩提，真發明性，應當直心詶我所問。十方如來同一道故，出離生死，皆以直心。」",
-      "source_hash": "sha256:98da1033d1d1",
+    "T19n0945_001_p0018_s004": {
+      "sentence_id": "T19n0945_001_p0018_s004",
+      "source_text": "汝今欲研無上菩提真發明性，應當直心詶我所問。",
+      "source_hash": "sha256:f041d26eb80d",
       "active_version_id": "v_20261123_173125_gemini",
       "locked_by_human": false,
       "versions": [
@@ -313,8 +267,8 @@
         }
       ]
     },
-    "T19n0945_001_p0003_s001": {
-      "sentence_id": "T19n0945_001_p0003_s001",
+    "T19n0945_001_p0012_s001": {
+      "sentence_id": "T19n0945_001_p0012_s001",
       "source_text": "如是我聞：",
       "source_hash": "sha256:37e23269047f",
       "active_version_id": "v_20261124_095420_gemini",

@@ -2256,11 +2256,11 @@ mark.comm-hit {
   color: var(--text-muted);
 }
 
-/* AI 翻譯中慢閃呼吸動畫 */
-@keyframes aiBreathPulse {
+/* AI 翻譯中慢閃呼吸動畫（PC 與手機端共用） */
+@-webkit-keyframes aiBreathPulse {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(37, 91, 138, 0.28);
+    box-shadow: 0 0 0 0 rgba(37, 91, 138, 0.34);
   }
   50% {
     opacity: 0.42;
@@ -2268,13 +2268,51 @@ mark.comm-hit {
   }
 }
 
+@keyframes aiBreathPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(37, 91, 138, 0.34);
+  }
+  50% {
+    opacity: 0.42;
+    box-shadow: 0 0 0 5px rgba(37, 91, 138, 0);
+  }
+}
+
+@keyframes aiBreathPulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 .ai-header-status.is-translating {
+  -webkit-animation: aiBreathPulse 2.2s ease-in-out infinite;
   animation: aiBreathPulse 2.2s ease-in-out infinite;
+  will-change: opacity, box-shadow;
+}
+
+.mobile-quick-btn.is-translating {
+  background: var(--blue-ai) !important;
+  border-color: var(--blue-ai) !important;
+  color: #fffdf8 !important;
+  -webkit-animation: aiBreathPulse 2.2s ease-in-out infinite;
+  animation: aiBreathPulse 2.2s ease-in-out infinite;
+  will-change: opacity, box-shadow;
+}
+
+.mobile-nav-btn.is-translating {
+  color: var(--blue-ai) !important;
+  background: var(--blue-ai-bg) !important;
+  -webkit-animation: aiBreathPulse 2.2s ease-in-out infinite;
+  animation: aiBreathPulse 2.2s ease-in-out infinite;
+  will-change: opacity, box-shadow;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-header-status.is-translating {
-    animation: none;
+  .ai-header-status.is-translating,
+  .mobile-quick-btn.is-translating,
+  .mobile-nav-btn.is-translating {
+    -webkit-animation: aiBreathPulseSoft 2.4s ease-in-out infinite;
+    animation: aiBreathPulseSoft 2.4s ease-in-out infinite;
   }
 }
 
