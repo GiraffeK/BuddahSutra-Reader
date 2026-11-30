@@ -2558,7 +2558,7 @@ mark.comm-hit {
 
 
 
-/* 經文注音（Ruby 標注：三段切換 關 / 難字與破音 / 全字） */
+/* 經文注音（字右側直排注音：三段切換 關 / 難字與破音 / 全字） */
 .bopomofo-btn.active {
   background: #f3e4c2;
   border-color: var(--accent);
@@ -2567,40 +2567,74 @@ mark.comm-hit {
 }
 
 .sutra-pane.bopomofo-on .para-text {
-  line-height: 2.65;
+  line-height: 2.25;
+  letter-spacing: 0.4px;
 }
 
-.sutra-pane ruby.sutra-ruby {
-  ruby-position: over;
-  ruby-align: center;
-  margin: 0 0.24em;
+.sutra-pane .zy-unit {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  margin-right: 0.14em;
 }
 
-.sutra-pane ruby.sutra-ruby rt {
+.sutra-pane .zy-ch {
+  line-height: 1.15;
+}
+
+.sutra-pane .zy-rt {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 1px;
   font-family: var(--font-sans);
-  font-size: 0.46em;
-  font-weight: 500;
   color: #7d5b32;
-  letter-spacing: 0;
-  line-height: 1.05;
-  padding: 0 2px;
   user-select: none;
   -webkit-user-select: none;
+  pointer-events: none;
 }
 
-.sutra-pane ruby.sutra-ruby.polyphone rt {
+.sutra-pane .zy-syms {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.4em;
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+.sutra-pane .zy-light {
+  font-size: 0.85em;
+  line-height: 0.7;
+}
+
+.sutra-pane .zy-tone {
+  font-size: 0.42em;
+  font-weight: 600;
+  line-height: 1;
+  margin-left: -1px;
+}
+
+.sutra-pane .zy-unit.polyphone .zy-rt {
   color: #9e4718;
+}
+
+.sutra-pane .zy-unit.polyphone .zy-syms {
   font-weight: 600;
 }
 
 @media (max-width: 900px) {
   .sutra-pane.bopomofo-on .para-text {
-    line-height: 2.55;
+    line-height: 2.18;
   }
-  .sutra-pane ruby.sutra-ruby {
-    margin: 0 0.2em;
+  .sutra-pane .zy-unit {
+    margin-right: 0.1em;
   }
-  .sutra-pane ruby.sutra-ruby rt {
-    font-size: 0.45em;
+  .sutra-pane .zy-syms {
+    font-size: 0.38em;
+  }
+  .sutra-pane .zy-tone {
+    font-size: 0.4em;
   }
 }

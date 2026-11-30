@@ -2036,7 +2036,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b2", { cache: "no-cache" })
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261130b3", { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -2061,6 +2061,23 @@ async function ensureBopomofoDictLoaded() {
   return bopomofoState.loadingPromise;
 }
 
+function renderZhuyinUnitHtml(ch, bp, isPolyphone = false) {
+  const s = String(bp || "").trim();
+  if (!s) return escapeHtml(ch);
+  const isLight = s.startsWith("˙");
+  const last = s[s.length - 1];
+  const hasEndTone = !isLight && (last === "ˊ" || last === "ˇ" || last === "ˋ");
+  const syms = isLight ? s.slice(1) : hasEndTone ? s.slice(0, -1) : s;
+  const tone = hasEndTone ? last : "";
+  const symsHtml = Array.from(syms)
+    .map((c) => `<span>${escapeHtml(c)}</span>`)
+    .join("");
+  const lightHtml = isLight ? `<span class="zy-light">˙</span>` : "";
+  const toneHtml = tone ? `<span class="zy-tone">${escapeHtml(tone)}</span>` : "";
+  const polyCls = isPolyphone ? " polyphone" : "";
+  return `<span class="zy-unit${polyCls}"><span class="zy-ch">${escapeHtml(ch)}</span><span class="zy-rt" aria-hidden="true"><span class="zy-syms">${lightHtml}${symsHtml}</span>${toneHtml}</span></span>`;
+}
+
 function buildBopomofoRubyHtml(text, mode) {
   const dict = bopomofoState.dict;
   if (!dict || mode === "off") return escapeHtml(text);
@@ -2083,9 +2100,12 @@ function buildBopomofoRubyHtml(text, mode) {
       const phChars = Array.from(matchedPhrase);
       for (let k = 0; k < phChars.length; k++) {
         const ch = phChars[k];
-        const bp = bopos[k] || dict.chars[ch] || "";
-        if (bp) {
-          out.push(`<ruby class="sutra-ruby polyphone">${escapeHtml(ch)}<rt>${escapeHtml(bp)}</rt></ruby>`);
+        const defaultBp = dict.chars[ch] || "";
+        const bp = bopos[k] || defaultBp;
+        const isPolyChar = Boolean(bp && defaultBp && bp !== defaultBp);
+        const isRareChar = dict.rareSet.has(ch);
+        if (bp && (mode === "all" || isPolyChar || isRareChar)) {
+          out.push(renderZhuyinUnitHtml(ch, bp, isPolyChar));
         } else {
           out.push(escapeHtml(ch));
         }
@@ -2098,7 +2118,7 @@ function buildBopomofoRubyHtml(text, mode) {
     const ch = chars[i];
     const bp = dict.chars[ch];
     if (bp && (mode === "all" || dict.rareSet.has(ch))) {
-      out.push(`<ruby class="sutra-ruby">${escapeHtml(ch)}<rt>${escapeHtml(bp)}</rt></ruby>`);
+      out.push(renderZhuyinUnitHtml(ch, bp, false));
     } else {
       out.push(escapeHtml(ch));
     }

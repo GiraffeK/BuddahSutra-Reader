@@ -1494,3 +1494,11 @@
 - **難字精準化**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：移除誤將日常常用字（如 `三、生、無、十、地、利、真、鬼`）納入 `rare` 的問題，僅保留真正生僻／佛經難字與 Big5 一級常用字（5,401 字）之外的罕用字。
 - **全字注音可讀性優化**（[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)）：為每個 `ruby.sutra-ruby` 增加左右留白（`margin: 0 0.24em`）並調整注音字級（`0.46em`）與行距（`2.65`），消除相鄰注音互黏問題。
 - 更新版號 `20261130b2`，推送 `feat/bopomofo-ruby` 並更新 `bopomofo-preview` 預覽頻道。
+
+
+## Session 91 — 2026-11-30 注音改為台灣正統「字右側直排注音」並精準化破音字標注（`feat/bopomofo-ruby`）
+- **字右側直排注音**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)）：
+  - 以 `.zy-unit` / `.zy-syms` / `.zy-tone` 實作直立於漢字右側的台灣注音排版（聲調標於注音右側、輕聲點標於頂端），徹底解決全字注音互黏問題並大幅縮減行距。
+- **「難字」模式精準化**：
+  - 破音詞組在「難字」模式下僅標註讀音異於預設音的破音字本身（或生僻字），不再連帶標註詞組內的普通字（如 `難、至、本、處、羅、漢`）；並自詞組表移除非破音之 `比丘 / 比丘尼`。
+- 更新版號 `20261130b3`，推送 `feat/bopomofo-ruby` 並更新 `bopomofo-preview` 預覽頻道。
