@@ -1816,6 +1816,34 @@ function initMobileUi() {
   els.mobileSidebarCloseBtn?.addEventListener("click", () => toggleMobileDrawer(false));
   els.mobileDrawerBackdrop?.addEventListener("click", () => toggleMobileDrawer(false));
 
+  const mobileSearchTriggerBtn = document.getElementById("mobileSearchTriggerBtn");
+  const mobileSearchInput = document.getElementById("mobileSearchInput");
+  const mobileSearchClearBtn = document.getElementById("mobileSearchClearBtn");
+
+  mobileSearchTriggerBtn?.addEventListener("click", () => {
+    toggleMobileDrawer(true);
+    setTimeout(() => mobileSearchInput?.focus(), 180);
+  });
+
+  if (mobileSearchInput) {
+    mobileSearchInput.addEventListener("input", () => {
+      const q = mobileSearchInput.value.trim();
+      if (els.searchInput) els.searchInput.value = mobileSearchInput.value;
+      if (mobileSearchClearBtn) mobileSearchClearBtn.style.display = q ? "inline-block" : "none";
+      renderCatalogTree(q);
+      highlightSearchInSutra(q);
+    });
+  }
+
+  mobileSearchClearBtn?.addEventListener("click", () => {
+    if (mobileSearchInput) mobileSearchInput.value = "";
+    if (els.searchInput) els.searchInput.value = "";
+    mobileSearchClearBtn.style.display = "none";
+    renderCatalogTree("");
+    highlightSearchInSutra("");
+    mobileSearchInput?.focus();
+  });
+
   els.mobileBottomNav?.querySelectorAll("[data-mobile-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       toggleMobileDrawer(false);

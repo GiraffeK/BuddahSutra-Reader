@@ -1382,3 +1382,12 @@
 ## Session 89 — 2026-11-30 側邊欄所有部別預設收合（僅顯示部別名稱）
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `renderCatalogTree()`：移除 `isCurrentDiv` 自動展開條件，讓「已入庫佛經」下方全部 25 個部別（含華嚴部）在預設載入時皆收合僅顯示部別名稱；僅在使用者輸入搜尋詞或手動點擊部別時展開。
 - 更新 `app.js?v=20261130m2`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 90 — 2026-11-30 補上スマホ／手機端文字搜尋佛經功能
+- **原因**：手機版 CSS 原本隱藏頂部 `.search-box-wrap`，且側邊目錄抽屜內未配置搜尋欄，導致手機端無法以文字搜尋佛經。
+- **修改**：
+  - [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)：頂部列新增手機專用 `🔍` 搜尋快捷鈕（`#mobileSearchTriggerBtn`），並於側邊目錄抽屜頂部新增搜尋欄（`#mobileSearchInput` ＋ 清除鈕 `#mobileSearchClearBtn`）。
+  - [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：補上手機搜尋按鈕與抽屜內搜尋欄樣式（桌面版隱藏不重複顯示）。
+  - [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：點擊頂部 `🔍` 自動滑出目錄並聚焦輸入框，輸入關鍵字即時篩選 2,457 部大正藏經名／部別／經號並自動展開符合部別。
+- 更新版號 `20261130m3`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
