@@ -1475,3 +1475,7 @@
   1. 消除 `.sutra-header` 繼承自桌機的 `margin-bottom: 10px` 與多餘內外距，並將 `.main-area` 上距與間距收緊至 `4px`，大幅縮減紅框 1 的多餘留白。
   2. 將 `.tts-bar` 改為 `flex-wrap: nowrap` 搭配緊湊按鈕／選單尺寸，讓「⏸ 暫停朗讀｜⏹ 停止｜正音｜1.0x｜女聲｜美佳」在朗讀中永遠穩穩維持單排不折行。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`styles.css?v=20261130m16`），推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 88 — 2026-11-30 修復 GitHub Pages Actions `Found 0 artifact(s)` 部署錯誤
+- 修改 [.github/workflows/deploy-pages.yml](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/.github/workflows/deploy-pages.yml)：升級 `actions/upload-pages-artifact@v4` 並拆分 `build` → `deploy` 兩階段 job（`needs: build`），避免單一 job 內上傳與部署競態導致 `No artifacts named "github-pages" were found`，並推送至 `origin/main` 自動觸發部署。
