@@ -1819,30 +1819,87 @@ function initMobileUi() {
   const mobileSearchTriggerBtn = document.getElementById("mobileSearchTriggerBtn");
   const mobileSearchInput = document.getElementById("mobileSearchInput");
   const mobileSearchClearBtn = document.getElementById("mobileSearchClearBtn");
+  const mobileInTextBar = document.getElementById("mobileInTextSearchBar");
+  const mobileInTextInput = document.getElementById("mobileInTextSearchInput");
+  const mobileInTextCount = document.getElementById("mobileInTextCount");
+  const mobileInTextPrevBtn = document.getElementById("mobileInTextPrevBtn");
+  const mobileInTextNextBtn = document.getElementById("mobileInTextNextBtn");
+  const mobileInTextCloseBtn = document.getElementById("mobileInTextCloseBtn");
 
-  mobileSearchTriggerBtn?.addEventListener("click", () => {
-    toggleMobileDrawer(true);
-    setTimeout(() => mobileSearchInput?.focus(), 180);
-  });
-
+  // 框 1：目錄抽屜內搜尋（只搜佛經目錄：部別、經名、經號）
   if (mobileSearchInput) {
     mobileSearchInput.addEventListener("input", () => {
       const q = mobileSearchInput.value.trim();
-      if (els.searchInput) els.searchInput.value = mobileSearchInput.value;
       if (mobileSearchClearBtn) mobileSearchClearBtn.style.display = q ? "inline-block" : "none";
       renderCatalogTree(q);
-      highlightSearchInSutra(q);
     });
   }
 
   mobileSearchClearBtn?.addEventListener("click", () => {
     if (mobileSearchInput) mobileSearchInput.value = "";
-    if (els.searchInput) els.searchInput.value = "";
     mobileSearchClearBtn.style.display = "none";
     renderCatalogTree("");
-    highlightSearchInSutra("");
     mobileSearchInput?.focus();
   });
+
+  // 框 2：頂部 🔍 本卷內文搜尋（只搜本卷經文＋上下筆跳轉）
+  let inTextHits = [];
+  let inTextIdx = -1;
+
+  function focusInTextHit(idx) {
+    document.querySelectorAll(".sentence.search-hit-current").forEach((el) => el.classList.remove("search-hit-current"));
+    if (!inTextHits.length) {
+      if (mobileInTextCount) mobileInTextCount.textContent = mobileInTextInput?.value.trim() ? "0/0" : "";
+      return;
+    }
+    inTextIdx = ((idx % inTextHits.length) + inTextHits.length) % inTextHits.length;
+    const target = inTextHits[inTextIdx];
+    target.classList.add("search-hit-current");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (mobileInTextCount) mobileInTextCount.textContent = `${inTextIdx + 1}/${inTextHits.length}`;
+  }
+
+  function runMobileInTextSearch() {
+    const q = (mobileInTextInput?.value || "").trim();
+    highlightSearchInSutra(q);
+    inTextHits = q ? Array.from(document.querySelectorAll(".sentence.search-hit")) : [];
+    inTextIdx = -1;
+    focusInTextHit(0);
+  }
+
+  function closeMobileInTextSearch() {
+    if (mobileInTextBar) mobileInTextBar.style.display = "none";
+    if (mobileInTextInput) mobileInTextInput.value = "";
+    if (mobileInTextCount) mobileInTextCount.textContent = "";
+    inTextHits = [];
+    inTextIdx = -1;
+    highlightSearchInSutra("");
+    document.querySelectorAll(".sentence.search-hit-current").forEach((el) => el.classList.remove("search-hit-current"));
+  }
+
+  mobileSearchTriggerBtn?.addEventListener("click", () => {
+    if (!mobileInTextBar) return;
+    const isOpen = mobileInTextBar.style.display !== "none";
+    if (isOpen) {
+      closeMobileInTextSearch();
+    } else {
+      toggleMobileDrawer(false);
+      setMobileTab("sutra");
+      mobileInTextBar.style.display = "flex";
+      setTimeout(() => mobileInTextInput?.focus(), 60);
+    }
+  });
+
+  mobileInTextInput?.addEventListener("input", runMobileInTextSearch);
+  mobileInTextInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (inTextHits.length) focusInTextHit(inTextIdx + 1);
+    }
+  });
+  mobileInTextPrevBtn?.addEventListener("click", () => focusInTextHit(inTextIdx - 1));
+  mobileInTextNextBtn?.addEventListener("click", () => focusInTextHit(inTextIdx + 1));
+  mobileInTextCloseBtn?.addEventListener("click", closeMobileInTextSearch);
 
   els.mobileBottomNav?.querySelectorAll("[data-mobile-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {

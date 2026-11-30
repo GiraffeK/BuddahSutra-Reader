@@ -1398,3 +1398,9 @@
   - 移除 `#kbStatsBadge`（「本卷知識庫 X / Y 句」膠囊），在 `.sidebar-header` 原位置直接嵌入圓角手機搜尋框 `#mobileSearchInput`（節省一整列垂直高度，與「大正新脩大藏經」及關閉鈕 `✕` 同列顯示）。
   - `updateKbStats()` 加上 `!els.kbStatsBadge` 防護。
 - 更新版號 `20261130m4`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 92 — 2026-11-30 手機端雙搜尋明確分工（方案 A：目錄抽屜搜佛經、頂部 🔍 搜本卷內文）
+- **框 1（目錄抽屜內 `#mobileSearchInput`）**：改為專搜佛經目錄（部別、經名、經號），不再聯動干擾本卷經文高亮。
+- **框 2（閱讀頁頂部 `🔍` `#mobileSearchTriggerBtn`）**：改為展開精簡「本卷內文搜尋列」（`#mobileInTextSearchBar`），輸入關鍵字即時高亮本卷命中經句，顯示 `目前/總數` 計數並提供 `▲ 上一筆`、`▼ 下一筆`、Enter 捲動跳轉與 `✕` 一鍵清除關閉。
+- 更新版號 `20261130m5`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

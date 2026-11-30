@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261130m4" />
+  <link rel="stylesheet" href="./styles.css?v=20261130m5" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -18,7 +18,7 @@
       <button id="mobileMenuBtn" type="button" class="mobile-only-btn mobile-menu-btn" aria-label="開啟大藏經目錄">☰</button>
       <span class="brand-icon">🪷</span>
       <span class="brand-title">大正新脩大藏經・AI 翻譯與古大德註疏</span>
-      <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋佛經">🔍</button>
+      <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
       <div class="search-box-wrap" id="searchBoxWrap">
         <input
           id="searchInput"
@@ -51,6 +51,21 @@
       </div>
     </div>
   </header>
+
+  <!-- 手機版：本卷內文搜尋列（點頂部 🔍 展開，專搜本卷經文＋上下筆跳轉） -->
+  <div id="mobileInTextSearchBar" class="mobile-intext-search-bar" style="display:none;">
+    <input
+      id="mobileInTextSearchInput"
+      class="mobile-intext-input"
+      type="search"
+      placeholder="搜尋本卷經文關鍵字..."
+      autocomplete="off"
+    />
+    <span id="mobileInTextCount" class="mobile-intext-count"></span>
+    <button id="mobileInTextPrevBtn" type="button" class="mini-btn" aria-label="上一筆">▲</button>
+    <button id="mobileInTextNextBtn" type="button" class="mini-btn" aria-label="下一筆">▼</button>
+    <button id="mobileInTextCloseBtn" type="button" class="mini-btn" aria-label="關閉搜尋">✕</button>
+  </div>
 
   <div class="app-shell">
     <!-- 手機版側邊目錄遮罩 -->
@@ -379,6 +394,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261130m4"></script>
+  <script src="./app.js?v=20261130m5"></script>
 </body>
 </html>

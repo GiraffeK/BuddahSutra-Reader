@@ -1739,8 +1739,15 @@ mark.comm-hit {
 .mobile-drawer-backdrop,
 .mobile-sentence-bar,
 .mobile-bottom-nav,
-.mobile-sidebar-search {
+.mobile-sidebar-search,
+.mobile-intext-search-bar {
   display: none;
+}
+
+.sentence.search-hit-current {
+  background: #f5c969 !important;
+  outline: 2px solid #8c5a2b;
+  border-radius: 4px;
 }
 
 @media (max-width: 900px) {
@@ -1840,6 +1847,44 @@ mark.comm-hit {
     cursor: pointer;
     flex-shrink: 0;
     padding: 0;
+  }
+
+  /* 手機版：本卷內文搜尋列 */
+  .mobile-intext-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    background: #f6eedc;
+    border-bottom: 1px solid #d9cbb0;
+    flex-shrink: 0;
+    z-index: 35;
+  }
+
+  .mobile-intext-input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid #d4c5ab;
+    border-radius: 8px;
+    background: #fffdf8;
+    color: var(--text-main);
+    font-size: 14px;
+    outline: none;
+  }
+
+  .mobile-intext-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(140, 90, 43, 0.16);
+  }
+
+  .mobile-intext-count {
+    font-size: 12px;
+    color: var(--accent-dark);
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 34px;
+    text-align: center;
   }
 
   .brand-icon {
