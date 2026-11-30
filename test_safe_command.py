@@ -1,5 +1,4 @@
-import json, subprocess, sys
-from pathlib import Path
+import subprocess, sys
 
 def run(cmd):
     print(f"=== {' '.join(cmd)} ===", flush=True)
@@ -7,24 +6,29 @@ def run(cmd):
     if r.returncode != 0:
         sys.exit(r.returncode)
 
-# Clean non-polyphone entries (比丘 / 比丘尼) from bopomofo_dict.json
-p = Path("frontend/data/bopomofo_dict.json")
-data = json.loads(p.read_text(encoding="utf-8"))
-for k in ["比丘", "比丘尼"]:
-    data["phrases"].pop(k, None)
-data["phrase_count"] = len(data["phrases"])
-p.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"bopomofo_dict.json OK: phrases={data['phrase_count']}")
-
 run(["node", "--check", "frontend/app.js"])
-run(["git", "add", "frontend/data/bopomofo_dict.json", "frontend/app.js", "frontend/styles.css", "frontend/index.html", "development-log.md", "test_safe_command.py"])
+
+# 1. Commit log on feat/bopomofo-ruby
+run(["git", "add", "development-log.md", "test_safe_command.py"])
 if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-    run(["git", "commit", "-m", "ui(bopomofo): switch to Taiwan right-side vertical Bopomofo and mark only actual polyphone/rare chars in rare mode"])
-run(["git", "push", "origin", "feat/bopomofo-ruby"])
+    run(["git", "commit", "-m", "docs: record Session 92 bopomofo merge and production deploy"])
+
+# 2. Switch to main, merge --no-ff, push origin/main (auto-deploys GitHub Pages)
+run(["git", "checkout", "main"])
+run(["git", "merge", "--no-ff", "feat/bopomofo-ruby", "-m", "merge: integrate feat/bopomofo-ruby (right-side vertical Bopomofo 3-mode toggle)"])
+run(["git", "push", "origin", "main"])
+
+# 3. Clean up merged short-lived branch (local + remote)
+run(["git", "branch", "-D", "feat/bopomofo-ruby"])
+run(["git", "push", "origin", "--delete", "feat/bopomofo-ruby"])
+
+# 4. Deploy Firebase Hosting live site
 run([
     "npx.cmd", "-y", "firebase-tools@latest",
-    "hosting:channel:deploy", "bopomofo-preview",
-    "--expires", "14d",
+    "deploy", "--only", "hosting",
     "--project", "buddahsutra-reader",
 ])
+
+run(["git", "branch", "--show-current"])
+run(["git", "log", "-n", "3", "--oneline"])
 print("ALL DONE")
