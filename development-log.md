@@ -1409,3 +1409,10 @@
 ## Session 93 — 2026-11-30 破音詞典改為動態防快取載入並部署最新「佛經高頻破音詞典-設定.lst」
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `loadBuiltinPronunciationDict()`：將固定 `?v=20261128m5` 改為 `?v=${Date.now()}` 與 `cache: "no-store"`，日後更新 `.lst` 無須再手動改版號即可即時載入。
 - 一併提交並部署使用者新增之 `地 = 弟`、`其地堅固 = 其弟堅固`（[frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)，共 80 條），同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。
+
+
+## Session 94 — 2026-11-30 精簡頂部導覽列（縮短搜尋框與 LLM 選單、狀態鈕改為「⚙️ 設定」）
+- **框 1（搜尋框）**：[frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) `.search-input` 寬度由 `250px` 縮短為 `175px`，不再遮擋右側「游標停留自動 AI 翻譯」。
+- **框 2（LLM 選單）**：[frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) 移除「（預設）」等冗長字眼，精簡為 `Gemini API`、`NVIDIA NIM`、`Ollama 本機`。
+- **框 3（設定鈕）**：[frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) `updateLlmBadge()` 統一顯示精簡的 `⚙️ 設定`（保留綠／琥珀狀態色與完整懸停 `title` 模型資訊）。
+- 更新版號 `20261130m7`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub（自動更新 GitHub Pages）。

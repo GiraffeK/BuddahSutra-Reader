@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261130m5" />
+  <link rel="stylesheet" href="./styles.css?v=20261130m7" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -24,7 +24,7 @@
           id="searchInput"
           class="search-input"
           type="text"
-          placeholder="搜尋部別、經名、本卷或全庫索引..."
+          placeholder="搜尋經名、部別或內文..."
         />
         <div id="kbSearchDropdown" class="kb-search-dropdown" style="display:none;"></div>
       </div>
@@ -43,11 +43,11 @@
       <div class="llm-picker">
         <label for="providerSelect">LLM 引擎：</label>
         <select id="providerSelect">
-          <option value="gemini" selected>Gemini API（預設）</option>
-          <option value="nvidia">NVIDIA NIM API</option>
-          <option value="ollama">Ollama 本機模型</option>
+          <option value="gemini" selected>Gemini API</option>
+          <option value="nvidia">NVIDIA NIM</option>
+          <option value="ollama">Ollama 本機</option>
         </select>
-        <button id="llmStatusBadge" type="button" class="status-pill status-checking status-btn" title="點擊設定 API Key、切換模型與管理本機知識庫">🔑 檢查中...</button>
+        <button id="llmStatusBadge" type="button" class="status-pill status-checking status-btn" title="點擊設定 API Key、切換模型與管理本機知識庫">⚙️ 設定</button>
       </div>
     </div>
   </header>
@@ -394,6 +394,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261130m6"></script>
+  <script src="./app.js?v=20261130m7"></script>
 </body>
 </html>

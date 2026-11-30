@@ -2455,32 +2455,32 @@ function updateLlmBadge() {
       .pop();
     const configured = Boolean(state.nvidiaApiKey) || (state.isBackendAvailable && state.llmStatus?.nvidia?.configured);
     if (configured) {
-      els.llmStatusBadge.textContent = `🔑 NVIDIA 就緒 (${shortNvModel})`;
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
-      els.llmStatusBadge.title = `NVIDIA NIM 模型：${state.nvidiaModel}，點擊可設定獨立金鑰、切換模型與管理知識庫`;
+      els.llmStatusBadge.title = `NVIDIA NIM 就緒（${shortNvModel}），點擊管理 API 金鑰、切換模型與知識庫`;
     } else {
-      els.llmStatusBadge.textContent = "🔑 請設定 NVIDIA API Key";
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
-      els.llmStatusBadge.title = "點擊開啟「🟢 NVIDIA NIM API」設定獨立金鑰（nvapi-...）";
+      els.llmStatusBadge.title = "尚未設定 NVIDIA API Key，點擊開啟設定";
     }
     return;
   }
 
   if (!state.isBackendAvailable) {
     if (p === "ollama") {
-      els.llmStatusBadge.textContent = "🔑 Ollama 僅限本機模式";
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "雲端純前端模式無法連線本機 Ollama，點擊可設定 Gemini 或 NVIDIA 金鑰";
       return;
     }
     if (state.userApiKey) {
-      els.llmStatusBadge.textContent = `🔑 Gemini 就緒 (${state.userModel}・BYOK)`;
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
-      els.llmStatusBadge.title = "已設定個人本機 API Key，點擊可重設、測試或備份知識庫";
+      els.llmStatusBadge.title = `Gemini 就緒（${state.userModel}・BYOK），點擊管理金鑰、切換模型或備份知識庫`;
     } else {
-      els.llmStatusBadge.textContent = "🔑 請設定 Gemini API Key";
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
-      els.llmStatusBadge.title = "點擊填入個人 Gemini API Key 即可開啟 AI 白話翻譯";
+      els.llmStatusBadge.title = "尚未設定 Gemini API Key，點擊開啟設定";
     }
     return;
   }
@@ -2490,22 +2490,22 @@ function updateLlmBadge() {
     const configured = state.llmStatus.gemini.configured || Boolean(state.userApiKey);
     if (configured) {
       const m = state.userModel || state.llmStatus.gemini.model;
-      els.llmStatusBadge.textContent = `🔑 Gemini 就緒 (${m})`;
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
-      els.llmStatusBadge.title = "點擊可管理 API Key、切換模型與備份知識庫";
+      els.llmStatusBadge.title = `Gemini 就緒（${m}），點擊管理 API Key、切換模型與備份知識庫`;
     } else {
-      els.llmStatusBadge.textContent = "🔑 請設定 Gemini API Key";
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
-      els.llmStatusBadge.title = "點擊設定 Gemini API Key";
+      els.llmStatusBadge.title = "尚未設定 Gemini API Key，點擊開啟設定";
     }
   } else {
     if (state.llmStatus.ollama.reachable) {
       const m = state.llmStatus.ollama.available_models[0] || state.llmStatus.ollama.default_model;
-      els.llmStatusBadge.textContent = `🔑 Ollama 就緒 (${m})`;
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
-      els.llmStatusBadge.title = "點擊可管理 API 設定與本機知識庫";
+      els.llmStatusBadge.title = `Ollama 就緒（${m}），點擊管理 API 設定與本機知識庫`;
     } else {
-      els.llmStatusBadge.textContent = "🔑 Ollama 本機未啟動";
+      els.llmStatusBadge.textContent = "⚙️ 設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "本機 Ollama 未啟動，點擊可改設定 Gemini / NVIDIA API Key";
     }
