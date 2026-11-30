@@ -322,6 +322,18 @@ const dbHelper = {
     });
   },
 
+  async clearStores(storeNames) {
+    const db = await this.open();
+    const valid = storeNames.filter((s) => db.objectStoreNames.contains(s));
+    if (!valid.length) return;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(valid, "readwrite");
+      valid.forEach((name) => tx.objectStore(name).clear());
+      tx.oncomplete = () => resolve();
+      tx.onerror = (e) => reject(e.target.error);
+    });
+  },
+
   async saveCustomFascicle(sutraId, fascicle, sutraObj) {
     const db = await this.open();
     return new Promise((resolve, reject) => {
@@ -2361,6 +2373,34 @@ function initByokModal() {
       e.target.value = "";
     }
   });
+
+  document.getElementById("clearCustomSutrasBtn")?.addEventListener("click", async () => {
+    if (!confirm("確定要清除瀏覽器中所有「從雲端入庫的佛經分卷」嗎？\n（不會刪除您的 AI 翻譯、API 金鑰與自訂正音表）")) return;
+    try {
+      await dbHelper.clearStores(["custom_fascicles"]);
+      await updateKbModalStats();
+      await loadCatalog();
+      alert("✓ 已清除所有雲端入庫佛經快取。");
+    } catch (err) {
+      alert(`清除失敗：${err.message}`);
+    }
+  });
+
+  document.getElementById("clearAllIdbBtn")?.addEventListener("click", async () => {
+    if (!confirm("⚠️ 確定要清除瀏覽器中全部 IndexedDB 資料嗎？（含個人 AI 經句翻譯、古大德導讀與雲端入庫佛經）\n\n建議先按「匯出個人知識庫備份 (JSON)」保存！\n（此動作不會刪除您的 API 金鑰與自訂正音表）")) return;
+    try {
+      await dbHelper.clearStores(["translations", "commentary_guides", "custom_fascicles"]);
+      state.commentaryGuides = {};
+      await updateKbModalStats();
+      await loadCatalog();
+      if (state.bundle) {
+        await loadFascicle(state.currentSutraId, state.currentFascicle);
+      }
+      alert("✓ 已清除全部本機 IndexedDB 資料。");
+    } catch (err) {
+      alert(`清除失敗：${err.message}`);
+    }
+  });
 }
 
 async function openByokModal(initialTab = null) {
@@ -2474,9 +2514,9 @@ async function updateKbModalStats() {
     `<div class="storage-row"><span>🔧 localStorage（API 金鑰、模型、正音表等 ${ls.keys} 項）</span><strong>${formatBytes(ls.bytes)}</strong></div>`
   );
   if (quotaInfo && typeof quotaInfo.usage === "number") {
-    const quotaStr = quotaInfo.quota ? ` / 配額 ${formatBytes(quotaInfo.quota)}` : "";
+    const quotaTip = quotaInfo.quota ? ` title="瀏覽器單站理論上限 ${formatBytes(quotaInfo.quota)}（非預佔硬碟空間，實際僅用 ${formatBytes(quotaInfo.usage)}）"` : "";
     rows.push(
-      `<div class="storage-row"><span>🌐 瀏覽器總長駐空間（含 IndexedDB 索引與快取）</span><strong>${formatBytes(quotaInfo.usage)}${quotaStr}</strong></div>`
+      `<div class="storage-row"${quotaTip}><span>🌐 瀏覽器實際占用空間（壓縮後）</span><strong>${formatBytes(quotaInfo.usage)}</strong></div>`
     );
   }
 

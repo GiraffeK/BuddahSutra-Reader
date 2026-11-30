@@ -1437,3 +1437,10 @@
   - `dbHelper.getStats()` 實測 `translations`、`commentary_guides`、`custom_fascicles` 三個 IndexedDB 儲存區筆數與實際大小。
   - `updateKbModalStats()` 於設定彈窗內以明細卡完整列出 IndexedDB、localStorage、`navigator.storage.estimate()` 瀏覽器總長駐空間，以及本機後端模式下的 `translation_kb/` 各目錄硬碟占用空間（純前端模式明確標示未掛載本機硬碟）。
 - 更新版號 `20261130m10`，通過 `node -c` 與 Python 語法檢查，同步部署至 Firebase Hosting 並推送 GitHub。
+
+
+## Session 98 — 2026-11-30 設定彈窗新增 IndexedDB 清除鈕並簡化瀏覽器配額顯示
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 新增 `🗑️ 清除雲端入庫佛經`（僅清 `custom_fascicles`）與 `🗑️ 清除全部 IndexedDB 資料`（清 `translations` / `commentary_guides` / `custom_fascicles`，保留 API 金鑰與正音表，附二次確認視窗）。
+  - 移除易誤導的 `/ 配額 10.00 GB` 顯示，改為直接顯示「瀏覽器實際占用空間（壓縮後）」並將瀏覽器理論上限移入懸停提示。
+- 更新 `app.js?v=20261130m11`，通過 `node -c` 檢查，同步部署至 Firebase Hosting 並推送 GitHub。
