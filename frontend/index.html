@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261201m1" />
+  <link rel="stylesheet" href="./styles.css?v=20261201m2" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -142,6 +142,10 @@
               </div>
               <button id="toggleAiCollapseBtn" class="mini-btn">收合</button>
             </div>
+            <div id="batchTranslateBanner" class="batch-translate-banner" style="display:none;">
+              <span id="batchTranslateBannerText" class="batch-translate-text">🔄 AI 背景連續譯經中...</span>
+              <button id="batchTranslateStopBtn" type="button" class="mini-btn batch-stop-btn">⏹ 停止</button>
+            </div>
             <div class="ai-panel-body" id="analysisPanel">
               <div class="empty-state" style="padding:18px;">
                 <p class="empty-title" style="font-size:14px;">請將游標移至左側漢文經句</p>
@@ -194,8 +198,9 @@
         <button id="mobileSentenceCloseBtn" type="button" class="mobile-sentence-close" aria-label="關閉提示">✕</button>
       </div>
       <div class="mobile-sentence-bar-actions">
-        <button id="mobileGoAiBtn" type="button" class="mobile-quick-btn primary">✨ 看 AI 翻譯</button>
-        <button id="mobileGoCommBtn" type="button" class="mobile-quick-btn">📜 看古大德註疏</button>
+        <button id="mobileGoAiBtn" type="button" class="mobile-quick-btn primary">✨ AI 翻譯</button>
+        <button id="mobileBatchTranslateBtn" type="button" class="mobile-quick-btn batch-btn">🔄 連續譯經</button>
+        <button id="mobileGoCommBtn" type="button" class="mobile-quick-btn">📜 古大德註疏</button>
       </div>
     </div>
 
@@ -417,6 +422,25 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261201m1"></script>
+  <!-- AI 連續譯經模式選擇 Modal -->
+  <div id="batchTranslateModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>🔄 AI 背景連續譯經</h3>
+        <button id="closeBatchModalBtn" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="batchModalDesc" class="modal-desc" style="margin-bottom:10px;"></p>
+        <p id="batchModalModelHint" class="form-hint" style="margin:0 0 14px;"></p>
+        <div class="batch-modal-actions">
+          <button id="batchStartSkipBtn" type="button" class="primary-btn">⏭️ 略過已翻譯，僅譯未譯句</button>
+          <button id="batchStartRetranslateBtn" type="button" class="secondary-btn">🔁 遇到已譯也全部重譯</button>
+          <button id="batchCancelBtn" type="button" class="mini-btn" style="padding:7px 12px;">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=20261201m2"></script>
 </body>
 </html>

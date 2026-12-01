@@ -2360,24 +2360,34 @@ mark.comm-hit {
 
   .mobile-sentence-bar-actions {
     display: flex;
-    gap: 8px;
+    gap: 6px;
   }
 
   .mobile-quick-btn {
     flex: 1;
-    padding: 7px 10px;
+    min-width: 0;
+    padding: 7px 4px;
     border-radius: 8px;
     border: 1px solid var(--accent);
     background: #faf5e8;
     color: var(--accent-dark);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .mobile-quick-btn.primary {
     background: var(--accent);
     color: #fffdf8;
+  }
+
+  .mobile-quick-btn.batch-btn {
+    background: #f4ebd4;
+    border-color: #b58642;
+    color: #5c3817;
   }
 
   /* 固定底部導覽列 */
@@ -2636,6 +2646,59 @@ mark.comm-hit {
 
 .sutra-pane .zy-unit.polyphone .zy-rt {
   color: #9e4718;
+}
+
+/* AI 背景連續譯經 */
+.sentence.batch-translating {
+  background: #e6f0f9;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(37, 91, 138, 0.35);
+}
+
+.batch-translate-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #e8f1f8;
+  border-bottom: 1px solid #c3d9ec;
+  font-size: 12px;
+  color: var(--blue-ai);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.batch-translate-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.batch-stop-btn {
+  background: #fff;
+  border-color: #c76262;
+  color: #b32d2d;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.batch-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.batch-modal-actions button {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 13.5px;
+}
+
+.batch-modal-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .sutra-pane .zy-unit.polyphone .zy-syms {

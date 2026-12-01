@@ -1530,3 +1530,12 @@
 ## Session 104 — 2026-12-01 AI 翻譯卡片底部列顯示與設定同步的完整 AI 模型名稱
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：新增 `getConfiguredAiModelLabel()` 與 `syncConfiguredModelInfo()`，於 AI 翻譯卡片 `.action-row`（「已存版本數」右側）顯示完整「`目前模型：...`」標籤，並於 `updateLlmBadge()` 同步更新（切換 Gemini / NVIDIA NIM / Ollama 或於設定儲存模型時即時連動，手機端不截斷）。
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)（版號 `20261201m1`），通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
+
+
+## Session 105 — 2026-12-01 手機浮動快捷列新增「🔄 連續譯經」（3 鈕並排＋背景逐句續譯＋已譯略過／重譯自選）
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) 與 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：
+  - 將 `#mobileSentenceBar` 操作列擴充為 3 顆等寬按鈕：`✨ AI 翻譯`（或 `✨ 譯文就緒`）、`🔄 連續譯經`（執行中變為 `⏹ 停止 n/N` 並呼吸閃爍）、`📜 古大德註疏`。
+  - 新增模式選擇彈窗 `#batchTranslateModal`（顯示總句數、已有譯文句數、待譯句數與目前模型，供選擇「⏭️ 略過已翻譯」或「🔁 遇到已譯也重譯」）與 AI 面板進度橫幅 `#batchTranslateBanner`。
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 實作 `batchTranslateState`、`openBatchTranslateModal()`、`startBatchTranslate(mode)`、`stopBatchTranslate()`，自目前所在經句往後於背景逐句呼叫 `triggerTranslateSentence()` 並寫入知識庫／IndexedDB，直到本卷結束；支援經文背景翻譯高亮（`.sentence.batch-translating`）、隨時停止、切卷自動中止，以及配額滿（429）或連續 3 次錯誤自動保護暫停。
+- 更新版號 `20261201m2`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
