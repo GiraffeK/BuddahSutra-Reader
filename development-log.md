@@ -1545,3 +1545,12 @@
 - 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
   - 於 `.ai-panel-header` 右側「收合」按鈕旁新增 `#desktopBatchTranslateBtn`（`🔄 連續譯經`，執行中同步顯示 `⏹ 停止 n/N` 並呼吸閃爍；手機版自動隱藏以避免擠壓標題列）。
 - 更新版號 `20261201m3`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
+
+
+## Session 107 — 2026-12-01 連續譯經加入 4 層防卡機制（60s 逾時、429 智慧冷卻續譯、自動重試／略過、等待秒數＋手動略過、1.2s 節流）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) 與 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：
+  1. **60 秒硬性逾時＋即時中斷**：`_callSingleGeminiModel` / `_callSingleNvidiaModel` / `apiJson` 支援 `AbortController` `signal`，單句超過 60 秒自動中斷；點「⏹ 停止」或「⏭️ 略過」立即中止網路連線。
+  2. **429 RPM 智慧冷卻續譯與自動重試／略過**：遇每分鐘限速 429 不再直接中止，改為自動冷卻倒數（15s → 30s → 45s，最多 3 輪）後自動續譯；單句逾時／錯誤等 3 秒自動重試 1 次，仍失敗則自動略過繼續翻譯下一句（連續 3 句失敗或 3 輪 429 仍滿才自動暫停）。
+  3. **進度橫幅即時秒數＋手動「⏭️ 略過」鈕**：每秒更新當前句等待秒數（超過 20 秒轉琥珀色警示），並新增 `#batchTranslateSkipBtn`。
+  4. **1.2 秒友善節流**：句間延遲由 350ms 調為 1200ms，顯著降低 RPM 觸發頻率。
+- 更新版號 `20261201m4`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。

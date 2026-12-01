@@ -138,6 +138,7 @@ const els = {
   mobileGoCommBtn: document.getElementById("mobileGoCommBtn"),
   batchTranslateBanner: document.getElementById("batchTranslateBanner"),
   batchTranslateBannerText: document.getElementById("batchTranslateBannerText"),
+  batchTranslateSkipBtn: document.getElementById("batchTranslateSkipBtn"),
   batchTranslateStopBtn: document.getElementById("batchTranslateStopBtn"),
   batchTranslateModal: document.getElementById("batchTranslateModal"),
   closeBatchModalBtn: document.getElementById("closeBatchModalBtn"),
@@ -528,7 +529,7 @@ const GEMINI_FALLBACK_MODELS = [
   "gemini-2.5-flash-lite",
 ];
 
-async function _callSingleGeminiModel(apiKey, model, prompt, isJson) {
+async function _callSingleGeminiModel(apiKey, model, prompt, isJson, signal = null) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const body = {
     contents: [{ parts: [{ text: prompt }] }],
@@ -543,6 +544,7 @@ async function _callSingleGeminiModel(apiKey, model, prompt, isJson) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    ...(signal ? { signal } : {}),
   });
 
   const data = await res.json().catch(() => ({}));
@@ -577,7 +579,7 @@ async function _callSingleGeminiModel(apiKey, model, prompt, isJson) {
   return JSON.parse(text);
 }
 
-async function callDirectGeminiApi(prompt, isJson = true, allowFallback = true) {
+async function callDirectGeminiApi(prompt, isJson = true, allowFallback = true, signal = null) {
   const apiKey = state.userApiKey.trim();
   if (!apiKey) {
     throw new Error("尚未設定 Gemini API Key，請點擊頂部「🔑 API 設定」填入個人金鑰。");
@@ -606,11 +608,17 @@ async function callDirectGeminiApi(prompt, isJson = true, allowFallback = true) 
   const triedQuotaModels = [];
 
   for (const model of candidates) {
+    if (signal?.aborted) {
+      const abortErr = new Error("Aborted");
+      abortErr.name = "AbortError";
+      throw abortErr;
+    }
     try {
-      const result = await _callSingleGeminiModel(apiKey, model, prompt, isJson);
+      const result = await _callSingleGeminiModel(apiKey, model, prompt, isJson, signal);
       state.lastUsedModel = model;
       return result;
     } catch (err) {
+      if (err?.name === "AbortError" || signal?.aborted) throw err;
       lastErr = err;
       const isQuota = err.status === 429 || /quota|rate.?limit/i.test(err.message || "");
       const isNotFound = err.status === 404;
@@ -658,7 +666,7 @@ function getNvidiaChatEndpoint(proxyOverride = null) {
   return `${NVIDIA_BASE_URL}/chat/completions`;
 }
 
-async function _callSingleNvidiaModel(apiKey, model, prompt, isJson) {
+async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = null) {
   const url = getNvidiaChatEndpoint();
   let res;
   try {
@@ -677,8 +685,10 @@ async function _callSingleNvidiaModel(apiKey, model, prompt, isJson) {
         max_tokens: 4096,
         stream: false,
       }),
+      ...(signal ? { signal } : {}),
     });
   } catch (netErr) {
+    if (netErr?.name === "AbortError" || signal?.aborted) throw netErr;
     const hint = state.nvidiaProxyUrl
       ? `無法連線至 NVIDIA 代理網址（${state.nvidiaProxyUrl}），請確認 Cloudflare Worker 是否已部署且網址正確。`
       : "無法由瀏覽器直連 NVIDIA NIM API（瀏覽器 CORS 限制）。請於「🔑 API 設定 → NVIDIA」填入 Cloudflare Worker 代理網址，或改用本機後端模式（python run_app.py）。";
@@ -713,7 +723,7 @@ async function _callSingleNvidiaModel(apiKey, model, prompt, isJson) {
   return JSON.parse(text);
 }
 
-async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true) {
+async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true, signal = null) {
   const apiKey = state.nvidiaApiKey.trim();
   if (!apiKey) {
     throw new Error("尚未設定 NVIDIA API Key，請點擊頂部「🔑 API 設定」→「🟢 NVIDIA NIM API」填入個人金鑰。");
@@ -739,11 +749,17 @@ async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true) 
 
   let lastErr = null;
   for (const model of candidates) {
+    if (signal?.aborted) {
+      const abortErr = new Error("Aborted");
+      abortErr.name = "AbortError";
+      throw abortErr;
+    }
     try {
-      const result = await _callSingleNvidiaModel(apiKey, model, prompt, isJson);
+      const result = await _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal);
       state.lastUsedNvidiaModel = model;
       return result;
     } catch (err) {
+      if (err?.name === "AbortError" || signal?.aborted) throw err;
       lastErr = err;
       const isRetryable = err.status === 429 || err.status === 404;
       if (allowFallback && isRetryable) continue;
@@ -2092,6 +2108,7 @@ function initMobileUi() {
       openBatchTranslateModal();
     }
   });
+  els.batchTranslateSkipBtn?.addEventListener("click", () => skipCurrentBatchSentence());
   els.batchTranslateStopBtn?.addEventListener("click", () => stopBatchTranslate(false));
   els.closeBatchModalBtn?.addEventListener("click", closeBatchTranslateModal);
   els.batchCancelBtn?.addEventListener("click", closeBatchTranslateModal);
@@ -4603,7 +4620,12 @@ function findSurroundingSentences(sentenceId) {
   return { prev, next };
 }
 
-// ---------- AI 背景連續譯經（從目前所在經句一路翻譯至本卷結束） ----------
+// ---------- AI 背景連續譯經（從目前所在經句一路翻譯至本卷結束，含 4 層防卡機制） ----------
+const BATCH_SENTENCE_TIMEOUT_MS = 60000; // 單句 60 秒硬性逾時
+const BATCH_PACE_DELAY_MS = 1200; // 句間 1.2 秒友善節流
+const BATCH_RETRY_DELAY_MS = 3000; // 單句逾時／失敗後等 3 秒自動重試 1 次
+const BATCH_429_COOLDOWN_SECS = [15, 30, 45]; // 遇到每分鐘限速 429 時自動冷卻倒數（最多 3 輪）
+
 const batchTranslateState = {
   running: false,
   runId: 0,
@@ -4616,6 +4638,13 @@ const batchTranslateState = {
   skipped: 0,
   failed: 0,
   currentSentenceId: null,
+  sentenceStartedAt: 0,
+  statusNote: "", // 例："重試中" | "限速冷卻 14s"
+  isSlow: false,
+  abortController: null,
+  abortReason: "", // "" | "timeout" | "user_stop" | "user_skip"
+  sleepCancel: null,
+  timerId: null,
 };
 
 function getRemainingSentencesFromCurrent() {
@@ -4634,6 +4663,33 @@ function getRemainingSentencesFromCurrent() {
   return all.slice(idx >= 0 ? idx : 0);
 }
 
+function renderBatchBannerText() {
+  if (!els.batchTranslateBanner) return;
+  if (!batchTranslateState.running) {
+    els.batchTranslateBanner.style.display = "none";
+    els.batchTranslateBanner.classList.remove("is-slow");
+    return;
+  }
+  els.batchTranslateBanner.style.display = "flex";
+  const elapsedSec = batchTranslateState.sentenceStartedAt
+    ? Math.max(0, Math.floor((Date.now() - batchTranslateState.sentenceStartedAt) / 1000))
+    : 0;
+  const slowNow = batchTranslateState.isSlow || elapsedSec >= 20;
+  els.batchTranslateBanner.classList.toggle("is-slow", slowNow);
+
+  if (els.batchTranslateBannerText) {
+    const modeLabel = batchTranslateState.mode === "retranslate" ? "含重譯" : "略過已譯";
+    const progress = `${batchTranslateState.done}/${batchTranslateState.total}`;
+    if (batchTranslateState.statusNote) {
+      els.batchTranslateBannerText.textContent = `⏳ 連續譯經 (${progress})・${batchTranslateState.statusNote}`;
+    } else if (elapsedSec >= 20) {
+      els.batchTranslateBannerText.textContent = `⚠️ 回應較慢 (${progress}・已等 ${elapsedSec}s／60s 逾時)`;
+    } else {
+      els.batchTranslateBannerText.textContent = `🔄 背景連續譯經 (${progress}・${modeLabel}・已等 ${elapsedSec}s)`;
+    }
+  }
+}
+
 function updateBatchTranslateUi() {
   if (els.desktopBatchTranslateBtn) {
     if (batchTranslateState.running) {
@@ -4644,19 +4700,50 @@ function updateBatchTranslateUi() {
       els.desktopBatchTranslateBtn.classList.remove("is-translating");
     }
   }
-  if (els.batchTranslateBanner) {
-    if (batchTranslateState.running) {
-      els.batchTranslateBanner.style.display = "flex";
-      const modeLabel = batchTranslateState.mode === "retranslate" ? "含重譯" : "略過已譯";
-      if (els.batchTranslateBannerText) {
-        els.batchTranslateBannerText.textContent = `🔄 背景連續譯經中（${batchTranslateState.done}/${batchTranslateState.total}・${modeLabel}）`;
-      }
-    } else {
-      els.batchTranslateBanner.style.display = "none";
-    }
-  }
+  renderBatchBannerText();
   syncSentenceHighlight();
   updateMobileSentenceBar();
+}
+
+function clearBatchTimer() {
+  if (batchTranslateState.timerId) {
+    clearInterval(batchTranslateState.timerId);
+    batchTranslateState.timerId = null;
+  }
+}
+
+function batchSleep(ms, runId) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      batchTranslateState.sleepCancel = null;
+      resolve();
+    };
+    const t = setTimeout(finish, ms);
+    batchTranslateState.sleepCancel = () => {
+      clearTimeout(t);
+      finish();
+    };
+    if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
+      clearTimeout(t);
+      finish();
+    }
+  });
+}
+
+function skipCurrentBatchSentence() {
+  if (!batchTranslateState.running) return;
+  batchTranslateState.abortReason = "user_skip";
+  if (batchTranslateState.abortController) {
+    try {
+      batchTranslateState.abortController.abort();
+    } catch {}
+  }
+  if (batchTranslateState.sleepCancel) {
+    batchTranslateState.sleepCancel();
+  }
 }
 
 function closeBatchTranslateModal() {
@@ -4693,7 +4780,7 @@ function openBatchTranslateModal() {
     els.batchModalDesc.textContent = `將從目前所在經句開始，於背景逐句連續翻譯至本卷結束（共 ${queue.length} 句：${alreadyCount} 句已有譯文、${todoCount} 句待譯）。請選擇遇到「已翻譯」經句時的處理方式：`;
   }
   if (els.batchModalModelHint) {
-    els.batchModalModelHint.innerHTML = `目前使用模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>（翻譯中可繼續閱讀或隨時點「⏹ 停止」）`;
+    els.batchModalModelHint.innerHTML = `目前使用模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>（單句 60 秒逾時保護、自動重試／限速冷卻，隨時可略過或停止）`;
   }
   if (els.batchStartSkipBtn) {
     els.batchStartSkipBtn.disabled = todoCount === 0;
@@ -4714,12 +4801,53 @@ function stopBatchTranslate(silent = false) {
   if (!batchTranslateState.running) return;
   const done = batchTranslateState.translated;
   const skipped = batchTranslateState.skipped;
+  const failed = batchTranslateState.failed;
   batchTranslateState.running = false;
   batchTranslateState.runId += 1;
+  batchTranslateState.abortReason = "user_stop";
+  if (batchTranslateState.abortController) {
+    try {
+      batchTranslateState.abortController.abort();
+    } catch {}
+    batchTranslateState.abortController = null;
+  }
+  if (batchTranslateState.sleepCancel) {
+    batchTranslateState.sleepCancel();
+  }
+  clearBatchTimer();
   batchTranslateState.currentSentenceId = null;
+  batchTranslateState.sentenceStartedAt = 0;
+  batchTranslateState.statusNote = "";
+  batchTranslateState.isSlow = false;
   updateBatchTranslateUi();
   if (!silent) {
-    showCbetaToast(`⏹ 已停止 AI 連續譯經（已完成 ${done} 句${skipped ? `、略過 ${skipped} 句` : ""}）。`, 4);
+    showCbetaToast(
+      `⏹ 已停止 AI 連續譯經（已完成 ${done} 句${skipped ? `、略過 ${skipped} 句` : ""}${failed ? `、失敗 ${failed} 句` : ""}）。`,
+      5
+    );
+  }
+}
+
+async function runSingleBatchAttempt(sentenceId, forceRefresh, runId) {
+  const controller = new AbortController();
+  batchTranslateState.abortController = controller;
+  batchTranslateState.abortReason = "";
+  const timeoutId = setTimeout(() => {
+    if (batchTranslateState.abortController === controller && !batchTranslateState.abortReason) {
+      batchTranslateState.abortReason = "timeout";
+      try {
+        controller.abort();
+      } catch {}
+    }
+  }, BATCH_SENTENCE_TIMEOUT_MS);
+
+  try {
+    return await triggerTranslateSentence(sentenceId, forceRefresh, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+    if (batchTranslateState.abortController === controller) {
+      batchTranslateState.abortController = null;
+    }
   }
 }
 
@@ -4739,9 +4867,22 @@ async function startBatchTranslate(mode = "skip") {
   batchTranslateState.skipped = 0;
   batchTranslateState.failed = 0;
   batchTranslateState.currentSentenceId = null;
+  batchTranslateState.sentenceStartedAt = 0;
+  batchTranslateState.statusNote = "";
+  batchTranslateState.isSlow = false;
+  clearBatchTimer();
+  batchTranslateState.timerId = setInterval(() => {
+    if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
+      clearBatchTimer();
+      return;
+    }
+    renderBatchBannerText();
+  }, 1000);
   updateBatchTranslateUi();
 
-  let consecutiveErrors = 0;
+  let consecutiveFailedSentences = 0;
+  let consecutiveRateLimits = 0;
+
   for (const item of queue) {
     if (
       !batchTranslateState.running ||
@@ -4749,6 +4890,7 @@ async function startBatchTranslate(mode = "skip") {
       state.currentSutraId !== batchTranslateState.sutraId ||
       state.currentFascicle !== batchTranslateState.fascicle
     ) {
+      clearBatchTimer();
       return;
     }
 
@@ -4761,40 +4903,151 @@ async function startBatchTranslate(mode = "skip") {
     }
 
     batchTranslateState.currentSentenceId = item.sentence_id;
+    batchTranslateState.sentenceStartedAt = Date.now();
+    batchTranslateState.statusNote = "";
+    batchTranslateState.isSlow = false;
     updateBatchTranslateUi();
 
-    const res = await triggerTranslateSentence(item.sentence_id, batchTranslateState.mode === "retranslate");
+    let sentenceDone = false;
+    let transientRetries = 0;
 
-    if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
-      return;
-    }
-
-    if (res?.authMissing) {
-      stopBatchTranslate(true);
-      return;
-    }
-
-    batchTranslateState.done += 1;
-    if (res?.ok) {
-      consecutiveErrors = 0;
-      if (!res.skippedBusy) batchTranslateState.translated += 1;
-    } else {
-      batchTranslateState.failed += 1;
-      consecutiveErrors += 1;
-      const errText = res?.error || "未知錯誤";
-      const isQuota = /429|配額|quota|rate.?limit/i.test(errText);
-      if (isQuota || consecutiveErrors >= 3) {
-        batchTranslateState.running = false;
-        batchTranslateState.currentSentenceId = null;
-        updateBatchTranslateUi();
-        showCbetaToast(`⚠️ AI 連續譯經已自動暫停：${errText}`, 8);
+    while (!sentenceDone) {
+      if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
+        clearBatchTimer();
         return;
       }
-    }
-    updateBatchTranslateUi();
 
-    // 每句之間略作間隔，維持介面流暢並避免觸發速率限制
-    await new Promise((resolve) => setTimeout(resolve, 350));
+      const res = await runSingleBatchAttempt(
+        item.sentence_id,
+        batchTranslateState.mode === "retranslate",
+        runId
+      );
+
+      if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
+        clearBatchTimer();
+        return;
+      }
+
+      if (batchTranslateState.abortReason === "user_skip") {
+        batchTranslateState.abortReason = "";
+        batchTranslateState.skipped += 1;
+        batchTranslateState.done += 1;
+        batchTranslateState.statusNote = "";
+        batchTranslateState.isSlow = false;
+        sentenceDone = true;
+        updateBatchTranslateUi();
+        break;
+      }
+
+      if (res?.authMissing) {
+        stopBatchTranslate(true);
+        return;
+      }
+
+      if (res?.ok) {
+        consecutiveFailedSentences = 0;
+        consecutiveRateLimits = 0;
+        if (!res.skippedBusy) batchTranslateState.translated += 1;
+        batchTranslateState.done += 1;
+        batchTranslateState.statusNote = "";
+        batchTranslateState.isSlow = false;
+        sentenceDone = true;
+        updateBatchTranslateUi();
+        break;
+      }
+
+      const isTimeout = batchTranslateState.abortReason === "timeout";
+      const errText = isTimeout ? "單句等待超過 60 秒逾時" : res?.error || "未知錯誤";
+      const isRateLimit = !isTimeout && /429|配額|quota|rate.?limit/i.test(errText);
+
+      // 情況 A：429 每分鐘限速（RPM）→ 自動冷卻倒數後重試，而非立刻中斷整卷
+      if (isRateLimit) {
+        consecutiveRateLimits += 1;
+        if (consecutiveRateLimits <= BATCH_429_COOLDOWN_SECS.length) {
+          const waitSecs = BATCH_429_COOLDOWN_SECS[consecutiveRateLimits - 1];
+          batchTranslateState.isSlow = true;
+          for (let left = waitSecs; left > 0; left--) {
+            if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
+              clearBatchTimer();
+              return;
+            }
+            if (batchTranslateState.abortReason === "user_skip") break;
+            batchTranslateState.statusNote = `觸發限速，冷卻 ${left}s 後自動續譯（第 ${consecutiveRateLimits}/${BATCH_429_COOLDOWN_SECS.length} 輪）`;
+            renderBatchBannerText();
+            await batchSleep(1000, runId);
+          }
+          if (batchTranslateState.abortReason === "user_skip") {
+            batchTranslateState.abortReason = "";
+            batchTranslateState.skipped += 1;
+            batchTranslateState.done += 1;
+            batchTranslateState.statusNote = "";
+            batchTranslateState.isSlow = false;
+            sentenceDone = true;
+            updateBatchTranslateUi();
+            break;
+          }
+          batchTranslateState.sentenceStartedAt = Date.now();
+          batchTranslateState.statusNote = "限速冷卻結束，重試中...";
+          renderBatchBannerText();
+          continue;
+        }
+
+        // 連續 3 輪冷卻仍 429 → 判定為持續限速或當日配額用盡，安全暫停
+        batchTranslateState.running = false;
+        batchTranslateState.currentSentenceId = null;
+        batchTranslateState.statusNote = "";
+        batchTranslateState.isSlow = false;
+        clearBatchTimer();
+        updateBatchTranslateUi();
+        showCbetaToast(`⚠️ AI 連續譯經已自動暫停（連續 ${BATCH_429_COOLDOWN_SECS.length} 次冷卻重試仍遇 429）：${errText}`, 10);
+        return;
+      }
+
+      // 情況 B：單句逾時或一般暫時錯誤 → 等 3 秒自動重試 1 次；仍失敗則略過該句繼續下一句
+      if (transientRetries < 1) {
+        transientRetries += 1;
+        batchTranslateState.isSlow = true;
+        batchTranslateState.statusNote = `${isTimeout ? "逾時" : "暫時錯誤"}，3 秒後自動重試...`;
+        renderBatchBannerText();
+        await batchSleep(BATCH_RETRY_DELAY_MS, runId);
+        if (batchTranslateState.abortReason === "user_skip") {
+          batchTranslateState.abortReason = "";
+          batchTranslateState.skipped += 1;
+          batchTranslateState.done += 1;
+          batchTranslateState.statusNote = "";
+          batchTranslateState.isSlow = false;
+          sentenceDone = true;
+          updateBatchTranslateUi();
+          break;
+        }
+        batchTranslateState.sentenceStartedAt = Date.now();
+        batchTranslateState.statusNote = "自動重試中...";
+        renderBatchBannerText();
+        continue;
+      }
+
+      // 重試 1 次後仍失敗 → 標記失敗並自動跳下一句，不卡死整卷
+      batchTranslateState.failed += 1;
+      batchTranslateState.done += 1;
+      consecutiveFailedSentences += 1;
+      batchTranslateState.statusNote = "";
+      batchTranslateState.isSlow = false;
+      sentenceDone = true;
+      updateBatchTranslateUi();
+
+      if (consecutiveFailedSentences >= 3) {
+        batchTranslateState.running = false;
+        batchTranslateState.currentSentenceId = null;
+        clearBatchTimer();
+        updateBatchTranslateUi();
+        showCbetaToast(`⚠️ AI 連續譯經已自動暫停（連續 3 句失敗）：${errText}`, 8);
+        return;
+      }
+      showCbetaToast(`⚠️ 第 ${batchTranslateState.done} 句${isTimeout ? "逾時" : "失敗"}已自動略過，繼續翻譯下一句。`, 4);
+    }
+
+    // 句間 1.2 秒友善節流（大幅降低 RPM 限速與連線掛起機率）
+    await batchSleep(BATCH_PACE_DELAY_MS, runId);
   }
 
   if (batchTranslateState.running && batchTranslateState.runId === runId) {
@@ -4803,6 +5056,10 @@ async function startBatchTranslate(mode = "skip") {
     const failed = batchTranslateState.failed;
     batchTranslateState.running = false;
     batchTranslateState.currentSentenceId = null;
+    batchTranslateState.sentenceStartedAt = 0;
+    batchTranslateState.statusNote = "";
+    batchTranslateState.isSlow = false;
+    clearBatchTimer();
     updateBatchTranslateUi();
     showCbetaToast(
       `✓ 本卷 AI 連續譯經完成！共翻譯 ${translated} 句${skipped ? `、略過 ${skipped} 句` : ""}${failed ? `、失敗 ${failed} 句` : ""}。`,
@@ -4811,7 +5068,8 @@ async function startBatchTranslate(mode = "skip") {
   }
 }
 
-async function triggerTranslateSentence(sentenceId, forceRefresh = false) {
+async function triggerTranslateSentence(sentenceId, forceRefresh = false, options = {}) {
+  const { signal = null } = options || {};
   if (state.translatingSet.has(sentenceId)) return { ok: true, skippedBusy: true };
   state.translatingSet.add(sentenceId);
   if (state.activeSentenceId === sentenceId) {
@@ -4821,6 +5079,7 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false) {
   }
 
   let errorMsg = null;
+  let wasAborted = false;
   const chosenProvider = els.providerSelect.value;
   const reqSutraId = state.currentSutraId;
   const reqFascicle = state.currentFascicle;
@@ -4840,6 +5099,7 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false) {
             : undefined;
       const res = await apiJson("/api/translate/sentence", {
         method: "POST",
+        ...(signal ? { signal } : {}),
         body: JSON.stringify({
           sutra_id: reqSutraId,
           fascicle: reqFascicle,
@@ -4900,8 +5160,8 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false) {
 
       const isNv = chosenProvider === "nvidia";
       const parsed = isNv
-        ? await callDirectNvidiaApi(prompt, true, true)
-        : await callDirectGeminiApi(prompt, true, true);
+        ? await callDirectNvidiaApi(prompt, true, true, signal)
+        : await callDirectGeminiApi(prompt, true, true, signal);
       const actualModel = isNv
         ? state.lastUsedNvidiaModel || state.nvidiaModel
         : state.lastUsedModel || state.userModel;
@@ -4932,15 +5192,20 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false) {
     updateKbStats();
     syncSentenceHighlight();
   } catch (err) {
-    errorMsg = err?.message || String(err);
+    if (err?.name === "AbortError" || signal?.aborted) {
+      wasAborted = true;
+    } else {
+      errorMsg = err?.message || String(err);
+    }
   } finally {
     state.translatingSet.delete(sentenceId);
     if (state.activeSentenceId === sentenceId) {
-      renderAnalysisPanel(errorMsg);
+      renderAnalysisPanel(wasAborted ? null : errorMsg);
     } else {
       updateMobileSentenceBar();
     }
   }
+  if (wasAborted) return { ok: false, aborted: true };
   return errorMsg ? { ok: false, error: errorMsg } : { ok: true };
 }
 

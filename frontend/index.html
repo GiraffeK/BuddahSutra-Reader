@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261201m3" />
+  <link rel="stylesheet" href="./styles.css?v=20261201m4" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -147,7 +147,10 @@
             </div>
             <div id="batchTranslateBanner" class="batch-translate-banner" style="display:none;">
               <span id="batchTranslateBannerText" class="batch-translate-text">🔄 AI 背景連續譯經中...</span>
-              <button id="batchTranslateStopBtn" type="button" class="mini-btn batch-stop-btn">⏹ 停止</button>
+              <div class="batch-banner-actions">
+                <button id="batchTranslateSkipBtn" type="button" class="mini-btn batch-skip-btn" title="略過目前這句，立即翻譯下一句">⏭️ 略過</button>
+                <button id="batchTranslateStopBtn" type="button" class="mini-btn batch-stop-btn">⏹ 停止</button>
+              </div>
             </div>
             <div class="ai-panel-body" id="analysisPanel">
               <div class="empty-state" style="padding:18px;">
@@ -444,6 +447,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261201m3"></script>
+  <script src="./app.js?v=20261201m4"></script>
 </body>
 </html>

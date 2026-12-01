@@ -2702,11 +2702,32 @@ mark.comm-hit {
   flex-shrink: 0;
 }
 
+.batch-translate-banner.is-slow {
+  background: #fdf3dc;
+  border-bottom-color: #e6c67e;
+  color: #8a5600;
+}
+
 .batch-translate-text {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.batch-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.batch-skip-btn {
+  background: #fffdf8;
+  border-color: #b58642;
+  color: #6b411c;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .batch-stop-btn {
