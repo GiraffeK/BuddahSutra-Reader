@@ -1554,3 +1554,10 @@
   3. **進度橫幅即時秒數＋手動「⏭️ 略過」鈕**：每秒更新當前句等待秒數（超過 20 秒轉琥珀色警示），並新增 `#batchTranslateSkipBtn`。
   4. **1.2 秒友善節流**：句間延遲由 350ms 調為 1200ms，顯著降低 RPM 觸發頻率。
 - 更新版號 `20261201m4`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
+
+
+## Session 108 — 2026-12-01 更新 NVIDIA NIM 模型選單：加入 `moonshotai/kimi-k3.1-pro` 並移除 6 個已下架（404/410）模型
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`#nvidiaModelSelect`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`NVIDIA_FALLBACK_MODELS`）：
+  - 新增 `moonshotai/kimi-k3.1-pro`（Kimi K3.1 Pro，2.8T MoE 旗艦，中文古籍與深度推論）。
+  - 移除實測回報 `410`/`404` 之 6 個不可用模型：`qwen/qwen3.5-397b-a17b`、`qwen/qwen3-235b-a22b`、`deepseek-ai/deepseek-v3.2`、`deepseek-ai/deepseek-r1`、`z-ai/glm-4.7`、`moonshotai/kimi-k2`；保留 `nvidia/nemotron-3-ultra-550b-a55b` 與 `z-ai/glm-5.3-flash`。
+- 更新 `app.js?v=20261201m5`，通過 `node --check` 語法驗證，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

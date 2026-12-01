@@ -644,13 +644,8 @@ async function callDirectGeminiApi(prompt, isJson = true, allowFallback = true, 
 const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 const NVIDIA_FALLBACK_MODELS = [
   "nvidia/nemotron-3-ultra-550b-a55b",
-  "qwen/qwen3.5-397b-a17b",
-  "qwen/qwen3-235b-a22b",
-  "deepseek-ai/deepseek-v3.2",
-  "deepseek-ai/deepseek-r1",
-  "z-ai/glm-4.7",
+  "moonshotai/kimi-k3.1-pro",
   "z-ai/glm-5.3-flash",
-  "moonshotai/kimi-k2",
 ];
 
 function stripThinkTags(text) {
