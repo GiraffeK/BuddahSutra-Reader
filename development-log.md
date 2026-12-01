@@ -1521,3 +1521,7 @@
 - **朗讀正音聯動升級**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
   - 改寫 `normalizeSutraPronunciation()`，以區段鎖定保護第 1 層（使用者自訂正音）與第 2 層（`佛經高頻破音詞典-設定.lst`）不被覆寫；第 3 層在開啟「注音:難字」或「注音:全字」時，依與畫面完全相同的詞組優先標音規則，將畫面上有注音的**破音字＋難字**一律轉為無歧義同音常用字（如 `唯長貪、瞋、嫉、妬` → `唯掌貪、琛、嫉、杜`），單音常用字則保留原字以維持自然語調。
 - 更新 `app.js?v=20261130b5` 與 `bopomofo_dict.json?v=20261130b5`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 103 — 2026-12-01 同步本地與遠端「佛經高頻破音詞典-設定.lst」（新增「覺 = 決」、「得 = 德」）
+- 提交並推送 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst) 本地新增之 `覺 = 決`、`得 = 德` 至 `origin/main`，並同步部署 Firebase Hosting，使本機、GitHub 與雙雲端站點保持一致。
