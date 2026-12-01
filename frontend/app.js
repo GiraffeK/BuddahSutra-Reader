@@ -645,6 +645,7 @@ const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 const NVIDIA_FALLBACK_MODELS = [
   "nvidia/nemotron-3-ultra-550b-a55b",
   "moonshotai/kimi-k3.1-pro",
+  "stepfun-ai/step-5-preview",
   "z-ai/glm-5.3-flash",
 ];
 

@@ -1561,3 +1561,8 @@
   - 新增 `moonshotai/kimi-k3.1-pro`（Kimi K3.1 Pro，2.8T MoE 旗艦，中文古籍與深度推論）。
   - 移除實測回報 `410`/`404` 之 6 個不可用模型：`qwen/qwen3.5-397b-a17b`、`qwen/qwen3-235b-a22b`、`deepseek-ai/deepseek-v3.2`、`deepseek-ai/deepseek-r1`、`z-ai/glm-4.7`、`moonshotai/kimi-k2`；保留 `nvidia/nemotron-3-ultra-550b-a55b` 與 `z-ai/glm-5.3-flash`。
 - 更新 `app.js?v=20261201m5`，通過 `node --check` 語法驗證，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 109 — 2026-12-01 NVIDIA NIM 模型選單新增 `stepfun-ai/step-5-preview`
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`#nvidiaModelSelect`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`NVIDIA_FALLBACK_MODELS`），新增 `stepfun-ai/step-5-preview`（階躍星辰 Step 5 Preview，中文推理與語義理解）。
+- 更新 `app.js?v=20261201m6`，通過 `node --check` 驗證，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
