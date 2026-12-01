@@ -1539,3 +1539,9 @@
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
   - 實作 `batchTranslateState`、`openBatchTranslateModal()`、`startBatchTranslate(mode)`、`stopBatchTranslate()`，自目前所在經句往後於背景逐句呼叫 `triggerTranslateSentence()` 並寫入知識庫／IndexedDB，直到本卷結束；支援經文背景翻譯高亮（`.sentence.batch-translating`）、隨時停止、切卷自動中止，以及配額滿（429）或連續 3 次錯誤自動保護暫停。
 - 更新版號 `20261201m2`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
+
+
+## Session 106 — 2026-12-01 電腦版 AI 翻譯面板標題列新增「🔄 連續譯經」按鈕
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 於 `.ai-panel-header` 右側「收合」按鈕旁新增 `#desktopBatchTranslateBtn`（`🔄 連續譯經`，執行中同步顯示 `⏹ 停止 n/N` 並呼吸閃爍；手機版自動隱藏以避免擠壓標題列）。
+- 更新版號 `20261201m3`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。

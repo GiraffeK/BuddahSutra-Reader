@@ -134,6 +134,7 @@ const els = {
   mobileSentenceCloseBtn: document.getElementById("mobileSentenceCloseBtn"),
   mobileGoAiBtn: document.getElementById("mobileGoAiBtn"),
   mobileBatchTranslateBtn: document.getElementById("mobileBatchTranslateBtn"),
+  desktopBatchTranslateBtn: document.getElementById("desktopBatchTranslateBtn"),
   mobileGoCommBtn: document.getElementById("mobileGoCommBtn"),
   batchTranslateBanner: document.getElementById("batchTranslateBanner"),
   batchTranslateBannerText: document.getElementById("batchTranslateBannerText"),
@@ -2078,6 +2079,13 @@ function initMobileUi() {
 
   els.mobileGoAiBtn?.addEventListener("click", () => setMobileTab("ai"));
   els.mobileBatchTranslateBtn?.addEventListener("click", () => {
+    if (batchTranslateState.running) {
+      stopBatchTranslate(false);
+    } else {
+      openBatchTranslateModal();
+    }
+  });
+  els.desktopBatchTranslateBtn?.addEventListener("click", () => {
     if (batchTranslateState.running) {
       stopBatchTranslate(false);
     } else {
@@ -4627,6 +4635,15 @@ function getRemainingSentencesFromCurrent() {
 }
 
 function updateBatchTranslateUi() {
+  if (els.desktopBatchTranslateBtn) {
+    if (batchTranslateState.running) {
+      els.desktopBatchTranslateBtn.textContent = `⏹ 停止 ${batchTranslateState.done}/${batchTranslateState.total}`;
+      els.desktopBatchTranslateBtn.classList.add("is-translating");
+    } else {
+      els.desktopBatchTranslateBtn.textContent = "🔄 連續譯經";
+      els.desktopBatchTranslateBtn.classList.remove("is-translating");
+    }
+  }
   if (els.batchTranslateBanner) {
     if (batchTranslateState.running) {
       els.batchTranslateBanner.style.display = "flex";

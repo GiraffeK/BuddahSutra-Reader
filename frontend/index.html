@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261201m2" />
+  <link rel="stylesheet" href="./styles.css?v=20261201m3" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -140,7 +140,10 @@
                 <button id="unlockBtn" class="badge-lock" type="button" style="display:none;" title="點擊解除鎖定，恢復游標滑過即時預覽">📌 已鎖定點擊之經文</button>
                 <span id="aiHeaderStatusBadge" class="ai-header-status" style="display:none;"></span>
               </div>
-              <button id="toggleAiCollapseBtn" class="mini-btn">收合</button>
+              <div class="ai-panel-header-actions">
+                <button id="desktopBatchTranslateBtn" type="button" class="mini-btn batch-header-btn" title="從目前所在經句開始，於背景自動連續翻譯至本卷結束">🔄 連續譯經</button>
+                <button id="toggleAiCollapseBtn" class="mini-btn">收合</button>
+              </div>
             </div>
             <div id="batchTranslateBanner" class="batch-translate-banner" style="display:none;">
               <span id="batchTranslateBannerText" class="batch-translate-text">🔄 AI 背景連續譯經中...</span>
@@ -441,6 +444,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261201m2"></script>
+  <script src="./app.js?v=20261201m3"></script>
 </body>
 </html>

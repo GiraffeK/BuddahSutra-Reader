@@ -2649,6 +2649,39 @@ mark.comm-hit {
 }
 
 /* AI 背景連續譯經 */
+.ai-panel-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.batch-header-btn {
+  background: #f4ebd4;
+  border-color: #b58642;
+  color: #5c3817;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.batch-header-btn:hover {
+  background: #ecdcb6;
+}
+
+.batch-header-btn.is-translating {
+  background: var(--blue-ai);
+  border-color: var(--blue-ai);
+  color: #fffdf8;
+  -webkit-animation: aiBreathPulse 2.2s ease-in-out infinite;
+  animation: aiBreathPulse 2.2s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+  #desktopBatchTranslateBtn {
+    display: none;
+  }
+}
+
 .sentence.batch-translating {
   background: #e6f0f9;
   border-radius: 4px;
