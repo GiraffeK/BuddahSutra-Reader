@@ -2898,7 +2898,26 @@ async function loadLlmStatus() {
   updateLlmBadge();
 }
 
+function getConfiguredAiModelLabel() {
+  const p = els.providerSelect?.value || "gemini";
+  if (p === "nvidia") {
+    return state.nvidiaModel || state.llmStatus?.nvidia?.model || "nvidia/nemotron-3-ultra-550b-a55b";
+  }
+  if (p === "ollama") {
+    const m = state.llmStatus?.ollama?.available_models?.[0] || state.llmStatus?.ollama?.default_model || "Ollama";
+    return `Ollama (${m})`;
+  }
+  return state.userModel || state.llmStatus?.gemini?.model || "gemini-3.5-flash-lite";
+}
+
+function syncConfiguredModelInfo() {
+  const el = document.getElementById("aiConfiguredModelInfo");
+  if (!el) return;
+  el.innerHTML = `目前模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>`;
+}
+
 function updateLlmBadge() {
+  syncConfiguredModelInfo();
   const p = els.providerSelect.value;
   const mobileSettingsBtn = document.getElementById("mobileSettingsBtn");
   const modalProviderSelect = document.getElementById("modalProviderSelect");
@@ -4818,6 +4837,7 @@ function renderAnalysisPanel(errorMsg = null) {
       <div class="action-row">
         <button class="secondary-btn" id="retranslateBtn">以目前引擎重譯並保留新版本</button>
         <span style="font-size:11.5px;color:#766a59;">已存版本數：${entry.versions?.length || 1}</span>
+        <span id="aiConfiguredModelInfo" class="ai-configured-model-info" title="與設定中所指定之 AI 模型即時同步">目前模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code></span>
       </div>
       <div class="storage-path-note">分卷存檔位置：<code>${escapeHtml(transPath)}</code></div>
     `;

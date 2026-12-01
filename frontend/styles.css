@@ -1146,6 +1146,24 @@ mark.comm-hit {
   margin-top: 10px;
 }
 
+.ai-configured-model-info {
+  font-size: 11.5px;
+  color: #5b4b38;
+  background: #f5efe2;
+  border: 1px solid #e2d5bc;
+  border-radius: 6px;
+  padding: 2px 8px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ai-configured-model-info code {
+  font-family: Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
 .storage-path-note {
   margin-top: 6px;
   font-size: 11.5px;

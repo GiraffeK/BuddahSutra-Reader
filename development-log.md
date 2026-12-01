@@ -1525,3 +1525,8 @@
 
 ## Session 103 — 2026-12-01 同步本地與遠端「佛經高頻破音詞典-設定.lst」（新增「覺 = 決」、「得 = 德」）
 - 提交並推送 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst) 本地新增之 `覺 = 決`、`得 = 德` 至 `origin/main`，並同步部署 Firebase Hosting，使本機、GitHub 與雙雲端站點保持一致。
+
+
+## Session 104 — 2026-12-01 AI 翻譯卡片底部列顯示與設定同步的完整 AI 模型名稱
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：新增 `getConfiguredAiModelLabel()` 與 `syncConfiguredModelInfo()`，於 AI 翻譯卡片 `.action-row`（「已存版本數」右側）顯示完整「`目前模型：...`」標籤，並於 `updateLlmBadge()` 同步更新（切換 Gemini / NVIDIA NIM / Ollama 或於設定儲存模型時即時連動，手機端不截斷）。
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)（版號 `20261201m1`），通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
