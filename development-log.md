@@ -1566,3 +1566,10 @@
 ## Session 109 — 2026-12-01 NVIDIA NIM 模型選單新增 `stepfun-ai/step-5-preview`
 - 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`#nvidiaModelSelect`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`NVIDIA_FALLBACK_MODELS`），新增 `stepfun-ai/step-5-preview`（階躍星辰 Step 5 Preview，中文推理與語義理解）。
 - 更新 `app.js?v=20261201m6`，通過 `node --check` 驗證，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 110 — 2026-12-02 更新 Gemini 模型選單與備援清單：移除已下架 2.5 模型、新增實測可用之 3.1/3.0 模型
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)（`#byokModelSelect`）與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)（`GEMINI_FALLBACK_MODELS`）：
+  - 移除實測回報 `404` 已下架之 `gemini-2.5-flash` 與 `gemini-2.5-flash-lite`。
+  - 新增實測 `HTTP 200 OK` 之 `gemini-3.1-flash-lite`、`gemini-3.1-flash-lite-preview`、`gemini-3-flash-preview` 至選單與自動備援優先序列。
+- 更新 `app.js?v=20261202m1`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
