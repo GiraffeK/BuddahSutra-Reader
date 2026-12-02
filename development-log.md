@@ -1573,3 +1573,9 @@
   - 移除實測回報 `404` 已下架之 `gemini-2.5-flash` 與 `gemini-2.5-flash-lite`。
   - 新增實測 `HTTP 200 OK` 之 `gemini-3.1-flash-lite`、`gemini-3.1-flash-lite-preview`、`gemini-3-flash-preview` 至選單與自動備援優先序列。
 - 更新 `app.js?v=20261202m1`，通過 `node -c` 語法檢查，同步部署 Firebase Hosting 並推送 GitHub。
+
+
+## Session 111 — 2026-12-02 凍結 AI 翻譯面板頂部「被翻譯原文」方便捲動對照，並同步推送最新破音詞典
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 將 `.ai-panel-body > .source-quote` 改為 `position: sticky; top: 0;` 滿版凍結列（附底部細線與陰影，`max-height: 112px; overflow-y: auto;` 防止超長句佔滿畫面），捲動下方白話直譯／口語新譯／法義解析／名相註解時原文固定不跑掉，桌機與手機皆適用。
+- 一併提交並推送使用者更新之 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)，更新版號 `20261202m2`，通過 `node -c` 檢查並同步部署至 Firebase Hosting 與 GitHub Pages。

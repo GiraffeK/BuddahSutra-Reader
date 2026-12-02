@@ -5399,7 +5399,7 @@ function renderAnalysisPanel(errorMsg = null) {
   }
 
   els.analysisPanel.innerHTML = `
-    <div class="source-quote" style="font-size:14.5px;padding:6px 10px;margin-bottom:8px;">${escapeHtml(sourceText)}</div>
+    <div class="source-quote">${escapeHtml(sourceText)}</div>
     ${aiBodyHtml}
     ${errorMsg ? `<div class="error-box">⚠️ ${escapeHtml(errorMsg)}</div>` : ""}
   `;

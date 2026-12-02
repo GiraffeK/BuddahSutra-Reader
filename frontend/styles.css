@@ -782,9 +782,29 @@ body {
 }
 
 .ai-panel-body {
-  padding: 12px 14px;
+  padding: 0 14px 12px;
   overflow-y: auto;
   flex: 1;
+}
+
+.ai-panel-body > .empty-state {
+  margin-top: 12px;
+}
+
+.ai-panel-body > .source-quote {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 -14px 10px;
+  padding: 9px 14px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  border-radius: 0;
+  border-bottom: 1px solid #e2d5bc;
+  box-shadow: 0 2px 8px rgba(74, 52, 24, 0.08);
+  max-height: 112px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .comm-full-panel {
