@@ -1,17 +1,27 @@
 """
-BuddhaSutra Reader — Free Edge Neural TTS Microservice (Hugging Face Spaces / Docker)
-提供即時 MP3 語音串流給手機瀏覽器 <audio> 播放，讓 iPhone / Android 鎖屏待機時也能像 Podcast 一樣持續朗讀佛經。
+BuddhaSutra Reader — Free Edge Neural TTS Microservice (Hugging Face Spaces / Gradio)
+透過 Gradio 原生 API（/gradio_api/call/tts）即時回傳台灣曉臻女聲／雲哲男聲 MP3，
+100% 相容 Hugging Face ZeroGPU 免費方案，讓 iPhone / Android 鎖屏待機也能像 Podcast 一樣持續朗讀佛經。
 """
 
 from __future__ import annotations
 
+import base64
 import io
 import re
-from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
-from pydantic import BaseModel
 import edge_tts
+import gradio as gr
+
+try:
+    import spaces
+except ImportError:
+    spaces = None
+
+if spaces is not None:
+    @spaces.GPU
+    def _zerogpu_ready():
+        return "ready"
+
 
 ALLOWED_VOICES = {
     "zh-TW-HsiaoChenNeural",
@@ -20,31 +30,6 @@ ALLOWED_VOICES = {
     "zh-CN-YunjianNeural",
 }
 
-ALLOWED_ORIGINS = [
-    "https://buddahsutra-reader.web.app",
-    "https://buddahsutra-reader.firebaseapp.com",
-    "https://giraffek.github.io",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-]
-
-app = FastAPI(title="BuddhaSutra Edge Neural TTS", version="1.0.0")
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type", "Accept"],
-    max_age=86400,
-)
-
-
-class TtsRequest(BaseModel):
-    text: str
-    voice: str = "zh-TW-HsiaoChenNeural"
-    rate: float = 1.0
-
 
 def normalize_rate(rate: float) -> str:
     clamped = max(0.5, min(2.0, float(rate)))
@@ -52,12 +37,12 @@ def normalize_rate(rate: float) -> str:
     return f"+{pct}%" if pct >= 0 else f"{pct}%"
 
 
-async def synthesize_mp3(text: str, voice: str, rate: float) -> bytes:
+async def synthesize_mp3_b64(text: str, voice: str = "zh-TW-HsiaoChenNeural", rate: float = 1.0) -> str:
     cleaned = re.sub(r"\s+", " ", (text or "")).strip()
     if not cleaned:
-        raise HTTPException(status_code=400, detail="text is empty")
+        raise gr.Error("text is empty")
     if len(cleaned) > 2000:
-        raise HTTPException(status_code=400, detail="text exceeds 2000 characters")
+        raise gr.Error("text exceeds 2000 characters")
     if voice not in ALLOWED_VOICES:
         voice = "zh-TW-HsiaoChenNeural"
 
@@ -68,39 +53,31 @@ async def synthesize_mp3(text: str, voice: str, rate: float) -> bytes:
             buf.write(chunk["data"])
     audio_bytes = buf.getvalue()
     if not audio_bytes:
-        raise HTTPException(status_code=502, detail="Edge TTS returned empty audio")
-    return audio_bytes
+        raise gr.Error("Edge TTS returned empty audio")
+    return base64.b64encode(audio_bytes).decode("ascii")
 
 
-@app.get("/")
-async def health():
-    return {
-        "ok": True,
-        "service": "BuddhaSutra Edge Neural TTS",
-        "voices": sorted(ALLOWED_VOICES),
-        "endpoints": ["POST /v1/tts", "GET /v1/tts"],
-    }
-
-
-@app.post("/v1/tts")
-async def tts_post(req: TtsRequest):
-    mp3 = await synthesize_mp3(req.text, req.voice, req.rate)
-    return Response(
-        content=mp3,
-        media_type="audio/mpeg",
-        headers={"Cache-Control": "public, max-age=86400"},
+with gr.Blocks(title="BuddhaSutra Edge Neural TTS") as demo:
+    gr.Markdown(
+        "## 🪷 BuddhaSutra Edge Neural TTS\n"
+        "服務運行中！提供佛經閱讀器 iPhone／Android 鎖屏不斷音即時 MP3 語音串流。"
+    )
+    with gr.Row():
+        txt_in = gr.Textbox(label="文字", value="南無阿彌陀佛")
+        voice_in = gr.Dropdown(
+            label="語音",
+            choices=sorted(ALLOWED_VOICES),
+            value="zh-TW-HsiaoChenNeural",
+        )
+        rate_in = gr.Number(label="語速", value=1.0)
+    run_btn = gr.Button("合成測試")
+    out_b64 = gr.Textbox(label="MP3 Base64", lines=2)
+    run_btn.click(
+        fn=synthesize_mp3_b64,
+        inputs=[txt_in, voice_in, rate_in],
+        outputs=out_b64,
+        api_name="tts",
     )
 
-
-@app.get("/v1/tts")
-async def tts_get(
-    text: str = Query(..., min_length=1, max_length=2000),
-    voice: str = Query("zh-TW-HsiaoChenNeural"),
-    rate: float = Query(1.0),
-):
-    mp3 = await synthesize_mp3(text, voice, rate)
-    return Response(
-        content=mp3,
-        media_type="audio/mpeg",
-        headers={"Cache-Control": "public, max-age=86400"},
-    )
+if __name__ == "__main__":
+    demo.launch()

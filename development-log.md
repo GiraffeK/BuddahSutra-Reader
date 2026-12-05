@@ -1675,3 +1675,9 @@
   - 於「📖 正音」彈窗新增「☁️ 手機鎖屏不斷音 MP3 語音服務」網址設定與一鍵試聽測試鈕。
   - 重複使用單一 `<audio>` 實例（於點擊手勢同步解鎖符合 iOS Safari 鎖屏背景音訊規範）、提前預取後 2 句 MP3 `Blob URL` 實現 0 延遲換句、100% 沿用全部 678 條 `.lst`＋`g2pW`＋難字正音結果，並於 iPhone 重新啟用台灣「女聲｜曉臻」與「男聲｜雲哲」切換，失敗自動退回瀏覽器語音。
 - 更新 `app.js?v=20261205m2`，通過 JS/Python 語法與 FastAPI `POST /v1/tts` 真 MP3 實測後推送 GitHub（自動更新 GitHub Pages）並部署 Firebase Hosting。
+
+
+## Session 123 — 2026-12-05 升級 Hugging Face Space 為原生 Gradio API（`/gradio_api/call/tts`）並設 `https://seanhyt-buddhasutra-tts.hf.space` 為預設鎖屏 MP3 服務
+- 更新 [hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py) 與 [hf-tts-space/requirements.txt](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/requirements.txt)：改採 Gradio 原生 `Blocks` + `api_name="tts"`（`/gradio_api/call/tts`）並附 `@spaces.GPU` 宣告，100% 相容 Hugging Face ZeroGPU 免費方案且原生支援 CORS。
+- 更新 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`?v=20261205m3`）：新增 `fetchMp3BlobFromEndpoint()` 支援 Gradio SSE API 與本機 `/api/tts`，並將 `https://seanhyt-buddhasutra-tts.hf.space` 設為預設鎖屏 MP3 服務網址（手機免手動貼網址即可使用）。
+- 通過 JS/Python 語法檢查後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

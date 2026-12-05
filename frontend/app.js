@@ -1551,15 +1551,15 @@ function initTtsDictUi() {
   });
   cloudClearBtn?.addEventListener("click", () => {
     try {
-      localStorage.removeItem(TTS_CLOUD_URL_KEY);
+      localStorage.setItem(TTS_CLOUD_URL_KEY, "__DISABLED__");
     } catch {}
     if (cloudInput) cloudInput.value = "";
     populateTtsVoices();
-    showCloudMsg("已清除雲端 MP3 網址，恢復使用瀏覽器內建語音。", "ok");
+    showCloudMsg("已停用雲端 MP3 語音，恢復使用瀏覽器內建語音。", "ok");
   });
   cloudTestBtn?.addEventListener("click", async () => {
     const raw = (cloudInput?.value || "").trim().replace(/\/+$/, "");
-    const endpoint = raw ? (raw.endsWith("/tts") ? raw : `${raw}/v1/tts`) : getActiveTtsMp3Endpoint();
+    const endpoint = raw || getActiveTtsMp3Endpoint();
     if (!endpoint) {
       showCloudMsg("請先貼上 Hugging Face Space 網址再測試。", "err");
       return;
@@ -1568,13 +1568,7 @@ function initTtsDictUi() {
     unlockCloudTtsAudio();
     try {
       const voice = ttsState.gender === "male" ? "zh-TW-YunJheNeural" : "zh-TW-HsiaoChenNeural";
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
-        body: JSON.stringify({ text: "南無阿彌陀佛，鎖屏語音連線成功。", voice, rate: 1.0 }),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const blob = await res.blob();
+      const blob = await fetchMp3BlobFromEndpoint(endpoint, "南無阿彌陀佛，鎖屏語音連線成功。", voice, 1.0);
       const url = URL.createObjectURL(blob);
       const audio = getCloudTtsAudio();
       audio.src = url;
@@ -1587,6 +1581,7 @@ function initTtsDictUi() {
 }
 
 const TTS_CLOUD_URL_KEY = "buddhasutra_tts_cloud_url";
+const DEFAULT_TTS_CLOUD_URL = "https://seanhyt-buddhasutra-tts.hf.space";
 const CLOUD_TTS_VOICES = [
   { value: "cloud:zh-TW-HsiaoChenNeural", gender: "female", label: "女聲｜曉臻（鎖屏MP3）" },
   { value: "cloud:zh-CN-XiaoxiaoNeural", gender: "female", label: "女聲｜曉曉（鎖屏MP3）" },
@@ -1596,17 +1591,70 @@ const CLOUD_TTS_VOICES = [
 
 function getSavedTtsCloudUrl() {
   try {
-    return (localStorage.getItem(TTS_CLOUD_URL_KEY) || "").trim().replace(/\/+$/, "");
+    const saved = localStorage.getItem(TTS_CLOUD_URL_KEY);
+    if (saved === "__DISABLED__") return "";
+    return (saved || DEFAULT_TTS_CLOUD_URL).trim().replace(/\/+$/, "");
   } catch {
-    return "";
+    return DEFAULT_TTS_CLOUD_URL;
   }
 }
 
 function getActiveTtsMp3Endpoint() {
-  const saved = getSavedTtsCloudUrl();
-  if (saved) return saved.endsWith("/tts") ? saved : `${saved}/v1/tts`;
   if (state.isBackendAvailable) return "/api/tts";
-  return "";
+  return getSavedTtsCloudUrl();
+}
+
+async function fetchMp3BlobFromEndpoint(endpoint, text, voice, rate) {
+  const cleanEp = String(endpoint || "").trim().replace(/\/+$/, "");
+  // 本機 FastAPI / 直接 MP3 端點
+  if (cleanEp === "/api/tts" || cleanEp.endsWith("/tts")) {
+    const res = await fetch(cleanEp, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
+      body: JSON.stringify({ text, voice, rate }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.blob();
+  }
+
+  // Hugging Face Gradio Space 原生 API（/gradio_api/call/tts）
+  const callRes = await fetch(`${cleanEp}/gradio_api/call/tts`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ data: [text, voice, Number(rate) || 1.0] }),
+  });
+  if (!callRes.ok) throw new Error(`HTTP ${callRes.status}`);
+  const { event_id: eventId } = await callRes.json();
+  if (!eventId) throw new Error("Missing Gradio event_id");
+
+  const sseRes = await fetch(`${cleanEp}/gradio_api/call/tts/${encodeURIComponent(eventId)}`);
+  if (!sseRes.ok) throw new Error(`SSE HTTP ${sseRes.status}`);
+  const sseText = await sseRes.text();
+  // 解析 SSE 中最後一筆 complete 的 data: ["<base64>"]
+  let b64 = "";
+  const lines = sseText.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].startsWith("event:") && lines[i].includes("error")) {
+      const errData = lines[i + 1]?.replace(/^data:\s*/, "") || "Gradio TTS error";
+      throw new Error(errData);
+    }
+    if (lines[i].startsWith("data:")) {
+      const raw = lines[i].slice(5).trim();
+      if (raw.startsWith("[")) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed[0] === "string" && parsed[0].length > 100) {
+            b64 = parsed[0];
+          }
+        } catch {}
+      }
+    }
+  }
+  if (!b64) throw new Error("Gradio TTS 未回傳有效 MP3 資料");
+  const binStr = atob(b64);
+  const bytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+  return new Blob([bytes], { type: "audio/mpeg" });
 }
 
 function getSelectedCloudVoiceId() {
@@ -1931,22 +1979,15 @@ function prefetchCloudTtsIndex(qIdx, runId, voiceId, rate, endpoint) {
 
   const item = ttsState.queue[qIdx];
   const spokenText = normalizeSutraPronunciation(item.text);
-  const promise = fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
-    body: JSON.stringify({ text: spokenText, voice: voiceId, rate }),
-  })
-    .then(async (res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      if (runId !== ttsState.runId) {
-        URL.revokeObjectURL(url);
-        return null;
-      }
-      ttsState.blobUrls.add(url);
-      return url;
-    });
+  const promise = fetchMp3BlobFromEndpoint(endpoint, spokenText, voiceId, rate).then((blob) => {
+    const url = URL.createObjectURL(blob);
+    if (runId !== ttsState.runId) {
+      URL.revokeObjectURL(url);
+      return null;
+    }
+    ttsState.blobUrls.add(url);
+    return url;
+  });
 
   ttsState.prefetchMap.set(qIdx, promise);
   return promise;
