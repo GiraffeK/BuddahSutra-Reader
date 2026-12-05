@@ -1264,6 +1264,12 @@ async function loadBuiltinPronunciationDict() {
     const res = await fetch(`${encodeURI(BUILTIN_PRONUNCIATION_FILE)}?v=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     BUDDHIST_PRONUNCIATION_MAP = parsePronunciationLst(await res.text());
+    if (bopomofoState.dict) {
+      rebuildBopomofoPhraseIndex();
+      if (bopomofoState.mode !== "off" && state.bundle?.sutra) {
+        rerenderSutraPreservingScroll();
+      }
+    }
   } catch (err) {
     console.warn("載入佛經高頻破音詞典失敗：", err);
   }
@@ -1346,7 +1352,7 @@ function normalizeSutraPronunciation(text) {
     while (i < chars.length) {
       if (mode !== "off" && dict.sortedPhrases?.length) {
         let matchedPhrase = null;
-        const rem = chars.slice(i, i + 6).join("");
+        const rem = chars.slice(i, i + 10).join("");
         for (const ph of dict.sortedPhrases) {
           if (rem.startsWith(ph)) {
             matchedPhrase = ph;
@@ -2171,13 +2177,32 @@ function updateBopomofoButtonUi() {
 function rebuildBopomofoPhraseIndex() {
   if (!bopomofoState.dict) return;
   const merged = { ...(bopomofoState.dict.rawPhrases || {}) };
-  // 合併使用者在「正音」自訂的詞組（自動依 chars 表轉為注音，優先覆寫）
+  const charsMap = bopomofoState.dict.chars || {};
+
+  const toBopos = (src, read) => {
+    const sArr = Array.from(src);
+    const rArr = Array.from(read);
+    if (sArr.length !== rArr.length) return null;
+    const bopos = rArr.map((c, idx) => {
+      if (sArr[idx] === "耨") return "ㄋㄡˋ";
+      if (c === "啊") return "ㄚ";
+      return charsMap[c] || "";
+    });
+    return bopos.every(Boolean) ? bopos : null;
+  };
+
+  // 1. 優先合併 佛經高頻破音詞典-設定.lst 中全部 2 字以上詞組，確保畫面注音與語音朗讀 100% 一致
+  for (const [src, read] of BUDDHIST_PRONUNCIATION_MAP) {
+    if (!src || !read || Array.from(src).length < 2) continue;
+    const bopos = toBopos(src, read);
+    if (bopos) merged[src] = bopos;
+  }
+
+  // 2. 合併使用者在「正音」自訂的詞組（最高優先覆寫）
   for (const { src, read } of loadCustomPronunciations()) {
-    if (src && read && src.length === read.length) {
-      const bopos = Array.from(read).map((c) => bopomofoState.dict.chars[c] || "");
-      if (bopos.every(Boolean)) {
-        merged[src] = bopos;
-      }
+    if (src && read) {
+      const bopos = toBopos(src, read);
+      if (bopos) merged[src] = bopos;
     }
   }
   bopomofoState.dict.phrases = merged;
@@ -2316,7 +2341,7 @@ function buildBopomofoRubyHtml(text, mode) {
   while (i < chars.length) {
     // 1. 優先比對佛經破音詞組（長詞組優先）
     let matchedPhrase = null;
-    const rem = chars.slice(i, i + 6).join("");
+    const rem = chars.slice(i, i + 10).join("");
     for (const ph of dict.sortedPhrases) {
       if (rem.startsWith(ph)) {
         matchedPhrase = ph;

@@ -1631,3 +1631,11 @@
 - **根因**：`奘` 屬多音字（僅「玄奘」讀 `ㄗㄤˋ`，其餘語境 iOS 美佳等語音常讀成 `ㄓㄨㄤˋ`／`ㄗㄤˇ`），導致「地藏（弟奘）」聽起來像「弟壯」。
 - **修復**：將 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst) 中所有 `奘`（如 `地藏、虛空藏、如來藏、華藏、金剛藏、法界藏…`）與 [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 的 `bopo_to_common['ㄗㄤˋ']` 全數改為唯一單音字 `葬`（僅送語音引擎發音，畫面原文維持「藏」）。
 - 更新版號至 `?v=20261205g3`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 117 — 2026-12-05 畫面注音全面同步「佛經高頻破音詞典-設定.lst」659 條詞組，徹底根治語音與注音不一致（如「哀愍為說」）
+- **根因**：`buildBopomofoRubyHtml()` 原僅合併 `bopomofo_dict.json` 的 82 條詞組與個人「正音」，尚未讀取 `佛經高頻破音詞典-設定.lst` 的 659 條詞組，導致「哀愍為說」語音依 `.lst` 的 `為說=未說` 唸四聲 `ㄨㄟˋ`，畫面注音卻落回 `g2pW` 的二聲 `ㄨㄟˊ`。
+- **修復**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 升級 `rebuildBopomofoPhraseIndex()`，自動將 `BUDDHIST_PRONUNCIATION_MAP`（`.lst` 中全部 659 條 2 字以上詞組）轉換為台灣標準注音並合併至 `bopomofoState.dict.phrases`（保留 `啊→ㄚ`、`耨→ㄋㄡˋ`，個人「正音」仍最高優先覆寫），使畫面注音與語音朗讀嚴格遵守同一套優先序：`個人正音 > .lst 詞組 > g2pW 上下文 > 單字預設`。
+  - 於 `loadBuiltinPronunciationDict()` 載入完 `.lst` 後立即重建注音索引並重繪畫面；並將詞組比對視窗由 6 字擴大至 10 字（涵蓋 `阿耨多羅三藐三菩提`）。
+- 更新 `app.js?v=20261205g4`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
