@@ -1618,44 +1618,56 @@ async function fetchMp3BlobFromEndpoint(endpoint, text, voice, rate) {
     return await res.blob();
   }
 
-  // Hugging Face Gradio Space 原生 API（/gradio_api/call/tts）
-  const callRes = await fetch(`${cleanEp}/gradio_api/call/tts`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ data: [text, voice, Number(rate) || 1.0] }),
-  });
-  if (!callRes.ok) throw new Error(`HTTP ${callRes.status}`);
-  const { event_id: eventId } = await callRes.json();
-  if (!eventId) throw new Error("Missing Gradio event_id");
+  // Hugging Face Gradio Space 原生 API（/gradio_api/call/tts），遇瞬斷／null 自動重試 1 次
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const callRes = await fetch(`${cleanEp}/gradio_api/call/tts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: [text, voice, Number(rate) || 1.0] }),
+      });
+      if (!callRes.ok) throw new Error(`HTTP ${callRes.status}`);
+      const { event_id: eventId } = await callRes.json();
+      if (!eventId) throw new Error("Missing Gradio event_id");
 
-  const sseRes = await fetch(`${cleanEp}/gradio_api/call/tts/${encodeURIComponent(eventId)}`);
-  if (!sseRes.ok) throw new Error(`SSE HTTP ${sseRes.status}`);
-  const sseText = await sseRes.text();
-  // 解析 SSE 中最後一筆 complete 的 data: ["<base64>"]
-  let b64 = "";
-  const lines = sseText.split(/\r?\n/);
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].startsWith("event:") && lines[i].includes("error")) {
-      const errData = lines[i + 1]?.replace(/^data:\s*/, "") || "Gradio TTS error";
-      throw new Error(errData);
-    }
-    if (lines[i].startsWith("data:")) {
-      const raw = lines[i].slice(5).trim();
-      if (raw.startsWith("[")) {
-        try {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed[0] === "string" && parsed[0].length > 100) {
-            b64 = parsed[0];
+      const sseRes = await fetch(`${cleanEp}/gradio_api/call/tts/${encodeURIComponent(eventId)}`);
+      if (!sseRes.ok) throw new Error(`SSE HTTP ${sseRes.status}`);
+      const sseText = await sseRes.text();
+      // 解析 SSE 中最後一筆 complete 的 data: ["<base64>"]
+      let b64 = "";
+      const lines = sseText.split(/\r?\n/);
+      for (let i = 0; i < lines.length; i++) {
+        if (lines[i].startsWith("event:") && lines[i].includes("error")) {
+          const rawErr = (lines[i + 1]?.replace(/^data:\s*/, "") || "").trim();
+          const msg = !rawErr || rawErr === "null" ? "雲端語音暫時無回應" : rawErr;
+          throw new Error(msg);
+        }
+        if (lines[i].startsWith("data:")) {
+          const raw = lines[i].slice(5).trim();
+          if (raw.startsWith("[")) {
+            try {
+              const parsed = JSON.parse(raw);
+              if (typeof parsed[0] === "string" && parsed[0].length > 100) {
+                b64 = parsed[0];
+              }
+            } catch {}
           }
-        } catch {}
+        }
+      }
+      if (!b64) throw new Error("Gradio TTS 未回傳有效 MP3 資料");
+      const binStr = atob(b64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      return new Blob([bytes], { type: "audio/mpeg" });
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 450));
       }
     }
   }
-  if (!b64) throw new Error("Gradio TTS 未回傳有效 MP3 資料");
-  const binStr = atob(b64);
-  const bytes = new Uint8Array(binStr.length);
-  for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-  return new Blob([bytes], { type: "audio/mpeg" });
+  throw lastErr || new Error("雲端語音暫時無回應");
 }
 
 function getSelectedCloudVoiceId() {

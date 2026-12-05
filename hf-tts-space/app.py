@@ -6,6 +6,7 @@ BuddhaSutra Reader — Free Edge Neural TTS Microservice (Hugging Face Spaces / 
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import io
 import re
@@ -46,15 +47,24 @@ async def synthesize_mp3_b64(text: str, voice: str = "zh-TW-HsiaoChenNeural", ra
     if voice not in ALLOWED_VOICES:
         voice = "zh-TW-HsiaoChenNeural"
 
-    comm = edge_tts.Communicate(cleaned, voice=voice, rate=normalize_rate(rate))
-    buf = io.BytesIO()
-    async for chunk in comm.stream():
-        if chunk.get("type") == "audio":
-            buf.write(chunk["data"])
-    audio_bytes = buf.getvalue()
-    if not audio_bytes:
-        raise gr.Error("Edge TTS returned empty audio")
-    return base64.b64encode(audio_bytes).decode("ascii")
+    rate_str = normalize_rate(rate)
+    last_err: Exception | None = None
+    for attempt in range(2):
+        try:
+            comm = edge_tts.Communicate(cleaned, voice=voice, rate=rate_str)
+            buf = io.BytesIO()
+            async for chunk in comm.stream():
+                if chunk.get("type") == "audio":
+                    buf.write(chunk["data"])
+            audio_bytes = buf.getvalue()
+            if audio_bytes:
+                return base64.b64encode(audio_bytes).decode("ascii")
+            last_err = RuntimeError("Edge TTS returned empty audio")
+        except Exception as exc:
+            last_err = exc
+        if attempt == 0:
+            await asyncio.sleep(0.35)
+    raise gr.Error(f"Edge TTS failed: {last_err}")
 
 
 with gr.Blocks(title="BuddhaSutra Edge Neural TTS") as demo:
@@ -77,6 +87,7 @@ with gr.Blocks(title="BuddhaSutra Edge Neural TTS") as demo:
         inputs=[txt_in, voice_in, rate_in],
         outputs=out_b64,
         api_name="tts",
+        concurrency_limit=8,
     )
 
 if __name__ == "__main__":

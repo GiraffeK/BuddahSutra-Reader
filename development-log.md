@@ -1741,3 +1741,11 @@
   - `本卷重複`：清除舊預取快取並從本卷第 1 句無縫重播。
   - `自動下一卷`：若下一卷尚未下載，由 `loadFascicle(..., { keepAudioAliveForAutoNext: true })` 自動向 CBETA 抓取並存入本地 IndexedDB；下載切換期間以靜音 WAV 維持 iOS 鎖屏背景音訊不斷線，且背景載入註疏不阻塞開播，經文就緒即從新卷第 1 句無縫續讀。
 - 驗證 `node --check frontend/app.js` 通過後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 132 — 2026-12-05 補齊「世界種 = 世界腫」正音並強化鎖屏 MP3 併發與 `null` 瞬斷自動重試
+- 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：新增 `世界種 = 世界腫`（總計 679 條），統一台灣（曉臻／雲哲）與大陸（曉曉／雲健）聲紋皆唸正確三聲（ㄓㄨㄥˇ）。
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`fetchMp3BlobFromEndpoint()`）：遇 Gradio `event: error`／`data: null` 或瞬斷自動重試 1 次（間隔 450ms），並改善 `null` 錯誤訊息。
+- 修改 [hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py)：加入 `concurrency_limit=8` 解除預設單筆排隊瓶頸，並為 `edge_tts.Communicate` 加入 2 次自動重試（間隔 0.35s）避免雲哲等語音偶發 `null` 錯誤。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m12`），驗證 JS／Python 語法與詞典檢查後部署 Firebase Hosting。
