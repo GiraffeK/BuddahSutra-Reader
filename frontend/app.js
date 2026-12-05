@@ -1393,7 +1393,18 @@ function normalizeSutraPronunciation(text) {
     return out.join("");
   };
 
-  return segs.map((s) => (s.locked ? s.text : convertSegmentByBopomofo(s.text, s.origStart))).join("");
+  const mapRareOnly = (str) =>
+    Array.from(str)
+      .map((ch) => {
+        if (!dict.rareSet.has(ch)) return ch;
+        const bp = dict.chars[ch];
+        return (bp && dict.bopoToCommon[bp]) || ch;
+      })
+      .join("");
+
+  return segs
+    .map((s) => (s.locked ? mapRareOnly(s.text) : convertSegmentByBopomofo(s.text, s.origStart)))
+    .join("");
 }
 
 function showTtsDictStatus(msg, type = "ok") {
@@ -2212,7 +2223,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261205g5", { cache: "no-cache" })
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261205g6", { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();

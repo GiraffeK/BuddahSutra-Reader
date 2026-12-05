@@ -1650,3 +1650,10 @@
 - **根因**：Edge 神經語音引擎內部繁簡對映會將句尾「決瞭。」當成語氣詞「決了（`˙ㄌㄜ`）」。
 - **修復**：將 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst) 中所有 `瞭` 與 [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 的 `bopo_to_common['ㄌㄧㄠˇ']` 改為經實測通過之唯一單音字「`釕`」（`ㄌㄧㄠˇ`，不與簡體「了」合併；畫面原文維持「了」且注音維持顯示 `ㄌㄧㄠˇ`）。
 - 更新版號至 `?v=20261205g5`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 120 — 2026-12-05 修復「普寶髻華幢」中「幢」被鎖定跳過與「髻」誤讀二聲問題
+- **修正 6 條 `.lst` 右側含難字詞條**（[frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)）：`華幢=花床`、`華鬘=花瞞`、`楞伽=稜茄`、`般涅槃=波聶盤`、`被大鎧=批大凱`、`被精進鎧=批精進凱`。
+- **補上難字鎖定防呆**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：`normalizeSutraPronunciation()` 對 `.lst` 鎖定區段內的殘留難字（`rareSet`）仍透過 `mapRareOnly()` 轉為無歧義同音常用字，避免日後新增詞組右側含難字時被跳過。
+- **「髻」納入難字清單**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：將 `髻` 加入 `rare`，自動轉為四聲 `記（ㄐㄧˋ）` 發聲並於「注音:難字」模式顯示 `ㄐㄧˋ`。
+- 更新版號至 `?v=20261205g6`，驗證通過後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
