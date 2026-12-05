@@ -1739,27 +1739,22 @@ function dedupeVoicesByName(voices) {
   return out;
 }
 
-function curateVoicesByGender(allVoices, gender) {
+function curateAllLocalVoices(allVoices) {
   const curated = [];
   for (const spec of CURATED_TTS_VOICES) {
-    if (spec.gender !== gender) continue;
     const hit = allVoices.find((v) => spec.match.test(v.name || ""));
-    if (hit) curated.push({ voice: hit, label: spec.label });
+    if (hit) {
+      const shortName = spec.label.replace(/（[^）]*）/, "");
+      curated.push({ voice: hit, value: hit.name, label: `${shortName}（TTS）` });
+    }
   }
-  if (curated.length) {
-    ttsState.hasMatchedGender = true;
-    return curated;
-  }
+  if (curated.length) return curated;
 
-  // 非 Edge 瀏覽器（如 iOS Safari / Android Chrome）：只保留中文語音（切勿退回英文語音）
+  // 非 Edge 瀏覽器（如 iOS Safari / Android Chrome）：只保留去重後的中文語音
   const zh = allVoices.filter(
     (v) => /^zh(?:[-_]|$)/i.test(v.lang || "") || /chinese|mandarin|中文|國語|普通話|台灣|臺灣/i.test(v.name || "")
   );
-  if (!zh.length) {
-    ttsState.hasMatchedGender = false;
-    return [];
-  }
-  // 優先：本機離線可用 (localService) ＞ 台灣中文 (zh-TW) ＞ 大陸中文 (zh-CN) ＞ 粵語 (zh-HK)
+  if (!zh.length) return [];
   const sortedZh = dedupeVoicesByName(
     [...zh].sort(
       (a, b) =>
@@ -1767,51 +1762,23 @@ function curateVoicesByGender(allVoices, gender) {
         scoreZhVoiceLang(b) - scoreZhVoiceLang(a)
     )
   );
-  const sameGender = sortedZh.filter((v) => inferVoiceGender(v.name) === gender);
-  ttsState.hasMatchedGender = sameGender.length > 0;
-
-  if (sameGender.length) {
-    return sameGender.slice(0, 8).map((v) => ({
-      voice: v,
-      label: `${gender === "male" ? "男聲" : "女聲"}｜${normalizeVoiceDisplayName(v.name)}`,
-    }));
-  }
-
-  // 若未能自動辨識出指定性別語音，列出全部去重後的中文語音並如實標示
   return sortedZh.slice(0, 12).map((v) => {
     const clean = normalizeVoiceDisplayName(v.name);
-    const inferred = inferVoiceGender(v.name);
-    const prefix = inferred === "male" ? "男聲" : "女聲";
-    return { voice: v, value: v.name, label: `${prefix}｜${clean}` };
+    const prefix = inferVoiceGender(v.name) === "male" ? "男聲" : "女聲";
+    return { voice: v, value: v.name, label: `${prefix}｜${clean}（TTS）` };
   });
 }
 
 function initSutraTts() {
-  if (!("speechSynthesis" in window) || !els.ttsBar) {
-    if (els.ttsBar) els.ttsBar.style.display = "none";
-    return;
-  }
+  if (!els.ttsBar) return;
 
   const savedRate = localStorage.getItem("buddhasutra_tts_rate");
   if (savedRate && els.ttsRateSelect) els.ttsRateSelect.value = savedRate;
 
-  syncGenderToggleUi();
-  els.ttsGenderToggle?.querySelectorAll(".tts-gender-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const g = btn.dataset.gender === "male" ? "male" : "female";
-      if (ttsState.gender === g) return;
-      ttsState.gender = g;
-      localStorage.setItem("buddhasutra_tts_gender", g);
-      syncGenderToggleUi();
-      populateTtsVoices();
-      if (ttsState.playing && !ttsState.paused) {
-        speakQueueIndex(ttsState.idx, ttsState.runId);
-      }
-    });
-  });
-
   populateTtsVoices();
-  window.speechSynthesis.addEventListener("voiceschanged", populateTtsVoices);
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.addEventListener("voiceschanged", populateTtsVoices);
+  }
 
   els.ttsPlayBtn?.addEventListener("click", toggleSutraTts);
   els.ttsStopBtn?.addEventListener("click", stopSutraTts);
@@ -1822,7 +1789,7 @@ function initSutraTts() {
     }
   });
   els.ttsVoiceSelect?.addEventListener("change", () => {
-    localStorage.setItem(`buddhasutra_tts_voice_${ttsState.gender}`, els.ttsVoiceSelect.value);
+    localStorage.setItem("buddhasutra_tts_voice", els.ttsVoiceSelect.value);
     if (ttsState.playing && !ttsState.paused) {
       speakQueueIndex(ttsState.idx, ttsState.runId);
     }
@@ -1830,50 +1797,40 @@ function initSutraTts() {
   window.addEventListener("beforeunload", stopSutraTts);
 }
 
-function syncGenderToggleUi() {
-  els.ttsGenderToggle?.querySelectorAll(".tts-gender-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.gender === ttsState.gender);
-  });
-}
-
 function populateTtsVoices() {
   if (!els.ttsVoiceSelect) return;
-  const mp3Endpoint = getActiveTtsMp3Endpoint();
-  const hasCloudMp3 = Boolean(mp3Endpoint);
+  const hasCloudMp3 = Boolean(getActiveTtsMp3Endpoint());
   const all = "speechSynthesis" in window ? window.speechSynthesis.getVoices() || [] : [];
   if (!all.length && !hasCloudMp3) return;
 
-  // 若有啟用雲端／本機 MP3 鎖屏語音，必然同時提供女聲（曉臻）與男聲（雲哲），iOS 也可自由切換
-  const zhAll = all.filter(
-    (v) => /^zh(?:[-_]|$)/i.test(v.lang || "") || /chinese|mandarin|中文|國語|普通話|台灣|臺灣/i.test(v.name || "")
-  );
-  const hasAnyMale = hasCloudMp3 || zhAll.some((v) => inferVoiceGender(v.name) === "male");
-  if (els.ttsGenderToggle) {
-    els.ttsGenderToggle.style.display = hasAnyMale ? "" : "none";
-  }
-  if (!hasAnyMale && ttsState.gender === "male") {
-    ttsState.gender = "female";
-    syncGenderToggleUi();
-  }
+  const localList = all.length ? curateAllLocalVoices(all) : [];
+  ttsState.voices = localList.filter((c) => c.voice).map((c) => c.voice);
 
-  const cloudList = hasCloudMp3 ? CLOUD_TTS_VOICES.filter((v) => v.gender === ttsState.gender) : [];
-  const curated = all.length ? curateVoicesByGender(all, ttsState.gender) : [];
-  ttsState.voices = curated.filter((c) => c.voice).map((c) => c.voice);
-
-  const savedVoice = localStorage.getItem(`buddhasutra_tts_voice_${ttsState.gender}`);
+  const savedVoice =
+    localStorage.getItem("buddhasutra_tts_voice") ||
+    localStorage.getItem(`buddhasutra_tts_voice_${ttsState.gender}`) ||
+    "";
   els.ttsVoiceSelect.innerHTML = "";
 
-  // 若已有符合該性別的雲端鎖屏 MP3 語音，則僅附加「同性別」的瀏覽器本機語音，避免選男聲時混入 iOS 女聲備援
-  const localMatched = cloudList.length && !ttsState.hasMatchedGender ? [] : curated;
-  const combined = [...cloudList, ...localMatched];
-  combined.forEach(({ voice, value, label }) => {
-    const optVal = value || voice?.name || "";
-    const opt = document.createElement("option");
-    opt.value = optVal;
-    opt.textContent = label;
-    if (savedVoice && optVal === savedVoice) opt.selected = true;
-    els.ttsVoiceSelect.appendChild(opt);
-  });
+  const appendGroup = (groupLabel, items) => {
+    if (!items.length) return;
+    const og = document.createElement("optgroup");
+    og.label = groupLabel;
+    items.forEach(({ voice, value, label }) => {
+      const optVal = value || voice?.name || "";
+      const opt = document.createElement("option");
+      opt.value = optVal;
+      opt.textContent = label;
+      if (savedVoice && optVal === savedVoice) opt.selected = true;
+      og.appendChild(opt);
+    });
+    els.ttsVoiceSelect.appendChild(og);
+  };
+
+  if (hasCloudMp3) {
+    appendGroup("☁️ 鎖屏 MP3（待機不斷音）", CLOUD_TTS_VOICES);
+  }
+  appendGroup("🔊 本機 TTS（離線）", localList);
 }
 
 function updateTtsButtons() {

@@ -1686,3 +1686,10 @@
 ## Session 124 — 2026-12-05 修復 iPhone 選「男聲」時選單混入本機女聲（美佳／婷婷）備援選項
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `populateTtsVoices()`：當已有同性別之雲端鎖屏 MP3 語音（雲哲／雲健）且本機未提供同性別語音（`!ttsState.hasMatchedGender`）時，不再附加異性別本機備援語音，讓「男聲」選單純淨只列男聲。
 - 更新 `app.js?v=20261205m4`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 125 — 2026-12-05 精簡朗讀工具列：移除「女聲｜男聲」切換鈕，整合為單一「聲紋」分組下拉選單
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 移除 `#ttsGenderToggle`（女聲／男聲按鈕），釋放手機與桌機工具列空間。
+  - 將 `#ttsVoiceSelect` 簡化為單一「聲紋」選單，以 `<optgroup>` 清楚分組列出全部男聲／女聲之「☁️ 鎖屏 MP3（待機不斷音）」與「🔊 本機 TTS（離線）」選項，並以 `buddhasutra_tts_voice` 統一記憶所選聲紋。
+- 更新 `app.js?v=20261205m5`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
