@@ -1815,6 +1815,7 @@ function initSutraTts() {
   });
   els.ttsVoiceSelect?.addEventListener("change", () => {
     localStorage.setItem("buddhasutra_tts_voice", els.ttsVoiceSelect.value);
+    syncTtsVoiceCheckmarks();
     if (ttsState.playing && !ttsState.paused) {
       speakQueueIndex(ttsState.idx, ttsState.runId);
     }
@@ -1845,6 +1846,7 @@ function populateTtsVoices() {
       const optVal = value || voice?.name || "";
       const opt = document.createElement("option");
       opt.value = optVal;
+      opt.dataset.baseLabel = label;
       opt.textContent = label;
       if (savedVoice && optVal === savedVoice) opt.selected = true;
       og.appendChild(opt);
@@ -1856,6 +1858,17 @@ function populateTtsVoices() {
     appendGroup("☁️ 鎖屏 MP3（待機不斷音）", CLOUD_TTS_VOICES);
   }
   appendGroup("🔊 本機 TTS（離線）", localList);
+  syncTtsVoiceCheckmarks();
+}
+
+function syncTtsVoiceCheckmarks() {
+  if (!els.ttsVoiceSelect) return;
+  const curVal = els.ttsVoiceSelect.value;
+  for (const opt of els.ttsVoiceSelect.options) {
+    const base = opt.dataset.baseLabel || opt.textContent.replace(/^✓\s*/, "");
+    opt.dataset.baseLabel = base;
+    opt.textContent = opt.value === curVal ? `✓ ${base}` : base;
+  }
 }
 
 function syncTtsRateLabel() {

@@ -1776,3 +1776,9 @@
   - 取消強制等寬，全數改為內容貼合寬度（`flex: 0 0 auto`）節省空間；語速同步升級為統一風格 `.tts-select-pill`。
   - 朗讀主控按鈕的 `🔊`／`▶`／`⏸`／`⏹` 圖示再放大約 12.5%（`15.5px`、`height: 32px`），強化主操作觸控辨識度與視覺層次。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 136 — 2026-12-05 聲紋下拉選單之已選項目加上 `✓` 打勾標示（跨桌機與手機一致顯示）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `syncTtsVoiceCheckmarks()`，於 `populateTtsVoices()` 與切換聲紋時自動為目前選中的聲紋加上 `✓ ` 前綴（其他選項維持原名），讓桌機 Edge／Chrome 與手機端點開「聲紋」都能一眼辨識目前使用中的聲紋。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m16`），驗證 `node --check` 通過後同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
