@@ -1625,3 +1625,9 @@
   - 補齊 10 組四聲「為（`ㄨㄟˋ`）」詞組鎖定（`為一切、為令、為欲、為度、為求、為護、為彼、為法、為利、因為`），共 15 組。
   - 將高命中二聲「`為 = 維`」（華嚴經全八冊出現 3,639 次）納入第 13 區佛經文言底層單字，確保不論注音開關與否，「摩尼為幢」「金剛為身」「琉璃為地」等全數正確唸成二聲「維（`ㄨㄟˊ`）」（詞典總計 665 條）。
 - 驗證實測通過後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 116 — 2026-12-05 修復「地藏／如來藏／華藏」改用 `奘` 被語音唸成「壯」：全面改用單音字 `葬`（`ㄗㄤˋ`）發聲
+- **根因**：`奘` 屬多音字（僅「玄奘」讀 `ㄗㄤˋ`，其餘語境 iOS 美佳等語音常讀成 `ㄓㄨㄤˋ`／`ㄗㄤˇ`），導致「地藏（弟奘）」聽起來像「弟壯」。
+- **修復**：將 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst) 中所有 `奘`（如 `地藏、虛空藏、如來藏、華藏、金剛藏、法界藏…`）與 [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 的 `bopo_to_common['ㄗㄤˋ']` 全數改為唯一單音字 `葬`（僅送語音引擎發音，畫面原文維持「藏」）。
+- 更新版號至 `?v=20261205g3`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
