@@ -1595,3 +1595,13 @@
   - 新增 `ensureG2pwForFascicle()`、`fnv1a32B36()`、`getG2pwSentenceOverrides()`，開啟經典卷次時於背景按需載入該卷數 KB 之破音覆寫 JSON，手機端完全不需下載百 MB AI 模型、0 閃退風險。
   - 完整串接至 `buildBopomofoRubyHtml()`（畫面注音）與 `normalizeSutraPronunciation()`（語音朗讀），嚴格遵循三層優先序：`使用者自訂正音 > 499 條佛經詞典 .lst > g2pW 離線上下文破音表 > 注音字典單字預設`。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 至 `app.js?v=20261205g1`。
+
+
+## Session 112 — 2026-12-05 修復「善男子→善男姐」「弟子→弟姐」「摩尼為幢→摩尼味幢」同音字誤讀
+- **根因**：
+  1. `bopomofo_dict.json` 中 `bopo_to_common['ㄗˇ']` 誤選為破音字「`姊`」（iOS 美佳將 `姊` 唸成 `姐`），且 `chars['子']` 原為輕聲 `˙ㄗ` 觸發 `g2pW` 覆寫為 `ㄗˇ`，導致所有「善男子／弟子」均被唸成「姐」。
+  2. `chars['為']` 原預設為四聲 `ㄨㄟˋ`（`未`），導致《華嚴經》等尚未進 `g2pW` 之「摩尼為幢」在全字注音下讀成「味」。
+- **修復**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：
+  - 將 `chars['子']` 改為 `ㄗˇ`、`chars['為']` 改為 `ㄨㄟˊ`（佛經八成以上為「作為／成為」之二聲，四聲 `ㄨㄟˋ` 由 `.lst` 詞組與 `g2pW` 處理）。
+  - 全面審計並修正 29 個 `bopo_to_common` 中易被語音引擎誤讀之破音字與冷門字（如 `ㄗˇ→紫`、`ㄗㄞˇ→宰`、`ㄧˊ→宜`、`ㄧㄤˋ→樣`、`ㄔㄨˇ→楚`、`ㄙˋ→四`、`ㄆㄤˊ→旁`、`ㄉㄤˋ→檔` 等）。
+- 更新版號至 `?v=20261205g2`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
