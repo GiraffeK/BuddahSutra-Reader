@@ -1290,8 +1290,8 @@ function saveCustomPronunciations(list) {
 
 function normalizeSutraPronunciation(text) {
   const clean = String(text || "").replace(/\[\*\]|\[＊\]/g, "");
-  // 以區段陣列保留「已正音」標記，避免第 1、2 層規則被第 3 層注音反查覆寫
-  let segs = [{ text: clean, locked: false }];
+  // 以區段陣列保留「已正音」標記與原句字元位移，避免第 1、2 層規則被第 3 層 g2pW／注音反查覆寫
+  let segs = [{ text: clean, locked: false, origStart: 0 }];
 
   const applyRules = (rules) => {
     for (const [src, read] of rules) {
@@ -1303,9 +1303,16 @@ function normalizeSutraPronunciation(text) {
           continue;
         }
         const parts = seg.text.split(src);
+        let offset = seg.origStart;
         for (let p = 0; p < parts.length; p++) {
-          if (parts[p]) next.push({ text: parts[p], locked: false });
-          if (p < parts.length - 1) next.push({ text: read, locked: true });
+          if (parts[p]) {
+            next.push({ text: parts[p], locked: false, origStart: offset });
+            offset += Array.from(parts[p]).length;
+          }
+          if (p < parts.length - 1) {
+            next.push({ text: read, locked: true, origStart: offset });
+            offset += Array.from(src).length;
+          }
         }
       }
       segs = next;
@@ -1321,8 +1328,9 @@ function normalizeSutraPronunciation(text) {
   // 2. 內建佛經破音詞組表（來自 佛經高頻破音詞典-設定.lst，已長詞組優先排序）
   applyRules(BUDDHIST_PRONUNCIATION_MAP);
 
-  // 3. 注音聯動：
-  //    - 開啟「注音:難字」或「注音:全字」時，依與畫面相同的注音規則，將畫面上有注音的破音字／難字轉為無歧義同音常用字發聲
+  // 3. g2pW 離線上下文破音表 + 注音字典聯動：
+  //    - 若本句有本機 g2pW 離線產出的上下文破音修正，即使關閉視覺注音也直接套用
+  //    - 開啟「注音:難字」或「注音:全字」時，依與畫面相同的注音規則將破音字／難字轉為無歧義同音常用字
   //    - 關閉注音時，仍自動將難字／生僻字（rareSet）依注音轉為同音常用字發聲
   const dict = bopomofoState.dict;
   if (!dict || !dict.bopoToCommon) {
@@ -1330,7 +1338,8 @@ function normalizeSutraPronunciation(text) {
   }
 
   const mode = bopomofoState.mode || "off";
-  const convertSegmentByBopomofo = (str) => {
+  const sentOv = getG2pwSentenceOverrides(clean);
+  const convertSegmentByBopomofo = (str, origStart) => {
     const chars = Array.from(str);
     const out = [];
     let i = 0;
@@ -1363,6 +1372,12 @@ function normalizeSutraPronunciation(text) {
       }
 
       const ch = chars[i];
+      const g2pwBp = sentOv?.[String(origStart + i)] || "";
+      if (g2pwBp && dict.bopoToCommon[g2pwBp]) {
+        out.push(dict.bopoToCommon[g2pwBp]);
+        i += 1;
+        continue;
+      }
       const bp = dict.chars[ch];
       const isRareChar = dict.rareSet.has(ch);
       const shouldMap = isRareChar || (mode === "all" && dict.polySet?.has(ch));
@@ -1372,7 +1387,7 @@ function normalizeSutraPronunciation(text) {
     return out.join("");
   };
 
-  return segs.map((s) => (s.locked ? s.text : convertSegmentByBopomofo(s.text))).join("");
+  return segs.map((s) => (s.locked ? s.text : convertSegmentByBopomofo(s.text, s.origStart))).join("");
 }
 
 function showTtsDictStatus(msg, type = "ok") {
@@ -2216,11 +2231,86 @@ function renderZhuyinUnitHtml(ch, bp, isPolyphone = false) {
   return `<span class="zy-unit${polyCls}"><span class="zy-ch">${escapeHtml(ch)}</span><span class="zy-rt" aria-hidden="true"><span class="zy-syms">${lightHtml}${symsHtml}</span>${toneHtml}</span></span>`;
 }
 
+// ==================== g2pW 離線靜態上下文破音表（手機 0 MB 模型零負擔） ====================
+const g2pwState = {
+  indexSet: null,
+  indexPromise: null,
+  cache: new Map(), // fascicleKey -> overrides map { hash: { charIdx: bp } }
+  activeKey: null,
+  activeOverrides: null,
+};
+
+function fnv1a32B36(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
+
+function getG2pwSentenceOverrides(text) {
+  if (!g2pwState.activeOverrides) return null;
+  const key = fnv1a32B36(String(text || "").trim());
+  return g2pwState.activeOverrides[key] || null;
+}
+
+async function ensureG2pwIndexLoaded() {
+  if (g2pwState.indexSet) return g2pwState.indexSet;
+  if (!g2pwState.indexPromise) {
+    g2pwState.indexPromise = fetch("./data/g2pw/index.json?v=20261205g1", { cache: "no-cache" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        g2pwState.indexSet = new Set(Array.isArray(data?.fascicles) ? data.fascicles : []);
+        return g2pwState.indexSet;
+      })
+      .catch(() => {
+        g2pwState.indexSet = new Set();
+        return g2pwState.indexSet;
+      });
+  }
+  return g2pwState.indexPromise;
+}
+
+async function ensureG2pwForFascicle(sutraId, fascicle) {
+  const key = `${sutraId}_${Number(fascicle)}`;
+  g2pwState.activeKey = key;
+  if (g2pwState.cache.has(key)) {
+    g2pwState.activeOverrides = g2pwState.cache.get(key);
+    return g2pwState.activeOverrides;
+  }
+  g2pwState.activeOverrides = null;
+  const idxSet = await ensureG2pwIndexLoaded();
+  if (!idxSet.has(key)) {
+    g2pwState.cache.set(key, null);
+    return null;
+  }
+  try {
+    const res = await fetch(`./data/g2pw/${encodeURIComponent(key)}.json?v=20261205g1`, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const ov = data?.o || null;
+    g2pwState.cache.set(key, ov);
+    if (g2pwState.activeKey === key) {
+      g2pwState.activeOverrides = ov;
+      if (ov && bopomofoState.mode !== "off" && bopomofoState.dict && state.bundle?.sutra) {
+        rerenderSutraPreservingScroll();
+      }
+    }
+    return ov;
+  } catch {
+    g2pwState.cache.set(key, null);
+    return null;
+  }
+}
+
 function buildBopomofoRubyHtml(text, mode) {
   const dict = bopomofoState.dict;
   if (!dict || mode === "off") return escapeHtml(text);
 
-  const chars = Array.from(String(text || ""));
+  const rawText = String(text || "");
+  const sentOv = getG2pwSentenceOverrides(rawText);
+  const chars = Array.from(rawText);
   const out = [];
   let i = 0;
   while (i < chars.length) {
@@ -2252,11 +2342,13 @@ function buildBopomofoRubyHtml(text, mode) {
       continue;
     }
 
-    // 2. 單字處理
+    // 2. 單字處理（優先採用本機 g2pW 離線上下文破音覆寫）
     const ch = chars[i];
-    const bp = dict.chars[ch];
-    if (bp && (mode === "all" || dict.rareSet.has(ch))) {
-      out.push(renderZhuyinUnitHtml(ch, bp, false));
+    const g2pwBp = sentOv?.[String(i)] || "";
+    const bp = g2pwBp || dict.chars[ch];
+    const isG2pwPoly = Boolean(g2pwBp);
+    if (bp && (mode === "all" || isG2pwPoly || dict.rareSet.has(ch))) {
+      out.push(renderZhuyinUnitHtml(ch, bp, isG2pwPoly));
     } else {
       out.push(escapeHtml(ch));
     }
@@ -3858,6 +3950,9 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
     mobileUiState.sentenceBarDismissedId = null;
     setMobileTab("sutra");
   }
+
+  // 非同步載入此卷之 g2pW 離線靜態上下文破音表（僅約 3～10 KB，不阻斷閱讀）
+  ensureG2pwForFascicle(sutraId, fascicle);
 
   // 同步載入所選古大德的對應整卷註疏全文；若此經尚無收錄古大德則清空舊註疏並提供 CBETA 動態搜尋（方案 B）
   if (state.selectedMasterId) {

@@ -1579,3 +1579,19 @@
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
   - 將 `.ai-panel-body > .source-quote` 改為 `position: sticky; top: 0;` 滿版凍結列（附底部細線與陰影，`max-height: 112px; overflow-y: auto;` 防止超長句佔滿畫面），捲動下方白話直譯／口語新譯／法義解析／名相註解時原文固定不跑掉，桌機與手機皆適用。
 - 一併提交並推送使用者更新之 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)，更新版號 `20261202m2`，通過 `node -c` 檢查並同步部署至 Firebase Hosting 與 GitHub Pages。
+
+
+## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
+- 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
+  - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
+  - 將易誤傷之單字規則（`應=硬`、`乘=秤`、`相=像`）升級為精準雙向詞組（如 `應當/應無所住` vs `感應/相應/報應`、`大乘/一乘` vs `乘佛威神/乘願`、`實相/無相/諸相` vs `互相/相應/相續`），同時保留佛經文言高命中底層單字（`覺/地/得/了/著`）。
+- 透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py) 驗證零重複、零格式錯誤並完成 5 句經典實測通過（尚未推送，待使用者檢視確認）。
+
+
+## Session 111 — 2026-12-05 實作本機 `g2pW` 離線批次產出常用經典上下文破音表並整合至前端（手機 0 MB 模型零負擔）
+- **離線批次產檔腳本**（[scripts/build_g2pw_sutra_overrides.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/scripts/build_g2pw_sutra_overrides.py)）：
+  - 於電腦本機使用中研院／聯發科開源 `g2pW`（台灣繁中 BERT 破音消歧 ONNX 模型，權重存於 `~/.cache/g2pw` 不佔用 Git 空間，釋放多核心 CPU 加速推論並支援斷點續跑），批次掃描常用核心佛經並僅輸出「異於預設讀音且非白話輕聲之破音字覆寫」，依 `fnv1a32` 句文雜湊分卷存為 `frontend/data/g2pw/{sutra_id}_{fascicle}.json`（每卷僅約 1～10 KB）與索引 `frontend/data/g2pw/index.json`。
+- **前端超輕量按卷延遲載入**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 新增 `ensureG2pwForFascicle()`、`fnv1a32B36()`、`getG2pwSentenceOverrides()`，開啟經典卷次時於背景按需載入該卷數 KB 之破音覆寫 JSON，手機端完全不需下載百 MB AI 模型、0 閃退風險。
+  - 完整串接至 `buildBopomofoRubyHtml()`（畫面注音）與 `normalizeSutraPronunciation()`（語音朗讀），嚴格遵循三層優先序：`使用者自訂正音 > 499 條佛經詞典 .lst > g2pW 離線上下文破音表 > 注音字典單字預設`。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 至 `app.js?v=20261205g1`。
