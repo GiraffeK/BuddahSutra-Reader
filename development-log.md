@@ -1644,3 +1644,9 @@
 ## Session 118 — 2026-12-05 補齊佛經四聲「為汝／為人演說／為我／為他／為大眾」等 13 組詞組（總計 678 條）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：新增 `為汝、為我、為他、為大眾、為世間、為人演說、為人解說、為人宣說、為人說、為演說、為解說、為宣說、為分別` 共 13 組四聲「為（`ㄨㄟˋ`）」詞組，修正如「當為汝說」之畫面注音與語音朗讀。
 - 驗證 0 重複後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 119 — 2026-12-05 修復 Edge 語音將句尾「瞭」誤讀為輕聲 `˙ㄌㄜ`：改以唯一單音字 `釕`（`ㄌㄧㄠˇ`）發聲
+- **根因**：Edge 神經語音引擎內部繁簡對映會將句尾「決瞭。」當成語氣詞「決了（`˙ㄌㄜ`）」。
+- **修復**：將 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst) 中所有 `瞭` 與 [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 的 `bopo_to_common['ㄌㄧㄠˇ']` 改為經實測通過之唯一單音字「`釕`」（`ㄌㄧㄠˇ`，不與簡體「了」合併；畫面原文維持「了」且注音維持顯示 `ㄌㄧㄠˇ`）。
+- 更新版號至 `?v=20261205g5`，推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
