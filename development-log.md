@@ -1782,3 +1782,12 @@
 ## Session 136 — 2026-12-05 聲紋下拉選單之已選項目加上 `✓` 打勾標示（跨桌機與手機一致顯示）
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `syncTtsVoiceCheckmarks()`，於 `populateTtsVoices()` 與切換聲紋時自動為目前選中的聲紋加上 `✓ ` 前綴（其他選項維持原名），讓桌機 Edge／Chrome 與手機端點開「聲紋」都能一眼辨識目前使用中的聲紋。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m16`），驗證 `node --check` 通過後同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 137 — 2026-12-05 鎖屏 MP3 精簡為單一曉臻聲紋＋桌機／手機自動分流＋HF Space 2,000 句 LRU 快取
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - `CLOUD_TTS_VOICES` 精簡為僅保留 `女聲｜曉臻（鎖屏MP3）`，提高多人共修時之伺服器快取命中率（本機 TTS 仍保留全部男女聲）。
+  - `populateTtsVoices()` 依裝置自動分流預設聲紋：桌機預設選用本機離線 TTS（0 延遲、不消耗雲端額度），手機觸控裝置預設選用鎖屏 MP3（待機不斷音）。
+- 修改 [hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py)：新增 `OrderedDict` 2,000 句 LRU 記憶體快取（`MP3_CACHE`），命中即零延遲回傳並大幅降低對外微軟 TTS 流量。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m17`），驗證 JS／Python 語法通過後同步推送 GitHub（自動更新 GitHub Pages）並部署 Firebase Hosting。

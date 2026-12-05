@@ -1587,9 +1587,6 @@ const TTS_CLOUD_URL_KEY = "buddhasutra_tts_cloud_url";
 const DEFAULT_TTS_CLOUD_URL = "https://seanhyt-buddhasutra-tts.hf.space";
 const CLOUD_TTS_VOICES = [
   { value: "cloud:zh-TW-HsiaoChenNeural", gender: "female", label: "女聲｜曉臻（鎖屏MP3）" },
-  { value: "cloud:zh-CN-XiaoxiaoNeural", gender: "female", label: "女聲｜曉曉（鎖屏MP3）" },
-  { value: "cloud:zh-TW-YunJheNeural", gender: "male", label: "男聲｜雲哲（鎖屏MP3）" },
-  { value: "cloud:zh-CN-YunjianNeural", gender: "male", label: "男聲｜雲健（鎖屏MP3）" },
 ];
 
 function getSavedTtsCloudUrl() {
@@ -1836,6 +1833,8 @@ function populateTtsVoices() {
     localStorage.getItem("buddhasutra_tts_voice") ||
     localStorage.getItem(`buddhasutra_tts_voice_${ttsState.gender}`) ||
     "";
+  const isTouchDevice = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  let matchedSaved = false;
   els.ttsVoiceSelect.innerHTML = "";
 
   const appendGroup = (groupLabel, items) => {
@@ -1848,7 +1847,10 @@ function populateTtsVoices() {
       opt.value = optVal;
       opt.dataset.baseLabel = label;
       opt.textContent = label;
-      if (savedVoice && optVal === savedVoice) opt.selected = true;
+      if (savedVoice && optVal === savedVoice) {
+        opt.selected = true;
+        matchedSaved = true;
+      }
       og.appendChild(opt);
     });
     els.ttsVoiceSelect.appendChild(og);
@@ -1858,6 +1860,17 @@ function populateTtsVoices() {
     appendGroup("☁️ 鎖屏 MP3（待機不斷音）", CLOUD_TTS_VOICES);
   }
   appendGroup("🔊 本機 TTS（離線）", localList);
+
+  // 未命中已存聲紋時依裝置自動分流：桌機預設本機 TTS（零延遲不佔雲端），手機預設鎖屏 MP3
+  if (!matchedSaved) {
+    const defaultVal =
+      !isTouchDevice && localList.length
+        ? localList[0].value
+        : hasCloudMp3
+          ? CLOUD_TTS_VOICES[0].value
+          : localList[0]?.value || "";
+    if (defaultVal) els.ttsVoiceSelect.value = defaultVal;
+  }
   syncTtsVoiceCheckmarks();
 }
 

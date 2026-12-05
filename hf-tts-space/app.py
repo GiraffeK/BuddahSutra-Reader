@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+from collections import OrderedDict
 import io
 import re
 import edge_tts
@@ -26,10 +27,10 @@ if spaces is not None:
 
 ALLOWED_VOICES = {
     "zh-TW-HsiaoChenNeural",
-    "zh-TW-YunJheNeural",
-    "zh-CN-XiaoxiaoNeural",
-    "zh-CN-YunjianNeural",
 }
+
+CACHE_MAX_ITEMS = 2000
+MP3_CACHE: OrderedDict[tuple[str, str, str], str] = OrderedDict()
 
 
 def normalize_rate(rate: float) -> str:
@@ -48,6 +49,12 @@ async def synthesize_mp3_b64(text: str, voice: str = "zh-TW-HsiaoChenNeural", ra
         voice = "zh-TW-HsiaoChenNeural"
 
     rate_str = normalize_rate(rate)
+    cache_key = (voice, rate_str, cleaned)
+    cached = MP3_CACHE.get(cache_key)
+    if cached is not None:
+        MP3_CACHE.move_to_end(cache_key)
+        return cached
+
     last_err: Exception | None = None
     for attempt in range(2):
         try:
@@ -58,7 +65,11 @@ async def synthesize_mp3_b64(text: str, voice: str = "zh-TW-HsiaoChenNeural", ra
                     buf.write(chunk["data"])
             audio_bytes = buf.getvalue()
             if audio_bytes:
-                return base64.b64encode(audio_bytes).decode("ascii")
+                b64 = base64.b64encode(audio_bytes).decode("ascii")
+                MP3_CACHE[cache_key] = b64
+                if len(MP3_CACHE) > CACHE_MAX_ITEMS:
+                    MP3_CACHE.popitem(last=False)
+                return b64
             last_err = RuntimeError("Edge TTS returned empty audio")
         except Exception as exc:
             last_err = exc
