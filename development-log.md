@@ -1665,3 +1665,13 @@
   2. **`MediaSession API` 鎖屏控制列**：於手機鎖屏畫面顯示經名、卷次與目前句數進度，並支援鎖屏／耳機線控之播放、暫停、停止、上一句與下一句。
   3. **3 句原生佇列預排（`TTS_LOOKAHEAD = 3`）與前景恢復**：預先排入 3 句至 `speechSynthesis` 原生佇列並以 `activeUtters` 防 GC 回收，降低待機時 JS 節流造成之中斷；若系統於待機期間中止語音，解鎖回前景時自動從當前句無縫續讀。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 至 `app.js?v=20261205m1`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 122 — 2026-12-05 實作方案 2「真 `<audio>` MP3 鎖屏不斷音朗讀」與 Hugging Face Spaces Docker 免費部署包
+- **Hugging Face Spaces Docker 部署包**（[hf-tts-space/Dockerfile](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/Dockerfile)、[hf-tts-space/requirements.txt](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/requirements.txt)、[hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py)）：
+  - 以 FastAPI + `edge-tts` 提供 `POST /v1/tts` 與 `GET /v1/tts` 即時合成台灣曉臻女聲／雲哲男聲真 MP3（`audio/mpeg`），原生開放本站 CORS，完全免費且免綁卡。
+- **本機後端同步支援**（[backend/main.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/backend/main.py)）：新增 `POST /api/tts`，本機模式零設定即可使用鎖屏 MP3 語音。
+- **前端真 `<audio>` 鎖屏連續播放器**（[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)、[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 於「📖 正音」彈窗新增「☁️ 手機鎖屏不斷音 MP3 語音服務」網址設定與一鍵試聽測試鈕。
+  - 重複使用單一 `<audio>` 實例（於點擊手勢同步解鎖符合 iOS Safari 鎖屏背景音訊規範）、提前預取後 2 句 MP3 `Blob URL` 實現 0 延遲換句、100% 沿用全部 678 條 `.lst`＋`g2pW`＋難字正音結果，並於 iPhone 重新啟用台灣「女聲｜曉臻」與「男聲｜雲哲」切換，失敗自動退回瀏覽器語音。
+- 更新 `app.js?v=20261205m2`，通過 JS/Python 語法與 FastAPI `POST /v1/tts` 真 MP3 實測後推送 GitHub（自動更新 GitHub Pages）並部署 Firebase Hosting。

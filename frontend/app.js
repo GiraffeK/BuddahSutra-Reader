@@ -1512,6 +1512,107 @@ function initTtsDictUi() {
     ttsState.currentUtter = u;
     synth.speak(u);
   });
+
+  // 雲端 MP3 鎖屏語音服務網址設定（Hugging Face Spaces）
+  const cloudInput = document.getElementById("ttsCloudUrlInput");
+  const cloudSaveBtn = document.getElementById("saveTtsCloudUrlBtn");
+  const cloudTestBtn = document.getElementById("testTtsCloudUrlBtn");
+  const cloudClearBtn = document.getElementById("clearTtsCloudUrlBtn");
+  const cloudMsg = document.getElementById("ttsCloudStatusMsg");
+  const showCloudMsg = (msg, type = "ok") => {
+    if (!cloudMsg) return;
+    cloudMsg.textContent = msg;
+    cloudMsg.className = `byok-status-msg ${type}`;
+    cloudMsg.style.display = "block";
+  };
+
+  if (cloudInput) {
+    cloudInput.value = getSavedTtsCloudUrl();
+  }
+  cloudSaveBtn?.addEventListener("click", () => {
+    const raw = (cloudInput?.value || "").trim().replace(/\/+$/, "");
+    if (!raw || !/^https?:\/\//i.test(raw)) {
+      showCloudMsg("請輸入有效的 https:// Hugging Face Space 網址。", "err");
+      return;
+    }
+    try {
+      localStorage.setItem(TTS_CLOUD_URL_KEY, raw);
+    } catch {}
+    populateTtsVoices();
+    // 自動切換至鎖屏 MP3 語音方便立即試用
+    if (els.ttsVoiceSelect) {
+      const firstCloud = Array.from(els.ttsVoiceSelect.options).find((o) => o.value.startsWith("cloud:"));
+      if (firstCloud) {
+        els.ttsVoiceSelect.value = firstCloud.value;
+        localStorage.setItem(`buddhasutra_tts_voice_${ttsState.gender}`, firstCloud.value);
+      }
+    }
+    showCloudMsg("✓ 已儲存鎖屏 MP3 語音服務！朗讀語音已自動切至「鎖屏MP3」。", "ok");
+  });
+  cloudClearBtn?.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(TTS_CLOUD_URL_KEY);
+    } catch {}
+    if (cloudInput) cloudInput.value = "";
+    populateTtsVoices();
+    showCloudMsg("已清除雲端 MP3 網址，恢復使用瀏覽器內建語音。", "ok");
+  });
+  cloudTestBtn?.addEventListener("click", async () => {
+    const raw = (cloudInput?.value || "").trim().replace(/\/+$/, "");
+    const endpoint = raw ? (raw.endsWith("/tts") ? raw : `${raw}/v1/tts`) : getActiveTtsMp3Endpoint();
+    if (!endpoint) {
+      showCloudMsg("請先貼上 Hugging Face Space 網址再測試。", "err");
+      return;
+    }
+    showCloudMsg("⏳ 連線測試與合成 MP3 中（首次喚醒 Space 約需 10～20 秒）...", "ok");
+    unlockCloudTtsAudio();
+    try {
+      const voice = ttsState.gender === "male" ? "zh-TW-YunJheNeural" : "zh-TW-HsiaoChenNeural";
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
+        body: JSON.stringify({ text: "南無阿彌陀佛，鎖屏語音連線成功。", voice, rate: 1.0 }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const audio = getCloudTtsAudio();
+      audio.src = url;
+      await audio.play();
+      showCloudMsg(`✓ MP3 測試成功（${Math.round(blob.size / 1024)} KB），iPhone 鎖屏可穩定背景播放！`, "ok");
+    } catch (err) {
+      showCloudMsg(`❌ 測試失敗：${err?.message || err}（請確認 Space 狀態為 Running 且網址正確）`, "err");
+    }
+  });
+}
+
+const TTS_CLOUD_URL_KEY = "buddhasutra_tts_cloud_url";
+const CLOUD_TTS_VOICES = [
+  { value: "cloud:zh-TW-HsiaoChenNeural", gender: "female", label: "女聲｜曉臻（鎖屏MP3）" },
+  { value: "cloud:zh-CN-XiaoxiaoNeural", gender: "female", label: "女聲｜曉曉（鎖屏MP3）" },
+  { value: "cloud:zh-TW-YunJheNeural", gender: "male", label: "男聲｜雲哲（鎖屏MP3）" },
+  { value: "cloud:zh-CN-YunjianNeural", gender: "male", label: "男聲｜雲健（鎖屏MP3）" },
+];
+
+function getSavedTtsCloudUrl() {
+  try {
+    return (localStorage.getItem(TTS_CLOUD_URL_KEY) || "").trim().replace(/\/+$/, "");
+  } catch {
+    return "";
+  }
+}
+
+function getActiveTtsMp3Endpoint() {
+  const saved = getSavedTtsCloudUrl();
+  if (saved) return saved.endsWith("/tts") ? saved : `${saved}/v1/tts`;
+  if (state.isBackendAvailable) return "/api/tts";
+  return "";
+}
+
+function getSelectedCloudVoiceId() {
+  const val = els.ttsVoiceSelect?.value || "";
+  if (val.startsWith("cloud:")) return val.slice(6);
+  return "";
 }
 
 const ttsState = {
@@ -1523,6 +1624,9 @@ const ttsState = {
   speakingSentenceId: null,
   gender: localStorage.getItem("buddhasutra_tts_gender") || "female",
   voices: [],
+  mode: "speech", // "speech" | "cloud_mp3"
+  prefetchMap: new Map(), // idx -> Promise<blobUrl>
+  blobUrls: new Set(),
 };
 
 // 精選差異度最高的 4 個自然中文語音（女 2 / 男 2，刪去過於接近與舊版機械音）
@@ -1685,15 +1789,17 @@ function syncGenderToggleUi() {
 }
 
 function populateTtsVoices() {
-  if (!els.ttsVoiceSelect || !("speechSynthesis" in window)) return;
-  const all = window.speechSynthesis.getVoices() || [];
-  if (!all.length) return;
+  if (!els.ttsVoiceSelect) return;
+  const mp3Endpoint = getActiveTtsMp3Endpoint();
+  const hasCloudMp3 = Boolean(mp3Endpoint);
+  const all = "speechSynthesis" in window ? window.speechSynthesis.getVoices() || [] : [];
+  if (!all.length && !hasCloudMp3) return;
 
-  // 若此裝置（如 iOS）完全未提供任何中文男聲，自動隱藏男女聲切換鈕並切回女聲
+  // 若有啟用雲端／本機 MP3 鎖屏語音，必然同時提供女聲（曉臻）與男聲（雲哲），iOS 也可自由切換
   const zhAll = all.filter(
     (v) => /^zh(?:[-_]|$)/i.test(v.lang || "") || /chinese|mandarin|中文|國語|普通話|台灣|臺灣/i.test(v.name || "")
   );
-  const hasAnyMale = zhAll.some((v) => inferVoiceGender(v.name) === "male");
+  const hasAnyMale = hasCloudMp3 || zhAll.some((v) => inferVoiceGender(v.name) === "male");
   if (els.ttsGenderToggle) {
     els.ttsGenderToggle.style.display = hasAnyMale ? "" : "none";
   }
@@ -1702,12 +1808,15 @@ function populateTtsVoices() {
     syncGenderToggleUi();
   }
 
-  const curated = curateVoicesByGender(all, ttsState.gender);
+  const cloudList = hasCloudMp3 ? CLOUD_TTS_VOICES.filter((v) => v.gender === ttsState.gender) : [];
+  const curated = all.length ? curateVoicesByGender(all, ttsState.gender) : [];
   ttsState.voices = curated.filter((c) => c.voice).map((c) => c.voice);
 
   const savedVoice = localStorage.getItem(`buddhasutra_tts_voice_${ttsState.gender}`);
   els.ttsVoiceSelect.innerHTML = "";
-  curated.forEach(({ voice, value, label }) => {
+
+  const combined = [...cloudList, ...curated];
+  combined.forEach(({ voice, value, label }) => {
     const optVal = value || voice?.name || "";
     const opt = document.createElement("option");
     opt.value = optVal;
@@ -1747,10 +1856,13 @@ function syncSpeakingHighlight(sentenceId) {
 
 let _screenWakeLock = null;
 let _ttsKeepAliveAudio = null;
+let _cloudTtsAudio = null;
+let _silentWavUrl = null;
 let _ttsMediaSessionBound = false;
 const TTS_LOOKAHEAD = 3; // 預先排入 3 句至系統原生語音佇列，降低手機鎖屏 JS 節流中斷
 
 function buildSilentWavUrl() {
+  if (_silentWavUrl) return _silentWavUrl;
   const sampleRate = 8000;
   const numSamples = sampleRate; // 1 秒靜音 WAV（8-bit mono PCM）
   const buffer = new ArrayBuffer(44 + numSamples);
@@ -1772,7 +1884,146 @@ function buildSilentWavUrl() {
   writeStr(36, "data");
   view.setUint32(40, numSamples, true);
   new Uint8Array(buffer, 44).fill(0x80); // 8-bit PCM 靜音準位
-  return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+  _silentWavUrl = URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+  return _silentWavUrl;
+}
+
+function getCloudTtsAudio() {
+  if (!_cloudTtsAudio) {
+    const audio = new Audio();
+    audio.playsInline = true;
+    audio.setAttribute("playsinline", "");
+    audio.preload = "auto";
+    _cloudTtsAudio = audio;
+  }
+  return _cloudTtsAudio;
+}
+
+function unlockCloudTtsAudio() {
+  // iOS Safari 規定必須在使用者點擊當下同步啟動同一個 <audio> 實例，鎖屏後換 src 才不會被擋
+  try {
+    const audio = getCloudTtsAudio();
+    if (!audio.src || audio.paused) {
+      audio.src = buildSilentWavUrl();
+      audio.loop = false;
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+  } catch {}
+}
+
+function clearCloudTtsPrefetch() {
+  ttsState.prefetchMap?.clear();
+  if (ttsState.blobUrls) {
+    for (const u of ttsState.blobUrls) {
+      try {
+        URL.revokeObjectURL(u);
+      } catch {}
+    }
+    ttsState.blobUrls.clear();
+  }
+}
+
+function prefetchCloudTtsIndex(qIdx, runId, voiceId, rate, endpoint) {
+  if (runId !== ttsState.runId || !ttsState.playing) return null;
+  if (qIdx < 0 || qIdx >= ttsState.queue.length) return null;
+  if (ttsState.prefetchMap.has(qIdx)) return ttsState.prefetchMap.get(qIdx);
+
+  const item = ttsState.queue[qIdx];
+  const spokenText = normalizeSutraPronunciation(item.text);
+  const promise = fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
+    body: JSON.stringify({ text: spokenText, voice: voiceId, rate }),
+  })
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      if (runId !== ttsState.runId) {
+        URL.revokeObjectURL(url);
+        return null;
+      }
+      ttsState.blobUrls.add(url);
+      return url;
+    });
+
+  ttsState.prefetchMap.set(qIdx, promise);
+  return promise;
+}
+
+async function speakCloudQueueIndex(index, runId) {
+  if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
+  if (index >= ttsState.queue.length) {
+    stopSutraTts();
+    return;
+  }
+
+  const endpoint = getActiveTtsMp3Endpoint();
+  const voiceId = getSelectedCloudVoiceId() || (ttsState.gender === "male" ? "zh-TW-YunJheNeural" : "zh-TW-HsiaoChenNeural");
+  const rate = parseFloat(els.ttsRateSelect?.value || "1.0") || 1.0;
+
+  syncUiForSpeakingIndex(index);
+
+  // 若雲端 Space 首次喚醒超過 2.5 秒，給使用者友善提示
+  let wakeHintTimer = setTimeout(() => {
+    if (runId === ttsState.runId && ttsState.playing) {
+      showCbetaToast("⏳ 正在喚醒雲端鎖屏 MP3 語音服務（首次約 10～20 秒，喚醒後即秒播）...", 8);
+    }
+  }, 2500);
+
+  try {
+    const urlPromise = prefetchCloudTtsIndex(index, runId, voiceId, rate, endpoint);
+    // 預先背景合成後面 2 句 MP3，確保鎖屏換句 0 延遲無縫銜接
+    prefetchCloudTtsIndex(index + 1, runId, voiceId, rate, endpoint)?.catch(() => {});
+    prefetchCloudTtsIndex(index + 2, runId, voiceId, rate, endpoint)?.catch(() => {});
+
+    const blobUrl = await urlPromise;
+    clearTimeout(wakeHintTimer);
+    if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused || !blobUrl) return;
+
+    const audio = getCloudTtsAudio();
+    audio.onended = null;
+    audio.onerror = null;
+    audio.loop = false;
+    audio.src = blobUrl;
+
+    audio.onended = () => {
+      if (runId !== ttsState.runId || !ttsState.playing) return;
+      // 釋放已播完之舊 Blob URL 維持極低記憶體占用
+      ttsState.prefetchMap.delete(index);
+      if (ttsState.blobUrls.has(blobUrl)) {
+        URL.revokeObjectURL(blobUrl);
+        ttsState.blobUrls.delete(blobUrl);
+      }
+      if (index + 1 >= ttsState.queue.length) {
+        stopSutraTts();
+      } else {
+        speakCloudQueueIndex(index + 1, runId);
+      }
+    };
+    audio.onerror = () => {
+      if (runId !== ttsState.runId || !ttsState.playing) return;
+      ttsState.consecutiveErrors = (ttsState.consecutiveErrors || 0) + 1;
+      if (ttsState.consecutiveErrors >= 2) {
+        stopSutraTts();
+        showCbetaToast("⚠️ 雲端 MP3 語音播放失敗，請檢查網路或切換回瀏覽器內建語音。", 6);
+        return;
+      }
+      speakCloudQueueIndex(index + 1, runId);
+    };
+
+    ttsState.consecutiveErrors = 0;
+    await audio.play();
+  } catch (err) {
+    clearTimeout(wakeHintTimer);
+    if (runId !== ttsState.runId || !ttsState.playing) return;
+    console.warn("雲端 MP3 語音失敗，嘗試退回瀏覽器語音：", err);
+    showCbetaToast(`⚠️ 雲端 MP3 連線異常（${err?.message || "逾時"}），已自動退回瀏覽器內建語音。`, 5);
+    ttsState.mode = "speech";
+    startTtsKeepAliveAudio();
+    speakQueueIndex(index, runId, false);
+  }
 }
 
 function startTtsKeepAliveAudio() {
@@ -1877,6 +2128,13 @@ function releaseScreenWakeLock() {
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && ttsState.playing && !ttsState.paused) {
     acquireScreenWakeLock();
+    if (ttsState.mode === "cloud_mp3") {
+      // 真 MP3 <audio> 模式下鎖屏已持續播放，僅確認未意外暫停
+      if (_cloudTtsAudio && _cloudTtsAudio.paused && _cloudTtsAudio.src) {
+        _cloudTtsAudio.play().catch(() => {});
+      }
+      return;
+    }
     startTtsKeepAliveAudio();
     // 若手機鎖屏期間系統中斷了 speechSynthesis，解鎖回前景時自動從當前句無縫續讀
     if ("speechSynthesis" in window) {
@@ -1890,8 +2148,9 @@ document.addEventListener("visibilitychange", () => {
 });
 
 function toggleSutraTts() {
-  if (!("speechSynthesis" in window)) {
-    showCbetaToast("⚠️ 此手機瀏覽器不支援網頁語音朗讀，建議改用 Chrome 或 Safari 開啟。", false);
+  const wantCloud = Boolean(getSelectedCloudVoiceId() && getActiveTtsMp3Endpoint());
+  if (!wantCloud && !("speechSynthesis" in window)) {
+    showCbetaToast("⚠️ 此手機瀏覽器不支援網頁語音朗讀，建議設定「鎖屏 MP3 語音服務」或改用 Chrome／Safari。", false);
     return;
   }
   const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -1900,7 +2159,11 @@ function toggleSutraTts() {
     releaseScreenWakeLock();
     stopTtsKeepAliveAudio();
     updateTtsMediaSession("paused");
-    if (isTouch) {
+    if (ttsState.mode === "cloud_mp3") {
+      try {
+        _cloudTtsAudio?.pause();
+      } catch {}
+    } else if (isTouch) {
       // 手機瀏覽器 pause()/resume() 常失效，改為中止當前句並保留進度
       ttsState.runId += 1;
       ttsState.activeUtters?.clear();
@@ -1914,9 +2177,22 @@ function toggleSutraTts() {
   if (ttsState.playing && ttsState.paused) {
     ttsState.paused = false;
     acquireScreenWakeLock();
-    startTtsKeepAliveAudio();
     updateTtsMediaSession("playing");
     updateTtsButtons();
+    if (ttsState.mode === "cloud_mp3") {
+      if (_cloudTtsAudio && _cloudTtsAudio.src && !_cloudTtsAudio.ended) {
+        _cloudTtsAudio.play().catch(() => {
+          ttsState.runId += 1;
+          speakCloudQueueIndex(ttsState.idx, ttsState.runId);
+        });
+      } else {
+        unlockCloudTtsAudio();
+        ttsState.runId += 1;
+        speakCloudQueueIndex(ttsState.idx, ttsState.runId);
+      }
+      return;
+    }
+    startTtsKeepAliveAudio();
     if (isTouch) {
       ttsState.runId += 1;
       speakQueueIndex(ttsState.idx, ttsState.runId, false);
@@ -1942,27 +2218,37 @@ function startSutraTts() {
   if (!queue.length) return;
 
   // 若手機啟動時尚未載入 voices，點擊當下再抓一次；並確保注音字典已載入供難字按注音發音
-  if (!ttsState.voices.length) populateTtsVoices();
+  if (!ttsState.voices.length && !getActiveTtsMp3Endpoint()) populateTtsVoices();
   if (!bopomofoState.dict) ensureBopomofoDictLoaded();
 
   const anchorId = state.lockedSentenceId || state.activeSentenceId;
   const startIdx = anchorId ? Math.max(0, queue.findIndex((q) => q.sentence_id === anchorId)) : 0;
+  const useCloud = Boolean(getSelectedCloudVoiceId() && getActiveTtsMp3Endpoint());
 
   ttsState.queue = queue;
   ttsState.idx = startIdx;
   ttsState.playing = true;
   ttsState.paused = false;
+  ttsState.mode = useCloud ? "cloud_mp3" : "speech";
   ttsState.runId += 1;
   ttsState.consecutiveErrors = 0;
   ttsState.activeUtters = ttsState.activeUtters || new Set();
   ttsState.activeUtters.clear();
+  clearCloudTtsPrefetch();
   ttsState.queuedUpTo = startIdx - 1;
   acquireScreenWakeLock();
-  startTtsKeepAliveAudio();
   updateTtsMediaSession("playing");
   updateTtsButtons();
-  // 首次啟動切勿先呼叫 cancel()，避免 Android Chrome / iOS Safari 吞掉隨後的 speak()
-  speakQueueIndex(startIdx, ttsState.runId, false);
+
+  if (useCloud) {
+    // 使用者手勢當下同步解鎖同一個 <audio> 實例（iOS 鎖屏不斷音的核心關鍵）
+    unlockCloudTtsAudio();
+    speakCloudQueueIndex(startIdx, ttsState.runId);
+  } else {
+    startTtsKeepAliveAudio();
+    // 首次啟動切勿先呼叫 cancel()，避免 Android Chrome / iOS Safari 吞掉隨後的 speak()
+    speakQueueIndex(startIdx, ttsState.runId, false);
+  }
 }
 
 function syncUiForSpeakingIndex(qIdx) {
@@ -2058,6 +2344,25 @@ function speakQueueIndex(index, runId, shouldCancelFirst = true) {
     return;
   }
 
+  // 若目前選用雲端／本機 MP3 鎖屏語音（包含切換語速／語音／點擊跳句／鎖屏上一句下一句）
+  if (getSelectedCloudVoiceId() && getActiveTtsMp3Endpoint()) {
+    ttsState.mode = "cloud_mp3";
+    stopTtsKeepAliveAudio();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    clearCloudTtsPrefetch();
+    unlockCloudTtsAudio();
+    speakCloudQueueIndex(index, runId);
+    return;
+  }
+
+  ttsState.mode = "speech";
+  try {
+    if (_cloudTtsAudio) {
+      _cloudTtsAudio.onended = null;
+      _cloudTtsAudio.onerror = null;
+      _cloudTtsAudio.pause();
+    }
+  } catch {}
   syncUiForSpeakingIndex(index);
 
   const synth = window.speechSynthesis;
@@ -2084,8 +2389,17 @@ function stopSutraTts() {
   ttsState.queue = [];
   ttsState.queuedUpTo = -1;
   ttsState.activeUtters?.clear();
+  clearCloudTtsPrefetch();
   releaseScreenWakeLock();
   stopTtsKeepAliveAudio();
+  try {
+    if (_cloudTtsAudio) {
+      _cloudTtsAudio.onended = null;
+      _cloudTtsAudio.onerror = null;
+      _cloudTtsAudio.pause();
+      _cloudTtsAudio.removeAttribute("src");
+    }
+  } catch {}
   updateTtsMediaSession("none");
   if ("speechSynthesis" in window) {
     window.speechSynthesis.cancel();

@@ -421,6 +421,26 @@
         </div>
 
         <div id="ttsDictBuiltinSummary" class="form-hint" style="margin-top:10px;"></div>
+
+        <hr style="border:none; border-top:1px solid #e6dcc8; margin:14px 0 12px;" />
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="ttsCloudUrlInput" style="font-weight:600;">☁️ 手機鎖屏不斷音 MP3 語音服務（Hugging Face Spaces，選填）：</label>
+          <input
+            id="ttsCloudUrlInput"
+            type="url"
+            placeholder="貼上 Space 網址（例：https://帳號-buddhasutra-tts.hf.space）"
+            style="margin-top:6px;"
+          />
+          <div class="modal-action-row" style="margin-top:8px;">
+            <button id="saveTtsCloudUrlBtn" type="button" class="primary-btn">儲存網址</button>
+            <button id="testTtsCloudUrlBtn" type="button" class="secondary-btn">🔊 測試 MP3</button>
+            <button id="clearTtsCloudUrlBtn" type="button" class="mini-btn">清除</button>
+          </div>
+          <div id="ttsCloudStatusMsg" class="byok-status-msg" style="display:none; margin-top:6px;"></div>
+          <small class="form-hint" style="display:block; margin-top:6px;">
+            填入後，語音選單將出現「<strong>曉臻／雲哲（鎖屏MP3）</strong>」，iPhone 按電源鍵鎖屏也能像 Podcast 一樣持續朗讀，且 100% 沿用全部佛經正音詞典。
+          </small>
+        </div>
       </div>
     </div>
   </div>
@@ -444,6 +464,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261205m1"></script>
+  <script src="./app.js?v=20261205m2"></script>
 </body>
 </html>

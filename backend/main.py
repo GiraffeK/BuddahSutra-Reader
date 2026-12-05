@@ -10,7 +10,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -537,6 +537,51 @@ async def translate_commentary(req: TranslateCommentaryRequest) -> dict[str, Any
         model=used_model,
     )
     return {"from_kb": False, "record": saved}
+
+
+class LocalTtsRequest(BaseModel):
+    text: str
+    voice: str = "zh-TW-HsiaoChenNeural"
+    rate: float = 1.0
+
+
+@app.post("/api/tts")
+async def synthesize_local_tts(req: LocalTtsRequest) -> Response:
+    """使用 edge-tts 即時合成高品質台灣神經語音 MP3，供瀏覽器 <audio> 播放與手機待機不斷音。"""
+    import io
+    import re
+
+    try:
+        import edge_tts
+    except ImportError as exc:
+        raise HTTPException(status_code=501, detail="本機尚未安裝 edge-tts，請執行 pip install edge-tts") from exc
+
+    cleaned = re.sub(r"\s+", " ", (req.text or "")).strip()
+    if not cleaned:
+        raise HTTPException(status_code=400, detail="朗讀文字不得為空")
+    if len(cleaned) > 2000:
+        raise HTTPException(status_code=400, detail="單次合成文字超過 2000 字上限")
+
+    allowed = {
+        "zh-TW-HsiaoChenNeural",
+        "zh-TW-YunJheNeural",
+        "zh-CN-XiaoxiaoNeural",
+        "zh-CN-YunjianNeural",
+    }
+    voice = req.voice if req.voice in allowed else "zh-TW-HsiaoChenNeural"
+    clamped = max(0.5, min(2.0, float(req.rate)))
+    pct = round((clamped - 1.0) * 100)
+    rate_str = f"+{pct}%" if pct >= 0 else f"{pct}%"
+
+    comm = edge_tts.Communicate(cleaned, voice=voice, rate=rate_str)
+    buf = io.BytesIO()
+    async for chunk in comm.stream():
+        if chunk.get("type") == "audio":
+            buf.write(chunk["data"])
+    audio_bytes = buf.getvalue()
+    if not audio_bytes:
+        raise HTTPException(status_code=502, detail="Edge TTS 未回傳有效音訊")
+    return Response(content=audio_bytes, media_type="audio/mpeg")
 
 
 if FRONTEND_DIR.exists():
