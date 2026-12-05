@@ -1749,3 +1749,13 @@
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`fetchMp3BlobFromEndpoint()`）：遇 Gradio `event: error`／`data: null` 或瞬斷自動重試 1 次（間隔 450ms），並改善 `null` 錯誤訊息。
 - 修改 [hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py)：加入 `concurrency_limit=8` 解除預設單筆排隊瓶頸，並為 `edge_tts.Communicate` 加入 2 次自動重試（間隔 0.35s）避免雲哲等語音偶發 `null` 錯誤。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m12`），驗證 JS／Python 語法與詞典檢查後部署 Firebase Hosting。
+
+
+
+## Session 133 — 2026-12-05 朗讀工具列極致精簡並將「循環模式」擠入單排紅框內（含上下留白加大防誤觸）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)（`v=20261205m13`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 播放／暫停與停止合併至同一個緊湊膠囊框 `.tts-play-group`（未播顯示 `朗讀`，播中顯示 `暫停｜停`，暫停顯示 `繼續｜停`）。
+  - `正音` 精簡為 2 字；注音按鈕縮短為 `注:關`／`注:難`／`注:全`。
+  - 循環模式與聲紋皆改採 `.tts-select-pill` 覆蓋式原生選單：畫面精簡顯示 `單次▾`／`重複▾`／`下卷▾` 與固定 `聲紋▾`（不顯示已選聲紋全名，點開即顯示完整選項與勾選狀態）。
+  - 加大 `.sutra-toolbar-row` 與 `.tts-bar` 上下留白與按鈕點擊高度，防止在手機上誤觸上方卷次列，全 6 項控制完整塞入單排 390px 螢幕內。
+- 驗證 `node --check frontend/app.js` 通過後提交並部署至 Firebase Hosting。

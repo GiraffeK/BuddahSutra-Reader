@@ -1777,10 +1777,67 @@ mark.comm-hit {
   flex-wrap: wrap;
 }
 
+.tts-play-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #8c5a2b;
+}
+
+.tts-play-group .fasc-nav-btn {
+  border: none;
+  border-radius: 0;
+}
+
+.tts-stop-btn {
+  background: #5a3818;
+  color: #fffdf8;
+  border-left: 1px solid rgba(255, 253, 248, 0.35) !important;
+  padding: 3px 7px;
+}
+
+.tts-stop-btn:hover {
+  background: #42270f;
+}
+
 .tts-play-btn.active {
   background: #2c6e49;
   border-color: #215437;
   color: #fffdf8;
+}
+
+.tts-select-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tts-select-pill-label::after {
+  content: "▾";
+  margin-left: 2px;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.tts-select-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
 }
 
 .tts-voice-select {
@@ -2150,7 +2207,7 @@ mark.comm-hit {
   }
 
   .sutra-toolbar-row {
-    gap: 4px;
+    gap: 8px;
   }
 
   .fascicle-switcher {
@@ -2174,9 +2231,10 @@ mark.comm-hit {
 
   .tts-bar {
     width: 100%;
-    justify-content: flex-start;
+    justify-content: space-between;
     flex-wrap: nowrap;
     gap: 4px;
+    padding: 4px 0 3px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -2190,19 +2248,21 @@ mark.comm-hit {
   }
 
   .tts-bar .fasc-nav-btn {
-    padding: 3px 6px;
+    padding: 4px 6px;
     font-size: 11.5px;
+  }
+
+  .tts-bar .tts-stop-btn {
+    padding: 4px 5px;
   }
 
   .tts-bar .mini-select {
-    padding: 2px 4px;
+    padding: 3px 4px;
     font-size: 11.5px;
   }
 
-  .tts-voice-select {
-    flex: 1 1 auto;
-    min-width: 72px;
-    max-width: 104px;
+  .tts-bar .tts-select-pill {
+    padding: 4px 6px;
     font-size: 11.5px;
   }
 

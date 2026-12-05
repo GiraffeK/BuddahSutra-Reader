@@ -79,6 +79,7 @@ const els = {
   ttsGenderToggle: document.getElementById("ttsGenderToggle"),
   ttsVoiceSelect: document.getElementById("ttsVoiceSelect"),
   ttsLoopModeSelect: document.getElementById("ttsLoopModeSelect"),
+  ttsLoopModeLabel: document.getElementById("ttsLoopModeLabel"),
   openTtsDictBtn: document.getElementById("openTtsDictBtn"),
   bopomofoToggleBtn: document.getElementById("bopomofoToggleBtn"),
   tabTtsDictBtn: document.getElementById("tabTtsDictBtn"),
@@ -1790,6 +1791,7 @@ function initSutraTts() {
 
   const savedLoopMode = localStorage.getItem("buddhasutra_tts_loop_mode");
   if (savedLoopMode && els.ttsLoopModeSelect) els.ttsLoopModeSelect.value = savedLoopMode;
+  syncTtsLoopModeLabel();
 
   populateTtsVoices();
   if ("speechSynthesis" in window) {
@@ -1806,6 +1808,7 @@ function initSutraTts() {
   });
   els.ttsLoopModeSelect?.addEventListener("change", () => {
     localStorage.setItem("buddhasutra_tts_loop_mode", els.ttsLoopModeSelect.value);
+    syncTtsLoopModeLabel();
   });
   els.ttsVoiceSelect?.addEventListener("change", () => {
     localStorage.setItem("buddhasutra_tts_voice", els.ttsVoiceSelect.value);
@@ -1852,18 +1855,24 @@ function populateTtsVoices() {
   appendGroup("🔊 本機 TTS（離線）", localList);
 }
 
+function syncTtsLoopModeLabel() {
+  if (!els.ttsLoopModeLabel || !els.ttsLoopModeSelect) return;
+  const map = { once: "單次", repeat: "重複", next_fascicle: "下卷" };
+  els.ttsLoopModeLabel.textContent = map[els.ttsLoopModeSelect.value] || "單次";
+}
+
 function updateTtsButtons() {
   if (!els.ttsPlayBtn || !els.ttsStopBtn) return;
   if (!ttsState.playing) {
-    els.ttsPlayBtn.textContent = "🔊 朗讀原文";
+    els.ttsPlayBtn.textContent = "朗讀";
     els.ttsPlayBtn.classList.remove("active");
     els.ttsStopBtn.style.display = "none";
   } else if (ttsState.paused) {
-    els.ttsPlayBtn.textContent = "▶ 繼續朗讀";
+    els.ttsPlayBtn.textContent = "繼續";
     els.ttsPlayBtn.classList.add("active");
     els.ttsStopBtn.style.display = "inline-block";
   } else {
-    els.ttsPlayBtn.textContent = "⏸ 暫停朗讀";
+    els.ttsPlayBtn.textContent = "暫停";
     els.ttsPlayBtn.classList.add("active");
     els.ttsStopBtn.style.display = "inline-block";
   }
@@ -2932,8 +2941,8 @@ const bopomofoState = {
 function updateBopomofoButtonUi() {
   const btn = els.bopomofoToggleBtn;
   if (!btn) return;
-  const labelMap = { off: "注音:關", rare: "注音:難字", all: "注音:全字" };
-  btn.textContent = labelMap[bopomofoState.mode] || "注音:關";
+  const labelMap = { off: "注:關", rare: "注:難", all: "注:全" };
+  btn.textContent = labelMap[bopomofoState.mode] || "注:關";
   btn.classList.toggle("active", bopomofoState.mode !== "off");
   els.sutraContent?.classList.toggle("bopomofo-on", bopomofoState.mode !== "off");
 }
