@@ -1722,3 +1722,12 @@
 ## Session 129 — 2026-12-05 修正鎖屏翻頁字幕落後朗讀（扣除 MP3 句尾靜音＋加入 0.4s 領先量）
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `speakCloudQueueIndex()` 之 `audio.ontimeupdate`：改以 `effectiveDur = Math.max(0.5, audio.duration - 0.45)` 扣除 `edge-tts` 句尾靜音，並加上 `+0.4s` 提早翻頁領先量以補償 iOS 鎖屏與低亮 AOD（1Hz）之畫面更新延遲。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m9`），驗證 `node --check` 後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 130 — 2026-12-05 新增鎖屏「點擊封面看 6 行大字經文」動態 Artwork 並最佳化跨句同步時間差
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 新增 `buildLockScreenLines()`：跨句無縫彙整「前 1 行脈絡 ＋ 當前朗讀行 ＋ 後續 4 行預覽」（共 6 行、每行 ≤ 11 字），確保即使短句偈頌亦能填滿 6 行不斷行。
+  - 新增 `renderLockScreenArtwork()`：以單一離屏 `512×512` `<canvas>` 繪製深色墨底、高對比暖金高亮當前行之 6 行大字經文卡片，輸出輕量 `data:image/jpeg`（相容 iOS `mediaremoted` 跨行程讀取並依內容雜湊快取去重）寫入 `MediaMetadata.artwork`。
+  - 鎖屏 MP3 翻頁時間軸改採「扣除 0.45s 句尾靜音 ＋ `+0.55s` 提早領先量」，讓雙行純文字與 6 行大字封面高亮完全對齊且不落後朗讀聲。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m10`），驗證 `node --check` 與跨句 6 行彙整單元測試後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

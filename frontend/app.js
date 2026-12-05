@@ -1992,9 +1992,9 @@ async function speakCloudQueueIndex(index, runId) {
     audio.ontimeupdate = () => {
       if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
       if (!audio.duration || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
-      // 扣除 edge-tts 句尾約 0.45s 靜音並加入 0.4s 提早領先量，補償 iOS 鎖屏／AOD 1Hz 刷新延遲，確保字不落後語音
+      // 扣除 edge-tts 句尾約 0.45s 靜音並加入 0.55s 提早領先量，補償 iOS 鎖屏／AOD 1Hz 文字與封面圖刷新延遲
       const effectiveDur = Math.max(0.5, audio.duration - 0.45);
-      const ratio = Math.max(0, Math.min(0.999, (audio.currentTime + 0.4) / effectiveDur));
+      const ratio = Math.max(0, Math.min(0.999, (audio.currentTime + 0.55) / effectiveDur));
       updateTtsMediaSession("playing", ratio);
     };
 
@@ -2062,6 +2062,120 @@ function stopTtsKeepAliveAudio() {
 }
 
 let _lastMediaSessionKey = "";
+let _ttsArtworkCanvas = null;
+let _lastArtworkKey = "";
+let _lastArtworkDataUrl = "";
+
+function buildLockScreenLines(queue, qIdx, cIdx, maxChars = 11) {
+  const curText = (queue[qIdx]?.text || "").replace(/\s+/g, "").trim();
+  const curChunks = splitLockScreenChunks(curText, maxChars);
+  const safeCIdx = Math.max(0, Math.min(cIdx, Math.max(0, curChunks.length - 1)));
+
+  // 上一行（前文脈絡）
+  let prevLine = "";
+  if (safeCIdx > 0) {
+    prevLine = curChunks[safeCIdx - 1] || "";
+  } else if (qIdx > 0) {
+    const prevChunks = splitLockScreenChunks(queue[qIdx - 1]?.text || "", maxChars);
+    prevLine = prevChunks[prevChunks.length - 1] || "";
+  }
+
+  // 當前朗讀行
+  const curLine = curChunks[safeCIdx] || curText || "佛經朗讀";
+
+  // 接下來 4 行（跨句無縫接續，確保 6 行大字封面永遠飽滿不斷行）
+  const upcoming = curChunks.slice(safeCIdx + 1, safeCIdx + 5);
+  let scanQ = qIdx + 1;
+  while (upcoming.length < 4 && scanQ < queue.length && scanQ <= qIdx + 6) {
+    const nextChunks = splitLockScreenChunks(queue[scanQ]?.text || "", maxChars);
+    for (const nc of nextChunks) {
+      if (upcoming.length >= 4) break;
+      upcoming.push(nc);
+    }
+    scanQ += 1;
+  }
+
+  return {
+    prevLine,
+    curLine,
+    nextLines: upcoming, // 最多 4 行
+  };
+}
+
+function renderLockScreenArtwork(linesObj) {
+  const rows = [
+    linesObj.prevLine || "",
+    linesObj.curLine || "",
+    linesObj.nextLines[0] || "",
+    linesObj.nextLines[1] || "",
+    linesObj.nextLines[2] || "",
+    linesObj.nextLines[3] || "",
+  ];
+  const key = rows.join("|");
+  if (key === _lastArtworkKey && _lastArtworkDataUrl) return _lastArtworkDataUrl;
+
+  try {
+    if (!_ttsArtworkCanvas) {
+      _ttsArtworkCanvas = document.createElement("canvas");
+      _ttsArtworkCanvas.width = 512;
+      _ttsArtworkCanvas.height = 512;
+    }
+    const ctx = _ttsArtworkCanvas.getContext("2d");
+    if (!ctx) return "";
+
+    // 深色宣紙墨底（鎖屏與低亮 Standby 護眼高對比）
+    ctx.fillStyle = "#1b1713";
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = "#3a3126";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, 508, 508);
+
+    const rowH = 74;
+    const topPad = 34;
+    const fontFamily = '"PingFang TC", "Noto Serif TC", "Microsoft JhengHei", sans-serif';
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+
+    const styles = [
+      { color: "#8f8476", size: 33, weight: "500" }, // Row 0: 上文
+      { color: "#fff7e0", size: 39, weight: "700" }, // Row 1: 當前朗讀（高亮）
+      { color: "#ece3d3", size: 36, weight: "600" }, // Row 2: 下一行
+      { color: "#cfc5b5", size: 35, weight: "500" }, // Row 3
+      { color: "#b0a697", size: 34, weight: "500" }, // Row 4
+      { color: "#918779", size: 33, weight: "500" }, // Row 5
+    ];
+
+    // Row 1 當前朗讀暖金柔光底框 + 左側金色標示條
+    const hiY = topPad + rowH;
+    ctx.fillStyle = "rgba(224, 179, 84, 0.22)";
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(18, hiY + 2, 476, rowH - 4, 14);
+    } else {
+      ctx.rect(18, hiY + 2, 476, rowH - 4);
+    }
+    ctx.fill();
+    ctx.fillStyle = "#e8be66";
+    ctx.fillRect(18, hiY + 10, 6, rowH - 20);
+
+    for (let i = 0; i < 6; i++) {
+      const text = rows[i];
+      if (!text) continue;
+      const st = styles[i];
+      const yCenter = topPad + i * rowH + rowH / 2;
+      ctx.font = `${st.weight} ${st.size}px ${fontFamily}`;
+      ctx.fillStyle = st.color;
+      ctx.fillText(text, 38, yCenter, 452);
+    }
+
+    // 使用 data:image/jpeg（iOS mediaremoted 跨行程讀取穩定且檔案小、刷新快）
+    _lastArtworkKey = key;
+    _lastArtworkDataUrl = _ttsArtworkCanvas.toDataURL("image/jpeg", 0.86);
+    return _lastArtworkDataUrl;
+  } catch {
+    return "";
+  }
+}
 
 function splitLockScreenChunks(text, maxChars = 11) {
   const clean = String(text || "").replace(/\s+/g, "").trim();
@@ -2116,28 +2230,28 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
     navigator.mediaSession.playbackState = playbackState;
     if (playbackState === "none") {
       _lastMediaSessionKey = "";
+      _lastArtworkKey = "";
+      _lastArtworkDataUrl = "";
       return;
     }
 
     const currentSentence = (ttsState.queue[ttsState.idx]?.text || "").replace(/\s+/g, "").trim();
     const chunks = splitLockScreenChunks(currentSentence, 11);
     const cIdx = pickChunkIndexByProgress(chunks, chunkProgressRatio);
-    const title = chunks[cIdx] || currentSentence || "佛經朗讀";
-    // 第 1 行顯示當前朗讀短句，第 2 行全給經文（同句下一段，若為本句末段則銜接下一句首段）
-    let artist = chunks[cIdx + 1] || "";
-    if (!artist) {
-      const nextSentence = (ttsState.queue[ttsState.idx + 1]?.text || "").replace(/\s+/g, "").trim();
-      const nextChunks = splitLockScreenChunks(nextSentence, 11);
-      artist = nextChunks[0] || "";
-    }
+    const linesObj = buildLockScreenLines(ttsState.queue, ttsState.idx, cIdx, 11);
+    const title = linesObj.curLine;
+    // 第 1 行顯示當前朗讀短句，第 2 行銜接下一短句；點擊封面圖展開則一次顯示 6 行大字經文
+    const artist = linesObj.nextLines[0] || "";
 
-    const sessionKey = `${playbackState}|${title}|${artist}`;
+    const sessionKey = `${playbackState}|${linesObj.prevLine}|${title}|${linesObj.nextLines.join("|")}`;
     if (typeof MediaMetadata !== "undefined" && sessionKey !== _lastMediaSessionKey) {
       _lastMediaSessionKey = sessionKey;
+      const artworkUrl = renderLockScreenArtwork(linesObj);
       navigator.mediaSession.metadata = new MediaMetadata({
         title,
         artist,
         album: "",
+        artwork: artworkUrl ? [{ src: artworkUrl, sizes: "512x512", type: "image/jpeg" }] : [],
       });
     }
 
