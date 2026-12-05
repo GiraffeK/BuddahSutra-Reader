@@ -1657,3 +1657,11 @@
 - **補上難字鎖定防呆**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：`normalizeSutraPronunciation()` 對 `.lst` 鎖定區段內的殘留難字（`rareSet`）仍透過 `mapRareOnly()` 轉為無歧義同音常用字，避免日後新增詞組右側含難字時被跳過。
 - **「髻」納入難字清單**（[frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)）：將 `髻` 加入 `rare`，自動轉為四聲 `記（ㄐㄧˋ）` 發聲並於「注音:難字」模式顯示 `ㄐㄧˋ`。
 - 更新版號至 `?v=20261205g6`，驗證通過後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 121 — 2026-12-05 實作手機待機朗讀保活（方案 1：靜音 `<audio>` 保活 + MediaSession 鎖屏控制列 + 3 句原生佇列預排）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  1. **靜音循環 `<audio>` 媒體會話保活**：動態生成 1 秒無聲 PCM WAV 並於點擊朗讀手勢內同步啟動循環播放，維持行動裝置背景音訊會話；暫停／停止時自動釋放。
+  2. **`MediaSession API` 鎖屏控制列**：於手機鎖屏畫面顯示經名、卷次與目前句數進度，並支援鎖屏／耳機線控之播放、暫停、停止、上一句與下一句。
+  3. **3 句原生佇列預排（`TTS_LOOKAHEAD = 3`）與前景恢復**：預先排入 3 句至 `speechSynthesis` 原生佇列並以 `activeUtters` 防 GC 回收，降低待機時 JS 節流造成之中斷；若系統於待機期間中止語音，解鎖回前景時自動從當前句無縫續讀。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 至 `app.js?v=20261205m1`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
