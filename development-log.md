@@ -1681,3 +1681,8 @@
 - 更新 [hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py) 與 [hf-tts-space/requirements.txt](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/requirements.txt)：改採 Gradio 原生 `Blocks` + `api_name="tts"`（`/gradio_api/call/tts`）並附 `@spaces.GPU` 宣告，100% 相容 Hugging Face ZeroGPU 免費方案且原生支援 CORS。
 - 更新 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`?v=20261205m3`）：新增 `fetchMp3BlobFromEndpoint()` 支援 Gradio SSE API 與本機 `/api/tts`，並將 `https://seanhyt-buddhasutra-tts.hf.space` 設為預設鎖屏 MP3 服務網址（手機免手動貼網址即可使用）。
 - 通過 JS/Python 語法檢查後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 124 — 2026-12-05 修復 iPhone 選「男聲」時選單混入本機女聲（美佳／婷婷）備援選項
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `populateTtsVoices()`：當已有同性別之雲端鎖屏 MP3 語音（雲哲／雲健）且本機未提供同性別語音（`!ttsState.hasMatchedGender`）時，不再附加異性別本機備援語音，讓「男聲」選單純淨只列男聲。
+- 更新 `app.js?v=20261205m4`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

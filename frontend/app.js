@@ -1863,7 +1863,9 @@ function populateTtsVoices() {
   const savedVoice = localStorage.getItem(`buddhasutra_tts_voice_${ttsState.gender}`);
   els.ttsVoiceSelect.innerHTML = "";
 
-  const combined = [...cloudList, ...curated];
+  // 若已有符合該性別的雲端鎖屏 MP3 語音，則僅附加「同性別」的瀏覽器本機語音，避免選男聲時混入 iOS 女聲備援
+  const localMatched = cloudList.length && !ttsState.hasMatchedGender ? [] : curated;
+  const combined = [...cloudList, ...localMatched];
   combined.forEach(({ voice, value, label }) => {
     const optVal = value || voice?.name || "";
     const opt = document.createElement("option");
