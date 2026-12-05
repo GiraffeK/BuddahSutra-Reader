@@ -1795,13 +1795,29 @@ mark.comm-hit {
 
 .tts-play-btn {
   font-weight: 600;
+  gap: 3px;
+}
+
+.tts-ico {
+  font-size: 1.15em;
+  line-height: 1;
+  display: inline-block;
 }
 
 .tts-stop-btn {
   background: #5a3818;
   color: #fffdf8;
   border-left: 1px solid rgba(255, 253, 248, 0.35) !important;
-  padding: 3px 8px;
+  padding: 3px 9px;
+}
+
+.tts-bar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+  opacity: 0.7;
+  flex: 0 0 auto;
 }
 
 .tts-stop-btn:hover {
@@ -2239,7 +2255,7 @@ mark.comm-hit {
   .tts-bar {
     width: 100%;
     justify-content: flex-start;
-    align-items: stretch;
+    align-items: center;
     flex-wrap: nowrap;
     gap: 5px;
     padding: 5px 0 3px;
@@ -2252,45 +2268,45 @@ mark.comm-hit {
   }
 
   .tts-bar > * {
-    flex: 1 1 auto;
-    min-width: 0;
-    height: 31px;
+    flex: 0 0 auto;
+    height: 32px;
   }
 
   .tts-bar .tts-play-group {
-    flex: 1.75 0 auto;
+    flex: 0 0 auto;
   }
 
   .tts-bar .tts-play-btn {
-    flex: 1 1 auto;
-    padding: 4px 9px;
-    font-size: 13px;
+    padding: 4px 10px;
+    font-size: 13.5px;
     font-weight: 600;
   }
 
-  .tts-bar .fasc-nav-btn {
+  .tts-bar .tts-ico {
+    font-size: 15.5px;
+  }
+
+  .tts-bar .tts-stop-btn {
+    padding: 4px 9px;
+    font-size: 13.5px;
+  }
+
+  .tts-bar .tts-compact-pill {
     padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .tts-bar .tts-bar-divider {
+    height: 16px;
+    margin: 0 2px 0 auto;
+  }
+
+  .tts-bar .fasc-nav-btn {
+    padding: 4px 8px;
     font-size: 12px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .tts-bar .tts-stop-btn {
-    flex: 0 0 auto;
-    padding: 4px 8px;
-    font-size: 12.5px;
-  }
-
-  .tts-bar .mini-select {
-    padding: 3px 4px;
-    font-size: 12px;
-    text-align: center;
-  }
-
-  .tts-bar .tts-select-pill {
-    padding: 4px 6px;
-    font-size: 12px;
   }
 
   /* 閱讀分頁切換：一次專注看一個面板 */

@@ -76,6 +76,7 @@ const els = {
   ttsPlayBtn: document.getElementById("ttsPlayBtn"),
   ttsStopBtn: document.getElementById("ttsStopBtn"),
   ttsRateSelect: document.getElementById("ttsRateSelect"),
+  ttsRateLabel: document.getElementById("ttsRateLabel"),
   ttsGenderToggle: document.getElementById("ttsGenderToggle"),
   ttsVoiceSelect: document.getElementById("ttsVoiceSelect"),
   ttsLoopModeSelect: document.getElementById("ttsLoopModeSelect"),
@@ -1788,6 +1789,7 @@ function initSutraTts() {
 
   const savedRate = localStorage.getItem("buddhasutra_tts_rate");
   if (savedRate && els.ttsRateSelect) els.ttsRateSelect.value = savedRate;
+  syncTtsRateLabel();
 
   const savedLoopMode = localStorage.getItem("buddhasutra_tts_loop_mode");
   if (savedLoopMode && els.ttsLoopModeSelect) els.ttsLoopModeSelect.value = savedLoopMode;
@@ -1802,6 +1804,7 @@ function initSutraTts() {
   els.ttsStopBtn?.addEventListener("click", stopSutraTts);
   els.ttsRateSelect?.addEventListener("change", () => {
     localStorage.setItem("buddhasutra_tts_rate", els.ttsRateSelect.value);
+    syncTtsRateLabel();
     if (ttsState.playing && !ttsState.paused) {
       speakQueueIndex(ttsState.idx, ttsState.runId);
     }
@@ -1855,6 +1858,11 @@ function populateTtsVoices() {
   appendGroup("🔊 本機 TTS（離線）", localList);
 }
 
+function syncTtsRateLabel() {
+  if (!els.ttsRateLabel || !els.ttsRateSelect) return;
+  els.ttsRateLabel.textContent = `${els.ttsRateSelect.value || "1.0"}x`;
+}
+
 function syncTtsLoopModeLabel() {
   if (!els.ttsLoopModeLabel || !els.ttsLoopModeSelect) return;
   const map = { once: "單次", repeat: "重複", next_fascicle: "下卷" };
@@ -1864,15 +1872,15 @@ function syncTtsLoopModeLabel() {
 function updateTtsButtons() {
   if (!els.ttsPlayBtn || !els.ttsStopBtn) return;
   if (!ttsState.playing) {
-    els.ttsPlayBtn.textContent = "🔊 朗讀";
+    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">🔊</span>朗讀';
     els.ttsPlayBtn.classList.remove("active");
     els.ttsStopBtn.style.display = "none";
   } else if (ttsState.paused) {
-    els.ttsPlayBtn.textContent = "▶ 繼續";
+    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">▶</span>繼續';
     els.ttsPlayBtn.classList.add("active");
     els.ttsStopBtn.style.display = "inline-flex";
   } else {
-    els.ttsPlayBtn.textContent = "⏸ 暫停";
+    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">⏸</span>暫停';
     els.ttsPlayBtn.classList.add("active");
     els.ttsStopBtn.style.display = "inline-flex";
   }

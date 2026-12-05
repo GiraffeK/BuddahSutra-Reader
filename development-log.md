@@ -1767,3 +1767,12 @@
   - 補回並放大朗讀主控圖示：`🔊 朗讀`、播放中 `⏸ 暫停｜⏹`、暫停中 `▶ 繼續｜⏹`，並給予優先寬度（`flex: 1.75`、`13px` 粗體）。
   - 取消 `justify-content: space-between` 造成的大段空白，改為緊湊均勻 `gap: 5px` 搭配全部 6 項等高（`31px`）自適應填滿整排。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（`http.sslBackend=openssl` 自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 135 — 2026-12-05 重構朗讀工具列資訊分群與視覺層次（語速／循環／聲紋緊鄰朗讀、正音／注音靠右、圖示再放大 12.5%）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)（`v=20261205m15`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 依操作心智模型重新分群排序：左側為「朗讀主控區」（`🔊 朗讀`／`⏸ 暫停｜⏹` ＋ `1.0x▾` ＋ `單次▾` ＋ `聲紋▾`），右側為「經文閱讀輔助區」（`正音` ＋ `注:難`），以細分隔線與自然留白區隔。
+  - 取消強制等寬，全數改為內容貼合寬度（`flex: 0 0 auto`）節省空間；語速同步升級為統一風格 `.tts-select-pill`。
+  - 朗讀主控按鈕的 `🔊`／`▶`／`⏸`／`⏹` 圖示再放大約 12.5%（`15.5px`、`height: 32px`），強化主操作觸控辨識度與視覺層次。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
