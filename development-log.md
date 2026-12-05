@@ -1731,3 +1731,13 @@
   - 新增 `renderLockScreenArtwork()`：以單一離屏 `512×512` `<canvas>` 繪製深色墨底、高對比暖金高亮當前行之 6 行大字經文卡片，輸出輕量 `data:image/jpeg`（相容 iOS `mediaremoted` 跨行程讀取並依內容雜湊快取去重）寫入 `MediaMetadata.artwork`。
   - 鎖屏 MP3 翻頁時間軸改採「扣除 0.45s 句尾靜音 ＋ `+0.55s` 提早領先量」，讓雙行純文字與 6 行大字封面高亮完全對齊且不落後朗讀聲。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m10`），驗證 `node --check` 與跨句 6 行彙整單元測試後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 131 — 2026-12-05 朗讀工具列新增「讀完一次／本卷重複／自動下一卷（未下載自動下載）」循環模式選項
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m11`）：於 `#ttsBar` 新增 `#ttsLoopModeSelect` 下拉選單（`讀完一次`／`本卷重複`／`自動下一卷`）。
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 記住偏好於 `localStorage`（`buddhasutra_tts_loop_mode`），並新增 `handleTtsFascicleComplete()` 統一處理雲端鎖屏 MP3 與本機 TTS 本卷播畢事件。
+  - `本卷重複`：清除舊預取快取並從本卷第 1 句無縫重播。
+  - `自動下一卷`：若下一卷尚未下載，由 `loadFascicle(..., { keepAudioAliveForAutoNext: true })` 自動向 CBETA 抓取並存入本地 IndexedDB；下載切換期間以靜音 WAV 維持 iOS 鎖屏背景音訊不斷線，且背景載入註疏不阻塞開播，經文就緒即從新卷第 1 句無縫續讀。
+- 驗證 `node --check frontend/app.js` 通過後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

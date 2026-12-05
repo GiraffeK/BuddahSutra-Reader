@@ -78,6 +78,7 @@ const els = {
   ttsRateSelect: document.getElementById("ttsRateSelect"),
   ttsGenderToggle: document.getElementById("ttsGenderToggle"),
   ttsVoiceSelect: document.getElementById("ttsVoiceSelect"),
+  ttsLoopModeSelect: document.getElementById("ttsLoopModeSelect"),
   openTtsDictBtn: document.getElementById("openTtsDictBtn"),
   bopomofoToggleBtn: document.getElementById("bopomofoToggleBtn"),
   tabTtsDictBtn: document.getElementById("tabTtsDictBtn"),
@@ -1775,6 +1776,9 @@ function initSutraTts() {
   const savedRate = localStorage.getItem("buddhasutra_tts_rate");
   if (savedRate && els.ttsRateSelect) els.ttsRateSelect.value = savedRate;
 
+  const savedLoopMode = localStorage.getItem("buddhasutra_tts_loop_mode");
+  if (savedLoopMode && els.ttsLoopModeSelect) els.ttsLoopModeSelect.value = savedLoopMode;
+
   populateTtsVoices();
   if ("speechSynthesis" in window) {
     window.speechSynthesis.addEventListener("voiceschanged", populateTtsVoices);
@@ -1787,6 +1791,9 @@ function initSutraTts() {
     if (ttsState.playing && !ttsState.paused) {
       speakQueueIndex(ttsState.idx, ttsState.runId);
     }
+  });
+  els.ttsLoopModeSelect?.addEventListener("change", () => {
+    localStorage.setItem("buddhasutra_tts_loop_mode", els.ttsLoopModeSelect.value);
   });
   els.ttsVoiceSelect?.addEventListener("change", () => {
     localStorage.setItem("buddhasutra_tts_voice", els.ttsVoiceSelect.value);
@@ -1955,7 +1962,7 @@ function prefetchCloudTtsIndex(qIdx, runId, voiceId, rate, endpoint) {
 async function speakCloudQueueIndex(index, runId) {
   if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
   if (index >= ttsState.queue.length) {
-    stopSutraTts();
+    handleTtsFascicleComplete(runId);
     return;
   }
 
@@ -2007,7 +2014,7 @@ async function speakCloudQueueIndex(index, runId) {
         ttsState.blobUrls.delete(blobUrl);
       }
       if (index + 1 >= ttsState.queue.length) {
-        stopSutraTts();
+        handleTtsFascicleComplete(runId);
       } else {
         speakCloudQueueIndex(index + 1, runId);
       }
@@ -2391,7 +2398,77 @@ function toggleSutraTts() {
   startSutraTts();
 }
 
-function startSutraTts() {
+async function handleTtsFascicleComplete(runId) {
+  if (runId !== ttsState.runId || !ttsState.playing) return;
+  const loopMode = els.ttsLoopModeSelect?.value || "once";
+
+  if (loopMode === "repeat") {
+    clearCloudTtsPrefetch();
+    ttsState.idx = 0;
+    ttsState.queuedUpTo = -1;
+    ttsState.consecutiveErrors = 0;
+    showCbetaToast("🔁 本卷朗讀完畢，從頭重複朗讀...", 3);
+    if (ttsState.mode === "cloud_mp3") {
+      speakCloudQueueIndex(0, runId);
+    } else {
+      speakQueueIndex(0, runId, false);
+    }
+    return;
+  }
+
+  if (loopMode === "next_fascicle") {
+    const total = Number(state.bundle?.fascicle_count || 1);
+    const nextFasc = Number(state.currentFascicle || 1) + 1;
+    if (nextFasc > total) {
+      stopSutraTts();
+      showCbetaToast("✓ 本經全部卷次皆已朗讀完畢。", 5);
+      return;
+    }
+
+    const targetSutraId = state.currentSutraId;
+    const isCloud = ttsState.mode === "cloud_mp3";
+    clearCloudTtsPrefetch();
+
+    // 下載／載入下一卷期間維持 iOS 鎖屏背景音訊連線，避免待機時切卷斷音
+    if (isCloud && _cloudTtsAudio) {
+      try {
+        _cloudTtsAudio.onended = null;
+        _cloudTtsAudio.onerror = null;
+        _cloudTtsAudio.ontimeupdate = null;
+        _cloudTtsAudio.src = buildSilentWavUrl();
+        _cloudTtsAudio.loop = true;
+        const p = _cloudTtsAudio.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch {}
+    }
+    if ("mediaSession" in navigator && typeof MediaMetadata !== "undefined") {
+      try {
+        _lastMediaSessionKey = "";
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: `自動載入卷第 ${nextFasc} 中...`,
+          artist: "若尚未下載將自動從 CBETA 取得",
+          album: "",
+        });
+      } catch {}
+    }
+
+    showCbetaToast(`⏭️ 本卷朗讀完畢，正在自動進入卷第 ${nextFasc}...`, 4);
+    await loadFascicle(targetSutraId, nextFasc, null, { keepAudioAliveForAutoNext: true });
+
+    // 若載入過程中使用者手動按了停止，則不再自動續讀
+    if (runId !== ttsState.runId || !ttsState.playing) return;
+    if (!state.bundle?.sutra?.paragraphs?.length || state.currentFascicle !== nextFasc) {
+      stopSutraTts();
+      return;
+    }
+    startSutraTts({ fromBeginning: true });
+    return;
+  }
+
+  stopSutraTts();
+}
+
+function startSutraTts(options = {}) {
   if (!state.bundle?.sutra?.paragraphs?.length) return;
   const queue = [];
   for (const p of state.bundle.sutra.paragraphs) {
@@ -2408,7 +2485,7 @@ function startSutraTts() {
   if (!ttsState.voices.length && !getActiveTtsMp3Endpoint()) populateTtsVoices();
   if (!bopomofoState.dict) ensureBopomofoDictLoaded();
 
-  const anchorId = state.lockedSentenceId || state.activeSentenceId;
+  const anchorId = options.fromBeginning ? null : (state.lockedSentenceId || state.activeSentenceId);
   const startIdx = anchorId ? Math.max(0, queue.findIndex((q) => q.sentence_id === anchorId)) : 0;
   const useCloud = Boolean(getSelectedCloudVoiceId() && getActiveTtsMp3Endpoint());
 
@@ -2491,7 +2568,7 @@ function enqueueTtsLookahead(runId, targetMaxIdx) {
       ttsState.activeUtters?.delete(utter);
       if (runId !== ttsState.runId || !ttsState.playing) return;
       if (qIdx >= ttsState.queue.length - 1) {
-        stopSutraTts();
+        handleTtsFascicleComplete(runId);
       } else {
         enqueueTtsLookahead(runId, qIdx + TTS_LOOKAHEAD);
       }
@@ -2511,7 +2588,7 @@ function enqueueTtsLookahead(runId, targetMaxIdx) {
         return;
       }
       if (qIdx >= ttsState.queue.length - 1) {
-        stopSutraTts();
+        handleTtsFascicleComplete(runId);
       } else {
         enqueueTtsLookahead(runId, qIdx + TTS_LOOKAHEAD);
       }
@@ -2527,7 +2604,7 @@ function enqueueTtsLookahead(runId, targetMaxIdx) {
 function speakQueueIndex(index, runId, shouldCancelFirst = true) {
   if (runId !== ttsState.runId || !ttsState.playing) return;
   if (index >= ttsState.queue.length) {
-    stopSutraTts();
+    handleTtsFascicleComplete(runId);
     return;
   }
 
@@ -4507,8 +4584,10 @@ function showCbetaToast(baseMsg, seconds = 5) {
 }
 
 // ---------- 載入經卷 ----------
-async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
-  stopSutraTts();
+async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options = {}) {
+  if (!options.keepAudioAliveForAutoNext) {
+    stopSutraTts();
+  }
   stopBatchTranslate(true);
   const sutraChanged = state.currentSutraId !== sutraId;
   state.currentSutraId = sutraId;
@@ -4654,9 +4733,13 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null) {
   // 非同步載入此卷之 g2pW 離線靜態上下文破音表（僅約 3～10 KB，不阻斷閱讀）
   ensureG2pwForFascicle(sutraId, fascicle);
 
-  // 同步載入所選古大德的對應整卷註疏全文；若此經尚無收錄古大德則清空舊註疏並提供 CBETA 動態搜尋（方案 B）
+  // 同步載入所選古大德的對應整卷註疏全文；若為自動連播下一卷則背景載入不阻塞朗讀啟動
   if (state.selectedMasterId) {
-    await loadCommentaryFulltext(state.selectedMasterId, null);
+    if (options.keepAudioAliveForAutoNext) {
+      loadCommentaryFulltext(state.selectedMasterId, null).catch(() => {});
+    } else {
+      await loadCommentaryFulltext(state.selectedMasterId, null);
+    }
   } else {
     state.commFull = null;
     state.commCursorIdx = 0;
