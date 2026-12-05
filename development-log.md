@@ -1639,3 +1639,8 @@
   - 升級 `rebuildBopomofoPhraseIndex()`，自動將 `BUDDHIST_PRONUNCIATION_MAP`（`.lst` 中全部 659 條 2 字以上詞組）轉換為台灣標準注音並合併至 `bopomofoState.dict.phrases`（保留 `啊→ㄚ`、`耨→ㄋㄡˋ`，個人「正音」仍最高優先覆寫），使畫面注音與語音朗讀嚴格遵守同一套優先序：`個人正音 > .lst 詞組 > g2pW 上下文 > 單字預設`。
   - 於 `loadBuiltinPronunciationDict()` 載入完 `.lst` 後立即重建注音索引並重繪畫面；並將詞組比對視窗由 6 字擴大至 10 字（涵蓋 `阿耨多羅三藐三菩提`）。
 - 更新 `app.js?v=20261205g4`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 118 — 2026-12-05 補齊佛經四聲「為汝／為人演說／為我／為他／為大眾」等 13 組詞組（總計 678 條）
+- 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：新增 `為汝、為我、為他、為大眾、為世間、為人演說、為人解說、為人宣說、為人說、為演說、為解說、為宣說、為分別` 共 13 組四聲「為（`ㄨㄟˋ`）」詞組，修正如「當為汝說」之畫面注音與語音朗讀。
+- 驗證 0 重複後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
