@@ -1759,3 +1759,11 @@
   - 循環模式與聲紋皆改採 `.tts-select-pill` 覆蓋式原生選單：畫面精簡顯示 `單次▾`／`重複▾`／`下卷▾` 與固定 `聲紋▾`（不顯示已選聲紋全名，點開即顯示完整選項與勾選狀態）。
   - 加大 `.sutra-toolbar-row` 與 `.tts-bar` 上下留白與按鈕點擊高度，防止在手機上誤觸上方卷次列，全 6 項控制完整塞入單排 390px 螢幕內。
 - 驗證 `node --check frontend/app.js` 通過後提交並部署至 Firebase Hosting。
+
+
+
+## Session 134 — 2026-12-05 優化手機朗讀工具列版面：放大朗讀與播放／暫停／停止圖示、消除過大左右留白
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)（`v=20261205m14`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 補回並放大朗讀主控圖示：`🔊 朗讀`、播放中 `⏸ 暫停｜⏹`、暫停中 `▶ 繼續｜⏹`，並給予優先寬度（`flex: 1.75`、`13px` 粗體）。
+  - 取消 `justify-content: space-between` 造成的大段空白，改為緊湊均勻 `gap: 5px` 搭配全部 6 項等高（`31px`）自適應填滿整排。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（`http.sslBackend=openssl` 自動部署 GitHub Pages）與部署 Firebase Hosting。

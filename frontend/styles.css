@@ -1788,13 +1788,20 @@ mark.comm-hit {
 .tts-play-group .fasc-nav-btn {
   border: none;
   border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tts-play-btn {
+  font-weight: 600;
 }
 
 .tts-stop-btn {
   background: #5a3818;
   color: #fffdf8;
   border-left: 1px solid rgba(255, 253, 248, 0.35) !important;
-  padding: 3px 7px;
+  padding: 3px 8px;
 }
 
 .tts-stop-btn:hover {
@@ -2231,10 +2238,11 @@ mark.comm-hit {
 
   .tts-bar {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    align-items: stretch;
     flex-wrap: nowrap;
-    gap: 4px;
-    padding: 4px 0 3px;
+    gap: 5px;
+    padding: 5px 0 3px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -2244,26 +2252,45 @@ mark.comm-hit {
   }
 
   .tts-bar > * {
-    flex-shrink: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 31px;
+  }
+
+  .tts-bar .tts-play-group {
+    flex: 1.75 0 auto;
+  }
+
+  .tts-bar .tts-play-btn {
+    flex: 1 1 auto;
+    padding: 4px 9px;
+    font-size: 13px;
+    font-weight: 600;
   }
 
   .tts-bar .fasc-nav-btn {
     padding: 4px 6px;
-    font-size: 11.5px;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .tts-bar .tts-stop-btn {
-    padding: 4px 5px;
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    font-size: 12.5px;
   }
 
   .tts-bar .mini-select {
     padding: 3px 4px;
-    font-size: 11.5px;
+    font-size: 12px;
+    text-align: center;
   }
 
   .tts-bar .tts-select-pill {
     padding: 4px 6px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   /* 閱讀分頁切換：一次專注看一個面板 */

@@ -1864,17 +1864,17 @@ function syncTtsLoopModeLabel() {
 function updateTtsButtons() {
   if (!els.ttsPlayBtn || !els.ttsStopBtn) return;
   if (!ttsState.playing) {
-    els.ttsPlayBtn.textContent = "朗讀";
+    els.ttsPlayBtn.textContent = "🔊 朗讀";
     els.ttsPlayBtn.classList.remove("active");
     els.ttsStopBtn.style.display = "none";
   } else if (ttsState.paused) {
-    els.ttsPlayBtn.textContent = "繼續";
+    els.ttsPlayBtn.textContent = "▶ 繼續";
     els.ttsPlayBtn.classList.add("active");
-    els.ttsStopBtn.style.display = "inline-block";
+    els.ttsStopBtn.style.display = "inline-flex";
   } else {
-    els.ttsPlayBtn.textContent = "暫停";
+    els.ttsPlayBtn.textContent = "⏸ 暫停";
     els.ttsPlayBtn.classList.add("active");
-    els.ttsStopBtn.style.display = "inline-block";
+    els.ttsStopBtn.style.display = "inline-flex";
   }
 }
 
