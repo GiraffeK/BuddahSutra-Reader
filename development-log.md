@@ -1791,3 +1791,15 @@
   - `populateTtsVoices()` 依裝置自動分流預設聲紋：桌機預設選用本機離線 TTS（0 延遲、不消耗雲端額度），手機觸控裝置預設選用鎖屏 MP3（待機不斷音）。
 - 修改 [hf-tts-space/app.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/hf-tts-space/app.py)：新增 `OrderedDict` 2,000 句 LRU 記憶體快取（`MP3_CACHE`），命中即零延遲回傳並大幅降低對外微軟 TTS 流量。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m17`），驗證 JS／Python 語法通過後同步推送 GitHub（自動更新 GitHub Pages）並部署 Firebase Hosting。
+
+
+
+## Session 138 — 2026-12-05 修復 iOS 鎖屏暫停後按 Play 無法續播（DOM 掛載 `<audio>`＋原生事件同步＋深待機緩衝自動重載）
+- **根因**：
+  1. `_cloudTtsAudio` 先前以 `new Audio()` 建立而未掛載至 DOM，iOS Safari 進入鎖屏暫停後易將 detached `<audio>` 與 `RemoteCommandCenter` 斷開。
+  2. 未監聽 `<audio>` 原生 `pause`／`play` 事件，當 iOS 鎖屏直接暫停音檔而未觸發 `mediaSession` 的 `pause` handler 時，`ttsState.paused` 仍為 `false`，導致再按 Play 無反應。
+  3. 暫停數秒進入深待機後，iOS 可能回收 `blob:` 解碼緩衝（`readyState < 2`），原 `audio.play()` 靜默卡住而未重載當前句。
+- **修復**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) `v=20261205m18`）：
+  - 將 `_cloudTtsAudio` 掛載至 `document.body`（隱藏）並監聽原生 `pause`／`play` 同步 `ttsState.paused` 與 `MediaSession`。
+  - 新增 `resumeCloudTtsPlayback()`：鎖屏按 Play 時一律強制恢復；若 `readyState < 2` 或 700ms 內仍處於 `paused` 則自動從當前句重載續播。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。

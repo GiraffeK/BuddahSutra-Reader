@@ -1926,6 +1926,7 @@ function syncSpeakingHighlight(sentenceId) {
 let _screenWakeLock = null;
 let _ttsKeepAliveAudio = null;
 let _cloudTtsAudio = null;
+let _cloudAudioSwitching = false;
 let _silentWavUrl = null;
 let _ttsMediaSessionBound = false;
 const TTS_LOOKAHEAD = 3; // 預先排入 3 句至系統原生語音佇列，降低手機鎖屏 JS 節流中斷
@@ -1959,13 +1960,67 @@ function buildSilentWavUrl() {
 
 function getCloudTtsAudio() {
   if (!_cloudTtsAudio) {
-    const audio = new Audio();
+    const audio = document.createElement("audio");
     audio.playsInline = true;
     audio.setAttribute("playsinline", "");
     audio.preload = "auto";
+    audio.style.display = "none";
+    // 掛載至 DOM，防止 iOS Safari 進入深待機暫停時將 detached Audio 從 RemoteCommandCenter 斷開
+    document.body?.appendChild(audio);
+
+    audio.addEventListener("pause", () => {
+      if (_cloudAudioSwitching || audio.ended) return;
+      if (ttsState.playing && ttsState.mode === "cloud_mp3" && !ttsState.paused) {
+        ttsState.paused = true;
+        updateTtsButtons();
+        updateTtsMediaSession("paused");
+      }
+    });
+    audio.addEventListener("play", () => {
+      if (_cloudAudioSwitching) return;
+      if (ttsState.playing && ttsState.mode === "cloud_mp3" && ttsState.paused) {
+        ttsState.paused = false;
+        updateTtsButtons();
+        updateTtsMediaSession("playing");
+      }
+    });
+
     _cloudTtsAudio = audio;
   }
   return _cloudTtsAudio;
+}
+
+function resumeCloudTtsPlayback() {
+  if (!ttsState.playing) {
+    startSutraTts();
+    return;
+  }
+  ttsState.paused = false;
+  acquireScreenWakeLock();
+  updateTtsMediaSession("playing");
+  updateTtsButtons();
+
+  const audio = getCloudTtsAudio();
+  const curRun = ttsState.runId;
+  // 若音檔緩衝已被 iOS 深待機回收（readyState < 2）或已播畢，直接從當前句重載播放
+  if (audio && audio.src && !audio.ended && audio.readyState >= 2) {
+    audio.play().catch(() => {
+      if (curRun !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
+      ttsState.runId += 1;
+      speakCloudQueueIndex(ttsState.idx, ttsState.runId);
+    });
+    // 若 iOS 靜默卡死未 reject，700ms 後自動重載當前句續播
+    setTimeout(() => {
+      if (curRun !== ttsState.runId || !ttsState.playing || ttsState.paused || ttsState.mode !== "cloud_mp3") return;
+      if (audio.paused) {
+        ttsState.runId += 1;
+        speakCloudQueueIndex(ttsState.idx, ttsState.runId);
+      }
+    }, 700);
+  } else {
+    ttsState.runId += 1;
+    speakCloudQueueIndex(ttsState.idx, ttsState.runId);
+  }
 }
 
 function unlockCloudTtsAudio() {
@@ -2045,11 +2100,13 @@ async function speakCloudQueueIndex(index, runId) {
     if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused || !blobUrl) return;
 
     const audio = getCloudTtsAudio();
+    _cloudAudioSwitching = true;
     audio.onended = null;
     audio.onerror = null;
     audio.ontimeupdate = null;
     audio.loop = false;
     audio.src = blobUrl;
+    _cloudAudioSwitching = false;
 
     audio.ontimeupdate = () => {
       if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
@@ -2325,8 +2382,15 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
         } catch {}
       };
       safeSet("play", () => {
-        if (ttsState.playing && ttsState.paused) toggleSutraTts();
-        else if (!ttsState.playing) startSutraTts();
+        if (!ttsState.playing) {
+          startSutraTts();
+          return;
+        }
+        if (ttsState.mode === "cloud_mp3") {
+          resumeCloudTtsPlayback();
+          return;
+        }
+        if (ttsState.paused) toggleSutraTts();
       });
       safeSet("pause", () => {
         if (ttsState.playing && !ttsState.paused) toggleSutraTts();
@@ -2378,9 +2442,9 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && ttsState.playing && !ttsState.paused) {
     acquireScreenWakeLock();
     if (ttsState.mode === "cloud_mp3") {
-      // 真 MP3 <audio> 模式下鎖屏已持續播放，僅確認未意外暫停
-      if (_cloudTtsAudio && _cloudTtsAudio.paused && _cloudTtsAudio.src) {
-        _cloudTtsAudio.play().catch(() => {});
+      // 真 MP3 <audio> 模式下鎖屏已持續播放，僅確認未意外暫停或緩衝被回收
+      if (_cloudTtsAudio && _cloudTtsAudio.paused) {
+        resumeCloudTtsPlayback();
       }
       return;
     }
@@ -2424,23 +2488,14 @@ function toggleSutraTts() {
     return;
   }
   if (ttsState.playing && ttsState.paused) {
+    if (ttsState.mode === "cloud_mp3") {
+      resumeCloudTtsPlayback();
+      return;
+    }
     ttsState.paused = false;
     acquireScreenWakeLock();
     updateTtsMediaSession("playing");
     updateTtsButtons();
-    if (ttsState.mode === "cloud_mp3") {
-      if (_cloudTtsAudio && _cloudTtsAudio.src && !_cloudTtsAudio.ended) {
-        _cloudTtsAudio.play().catch(() => {
-          ttsState.runId += 1;
-          speakCloudQueueIndex(ttsState.idx, ttsState.runId);
-        });
-      } else {
-        unlockCloudTtsAudio();
-        ttsState.runId += 1;
-        speakCloudQueueIndex(ttsState.idx, ttsState.runId);
-      }
-      return;
-    }
     startTtsKeepAliveAudio();
     if (isTouch) {
       ttsState.runId += 1;
