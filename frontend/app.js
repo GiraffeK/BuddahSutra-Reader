@@ -2120,11 +2120,13 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
     const chunks = splitLockScreenChunks(currentSentence, 11);
     const cIdx = pickChunkIndexByProgress(chunks, chunkProgressRatio);
     const title = chunks[cIdx] || currentSentence || "佛經朗讀";
-    const juan = state.currentFascicle ? `卷第 ${state.currentFascicle}` : "";
-    const progress = ttsState.queue.length ? `第 ${ttsState.idx + 1}/${ttsState.queue.length} 句` : "";
-    const metaFallback = [juan, progress].filter(Boolean).join(" · ");
-    // 第 1 行顯示當前朗讀短句，第 2 行預告下一短句（最後一段時顯示卷次與句次）
-    const artist = chunks[cIdx + 1] || metaFallback;
+    // 第 1 行顯示當前朗讀短句，第 2 行全給經文（同句下一段，若為本句末段則銜接下一句首段）
+    let artist = chunks[cIdx + 1] || "";
+    if (!artist) {
+      const nextSentence = (ttsState.queue[ttsState.idx + 1]?.text || "").replace(/\s+/g, "").trim();
+      const nextChunks = splitLockScreenChunks(nextSentence, 11);
+      artist = nextChunks[0] || "";
+    }
 
     const sessionKey = `${playbackState}|${title}|${artist}`;
     if (typeof MediaMetadata !== "undefined" && sessionKey !== _lastMediaSessionKey) {

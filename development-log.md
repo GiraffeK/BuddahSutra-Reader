@@ -1710,3 +1710,9 @@
   - 新增 `splitLockScreenChunks()`（依中文標點與最長 11 字平均切分為短行，不觸發跑馬燈）與 `pickChunkIndexByProgress()`（依字數加權對應 `audio.currentTime / audio.duration`）。
   - 透過 `_cloudTtsAudio.ontimeupdate` 隨語音播放進度即時翻頁更新 `MediaSession`：第 1 行（白粗體）顯示當前唸到的短句（≤11 字），第 2 行（灰字）預告下一短句（句尾段則顯示 `卷第 X · 第 N/M 句`），並以 `_lastMediaSessionKey` 去重僅在換行時刷新。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m7`），通過 `node --check` 與短句切分單元測試後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 128 — 2026-12-05 移除鎖屏卷次／句次顯示，雙行全數保留給連續經文字幕
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `updateTtsMediaSession()`：移除 `卷第 X · 第 N/M 句` 副標，當本句進入末段時，第 2 行（`artist`）直接銜接預告下一經句的首段（≤11 字），使鎖屏雙行 100% 專注於連續經文顯示。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m8`），驗證 `node --check` 後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
