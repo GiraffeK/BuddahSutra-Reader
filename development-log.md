@@ -1693,3 +1693,11 @@
   - 移除 `#ttsGenderToggle`（女聲／男聲按鈕），釋放手機與桌機工具列空間。
   - 將 `#ttsVoiceSelect` 簡化為單一「聲紋」選單，以 `<optgroup>` 清楚分組列出全部男聲／女聲之「☁️ 鎖屏 MP3（待機不斷音）」與「🔊 本機 TTS（離線）」選項，並以 `buddhasutra_tts_voice` 統一記憶所選聲紋。
 - 更新 `app.js?v=20261205m5`，通過 `node --check` 驗證後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 126 — 2026-12-05 手機鎖屏播放卡片即時顯示當前朗讀經文（移除佛經名）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `updateTtsMediaSession()`：
+  - 將鎖屏媒體標題（`MediaMetadata.title`）由佛經名改為當前正在朗讀之經文句子（`ttsState.queue[ttsState.idx].text`），副標（`artist`）保留 `卷第 X · 第 N/M 句`，並清空 `album` 不再顯示佛經名／網站名。
+  - 於 `speakCloudQueueIndex()` 在 `await audio.play()` 後立即再次呼叫 `updateTtsMediaSession("playing")`，確保 iOS 鎖屏每次換句皆即時刷新經文。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m6`），驗證 `node --check` 後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

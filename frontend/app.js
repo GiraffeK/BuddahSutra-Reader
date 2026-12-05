@@ -2015,6 +2015,8 @@ async function speakCloudQueueIndex(index, runId) {
 
     ttsState.consecutiveErrors = 0;
     await audio.play();
+    // 新一句 MP3 開始播放後立即再同步一次 MediaSession，確保 iOS 鎖屏即時刷新當前經文
+    updateTtsMediaSession("playing");
   } catch (err) {
     clearTimeout(wakeHintTimer);
     if (runId !== ttsState.runId || !ttsState.playing) return;
@@ -2055,16 +2057,17 @@ function updateTtsMediaSession(playbackState) {
     navigator.mediaSession.playbackState = playbackState;
     if (playbackState === "none") return;
 
-    const title = state.bundle?.sutra?.sutra_title || state.currentSutraId || "佛經朗讀";
+    const currentSentence = (ttsState.queue[ttsState.idx]?.text || "").replace(/\s+/g, "").trim();
+    const title = currentSentence || "佛經朗讀";
     const juan = state.currentFascicle ? `卷第 ${state.currentFascicle}` : "";
     const progress = ttsState.queue.length ? `第 ${ttsState.idx + 1}/${ttsState.queue.length} 句` : "";
-    const artist = [juan, progress].filter(Boolean).join(" · ") || "佛經智慧共修閱讀器";
+    const artist = [juan, progress].filter(Boolean).join(" · ");
 
     if (typeof MediaMetadata !== "undefined") {
       navigator.mediaSession.metadata = new MediaMetadata({
         title,
         artist,
-        album: "佛經智慧共修閱讀器",
+        album: "",
       });
     }
 
