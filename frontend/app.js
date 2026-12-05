@@ -1992,7 +1992,10 @@ async function speakCloudQueueIndex(index, runId) {
     audio.ontimeupdate = () => {
       if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
       if (!audio.duration || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
-      updateTtsMediaSession("playing", audio.currentTime / audio.duration);
+      // 扣除 edge-tts 句尾約 0.45s 靜音並加入 0.4s 提早領先量，補償 iOS 鎖屏／AOD 1Hz 刷新延遲，確保字不落後語音
+      const effectiveDur = Math.max(0.5, audio.duration - 0.45);
+      const ratio = Math.max(0, Math.min(0.999, (audio.currentTime + 0.4) / effectiveDur));
+      updateTtsMediaSession("playing", ratio);
     };
 
     audio.onended = () => {

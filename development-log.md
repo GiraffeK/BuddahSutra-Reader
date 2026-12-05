@@ -1716,3 +1716,9 @@
 ## Session 128 — 2026-12-05 移除鎖屏卷次／句次顯示，雙行全數保留給連續經文字幕
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `updateTtsMediaSession()`：移除 `卷第 X · 第 N/M 句` 副標，當本句進入末段時，第 2 行（`artist`）直接銜接預告下一經句的首段（≤11 字），使鎖屏雙行 100% 專注於連續經文顯示。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m8`），驗證 `node --check` 後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 129 — 2026-12-05 修正鎖屏翻頁字幕落後朗讀（扣除 MP3 句尾靜音＋加入 0.4s 領先量）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `speakCloudQueueIndex()` 之 `audio.ontimeupdate`：改以 `effectiveDur = Math.max(0.5, audio.duration - 0.45)` 扣除 `edge-tts` 句尾靜音，並加上 `+0.4s` 提早翻頁領先量以補償 iOS 鎖屏與低亮 AOD（1Hz）之畫面更新延遲。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m9`），驗證 `node --check` 後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
