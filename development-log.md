@@ -1701,3 +1701,12 @@
   - 將鎖屏媒體標題（`MediaMetadata.title`）由佛經名改為當前正在朗讀之經文句子（`ttsState.queue[ttsState.idx].text`），副標（`artist`）保留 `卷第 X · 第 N/M 句`，並清空 `album` 不再顯示佛經名／網站名。
   - 於 `speakCloudQueueIndex()` 在 `await audio.play()` 後立即再次呼叫 `updateTtsMediaSession("playing")`，確保 iOS 鎖屏每次換句皆即時刷新經文。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m6`），驗證 `node --check` 後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 127 — 2026-12-05 鎖屏／低亮 Standby（AOD）改為雙行短句即時翻頁字幕（取代慢速跑馬燈）
+- **根因**：iOS 鎖屏系統跑馬燈捲速慢於語音朗讀，且進入低亮待機（Always-On Display 1Hz）後系統會凍結跑馬燈動畫，導致長句後半段看不到。
+- **解法**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：
+  - 新增 `splitLockScreenChunks()`（依中文標點與最長 11 字平均切分為短行，不觸發跑馬燈）與 `pickChunkIndexByProgress()`（依字數加權對應 `audio.currentTime / audio.duration`）。
+  - 透過 `_cloudTtsAudio.ontimeupdate` 隨語音播放進度即時翻頁更新 `MediaSession`：第 1 行（白粗體）顯示當前唸到的短句（≤11 字），第 2 行（灰字）預告下一短句（句尾段則顯示 `卷第 X · 第 N/M 句`），並以 `_lastMediaSessionKey` 去重僅在換行時刷新。
+- 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m7`），通過 `node --check` 與短句切分單元測試後推送 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。

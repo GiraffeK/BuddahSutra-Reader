@@ -1985,8 +1985,15 @@ async function speakCloudQueueIndex(index, runId) {
     const audio = getCloudTtsAudio();
     audio.onended = null;
     audio.onerror = null;
+    audio.ontimeupdate = null;
     audio.loop = false;
     audio.src = blobUrl;
+
+    audio.ontimeupdate = () => {
+      if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
+      if (!audio.duration || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      updateTtsMediaSession("playing", audio.currentTime / audio.duration);
+    };
 
     audio.onended = () => {
       if (runId !== ttsState.runId || !ttsState.playing) return;
@@ -2015,8 +2022,8 @@ async function speakCloudQueueIndex(index, runId) {
 
     ttsState.consecutiveErrors = 0;
     await audio.play();
-    // 新一句 MP3 開始播放後立即再同步一次 MediaSession，確保 iOS 鎖屏即時刷新當前經文
-    updateTtsMediaSession("playing");
+    // 新一句 MP3 開始播放後立即同步第 0 段經文至鎖屏 MediaSession
+    updateTtsMediaSession("playing", 0);
   } catch (err) {
     clearTimeout(wakeHintTimer);
     if (runId !== ttsState.runId || !ttsState.playing) return;
@@ -2051,19 +2058,77 @@ function stopTtsKeepAliveAudio() {
   } catch {}
 }
 
-function updateTtsMediaSession(playbackState) {
+let _lastMediaSessionKey = "";
+
+function splitLockScreenChunks(text, maxChars = 11) {
+  const clean = String(text || "").replace(/\s+/g, "").trim();
+  if (!clean) return [];
+  if (Array.from(clean).length <= maxChars) return [clean];
+
+  // 先依中文自然停頓標點切分，過長子句平均切分為短行（<= 11 字，不觸發 iOS 慢速跑馬燈，待機 AOD 1Hz 亦清晰顯示）
+  const rawClauses = clean.match(/[^，、；：。！？]+[，、；：。！？]?/g) || [clean];
+  const pieces = [];
+  for (const clause of rawClauses) {
+    const chars = Array.from(clause);
+    if (chars.length <= maxChars) {
+      pieces.push(clause);
+    } else {
+      const parts = Math.ceil(chars.length / maxChars);
+      const step = Math.ceil(chars.length / parts);
+      for (let i = 0; i < chars.length; i += step) {
+        pieces.push(chars.slice(i, i + step).join(""));
+      }
+    }
+  }
+  const merged = [];
+  for (const p of pieces) {
+    const prev = merged[merged.length - 1];
+    if (prev && Array.from(prev).length + Array.from(p).length <= maxChars) {
+      merged[merged.length - 1] = prev + p;
+    } else {
+      merged.push(p);
+    }
+  }
+  return merged;
+}
+
+function pickChunkIndexByProgress(chunks, ratio) {
+  if (!chunks.length) return 0;
+  if (chunks.length === 1 || !Number.isFinite(ratio) || ratio <= 0) return 0;
+  if (ratio >= 1) return chunks.length - 1;
+  const weights = chunks.map((c) => Math.max(1, c.replace(/[，、；：。！？「」『』（）]/g, "").length));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const target = ratio * total;
+  let acc = 0;
+  for (let i = 0; i < weights.length; i++) {
+    acc += weights[i];
+    if (target < acc) return i;
+  }
+  return chunks.length - 1;
+}
+
+function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
   if (!("mediaSession" in navigator)) return;
   try {
     navigator.mediaSession.playbackState = playbackState;
-    if (playbackState === "none") return;
+    if (playbackState === "none") {
+      _lastMediaSessionKey = "";
+      return;
+    }
 
     const currentSentence = (ttsState.queue[ttsState.idx]?.text || "").replace(/\s+/g, "").trim();
-    const title = currentSentence || "佛經朗讀";
+    const chunks = splitLockScreenChunks(currentSentence, 11);
+    const cIdx = pickChunkIndexByProgress(chunks, chunkProgressRatio);
+    const title = chunks[cIdx] || currentSentence || "佛經朗讀";
     const juan = state.currentFascicle ? `卷第 ${state.currentFascicle}` : "";
     const progress = ttsState.queue.length ? `第 ${ttsState.idx + 1}/${ttsState.queue.length} 句` : "";
-    const artist = [juan, progress].filter(Boolean).join(" · ");
+    const metaFallback = [juan, progress].filter(Boolean).join(" · ");
+    // 第 1 行顯示當前朗讀短句，第 2 行預告下一短句（最後一段時顯示卷次與句次）
+    const artist = chunks[cIdx + 1] || metaFallback;
 
-    if (typeof MediaMetadata !== "undefined") {
+    const sessionKey = `${playbackState}|${title}|${artist}`;
+    if (typeof MediaMetadata !== "undefined" && sessionKey !== _lastMediaSessionKey) {
+      _lastMediaSessionKey = sessionKey;
       navigator.mediaSession.metadata = new MediaMetadata({
         title,
         artist,
@@ -2363,6 +2428,7 @@ function speakQueueIndex(index, runId, shouldCancelFirst = true) {
     if (_cloudTtsAudio) {
       _cloudTtsAudio.onended = null;
       _cloudTtsAudio.onerror = null;
+      _cloudTtsAudio.ontimeupdate = null;
       _cloudTtsAudio.pause();
     }
   } catch {}
@@ -2399,6 +2465,7 @@ function stopSutraTts() {
     if (_cloudTtsAudio) {
       _cloudTtsAudio.onended = null;
       _cloudTtsAudio.onerror = null;
+      _cloudTtsAudio.ontimeupdate = null;
       _cloudTtsAudio.pause();
       _cloudTtsAudio.removeAttribute("src");
     }
