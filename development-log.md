@@ -1803,3 +1803,9 @@
   - 將 `_cloudTtsAudio` 掛載至 `document.body`（隱藏）並監聽原生 `pause`／`play` 同步 `ttsState.paused` 與 `MediaSession`。
   - 新增 `resumeCloudTtsPlayback()`：鎖屏按 Play 時一律強制恢復；若 `readyState < 2` 或 700ms 內仍處於 `paused` 則自動從當前句重載續播。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 139 — 2026-12-05 於設定視窗標題顯示版本號（`Ver1.1`）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`app.js?v=20261205m19`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：新增 `APP_VERSION = "Ver1.1"` 並於設定視窗標題列顯示版本徽章 `#appVersionBadge`，方便手機與桌機一眼確認是否已更新至最新版（後續每次小修遞增為 `Ver1.2`、`Ver1.3`…）。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
