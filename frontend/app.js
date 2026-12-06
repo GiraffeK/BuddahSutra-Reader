@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.6";
+const APP_VERSION = "Ver1.7";
 
 const state = {
   isBackendAvailable: false,
@@ -2081,7 +2081,8 @@ async function speakCloudQueueIndex(index, runId) {
   const voiceId = getSelectedCloudVoiceId() || (ttsState.gender === "male" ? "zh-TW-YunJheNeural" : "zh-TW-HsiaoChenNeural");
   const rate = parseFloat(els.ttsRateSelect?.value || "1.0") || 1.0;
 
-  syncUiForSpeakingIndex(index);
+  // 換句前只先同步網頁高亮，延後至 audio.src 切換並 play() 後再推送 MediaSession，避免 iOS 載入新 src 時把封面清成灰白底
+  syncUiForSpeakingIndex(index, { skipMediaSession: true });
 
   // 若雲端 Space 首次喚醒超過 2.5 秒，給使用者友善提示
   let wakeHintTimer = setTimeout(() => {
@@ -2145,8 +2146,8 @@ async function speakCloudQueueIndex(index, runId) {
 
     ttsState.consecutiveErrors = 0;
     await audio.play();
-    // 新一句 MP3 開始播放後立即同步第 0 段經文至鎖屏 MediaSession
-    updateTtsMediaSession("playing", 0);
+    // 新一句 MP3 開始播放後立即強制同步 Ping-Pong 封面與鎖屏資訊，徹底消除換句灰白底殘留／閃爍
+    updateTtsMediaSession("playing", 0, { forceMetadata: true });
   } catch (err) {
     clearTimeout(wakeHintTimer);
     if (runId !== ttsState.runId || !ttsState.playing) return;
@@ -2432,7 +2433,7 @@ function pickChunkIndexByProgress(chunks, ratio) {
   return chunks.length - 1;
 }
 
-function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
+function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = {}) {
   if (!("mediaSession" in navigator)) return;
   try {
     navigator.mediaSession.playbackState = playbackState;
@@ -2518,7 +2519,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
       sessionKey = `${playbackState}|min|${title}|${artist}`;
     }
 
-    if (typeof MediaMetadata !== "undefined" && sessionKey !== _lastMediaSessionKey) {
+    if (typeof MediaMetadata !== "undefined" && (options.forceMetadata || sessionKey !== _lastMediaSessionKey)) {
       _lastMediaSessionKey = sessionKey;
       const artworkUrl = getArtworkWithPingPong(artworkRows, artworkOpts, nextArtworkRows, nextArtworkOpts);
       navigator.mediaSession.metadata = new MediaMetadata({
@@ -2782,12 +2783,14 @@ function startSutraTts(options = {}) {
   }
 }
 
-function syncUiForSpeakingIndex(qIdx) {
+function syncUiForSpeakingIndex(qIdx, options = {}) {
   ttsState.idx = qIdx;
   const item = ttsState.queue[qIdx];
   if (!item) return;
   syncSpeakingHighlight(item.sentence_id);
-  updateTtsMediaSession("playing");
+  if (!options.skipMediaSession) {
+    updateTtsMediaSession("playing");
+  }
   // 方案 A：尊重「📌 已鎖定點擊之經文」——僅在未鎖定時，右側 AI 譯文與古大德註疏才跟著朗讀句同步跳動
   if (!state.lockedSentenceId) {
     state.activeSentenceId = item.sentence_id;

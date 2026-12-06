@@ -1852,3 +1852,11 @@
   1. **Ping-Pong 雙緩衝（`_artworkPingPong` + `getArtworkWithPingPong()`）**：獨立配置兩組 Read／Write `<canvas>` 緩衝區；當 Read Buffer 輸出封面給鎖屏後，立即於背景將下一幅 6 行經文預先繪製轉碼進 Write Buffer，下次翻頁／換行當下直接 Ping-Pong 互換，實現 0ms 前端零繪圖延遲輸出。
   2. **精算封面高度縮減 17.8%（`384×316`，虛擬座標 `512×421`）**：滿框容納 6 行大字經文（`rowH = 60px`、`topPad = 31px`）與完整雙層圓角金邊，即使底部出現通知卡片也不會與主／副標題毛玻璃播放器重疊，且無通知時亦無多餘黑底留白。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 145 — 2026-12-06 修復鎖屏換句時出現空白灰底閃爍／殘留 Bug（`Ver1.7`）
+- **根因查明**：`speakCloudQueueIndex()` 先呼叫 `syncUiForSpeakingIndex()` 更新了 `_lastMediaSessionKey`，緊接著執行 `audio.src = blobUrl` 讓 iOS 重置曲目並把封面清成空白灰底（`--:--`），而 `await audio.play()` 後呼叫 `updateTtsMediaSession()` 時卻因 `sessionKey === _lastMediaSessionKey` 被去重略過，導致封面停在空白灰底閃爍或整句消失。
+- **修復**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) `Ver1.7`、`app.js?v=20261206m6`）：
+  - `speakCloudQueueIndex()` 改於換句前傳入 `{ skipMediaSession: true }`，待 `audio.src` 載入並 `await audio.play()` 成功後，立即以 `{ forceMetadata: true }` 將 Ping-Pong 預畫好的封面 0ms 推給 iOS 鎖屏，徹底修復換句空白灰底殘留。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
