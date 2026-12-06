@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.12";
+const APP_VERSION = "Ver1.13";
 
 const state = {
   isBackendAvailable: false,
@@ -3720,6 +3720,28 @@ function initByokModal() {
       }
     });
   }
+  document.querySelectorAll(".copy-deploy-url-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.dataset.copyUrl || "";
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const inp = btn.previousElementSibling;
+        if (inp && typeof inp.select === "function") {
+          inp.select();
+          try {
+            document.execCommand("copy");
+          } catch {}
+        }
+      }
+      const orig = btn.textContent;
+      btn.textContent = "✓ 已複製";
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1500);
+    });
+  });
   if (els.byokApiKeyInput) els.byokApiKeyInput.value = state.userApiKey;
   if (els.nvidiaApiKeyInput) els.nvidiaApiKeyInput.value = state.nvidiaApiKey;
   if (els.nvidiaProxyUrlInput) els.nvidiaProxyUrlInput.value = state.nvidiaProxyUrl;

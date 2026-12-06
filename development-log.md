@@ -1897,3 +1897,10 @@
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.12`、`app.js?v=20261206m11`）：
   - 新增 `ttsState.pageOriginQIdx` 記錄實際起讀句（`startSutraTts` 與點擊跳句時同步更新），讓 `artwork_page`（6行）、`artwork_page5`（5行翻頁）與 `artwork_page10`（10行）皆以起讀句為第 1 頁第 1 行對齊，例如從「如是我聞：」開始朗讀時，第 1 行即精準為「如是我聞：」，不再把序文末句「輒申鄙作，爰題序云。」捲入封面。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 151 — 2026-12-06 設定頁最下方新增線上佈署網址與一鍵複製按鈕（`Ver1.13`）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.13`、`app.js?v=20261206m12`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 於設定視窗最下方新增「🌐 線上佈署網址（方便複製分享）」區塊，列出 Firebase Hosting（`https://buddahsutra-reader.web.app`）與 GitHub Pages（`https://giraffek.github.io/BuddahSutra-Reader/`）唯讀全選欄位及一鍵「複製」按鈕。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
