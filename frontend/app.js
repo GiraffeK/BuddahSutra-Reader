@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.1";
+const APP_VERSION = "Ver1.2";
 
 const state = {
   isBackendAvailable: false,
@@ -3054,9 +3054,10 @@ function rebuildBopomofoPhraseIndex() {
     return bopos.every(Boolean) ? bopos : null;
   };
 
-  // 1. 優先合併 佛經高頻破音詞典-設定.lst 中全部 2 字以上詞組，確保畫面注音與語音朗讀 100% 一致
+  // 1. 優先合併 佛經高頻破音詞典-設定.lst 中全部 2 字以上詞組（及「華=花」單字預設），確保畫面注音與語音朗讀 100% 一致
   for (const [src, read] of BUDDHIST_PRONUNCIATION_MAP) {
-    if (!src || !read || Array.from(src).length < 2) continue;
+    if (!src || !read) continue;
+    if (Array.from(src).length < 2 && src !== "華") continue;
     const bopos = toBopos(src, read);
     if (bopos) merged[src] = bopos;
   }
