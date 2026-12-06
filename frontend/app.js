@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.2";
+const APP_VERSION = "Ver1.3";
 
 const state = {
   isBackendAvailable: false,
@@ -2243,40 +2243,59 @@ function renderLockScreenArtwork(linesObj) {
     const ctx = _ttsArtworkCanvas.getContext("2d");
     if (!ctx) return "";
 
-    // 深色宣紙墨底（鎖屏與低亮 Standby 護眼高對比）
-    ctx.fillStyle = "#1b1713";
-    ctx.fillRect(0, 0, 512, 512);
-    ctx.strokeStyle = "#3a3126";
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, 508, 508);
+    const drawRoundedRect = (x, y, w, h, r) => {
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+    };
 
-    const rowH = 74;
-    const topPad = 34;
+    // 外底深墨色 + 四角圓角雙層古典金邊外框（鎖屏與低亮 Standby 典雅護眼）
+    ctx.fillStyle = "#14110e";
+    ctx.fillRect(0, 0, 512, 512);
+
+    drawRoundedRect(14, 14, 484, 484, 34);
+    ctx.fillStyle = "#1c1712";
+    ctx.fill();
+    ctx.strokeStyle = "#b89352";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    drawRoundedRect(24, 24, 464, 464, 26);
+    ctx.strokeStyle = "rgba(212, 175, 102, 0.38)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const rowH = 70;
+    const topPad = 46;
     const fontFamily = '"PingFang TC", "Noto Serif TC", "Microsoft JhengHei", sans-serif';
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
 
     const styles = [
-      { color: "#8f8476", size: 33, weight: "500" }, // Row 0: 上文
-      { color: "#fff7e0", size: 39, weight: "700" }, // Row 1: 當前朗讀（高亮）
-      { color: "#ece3d3", size: 36, weight: "600" }, // Row 2: 下一行
-      { color: "#cfc5b5", size: 35, weight: "500" }, // Row 3
-      { color: "#b0a697", size: 34, weight: "500" }, // Row 4
-      { color: "#918779", size: 33, weight: "500" }, // Row 5
+      { color: "#8e8273", size: 30, weight: "500" }, // Row 0: 上文
+      { color: "#f5e9cf", size: 36, weight: "700" }, // Row 1: 當前朗讀（柔暖高亮，不刺眼）
+      { color: "#ddd2c0", size: 33, weight: "600" }, // Row 2: 下一行
+      { color: "#bfb4a3", size: 32, weight: "500" }, // Row 3
+      { color: "#a39887", size: 31, weight: "500" }, // Row 4
+      { color: "#867c6d", size: 30, weight: "500" }, // Row 5
     ];
 
-    // Row 1 當前朗讀暖金柔光底框 + 左側金色標示條
+    // Row 1 當前朗讀暖金柔光圓角底框 + 左側金色圓角標示條
     const hiY = topPad + rowH;
-    ctx.fillStyle = "rgba(224, 179, 84, 0.22)";
-    ctx.beginPath();
-    if (typeof ctx.roundRect === "function") {
-      ctx.roundRect(18, hiY + 2, 476, rowH - 4, 14);
-    } else {
-      ctx.rect(18, hiY + 2, 476, rowH - 4);
-    }
+    drawRoundedRect(36, hiY + 2, 440, rowH - 4, 14);
+    ctx.fillStyle = "rgba(218, 173, 84, 0.20)";
     ctx.fill();
-    ctx.fillStyle = "#e8be66";
-    ctx.fillRect(18, hiY + 10, 6, rowH - 20);
+    drawRoundedRect(36, hiY + 10, 5, rowH - 20, 3);
+    ctx.fillStyle = "#e5b963";
+    ctx.fill();
 
     for (let i = 0; i < 6; i++) {
       const text = rows[i];
@@ -2285,7 +2304,7 @@ function renderLockScreenArtwork(linesObj) {
       const yCenter = topPad + i * rowH + rowH / 2;
       ctx.font = `${st.weight} ${st.size}px ${fontFamily}`;
       ctx.fillStyle = st.color;
-      ctx.fillText(text, 38, yCenter, 452);
+      ctx.fillText(text, 52, yCenter, 414);
     }
 
     // 使用 data:image/jpeg（iOS mediaremoted 跨行程讀取穩定且檔案小、刷新快）
@@ -2359,11 +2378,12 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
     const chunks = splitLockScreenChunks(currentSentence, 11);
     const cIdx = pickChunkIndexByProgress(chunks, chunkProgressRatio);
     const linesObj = buildLockScreenLines(ttsState.queue, ttsState.idx, cIdx, 11);
-    const title = linesObj.curLine;
-    // 第 1 行顯示當前朗讀短句，第 2 行銜接下一短句；點擊封面圖展開則一次顯示 6 行大字經文
-    const artist = linesObj.nextLines[0] || "";
+    const title = state.bundle?.sutra?.sutra_title || state.currentSutraId || "佛經朗讀";
+    const juan = state.currentFascicle ? `卷第 ${state.currentFascicle}` : "";
+    const progress = ttsState.queue.length ? `第 ${ttsState.idx + 1}/${ttsState.queue.length} 句` : "";
+    const artist = [juan, progress].filter(Boolean).join(" · ");
 
-    const sessionKey = `${playbackState}|${linesObj.prevLine}|${title}|${linesObj.nextLines.join("|")}`;
+    const sessionKey = `${playbackState}|${title}|${artist}|${linesObj.prevLine}|${linesObj.curLine}|${linesObj.nextLines.join("|")}`;
     if (typeof MediaMetadata !== "undefined" && sessionKey !== _lastMediaSessionKey) {
       _lastMediaSessionKey = sessionKey;
       const artworkUrl = renderLockScreenArtwork(linesObj);

@@ -1816,3 +1816,11 @@
 - 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：新增 `華 = 花` 單字預設與 10 條二聲例外詞（`榮華`、`華麗`、`華美`、`光華`、`精華`、`浮華`、`豪華`、`中華`、`華夏`、`才華`），使優鉢羅華、波頭摩華、拘物頭華、芬陀利華等全部佛經花名一律自動正確讀「花（ㄏㄨㄚ）」。
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.2`、`app.js?v=20261206m1`）：於 `rebuildBopomofoPhraseIndex()` 同步納入試用 `華 = 花` 與 10 條二聲例外，確保畫面注音與語音朗讀 100% 一致。
 - 驗證 `node --check frontend/app.js`、詞典無重複鍵檢查與測試句轉換皆 PASS 後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 141 — 2026-12-06 鎖屏主副標還原為佛經名與卷／句進度，美化 6 行動態經文封面圖雙層圓角金邊外框（`Ver1.3`）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.3`、`app.js?v=20261206m2`）：
+  - `updateTtsMediaSession()`：主標題（`title`）恢復顯示佛經名，副標題（`artist`）恢復顯示 `卷第 X · 第 N/M 句`。
+  - `renderLockScreenArtwork()`：為 6 行動態經文封面圖加上四角導圓角（`r=34`／`r=26`）與雙層古典暖金外框，並微調高亮行字色為溫潤米金（`#f5e9cf`）更耐看護眼。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
