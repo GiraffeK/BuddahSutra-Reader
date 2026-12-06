@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.8";
+const APP_VERSION = "Ver1.9";
 
 const state = {
   isBackendAvailable: false,
@@ -2471,9 +2471,9 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
     let sessionKey = "";
 
     if (mode === "artwork_page") {
-      // 方案 1：6 行整頁翻頁（讀到第 5 行即提前翻頁，並將原第 6 行銜接為下一頁第 1 行；步長 5、每頁 6 行）
+      // 方案 1：6 行整頁翻頁（第 5 行讀完進入第 6 行時才翻頁，並將原第 6 行銜接為下一頁第 1 行；步長 5、每頁 6 行）
       const totalPages = Math.max(1, Math.ceil(Math.max(0, ttsState.flatChunks.length - 1) / 5));
-      const pageIdx = Math.min(totalPages - 1, Math.floor((flatPos + 1) / 5));
+      const pageIdx = Math.min(totalPages - 1, Math.floor(flatPos / 5));
       const pageStart = pageIdx * 5;
       artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
       artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);

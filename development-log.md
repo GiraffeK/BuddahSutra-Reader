@@ -1867,3 +1867,9 @@
 - 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.8`、`app.js?v=20261206m7`）：將「📱 手機鎖屏顯示」移至上方、「目前啟用 AI 引擎」移至其下方緊鄰 Gemini／NVIDIA 分頁。
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`updateTtsMediaSession()`）：`artwork_page` 改採「每頁顯示 6 行、步長 5 行（`pageIdx = floor((flatPos + 1) / 5)`）」，於讀到該頁第 5 行時即提前切換下一封面，並將原本第 6 行無縫銜接為下一封面的第 1 行，徹底抵銷 Standby 換頁反應時間。
 - 驗證 `node --check frontend/app.js` 與提前翻頁步長單元測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 147 — 2026-12-06 修正 6 行封面翻頁時機：第 5 行讀完後才切換至下一頁（`Ver1.9`）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.9`、`app.js?v=20261206m8`）：將 `artwork_page` 頁碼計算由 `Math.floor((flatPos + 1) / 5)` 改為 `Math.floor(flatPos / 5)`，確保第 1～5 行全程完整讀完後（進入第 6 行時）才翻至下一封面，且原第 6 行銜接為下一頁第 1 行。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
