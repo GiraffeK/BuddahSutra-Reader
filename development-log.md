@@ -1912,3 +1912,11 @@
   - 新增 `HONORIFIC_DUNHAO_RE`：遇佛／菩薩摩訶薩／如來／諸神／天王／龍王／尊者等聖眾唱名後的頓號（`、`）自動換行，讓每位聖號各自成行莊嚴清晰。
   - 一般逗號、頓號與冒號（`，、：`）不強制換行，僅於超過每行上限（6 行模式 11 字／10 行模式 16 字）需折行時優先作為自然斷點；`。；！？` 維持強制換行。
 - 驗證 `node --check frontend/app.js` 與唱名／花名列舉分行單元測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 153 — 2026-12-06 10 行封面每行容量由 16 字擴充至 18 字並加入中文避頭點（`Ver1.15`）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.15`、`app.js?v=20261206m14`）：
+  - `artwork_page10` 每行上限由 16 字提升至 **18 字**（充分運用 428px 內框寬度，讓 `一一毛端，悉能容受一切世界而無障礙，` 整句完整落於單行不再拆開「障礙」）。
+  - `splitLockScreenChunks()` 新增中文避頭點處理，避免標點孤懸於行首。
+- 驗證 `node --check frontend/app.js` 與實句測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。

@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.14";
+const APP_VERSION = "Ver1.15";
 
 const state = {
   isBackendAvailable: false,
@@ -2433,6 +2433,10 @@ function splitLockScreenChunks(text, maxChars = 11) {
       if (cut === -1) {
         cut = rem.length <= maxChars * 2 ? Math.ceil(rem.length / 2) : maxChars;
       }
+      // 避頭點：若下一行首字為標點（，、；：。！？），順併回本行尾端，不讓標點孤懸行首
+      while (cut < rem.length && "，、；：。！？」』”’）".includes(rem[cut])) {
+        cut += 1;
+      }
       out.push(rem.slice(0, cut).join(""));
       rem = rem.slice(cut);
     }
@@ -2502,35 +2506,35 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
     const originQIdx = Number.isInteger(ttsState.pageOriginQIdx) ? ttsState.pageOriginQIdx : 0;
 
     if (mode === "artwork_page10") {
-      // 方案 3：10 行精簡字封面（從起讀句為第 1 行起算，不混入前面未讀句；步長 10，倒數第 2 字預切）
-      if (!ttsState.flatChunks16 || ttsState.flatChunks16Source !== ttsState.queue) {
-        const built16 = buildFlatLockScreenChunks(ttsState.queue, 16);
-        ttsState.flatChunks16 = built16.flatChunks;
-        ttsState.qIdxToFlatStart16 = built16.qIdxToFlatStart;
-        ttsState.flatChunks16Source = ttsState.queue;
+      // 方案 3：10 行精簡字封面（每行最多 18 字充分利用 428px 寬度，步長 10，讀到第 10 行倒數第 2 字預切）
+      if (!ttsState.flatChunks18 || ttsState.flatChunks18Source !== ttsState.queue) {
+        const built18 = buildFlatLockScreenChunks(ttsState.queue, 18);
+        ttsState.flatChunks18 = built18.flatChunks;
+        ttsState.qIdxToFlatStart18 = built18.qIdxToFlatStart;
+        ttsState.flatChunks18Source = ttsState.queue;
       }
-      const curChunks16 = splitLockScreenChunks(currentSentence, 16);
-      const det16 = pickChunkProgressDetail(curChunks16, chunkProgressRatio);
-      const flatBase16 = ttsState.qIdxToFlatStart16[ttsState.idx] || 0;
-      const flatPos16 = Math.min(Math.max(0, flatBase16 + det16.cIdx), Math.max(0, ttsState.flatChunks16.length - 1));
-      const rawOrigin16 = ttsState.qIdxToFlatStart16[originQIdx] || 0;
-      const originFlat16 = flatPos16 < rawOrigin16 ? flatPos16 : rawOrigin16;
-      const relPos16 = flatPos16 - originFlat16;
-      const remainLen16 = Math.max(1, ttsState.flatChunks16.length - originFlat16);
-      const totalPages10 = Math.max(1, Math.ceil(remainLen16 / 10));
-      let pageIdx10 = Math.floor(relPos16 / 10);
-      const isLastLine10 = relPos16 % 10 === 9;
-      const penult10 = Math.max(0.5, (det16.charCount - 2) / Math.max(1, det16.charCount));
-      if (isLastLine10 && det16.chunkRatio >= penult10 && pageIdx10 + 1 < totalPages10) {
+      const curChunks18 = splitLockScreenChunks(currentSentence, 18);
+      const det18 = pickChunkProgressDetail(curChunks18, chunkProgressRatio);
+      const flatBase18 = ttsState.qIdxToFlatStart18[ttsState.idx] || 0;
+      const flatPos18 = Math.min(Math.max(0, flatBase18 + det18.cIdx), Math.max(0, ttsState.flatChunks18.length - 1));
+      const rawOrigin18 = ttsState.qIdxToFlatStart18[originQIdx] || 0;
+      const originFlat18 = flatPos18 < rawOrigin18 ? flatPos18 : rawOrigin18;
+      const relPos18 = flatPos18 - originFlat18;
+      const remainLen18 = Math.max(1, ttsState.flatChunks18.length - originFlat18);
+      const totalPages10 = Math.max(1, Math.ceil(remainLen18 / 10));
+      let pageIdx10 = Math.floor(relPos18 / 10);
+      const isLastLine10 = relPos18 % 10 === 9;
+      const penult10 = Math.max(0.5, (det18.charCount - 2) / Math.max(1, det18.charCount));
+      if (isLastLine10 && det18.chunkRatio >= penult10 && pageIdx10 + 1 < totalPages10) {
         pageIdx10 += 1;
       }
-      const pageStart10 = originFlat16 + pageIdx10 * 10;
+      const pageStart10 = originFlat18 + pageIdx10 * 10;
       artist = [juan, `第 ${pageIdx10 + 1}/${totalPages10} 頁`].filter(Boolean).join(" · ");
-      artworkRows = ttsState.flatChunks16.slice(pageStart10, pageStart10 + 10).map((x) => x.text);
+      artworkRows = ttsState.flatChunks18.slice(pageStart10, pageStart10 + 10).map((x) => x.text);
       artworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
       if (pageIdx10 + 1 < totalPages10) {
-        const nextStart10 = originFlat16 + (pageIdx10 + 1) * 10;
-        nextArtworkRows = ttsState.flatChunks16.slice(nextStart10, nextStart10 + 10).map((x) => x.text);
+        const nextStart10 = originFlat18 + (pageIdx10 + 1) * 10;
+        nextArtworkRows = ttsState.flatChunks18.slice(nextStart10, nextStart10 + 10).map((x) => x.text);
         nextArtworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
       }
       sessionKey = `${playbackState}|page10|${pageStart10}|${title}|${artist}`;
