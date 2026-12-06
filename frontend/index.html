@@ -248,7 +248,7 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>🔑 個人 AI API Key 與本機知識庫設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.7</span></h3>
+        <h3>🔑 個人 AI API Key 與本機知識庫設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.8</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="modal-body">
@@ -258,21 +258,21 @@
         </p>
 
         <div class="modal-provider-row">
-          <label for="modalProviderSelect">目前啟用 AI 引擎：</label>
-          <select id="modalProviderSelect">
-            <option value="gemini">Gemini API</option>
-            <option value="nvidia">NVIDIA NIM</option>
-            <option value="ollama">Ollama 本機</option>
-          </select>
-        </div>
-
-        <div class="modal-provider-row" style="margin-top:8px;">
           <label for="lockScreenModeSelect">📱 手機鎖屏顯示：</label>
           <select id="lockScreenModeSelect">
             <option value="artwork_page">6行封面（整頁翻頁・推薦防閃爍）</option>
             <option value="artwork_scroll">6行封面（逐行高亮跟讀）</option>
             <option value="text_2line">雙行即時經文（零閃爍・最即時）</option>
             <option value="minimal">極簡省電（僅經名與卷／句進度）</option>
+          </select>
+        </div>
+
+        <div class="modal-provider-row" style="margin-top:8px;">
+          <label for="modalProviderSelect">目前啟用 AI 引擎：</label>
+          <select id="modalProviderSelect">
+            <option value="gemini">Gemini API</option>
+            <option value="nvidia">NVIDIA NIM</option>
+            <option value="ollama">Ollama 本機</option>
           </select>
         </div>
 
@@ -487,6 +487,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261206m6"></script>
+  <script src="./app.js?v=20261206m7"></script>
 </body>
 </html>

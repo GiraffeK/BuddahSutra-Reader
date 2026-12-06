@@ -1860,3 +1860,10 @@
 - **修復**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) `Ver1.7`、`app.js?v=20261206m6`）：
   - `speakCloudQueueIndex()` 改於換句前傳入 `{ skipMediaSession: true }`，待 `audio.src` 載入並 `await audio.play()` 成功後，立即以 `{ forceMetadata: true }` 將 Ping-Pong 預畫好的封面 0ms 推給 iOS 鎖屏，徹底修復換句空白灰底殘留。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 146 — 2026-12-06 設定頁「手機鎖屏顯示」與「AI 引擎」互換＋6 行整頁翻頁改於第 5 行提前換頁（`Ver1.8`）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.8`、`app.js?v=20261206m7`）：將「📱 手機鎖屏顯示」移至上方、「目前啟用 AI 引擎」移至其下方緊鄰 Gemini／NVIDIA 分頁。
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`updateTtsMediaSession()`）：`artwork_page` 改採「每頁顯示 6 行、步長 5 行（`pageIdx = floor((flatPos + 1) / 5)`）」，於讀到該頁第 5 行時即提前切換下一封面，並將原本第 6 行無縫銜接為下一封面的第 1 行，徹底抵銷 Standby 換頁反應時間。
+- 驗證 `node --check frontend/app.js` 與提前翻頁步長單元測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
