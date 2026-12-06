@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.5";
+const APP_VERSION = "Ver1.6";
 
 const state = {
   isBackendAvailable: false,
@@ -2182,10 +2182,31 @@ function stopTtsKeepAliveAudio() {
 }
 
 const LOCKSCREEN_MODE_KEY = "buddhasutra_lockscreen_mode";
+const ARTWORK_W = 384;
+const ARTWORK_H = 316; // 虛擬座標 512x421（較正方形縮減 17.8% 高度，精準避開鎖屏底部毛玻璃播放器且無多餘黑底）
 let _lastMediaSessionKey = "";
-let _ttsArtworkCanvas = null;
-let _lastArtworkKey = "";
-let _lastArtworkDataUrl = "";
+
+// Ping-Pong 雙緩衝區（Read / Write Buffer）：前端預先繪製下一幅封面圖，換頁當下 0ms 切換輸出
+const _artworkPingPong = {
+  buffers: [
+    { canvas: null, key: "", dataUrl: "", ready: false },
+    { canvas: null, key: "", dataUrl: "", ready: false },
+  ],
+  readIdx: 0,
+  preRenderTimer: null,
+};
+
+function resetArtworkPingPong() {
+  if (_artworkPingPong.preRenderTimer) {
+    clearTimeout(_artworkPingPong.preRenderTimer);
+    _artworkPingPong.preRenderTimer = null;
+  }
+  for (const b of _artworkPingPong.buffers) {
+    b.key = "";
+    b.dataUrl = "";
+    b.ready = false;
+  }
+}
 
 function getLockScreenMode() {
   try {
@@ -2212,21 +2233,26 @@ function buildFlatLockScreenChunks(queue, maxChars = 11) {
   return { flatChunks, qIdxToFlatStart };
 }
 
-function renderLockScreenArtwork(rows, options = {}) {
+function buildArtworkKey(rows, options = {}) {
   const { highlightRow = -1, staticTitle = "" } = options;
-  const key = staticTitle ? `static|${staticTitle}` : `${highlightRow}|${rows.join("|")}`;
-  if (key === _lastArtworkKey && _lastArtworkDataUrl) return _lastArtworkDataUrl;
+  return staticTitle ? `static|${staticTitle}` : `${highlightRow}|${rows.join("|")}`;
+}
 
+function drawArtworkIntoBuffer(buf, rows, options = {}) {
+  const key = buildArtworkKey(rows, options);
+  if (buf.ready && buf.key === key && buf.dataUrl) return buf.dataUrl;
+
+  const { highlightRow = -1, staticTitle = "" } = options;
   try {
-    // 採用 384x384 輕量輸出（約 10~12KB JPEG），比 512x512 解碼快 3 倍，大幅降低 iOS 切換封面之米白閃爍
-    if (!_ttsArtworkCanvas) {
-      _ttsArtworkCanvas = document.createElement("canvas");
-      _ttsArtworkCanvas.width = 384;
-      _ttsArtworkCanvas.height = 384;
+    if (!buf.canvas) {
+      buf.canvas = document.createElement("canvas");
+      buf.canvas.width = ARTWORK_W;
+      buf.canvas.height = ARTWORK_H;
     }
-    const ctx = _ttsArtworkCanvas.getContext("2d");
+    const ctx = buf.canvas.getContext("2d");
     if (!ctx) return "";
 
+    // 虛擬座標 512 x 421（縮放 0.75 -> 384 x 316）
     ctx.setTransform(0.75, 0, 0, 0.75, 0, 0);
 
     const drawRoundedRect = (x, y, w, h, r) => {
@@ -2243,18 +2269,20 @@ function renderLockScreenArtwork(rows, options = {}) {
       }
     };
 
-    // 滿版深墨底 + 四角圓角雙層古典金邊外框（黑底與金框 100% 同步填滿正方形，無多餘空黑塊）
+    const VW = 512;
+    const VH = 421;
+    // 滿版深墨底 + 四角圓角雙層古典金邊外框（與 6 行經文同步收口，絕不與下方播放器重疊亦無黑底留白）
     ctx.fillStyle = "#14110e";
-    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillRect(0, 0, VW, VH);
 
-    drawRoundedRect(14, 14, 484, 484, 34);
+    drawRoundedRect(14, 12, VW - 28, VH - 24, 28);
     ctx.fillStyle = "#1c1712";
     ctx.fill();
     ctx.strokeStyle = "#b89352";
     ctx.lineWidth = 3.5;
     ctx.stroke();
 
-    drawRoundedRect(24, 24, 464, 464, 26);
+    drawRoundedRect(24, 22, VW - 48, VH - 44, 20);
     ctx.strokeStyle = "rgba(212, 175, 102, 0.38)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
@@ -2262,46 +2290,45 @@ function renderLockScreenArtwork(rows, options = {}) {
     const fontFamily = '"PingFang TC", "Noto Serif TC", "Microsoft JhengHei", sans-serif';
 
     if (staticTitle) {
-      // 靜態古典蓮花經書封面（供「純雙行即時經文」與「極簡省電」模式使用，永不重繪、零閃爍）
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `64px ${fontFamily}`;
-      ctx.fillText("🪷", 256, 178);
-      ctx.font = `700 36px ${fontFamily}`;
+      ctx.font = `56px ${fontFamily}`;
+      ctx.fillText("🪷", 256, 138);
+      ctx.font = `700 34px ${fontFamily}`;
       ctx.fillStyle = "#e8c882";
       const titleLines = splitLockScreenChunks(staticTitle, 9).slice(0, 2);
       titleLines.forEach((ln, idx) => {
-        ctx.fillText(ln, 256, 286 + idx * 54, 420);
+        ctx.fillText(ln, 256, 232 + idx * 50, 420);
       });
-      ctx.font = `500 22px ${fontFamily}`;
+      ctx.font = `500 20px ${fontFamily}`;
       ctx.fillStyle = "#9c8f7e";
-      ctx.fillText("佛經智慧共修閱讀器", 256, 412, 400);
+      ctx.fillText("佛經智慧共修閱讀器", 256, 352, 400);
     } else {
-      // 6 行大字經文（行距由 70px 微縮 6% 至 66px，上下留白對稱、滿框清晰不擁擠）
-      const rowH = 66;
-      const topPad = 48;
+      // 6 行大字經文精準排版：rowH = 60px，6 x 60 = 360px，topPad = 31px，上下完全對稱
+      const rowH = 60;
+      const topPad = 31;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
 
       if (highlightRow >= 0) {
         const hiY = topPad + highlightRow * rowH;
-        drawRoundedRect(36, hiY + 2, 440, rowH - 4, 14);
+        drawRoundedRect(36, hiY + 2, 440, rowH - 4, 12);
         ctx.fillStyle = "rgba(218, 173, 84, 0.20)";
         ctx.fill();
-        drawRoundedRect(36, hiY + 10, 5, rowH - 20, 3);
+        drawRoundedRect(36, hiY + 9, 5, rowH - 18, 3);
         ctx.fillStyle = "#e5b963";
         ctx.fill();
       }
 
       const scrollStyles = [
-        { color: "#8e8273", size: 29, weight: "500" },
-        { color: "#f5e9cf", size: 34, weight: "700" },
-        { color: "#ddd2c0", size: 32, weight: "600" },
-        { color: "#c4b9a8", size: 31, weight: "500" },
-        { color: "#aba090", size: 30, weight: "500" },
-        { color: "#908677", size: 29, weight: "500" },
+        { color: "#8e8273", size: 28, weight: "500" },
+        { color: "#f5e9cf", size: 33, weight: "700" },
+        { color: "#ddd2c0", size: 31, weight: "600" },
+        { color: "#c4b9a8", size: 30, weight: "500" },
+        { color: "#aba090", size: 29, weight: "500" },
+        { color: "#908677", size: 28, weight: "500" },
       ];
-      const pageStyle = { color: "#eee3ce", size: 33, weight: "600" };
+      const pageStyle = { color: "#eee3ce", size: 32, weight: "600" };
 
       for (let i = 0; i < 6; i++) {
         const text = rows[i] || "";
@@ -2314,12 +2341,48 @@ function renderLockScreenArtwork(rows, options = {}) {
       }
     }
 
-    _lastArtworkKey = key;
-    _lastArtworkDataUrl = _ttsArtworkCanvas.toDataURL("image/jpeg", 0.78);
-    return _lastArtworkDataUrl;
+    buf.key = key;
+    buf.dataUrl = buf.canvas.toDataURL("image/jpeg", 0.78);
+    buf.ready = Boolean(buf.dataUrl);
+    return buf.dataUrl;
   } catch {
+    buf.ready = false;
     return "";
   }
+}
+
+function getArtworkWithPingPong(curRows, curOpts, nextRows, nextOpts) {
+  const curKey = buildArtworkKey(curRows, curOpts);
+  const readIdx = _artworkPingPong.readIdx;
+  const writeIdx = 1 - readIdx;
+  const readBuf = _artworkPingPong.buffers[readIdx];
+  const writeBuf = _artworkPingPong.buffers[writeIdx];
+
+  let outUrl = "";
+  if (writeBuf.ready && writeBuf.key === curKey && writeBuf.dataUrl) {
+    // Write Buffer 已預先轉好當前所需封面 -> 立刻 Ping-Pong 互換，0ms 輸出！
+    _artworkPingPong.readIdx = writeIdx;
+    outUrl = writeBuf.dataUrl;
+  } else if (readBuf.ready && readBuf.key === curKey && readBuf.dataUrl) {
+    outUrl = readBuf.dataUrl;
+  } else {
+    // 尚未預畫（首次或跳句）-> 立即寫入 Read Buffer 輸出
+    outUrl = drawArtworkIntoBuffer(readBuf, curRows, curOpts);
+  }
+
+  // 立即於背景將「下一幅封面」預畫進新的 Write Buffer，準備下次 Ping-Pong 零延遲切換
+  if (nextRows && nextRows.length && nextOpts && !nextOpts.staticTitle) {
+    const newWriteBuf = _artworkPingPong.buffers[1 - _artworkPingPong.readIdx];
+    const nextKey = buildArtworkKey(nextRows, nextOpts);
+    if (!(newWriteBuf.ready && newWriteBuf.key === nextKey)) {
+      if (_artworkPingPong.preRenderTimer) clearTimeout(_artworkPingPong.preRenderTimer);
+      _artworkPingPong.preRenderTimer = setTimeout(() => {
+        _artworkPingPong.preRenderTimer = null;
+        drawArtworkIntoBuffer(newWriteBuf, nextRows, nextOpts);
+      }, 0);
+    }
+  }
+  return outUrl;
 }
 
 function splitLockScreenChunks(text, maxChars = 11) {
@@ -2375,8 +2438,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
     navigator.mediaSession.playbackState = playbackState;
     if (playbackState === "none") {
       _lastMediaSessionKey = "";
-      _lastArtworkKey = "";
-      _lastArtworkDataUrl = "";
+      resetArtworkPingPong();
       return;
     }
 
@@ -2403,19 +2465,26 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
     let artist = metaProgress;
     let artworkRows = [];
     let artworkOpts = { highlightRow: -1, staticTitle: "" };
+    let nextArtworkRows = null;
+    let nextArtworkOpts = null;
     let sessionKey = "";
 
     if (mode === "artwork_page") {
-      // 方案 1：6 行整頁翻頁（同頁內完全不重建 MediaMetadata，每 6 行約 12~16 秒才更新 1 次，徹底防閃爍與節流）
+      // 方案 1：6 行整頁翻頁（Ping-Pong 雙緩衝預先畫好下一頁 6 行，換頁 0ms 互換）
       const pageIdx = Math.floor(flatPos / 6);
       const pageStart = pageIdx * 6;
       const totalPages = Math.max(1, Math.ceil(ttsState.flatChunks.length / 6));
       artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
       artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);
       artworkOpts = { highlightRow: -1, staticTitle: "" };
+      const nextPageStart = pageStart + 6;
+      if (nextPageStart < ttsState.flatChunks.length) {
+        nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
+        nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
+      }
       sessionKey = `${playbackState}|page|${pageStart}|${title}|${artist}`;
     } else if (mode === "artwork_scroll") {
-      // 方案 2：6 行逐行高亮跟讀（上文 1 ＋ 當前高亮 1 ＋ 下文 4）
+      // 方案 2：6 行逐行高亮跟讀（Ping-Pong 雙緩衝預先畫好下一行畫面，換行 0ms 互換）
       artworkRows = [
         ttsState.flatChunks[flatPos - 1]?.text || "",
         ttsState.flatChunks[flatPos]?.text || currentSentence || "佛經朗讀",
@@ -2425,6 +2494,17 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
         ttsState.flatChunks[flatPos + 4]?.text || "",
       ];
       artworkOpts = { highlightRow: 1, staticTitle: "" };
+      if (flatPos + 1 < ttsState.flatChunks.length) {
+        nextArtworkRows = [
+          ttsState.flatChunks[flatPos]?.text || "",
+          ttsState.flatChunks[flatPos + 1]?.text || "",
+          ttsState.flatChunks[flatPos + 2]?.text || "",
+          ttsState.flatChunks[flatPos + 3]?.text || "",
+          ttsState.flatChunks[flatPos + 4]?.text || "",
+          ttsState.flatChunks[flatPos + 5]?.text || "",
+        ];
+        nextArtworkOpts = { highlightRow: 1, staticTitle: "" };
+      }
       sessionKey = `${playbackState}|scroll|${flatPos}|${title}|${artist}`;
     } else if (mode === "text_2line") {
       // 方案 3：純雙行即時經文（封面為靜態蓮花圖永不重繪，零閃爍、Standby 最即時）
@@ -2440,12 +2520,14 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0) {
 
     if (typeof MediaMetadata !== "undefined" && sessionKey !== _lastMediaSessionKey) {
       _lastMediaSessionKey = sessionKey;
-      const artworkUrl = renderLockScreenArtwork(artworkRows, artworkOpts);
+      const artworkUrl = getArtworkWithPingPong(artworkRows, artworkOpts, nextArtworkRows, nextArtworkOpts);
       navigator.mediaSession.metadata = new MediaMetadata({
         title,
         artist,
         album: "",
-        artwork: artworkUrl ? [{ src: artworkUrl, sizes: "384x384", type: "image/jpeg" }] : [],
+        artwork: artworkUrl
+          ? [{ src: artworkUrl, sizes: `${ARTWORK_W}x${ARTWORK_H}`, type: "image/jpeg" }]
+          : [],
       });
     }
 
@@ -3545,7 +3627,7 @@ function initByokModal() {
         localStorage.setItem(LOCKSCREEN_MODE_KEY, lockModeSel.value);
       } catch {}
       _lastMediaSessionKey = "";
-      _lastArtworkKey = "";
+      resetArtworkPingPong();
       if (ttsState.playing) {
         updateTtsMediaSession(ttsState.paused ? "paused" : "playing", 0);
       }
