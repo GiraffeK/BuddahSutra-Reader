@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.9";
+const APP_VERSION = "Ver1.10";
 
 const state = {
   isBackendAvailable: false,
@@ -2212,7 +2212,7 @@ function resetArtworkPingPong() {
 function getLockScreenMode() {
   try {
     const val = localStorage.getItem(LOCKSCREEN_MODE_KEY);
-    if (["artwork_page", "artwork_scroll", "text_2line", "minimal"].includes(val)) return val;
+    if (["artwork_page", "artwork_page5", "artwork_scroll", "text_2line", "minimal"].includes(val)) return val;
   } catch {}
   return "artwork_page";
 }
@@ -2418,19 +2418,25 @@ function splitLockScreenChunks(text, maxChars = 11) {
   return merged;
 }
 
-function pickChunkIndexByProgress(chunks, ratio) {
-  if (!chunks.length) return 0;
-  if (chunks.length === 1 || !Number.isFinite(ratio) || ratio <= 0) return 0;
-  if (ratio >= 1) return chunks.length - 1;
+function pickChunkProgressDetail(chunks, ratio) {
+  if (!chunks.length) return { cIdx: 0, chunkRatio: 0, charCount: 1 };
   const weights = chunks.map((c) => Math.max(1, c.replace(/[，、；：。！？「」『』（）]/g, "").length));
+  const clamped = Number.isFinite(ratio) ? Math.max(0, Math.min(0.9999, ratio)) : 0;
+  if (chunks.length === 1) {
+    return { cIdx: 0, chunkRatio: clamped, charCount: weights[0] };
+  }
   const total = weights.reduce((a, b) => a + b, 0);
-  const target = ratio * total;
+  const target = clamped * total;
   let acc = 0;
   for (let i = 0; i < weights.length; i++) {
+    const start = acc;
     acc += weights[i];
-    if (target < acc) return i;
+    if (target < acc) {
+      return { cIdx: i, chunkRatio: (target - start) / weights[i], charCount: weights[i] };
+    }
   }
-  return chunks.length - 1;
+  const last = chunks.length - 1;
+  return { cIdx: last, chunkRatio: 1, charCount: weights[last] };
 }
 
 function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = {}) {
@@ -2458,7 +2464,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
 
     const currentSentence = (ttsState.queue[ttsState.idx]?.text || "").replace(/\s+/g, "").trim();
     const curChunks = splitLockScreenChunks(currentSentence, 11);
-    const cIdx = pickChunkIndexByProgress(curChunks, chunkProgressRatio);
+    const { cIdx, chunkRatio, charCount } = pickChunkProgressDetail(curChunks, chunkProgressRatio);
     const flatBase = ttsState.qIdxToFlatStart[ttsState.idx] || 0;
     const flatPos = Math.min(Math.max(0, flatBase + cIdx), Math.max(0, ttsState.flatChunks.length - 1));
 
@@ -2471,7 +2477,26 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
     let sessionKey = "";
 
     if (mode === "artwork_page") {
-      // 方案 1：6 行整頁翻頁（第 5 行讀完進入第 6 行時才翻頁，並將原第 6 行銜接為下一頁第 1 行；步長 5、每頁 6 行）
+      // 方案 1：滿 6 行翻頁（步長 6），讀到第 6 行倒數第 2 個字時即提前切換下一頁 6 行
+      const totalPages = Math.max(1, Math.ceil(ttsState.flatChunks.length / 6));
+      let pageIdx = Math.floor(flatPos / 6);
+      const isLastLineOfPage = flatPos % 6 === 5;
+      const penultThreshold = Math.max(0.5, (charCount - 2) / Math.max(1, charCount));
+      if (isLastLineOfPage && chunkRatio >= penultThreshold && pageIdx + 1 < totalPages) {
+        pageIdx += 1;
+      }
+      const pageStart = pageIdx * 6;
+      artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
+      artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);
+      artworkOpts = { highlightRow: -1, staticTitle: "" };
+      if (pageIdx + 1 < totalPages) {
+        const nextPageStart = (pageIdx + 1) * 6;
+        nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
+        nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
+      }
+      sessionKey = `${playbackState}|page6|${pageStart}|${title}|${artist}`;
+    } else if (mode === "artwork_page5") {
+      // 方案 2：第 5 行讀完翻頁，原第 6 行銜接為下一頁第 1 行（步長 5、每頁 6 行）
       const totalPages = Math.max(1, Math.ceil(Math.max(0, ttsState.flatChunks.length - 1) / 5));
       const pageIdx = Math.min(totalPages - 1, Math.floor(flatPos / 5));
       const pageStart = pageIdx * 5;
@@ -2483,7 +2508,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
         nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
         nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
       }
-      sessionKey = `${playbackState}|page|${pageStart}|${title}|${artist}`;
+      sessionKey = `${playbackState}|page5|${pageStart}|${title}|${artist}`;
     } else if (mode === "artwork_scroll") {
       // 方案 2：6 行逐行高亮跟讀（Ping-Pong 雙緩衝預先畫好下一行畫面，換行 0ms 互換）
       artworkRows = [

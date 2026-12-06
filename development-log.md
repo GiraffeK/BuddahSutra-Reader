@@ -1873,3 +1873,13 @@
 ## Session 147 — 2026-12-06 修正 6 行封面翻頁時機：第 5 行讀完後才切換至下一頁（`Ver1.9`）
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.9`、`app.js?v=20261206m8`）：將 `artwork_page` 頁碼計算由 `Math.floor((flatPos + 1) / 5)` 改為 `Math.floor(flatPos / 5)`，確保第 1～5 行全程完整讀完後（進入第 6 行時）才翻至下一封面，且原第 6 行銜接為下一頁第 1 行。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 148 — 2026-12-06 並存兩種 6 行翻頁鎖屏模式（滿 6 行尾 2 字預切 ＋ 第 5 行完翻頁接首行，`Ver1.10`）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.10`、`app.js?v=20261206m9`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 鎖屏顯示選單擴增為 5 種模式，完整保留兩套 6 行整頁翻頁方案：
+    1. `artwork_page`（`6行封面（滿6行・倒數2字預切）`）：步長 6，於讀到第 6 行倒數第 2 個字（`chunkRatio >= max(0.5, (N-2)/N)`）時預先切換至下 6 行封面。
+    2. `artwork_page5`（`6行封面（第5行完翻頁・第6行接首行）`）：步長 5，讀完第 5 行後翻頁並將原第 6 行銜接為下一頁第 1 行。
+    3. `artwork_scroll`、`text_2line`、`minimal` 維持原設計。
+- 驗證 `node --check frontend/app.js` 與尾 2 字預切單元測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
