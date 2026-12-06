@@ -1904,3 +1904,11 @@
 - 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.13`、`app.js?v=20261206m12`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
   - 於設定視窗最下方新增「🌐 線上佈署網址（方便複製分享）」區塊，列出 Firebase Hosting（`https://buddahsutra-reader.web.app`）與 GitHub Pages（`https://giraffek.github.io/BuddahSutra-Reader/`）唯讀全選欄位及一鍵「複製」按鈕。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 152 — 2026-12-06 優化鎖屏經文分行規則：僅於「。；！？」及佛菩薩／諸神唱名「、」強制換行（`Ver1.14`）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`splitLockScreenChunks()`）與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.14`、`app.js?v=20261206m13`）：
+  - 新增 `HONORIFIC_DUNHAO_RE`：遇佛／菩薩摩訶薩／如來／諸神／天王／龍王／尊者等聖眾唱名後的頓號（`、`）自動換行，讓每位聖號各自成行莊嚴清晰。
+  - 一般逗號、頓號與冒號（`，、：`）不強制換行，僅於超過每行上限（6 行模式 11 字／10 行模式 16 字）需折行時優先作為自然斷點；`。；！？` 維持強制換行。
+- 驗證 `node --check frontend/app.js` 與唱名／花名列舉分行單元測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。

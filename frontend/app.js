@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.13";
+const APP_VERSION = "Ver1.14";
 
 const state = {
   isBackendAvailable: false,
@@ -2400,36 +2400,45 @@ function getArtworkWithPingPong(curRows, curOpts, nextRows, nextOpts) {
   return outUrl;
 }
 
+// 佛經唱名尊號後的「、」強制換行（如：普賢菩薩摩訶薩、／妙燄海執金剛神、／寶華光如來、）
+const HONORIFIC_DUNHAO_RE =
+  /(?:菩薩摩訶薩|菩薩|摩訶薩|如來|世尊|佛|執金剛神|金剛神|道場神|足行神|身眾神|神|天王|龍王|大王|神王|鬼王|王|天子|天女|尊者|長老|阿羅漢|羅漢|比丘尼|比丘|優婆塞|優婆夷)、/g;
+
 function splitLockScreenChunks(text, maxChars = 11) {
   const clean = String(text || "").replace(/\s+/g, "").trim();
   if (!clean) return [];
-  if (Array.from(clean).length <= maxChars) return [clean];
 
-  // 先依中文自然停頓標點切分，過長子句平均切分為短行（<= 11 字，不觸發 iOS 慢速跑馬燈，待機 AOD 1Hz 亦清晰顯示）
-  const rawClauses = clean.match(/[^，、；：。！？]+[，、；：。！？]?/g) || [clean];
-  const pieces = [];
-  for (const clause of rawClauses) {
-    const chars = Array.from(clause);
-    if (chars.length <= maxChars) {
-      pieces.push(clause);
-    } else {
-      const parts = Math.ceil(chars.length / maxChars);
-      const step = Math.ceil(chars.length / parts);
-      for (let i = 0; i < chars.length; i += step) {
-        pieces.push(chars.slice(i, i + step).join(""));
+  // 1. 僅於「。；！？（含引號）」以及「佛／菩薩／諸神唱名後的頓號（、）」強制換行
+  const marked = clean
+    .replace(/([。；！？]+[」』”’）]?)/g, "$1\n")
+    .replace(HONORIFIC_DUNHAO_RE, "$&\n");
+  const hardSegments = marked
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  // 2. 一般「，、：」不強制換行，僅在超過 maxChars 需折行時優先作為自然斷點
+  const out = [];
+  for (const seg of hardSegments) {
+    let rem = Array.from(seg);
+    while (rem.length > maxChars) {
+      let cut = -1;
+      const minSoft = Math.max(2, Math.floor(maxChars * 0.4));
+      for (let i = maxChars - 1; i >= minSoft - 1; i--) {
+        if ("，、：".includes(rem[i])) {
+          cut = i + 1;
+          break;
+        }
       }
+      if (cut === -1) {
+        cut = rem.length <= maxChars * 2 ? Math.ceil(rem.length / 2) : maxChars;
+      }
+      out.push(rem.slice(0, cut).join(""));
+      rem = rem.slice(cut);
     }
+    if (rem.length) out.push(rem.join(""));
   }
-  const merged = [];
-  for (const p of pieces) {
-    const prev = merged[merged.length - 1];
-    if (prev && Array.from(prev).length + Array.from(p).length <= maxChars) {
-      merged[merged.length - 1] = prev + p;
-    } else {
-      merged.push(p);
-    }
-  }
-  return merged;
+  return out;
 }
 
 function pickChunkProgressDetail(chunks, ratio) {
