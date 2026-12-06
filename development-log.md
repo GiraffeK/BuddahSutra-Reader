@@ -1831,3 +1831,16 @@
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`renderLockScreenArtwork()`）與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.4`、`app.js?v=20261206m3`）：
   - 精簡為 5 行大字經文（上文 1 ＋ 當前高亮 1 ＋ 下文 3），並將雙層圓角金邊外框收口至 `y = 14..392`（底部預留 ~120px 安全區給 iOS 鎖屏毛玻璃控制條），徹底消除文字與外框被重疊遮擋。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 143 — 2026-12-06 滿版 6 行經文封面（消除黑底留白與米白閃爍）＋ 設定頁新增 4 種鎖屏顯示方案（`Ver1.5`）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.5`、`app.js?v=20261206m4`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  1. **滿版 6 行經文＋黑底同步**：雙層圓角金邊外框恢復滿版正方形（`14..498`），與黑底 100% 同步消除下方空黑塊；6 行行距精算微縮 6%（`70px → 66px`，`topPad = 48px`），滿框舒適不擁擠。
+  2. **大幅消除切換封面米白閃爍與 Standby 延遲**：畫布改為輕量 `384×384`（`JPEG 0.78`，約 10–12 KB，解碼快 3 倍）並以「6 行整頁翻頁」作為預設，降低圖片更新頻率 6 倍。
+  3. **設定頁新增 4 種「📱 手機鎖屏顯示」方案（`#lockScreenModeSelect`）**：
+     - `6行封面（整頁翻頁・推薦防閃爍）`（預設）
+     - `6行封面（逐行高亮跟讀）`
+     - `雙行即時經文（零閃爍・最即時）`（搭配靜態蓮花經書封面）
+     - `極簡省電（僅經名與卷／句進度）`（搭配靜態蓮花經書封面）
+- 驗證 `node --check frontend/app.js` 與 6 行分頁單元測試皆 PASS 後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
