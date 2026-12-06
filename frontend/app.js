@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.10";
+const APP_VERSION = "Ver1.11";
 
 const state = {
   isBackendAvailable: false,
@@ -2212,7 +2212,7 @@ function resetArtworkPingPong() {
 function getLockScreenMode() {
   try {
     const val = localStorage.getItem(LOCKSCREEN_MODE_KEY);
-    if (["artwork_page", "artwork_page5", "artwork_scroll", "text_2line", "minimal"].includes(val)) return val;
+    if (["artwork_page", "artwork_page5", "artwork_page10", "artwork_scroll", "text_2line", "minimal"].includes(val)) return val;
   } catch {}
   return "artwork_page";
 }
@@ -2235,15 +2235,15 @@ function buildFlatLockScreenChunks(queue, maxChars = 11) {
 }
 
 function buildArtworkKey(rows, options = {}) {
-  const { highlightRow = -1, staticTitle = "" } = options;
-  return staticTitle ? `static|${staticTitle}` : `${highlightRow}|${rows.join("|")}`;
+  const { highlightRow = -1, staticTitle = "", lineCount = 6 } = options;
+  return staticTitle ? `static|${staticTitle}` : `${lineCount}|${highlightRow}|${rows.join("|")}`;
 }
 
 function drawArtworkIntoBuffer(buf, rows, options = {}) {
   const key = buildArtworkKey(rows, options);
   if (buf.ready && buf.key === key && buf.dataUrl) return buf.dataUrl;
 
-  const { highlightRow = -1, staticTitle = "" } = options;
+  const { highlightRow = -1, staticTitle = "", lineCount = 6 } = options;
   try {
     if (!buf.canvas) {
       buf.canvas = document.createElement("canvas");
@@ -2304,6 +2304,20 @@ function drawArtworkIntoBuffer(buf, rows, options = {}) {
       ctx.font = `500 20px ${fontFamily}`;
       ctx.fillStyle = "#9c8f7e";
       ctx.fillText("佛經智慧共修閱讀器", 256, 352, 400);
+    } else if (lineCount === 10) {
+      // 10 行精裝經書排版（同 512x421 外框，rowH=35px、字體 23px、每行最多 16 字，上下留白 13.5px 均勻舒適）
+      const rowH = 35;
+      const topPad = 35.5;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font = `600 23px ${fontFamily}`;
+      ctx.fillStyle = "#eee3ce";
+      for (let i = 0; i < 10; i++) {
+        const text = rows[i] || "";
+        if (!text) continue;
+        const yCenter = topPad + i * rowH + rowH / 2;
+        ctx.fillText(text, 42, yCenter, 428);
+      }
     } else {
       // 6 行大字經文精準排版：rowH = 60px，6 x 60 = 360px，topPad = 31px，上下完全對稱
       const rowH = 60;
@@ -2476,7 +2490,36 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
     let nextArtworkOpts = null;
     let sessionKey = "";
 
-    if (mode === "artwork_page") {
+    if (mode === "artwork_page10") {
+      // 方案 3：10 行精簡字封面（每行最多 16 字，步長 10，讀到第 10 行倒數第 2 字預切至下 10 行）
+      if (!ttsState.flatChunks16 || ttsState.flatChunks16Source !== ttsState.queue) {
+        const built16 = buildFlatLockScreenChunks(ttsState.queue, 16);
+        ttsState.flatChunks16 = built16.flatChunks;
+        ttsState.qIdxToFlatStart16 = built16.qIdxToFlatStart;
+        ttsState.flatChunks16Source = ttsState.queue;
+      }
+      const curChunks16 = splitLockScreenChunks(currentSentence, 16);
+      const det16 = pickChunkProgressDetail(curChunks16, chunkProgressRatio);
+      const flatBase16 = ttsState.qIdxToFlatStart16[ttsState.idx] || 0;
+      const flatPos16 = Math.min(Math.max(0, flatBase16 + det16.cIdx), Math.max(0, ttsState.flatChunks16.length - 1));
+      const totalPages10 = Math.max(1, Math.ceil(ttsState.flatChunks16.length / 10));
+      let pageIdx10 = Math.floor(flatPos16 / 10);
+      const isLastLine10 = flatPos16 % 10 === 9;
+      const penult10 = Math.max(0.5, (det16.charCount - 2) / Math.max(1, det16.charCount));
+      if (isLastLine10 && det16.chunkRatio >= penult10 && pageIdx10 + 1 < totalPages10) {
+        pageIdx10 += 1;
+      }
+      const pageStart10 = pageIdx10 * 10;
+      artist = [juan, `第 ${pageIdx10 + 1}/${totalPages10} 頁`].filter(Boolean).join(" · ");
+      artworkRows = ttsState.flatChunks16.slice(pageStart10, pageStart10 + 10).map((x) => x.text);
+      artworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
+      if (pageIdx10 + 1 < totalPages10) {
+        const nextStart10 = (pageIdx10 + 1) * 10;
+        nextArtworkRows = ttsState.flatChunks16.slice(nextStart10, nextStart10 + 10).map((x) => x.text);
+        nextArtworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
+      }
+      sessionKey = `${playbackState}|page10|${pageStart10}|${title}|${artist}`;
+    } else if (mode === "artwork_page") {
       // 方案 1：滿 6 行翻頁（步長 6），讀到第 6 行倒數第 2 個字時即提前切換下一頁 6 行
       const totalPages = Math.max(1, Math.ceil(ttsState.flatChunks.length / 6));
       let pageIdx = Math.floor(flatPos / 6);

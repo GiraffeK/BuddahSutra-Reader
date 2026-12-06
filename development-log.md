@@ -1883,3 +1883,10 @@
     2. `artwork_page5`（`6行封面（第5行完翻頁・第6行接首行）`）：步長 5，讀完第 5 行後翻頁並將原第 6 行銜接為下一頁第 1 行。
     3. `artwork_scroll`、`text_2line`、`minimal` 維持原設計。
 - 驗證 `node --check frontend/app.js` 與尾 2 字預切單元測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 149 — 2026-12-06 新增鎖屏「10 行封面（滿 10 行・倒數 2 字預切・精簡字）」模式（`Ver1.11`）
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.11`、`app.js?v=20261206m10`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+  - 鎖屏顯示選單新增 `artwork_page10`（`10行封面（滿10行・倒數2字預切・精簡字）`），維持同尺寸 `384×316`（虛擬 `512×421`）雙層圓角金邊外框，內頁精算為 `rowH = 35px`、`23px` 字體、每行最多 16 字，單頁可容納約 150 字（約 30–40 秒才翻頁一次），並沿用 Ping-Pong 雙緩衝與第 10 行倒數第 2 字預切。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
