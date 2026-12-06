@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.3";
+const APP_VERSION = "Ver1.4";
 
 const state = {
   isBackendAvailable: false,
@@ -2223,13 +2223,13 @@ function buildLockScreenLines(queue, qIdx, cIdx, maxChars = 11) {
 }
 
 function renderLockScreenArtwork(linesObj) {
+  // 顯示 5 行（上文 1 ＋ 當前 1 ＋ 下文 3），避開 iOS 鎖屏底部毛玻璃播放器重疊區（底部約 22%）
   const rows = [
     linesObj.prevLine || "",
     linesObj.curLine || "",
     linesObj.nextLines[0] || "",
     linesObj.nextLines[1] || "",
     linesObj.nextLines[2] || "",
-    linesObj.nextLines[3] || "",
   ];
   const key = rows.join("|");
   if (key === _lastArtworkKey && _lastArtworkDataUrl) return _lastArtworkDataUrl;
@@ -2257,24 +2257,24 @@ function renderLockScreenArtwork(linesObj) {
       }
     };
 
-    // 外底深墨色 + 四角圓角雙層古典金邊外框（鎖屏與低亮 Standby 典雅護眼）
+    // 外底深墨色 + 上移收口之四角圓角雙層古典金邊外框（底部留白給毛玻璃播放器，絕不重疊）
     ctx.fillStyle = "#14110e";
     ctx.fillRect(0, 0, 512, 512);
 
-    drawRoundedRect(14, 14, 484, 484, 34);
+    drawRoundedRect(14, 14, 484, 378, 30);
     ctx.fillStyle = "#1c1712";
     ctx.fill();
     ctx.strokeStyle = "#b89352";
     ctx.lineWidth = 3.5;
     ctx.stroke();
 
-    drawRoundedRect(24, 24, 464, 464, 26);
+    drawRoundedRect(24, 24, 464, 358, 22);
     ctx.strokeStyle = "rgba(212, 175, 102, 0.38)";
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    const rowH = 70;
-    const topPad = 46;
+    const rowH = 68;
+    const topPad = 33;
     const fontFamily = '"PingFang TC", "Noto Serif TC", "Microsoft JhengHei", sans-serif';
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
@@ -2285,7 +2285,6 @@ function renderLockScreenArtwork(linesObj) {
       { color: "#ddd2c0", size: 33, weight: "600" }, // Row 2: 下一行
       { color: "#bfb4a3", size: 32, weight: "500" }, // Row 3
       { color: "#a39887", size: 31, weight: "500" }, // Row 4
-      { color: "#867c6d", size: 30, weight: "500" }, // Row 5
     ];
 
     // Row 1 當前朗讀暖金柔光圓角底框 + 左側金色圓角標示條
@@ -2297,7 +2296,7 @@ function renderLockScreenArtwork(linesObj) {
     ctx.fillStyle = "#e5b963";
     ctx.fill();
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       const text = rows[i];
       if (!text) continue;
       const st = styles[i];

@@ -1824,3 +1824,10 @@
   - `updateTtsMediaSession()`：主標題（`title`）恢復顯示佛經名，副標題（`artist`）恢復顯示 `卷第 X · 第 N/M 句`。
   - `renderLockScreenArtwork()`：為 6 行動態經文封面圖加上四角導圓角（`r=34`／`r=26`）與雙層古典暖金外框，並微調高亮行字色為溫潤米金（`#f5e9cf`）更耐看護眼。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 142 — 2026-12-06 修正 iOS 鎖屏封面圖第 6 行與底部毛玻璃播放器重疊（改為 5 行＋上移收口外框，`Ver1.4`）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`renderLockScreenArtwork()`）與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.4`、`app.js?v=20261206m3`）：
+  - 精簡為 5 行大字經文（上文 1 ＋ 當前高亮 1 ＋ 下文 3），並將雙層圓角金邊外框收口至 `y = 14..392`（底部預留 ~120px 安全區給 iOS 鎖屏毛玻璃控制條），徹底消除文字與外框被重疊遮擋。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
