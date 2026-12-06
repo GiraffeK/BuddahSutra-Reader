@@ -1890,3 +1890,10 @@
 - 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.11`、`app.js?v=20261206m10`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
   - 鎖屏顯示選單新增 `artwork_page10`（`10行封面（滿10行・倒數2字預切・精簡字）`），維持同尺寸 `384×316`（虛擬 `512×421`）雙層圓角金邊外框，內頁精算為 `rowH = 35px`、`23px` 字體、每行最多 16 字，單頁可容納約 150 字（約 30–40 秒才翻頁一次），並沿用 Ping-Pong 雙緩衝與第 10 行倒數第 2 字預切。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 150 — 2026-12-06 鎖屏封面分頁改從起讀句第 1 行起算（絕不混入前面未讀之序文／前句，`Ver1.12`）
+- 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`Ver1.12`、`app.js?v=20261206m11`）：
+  - 新增 `ttsState.pageOriginQIdx` 記錄實際起讀句（`startSutraTts` 與點擊跳句時同步更新），讓 `artwork_page`（6行）、`artwork_page5`（5行翻頁）與 `artwork_page10`（10行）皆以起讀句為第 1 頁第 1 行對齊，例如從「如是我聞：」開始朗讀時，第 1 行即精準為「如是我聞：」，不再把序文末句「輒申鄙作，爰題序云。」捲入封面。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。

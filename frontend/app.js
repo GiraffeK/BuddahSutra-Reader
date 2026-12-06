@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.11";
+const APP_VERSION = "Ver1.12";
 
 const state = {
   isBackendAvailable: false,
@@ -2490,8 +2490,10 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
     let nextArtworkOpts = null;
     let sessionKey = "";
 
+    const originQIdx = Number.isInteger(ttsState.pageOriginQIdx) ? ttsState.pageOriginQIdx : 0;
+
     if (mode === "artwork_page10") {
-      // 方案 3：10 行精簡字封面（每行最多 16 字，步長 10，讀到第 10 行倒數第 2 字預切至下 10 行）
+      // 方案 3：10 行精簡字封面（從起讀句為第 1 行起算，不混入前面未讀句；步長 10，倒數第 2 字預切）
       if (!ttsState.flatChunks16 || ttsState.flatChunks16Source !== ttsState.queue) {
         const built16 = buildFlatLockScreenChunks(ttsState.queue, 16);
         ttsState.flatChunks16 = built16.flatChunks;
@@ -2502,52 +2504,64 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
       const det16 = pickChunkProgressDetail(curChunks16, chunkProgressRatio);
       const flatBase16 = ttsState.qIdxToFlatStart16[ttsState.idx] || 0;
       const flatPos16 = Math.min(Math.max(0, flatBase16 + det16.cIdx), Math.max(0, ttsState.flatChunks16.length - 1));
-      const totalPages10 = Math.max(1, Math.ceil(ttsState.flatChunks16.length / 10));
-      let pageIdx10 = Math.floor(flatPos16 / 10);
-      const isLastLine10 = flatPos16 % 10 === 9;
+      const rawOrigin16 = ttsState.qIdxToFlatStart16[originQIdx] || 0;
+      const originFlat16 = flatPos16 < rawOrigin16 ? flatPos16 : rawOrigin16;
+      const relPos16 = flatPos16 - originFlat16;
+      const remainLen16 = Math.max(1, ttsState.flatChunks16.length - originFlat16);
+      const totalPages10 = Math.max(1, Math.ceil(remainLen16 / 10));
+      let pageIdx10 = Math.floor(relPos16 / 10);
+      const isLastLine10 = relPos16 % 10 === 9;
       const penult10 = Math.max(0.5, (det16.charCount - 2) / Math.max(1, det16.charCount));
       if (isLastLine10 && det16.chunkRatio >= penult10 && pageIdx10 + 1 < totalPages10) {
         pageIdx10 += 1;
       }
-      const pageStart10 = pageIdx10 * 10;
+      const pageStart10 = originFlat16 + pageIdx10 * 10;
       artist = [juan, `第 ${pageIdx10 + 1}/${totalPages10} 頁`].filter(Boolean).join(" · ");
       artworkRows = ttsState.flatChunks16.slice(pageStart10, pageStart10 + 10).map((x) => x.text);
       artworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
       if (pageIdx10 + 1 < totalPages10) {
-        const nextStart10 = (pageIdx10 + 1) * 10;
+        const nextStart10 = originFlat16 + (pageIdx10 + 1) * 10;
         nextArtworkRows = ttsState.flatChunks16.slice(nextStart10, nextStart10 + 10).map((x) => x.text);
         nextArtworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
       }
       sessionKey = `${playbackState}|page10|${pageStart10}|${title}|${artist}`;
     } else if (mode === "artwork_page") {
-      // 方案 1：滿 6 行翻頁（步長 6），讀到第 6 行倒數第 2 個字時即提前切換下一頁 6 行
-      const totalPages = Math.max(1, Math.ceil(ttsState.flatChunks.length / 6));
-      let pageIdx = Math.floor(flatPos / 6);
-      const isLastLineOfPage = flatPos % 6 === 5;
+      // 方案 1：滿 6 行翻頁（從起讀句為第 1 行起算，不混入前面未讀句；步長 6，倒數第 2 字預切）
+      const rawOrigin = ttsState.qIdxToFlatStart[originQIdx] || 0;
+      const originFlat = flatPos < rawOrigin ? flatPos : rawOrigin;
+      const relPos = flatPos - originFlat;
+      const remainLen = Math.max(1, ttsState.flatChunks.length - originFlat);
+      const totalPages = Math.max(1, Math.ceil(remainLen / 6));
+      let pageIdx = Math.floor(relPos / 6);
+      const isLastLineOfPage = relPos % 6 === 5;
       const penultThreshold = Math.max(0.5, (charCount - 2) / Math.max(1, charCount));
       if (isLastLineOfPage && chunkRatio >= penultThreshold && pageIdx + 1 < totalPages) {
         pageIdx += 1;
       }
-      const pageStart = pageIdx * 6;
+      const pageStart = originFlat + pageIdx * 6;
       artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
       artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);
       artworkOpts = { highlightRow: -1, staticTitle: "" };
       if (pageIdx + 1 < totalPages) {
-        const nextPageStart = (pageIdx + 1) * 6;
+        const nextPageStart = originFlat + (pageIdx + 1) * 6;
         nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
         nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
       }
       sessionKey = `${playbackState}|page6|${pageStart}|${title}|${artist}`;
     } else if (mode === "artwork_page5") {
-      // 方案 2：第 5 行讀完翻頁，原第 6 行銜接為下一頁第 1 行（步長 5、每頁 6 行）
-      const totalPages = Math.max(1, Math.ceil(Math.max(0, ttsState.flatChunks.length - 1) / 5));
-      const pageIdx = Math.min(totalPages - 1, Math.floor(flatPos / 5));
-      const pageStart = pageIdx * 5;
+      // 方案 2：第 5 行讀完翻頁，原第 6 行銜接為下一頁第 1 行（從起讀句為第 1 行起算；步長 5、每頁 6 行）
+      const rawOrigin = ttsState.qIdxToFlatStart[originQIdx] || 0;
+      const originFlat = flatPos < rawOrigin ? flatPos : rawOrigin;
+      const relPos = flatPos - originFlat;
+      const remainLen = Math.max(1, ttsState.flatChunks.length - originFlat);
+      const totalPages = Math.max(1, Math.ceil(Math.max(0, remainLen - 1) / 5));
+      const pageIdx = Math.min(totalPages - 1, Math.floor(relPos / 5));
+      const pageStart = originFlat + pageIdx * 5;
       artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
       artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);
       artworkOpts = { highlightRow: -1, staticTitle: "" };
       if (pageIdx + 1 < totalPages) {
-        const nextPageStart = (pageIdx + 1) * 5;
+        const nextPageStart = originFlat + (pageIdx + 1) * 5;
         nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
         nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
       }
@@ -2741,6 +2755,7 @@ async function handleTtsFascicleComplete(runId) {
   if (loopMode === "repeat") {
     clearCloudTtsPrefetch();
     ttsState.idx = 0;
+    ttsState.pageOriginQIdx = 0;
     ttsState.queuedUpTo = -1;
     ttsState.consecutiveErrors = 0;
     showCbetaToast("🔁 本卷朗讀完畢，從頭重複朗讀...", 3);
@@ -2827,6 +2842,7 @@ function startSutraTts(options = {}) {
 
   ttsState.queue = queue;
   ttsState.idx = startIdx;
+  ttsState.pageOriginQIdx = startIdx;
   ttsState.playing = true;
   ttsState.paused = false;
   ttsState.mode = useCloud ? "cloud_mp3" : "speech";
@@ -5816,6 +5832,7 @@ function handleSentenceClick(sentenceId) {
     const targetIdx = ttsState.queue.findIndex((q) => q.sentence_id === sentenceId);
     if (targetIdx !== -1) {
       ttsState.paused = false;
+      ttsState.pageOriginQIdx = targetIdx;
       ttsState.runId += 1;
       acquireScreenWakeLock();
       updateTtsButtons();
