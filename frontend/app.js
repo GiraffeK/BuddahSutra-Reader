@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.16";
+const APP_VERSION = "Ver1.17";
 
 const state = {
   isBackendAvailable: false,
@@ -3403,7 +3403,7 @@ function getG2pwSentenceOverrides(text) {
 async function ensureG2pwIndexLoaded() {
   if (g2pwState.indexSet) return g2pwState.indexSet;
   if (!g2pwState.indexPromise) {
-    g2pwState.indexPromise = fetch("./data/g2pw/index.json?v=20261205g1", { cache: "no-cache" })
+    g2pwState.indexPromise = fetch(`./data/g2pw/index.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         g2pwState.indexSet = new Set(Array.isArray(data?.fascicles) ? data.fascicles : []);
@@ -3431,7 +3431,7 @@ async function ensureG2pwForFascicle(sutraId, fascicle) {
     return null;
   }
   try {
-    const res = await fetch(`./data/g2pw/${encodeURIComponent(key)}.json?v=20261205g1`, { cache: "no-cache" });
+    const res = await fetch(`./data/g2pw/${encodeURIComponent(key)}.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const ov = data?.o || null;

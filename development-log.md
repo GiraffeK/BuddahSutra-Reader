@@ -1604,6 +1604,12 @@
 - 修改 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py) 排除名詞「是處／何處／本處」等誤覆寫為 `ㄔㄨˇ`，重新產出 `frontend/data/g2pw/T19n0945_1~10.json` 並推送部署雙站點。
 
 
+## Session 116 — 2026-12-07 修復瀏覽器快取舊版 `g2pw` 注音 JSON 導致「處」仍顯示三聲（Ver1.17）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：將 `g2pw/index.json` 與 `g2pw/{key}.json` 的固定舊版號 `?v=20261205g1` 改為動態隨 `APP_VERSION` 連動（`?v=${encodeURIComponent(APP_VERSION)}`），避免瀏覽器／CDN 1 小時快取持續顯示舊版注音。
+- 修改 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py)：將「處」覆寫 `ㄔㄨˇ` 改為僅限動詞白名單（`處世／處眾／處胎／獨處／共處／相處／處於／處中` 等），一併修正「隨所合處」等名詞誤標，重新產出全 10 卷 `T19n0945_1~10.json`。
+- 升版至 **`Ver1.17`**（[index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) `app.js?v=20261207m2`），通過 `node -c` 檢查並推送部署雙站點。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。

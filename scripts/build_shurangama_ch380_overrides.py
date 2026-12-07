@@ -447,11 +447,11 @@ def main() -> None:
                 tts_bp = tts_bopos[c_idx]
 
                 if pdf_bp != def_bp:
-                    # 排除名詞「是處／何處／本處／住處／處所／一切處」等誤標為 ㄔㄨˇ（應讀 ㄔㄨˋ）
+                    # 佛經中「處」絕大多數為名詞（ㄔㄨˋ：是處／合處／住處／何處等），僅於明確動詞語境才覆寫為 ㄔㄨˇ
                     if ch == "處" and pdf_bp == "ㄔㄨˇ":
                         prev_ch = txt[c_idx - 1] if c_idx > 0 else ""
                         next_ch = txt[c_idx + 1] if c_idx + 1 < len(txt) else ""
-                        if prev_ch in "是何此本住切二處行居依彼其一" or next_ch in "所處":
+                        if not (prev_ch in "獨共相安靜" or next_ch in "世眾胎於中此彼斯之"):
                             continue
                     sent_ov[str(c_idx)] = pdf_bp
                     ov_count += 1
