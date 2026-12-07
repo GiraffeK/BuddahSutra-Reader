@@ -1920,3 +1920,100 @@
   - `artwork_page10` 每行上限由 16 字提升至 **18 字**（充分運用 428px 內框寬度，讓 `一一毛端，悉能容受一切世界而無障礙，` 整句完整落於單行不再拆開「障礙」）。
   - `splitLockScreenChunks()` 新增中文避頭點處理，避免標點孤懸於行首。
 - 驗證 `node --check frontend/app.js` 與實句測試通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 154 — 2026-12-07 確認目前所在工作目錄
+- **User Prompt**：`hi , 你現在在哪一個folder?`
+- **AI 理解與回覆**：確認目前工作區與指令工作目錄位於 `c:\Users\AdminSean\Coding\Personal\BuddahSutra-Reader`，檢視 [Bulletin.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/Bulletin.json)（無未解決支援項目）並回覆使用者。
+
+
+
+## Session 155 — 2026-12-07 執行 `git pull` 遇到 SSL 憑證驗證錯誤
+- **User Prompt**：`git pull please`
+- **執行與結果**：依行動準則第 5b/5c 條將 `git status --short --branch` 與 `git pull` 寫入 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py) 執行。
+  - `git status` 正常，分支為 `main...origin/main`（本地尚有未提交修改：`AI-Agent-must-read-at-beginning.txt`、`development-log.md`、`test_safe_command.py` 與數個未追蹤檔案）。
+  - `git pull` 失敗，回報：`fatal: unable to access 'https://github.com/GiraffeK/BuddahSutra-Reader.git/': schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - 憑證鏈結是由不受信任的授權單位簽發的。`
+- **後續**：未擅自關閉 SSL 驗證，回報錯誤給使用者確認網路／代理／憑證環境（或改用 SSH / 指定受信任 CA）。
+
+
+
+## Session 156 — 2026-12-07 解答《楞嚴經》卷一「戶牖開豁」中「豁」字讀音
+- **User Prompt**：`應該怎麼唸？`（附截圖標示《楞嚴經》卷第 1 第 30 段「戶牖開豁」之「豁」字）
+- **AI 理解與回覆**：確認標示字為「豁」，於「戶牖開豁」（門窗敞開通達）語境中讀作 **ㄏㄨㄛˋ（huò）**，同「貨／獲」，並補充整詞「戶牖開豁」讀音（ㄏㄨˋ ㄧㄡˇ ㄎㄞ ㄏㄨㄛˋ）及多音字區別。
+
+
+
+## Session 157 — 2026-12-07 排查「戶牖開豁」TTS 朗讀與注音機制之根因
+- **User Prompt**：`請幫我比對這隻程式怎麼讀的？問題在哪裡？`
+- **排查方式**：閱讀 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L1301-L1412)（`normalizeSutraPronunciation`）與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L3280-L3503)（`bopomofoState` / `g2pwState`），並透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py) 模擬比對《楞嚴經》卷第 1 第 30 段 `T19n0945_001_p0030_s001`。
+- **排查結論**：
+  1. 程式送進 TTS 的文字僅將「阿難」改為「啊難」，「`開豁`」原封不動送出（全交由 TTS 引擎自行猜讀，故易讀成一聲 `ㄏㄨㄛ` 或誤讀）。
+  2. [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst) 未收錄「開豁」。
+  3. [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json) 將 `chars["豁"]` 設為 `"ㄏㄨㄛ"`（一聲）、未將「豁」列入 `poly` 集合、`phrases` 無「開豁」，且 `bopo_to_common["ㄏㄨㄛ"]` 指向 `"豁"`；開啟全字注音時畫面也會顯示錯音 `ㄏㄨㄛ`。
+  4. `frontend/data/g2pw/` 未包含《楞嚴經》（`T19n0945`）之離線破音覆寫表。
+
+
+
+## Session 158 — 2026-12-07 從字典與朗讀管線根本修正「豁」字讀音為 `ㄏㄨㄛˋ`（不更動 `.lst`）
+- **User Prompt**：`"豁" 本來就該唸"ㄏㄨㄛˋ"，請做根本處理，不是加詞到.lst`
+- **根本修正內容**：
+  1. [frontend/data/bopomofo_dict.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bopomofo_dict.json)（原子寫入）：
+     - `chars["豁"]` 由 `"ㄏㄨㄛ"` 修正為台灣標準讀音 **`"ㄏㄨㄛˋ"`**（畫面全字注音同步改顯 `ㄏㄨㄛˋ`）。
+     - 將 `"豁"` 補入 `poly` 多音字清單（`poly_count`: 128 → 129）。
+     - 新增 `tts_force: "豁"` 欄位，標記「字典已訂正預設讀音、但外部 TTS 引擎原生常讀錯」的單字。
+  2. [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L1376-L1395) & [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L3335-L3350)：
+     - `ensureBopomofoDictLoaded()` 載入 `ttsForceSet` 並將 `bopomofo_dict.json` 快取版本更新為 `?v=20261207a`。
+     - `normalizeSutraPronunciation()` 將 `dict.ttsForceSet?.has(ch)` 納入 `shouldMap`，使「豁」在 `注:關`、`注:難`、`注:全` 三種模式下皆自動依 `chars["豁"]`（`ㄏㄨㄛˋ` → `或`）發聲，同時維持「自訂正音 ＞ `.lst` ＞ `g2pW`」優先順序。
+  3. [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html#L512)：更新 `app.js?v=20261207a` 破除瀏覽器快取。
+- **驗證結果**（透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py)）：
+  - `node --check frontend/app.js` 通過（exit 0）。
+  - Node.js 實測《楞嚴經》全部 3 處含「豁」經句（`戶牖開豁`、`其心豁然得大無礙`）於 `off` / `rare` / `all` 三種模式皆正確轉為 `或`（`ㄏㄨㄛˋ`），且視覺預設注音為 `ㄏㄨㄛˋ`，**全數 PASS**。
+
+
+
+## Session 159 — 2026-12-07 移除設定頁線上佈署網址中的 Firebase Hosting 連結
+- **User Prompt**：`線上佈署網址，請移除https://buddahsutra-reader.web.app`（附設定頁截圖）
+- **修改內容**：編輯 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html#L420-L430)，移除 `.deploy-urls-section` 內的 Firebase Hosting (`https://buddahsutra-reader.web.app`) 欄位與複製按鈕，保留 GitHub Pages 欄位。
+
+
+
+## Session 160 — 2026-12-07 說明《楞嚴經》朗讀起點未從「如是我聞」開始之原因
+- **User Prompt**：`另外，楞嚴經讀經為何朗讀位置一開始都不是如是我聞?`
+- **排查結果**：透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py) 檢視 [frontend/data/bundles/T19n0945_1.json](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/bundles/T19n0945_1.json) 與 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L2835-L2854)：
+  - CBETA 大正藏《楞嚴經》卷第一開頭收錄了兩篇後人序文（許洞序、宋釋祖派序，`p[0]`～`p[6]`，共 46 句），其段落類型同樣標為 `type: "prose"`；真正的經題與「`如是我聞：`」位於 `p[7]`～`p[11]`（`T19n0945_001_p0012_s001`）。
+  - `startSutraTts()` 僅依 `p.type === "prose"` 收集佇列，在未手動點選鎖定經句時一律從 `queue[0]` 起讀，因此會從序文第一句（「`楞嚴經者，括諸佛萬行之樞紐也。`」）開始唸（《華嚴經》卷一的武則天序亦有同樣情況）。
+- **建議方案**：向使用者說明原因，並詢問是否改為「未手動點選序文時，預設自動從經文正文第一句（經題／『如是我聞』起）開始朗讀」。
+
+
+
+## Session 161 — 2026-12-07 實作「預設從正經起讀（自動略過卷首序文）」並修復初始焦點誤指已譯句問題
+- **User Prompt**：`預設從正經起讀（略過序文）`
+- **額外發現的隱藏根因**：檢查 `loadFascicle()`（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L5121-L5131)）時發現，載入經卷時原本會將 `state.activeSentenceId` 設為 `Object.keys(bundle.translations)[0]`，而《楞嚴經》卷一的第一筆快取譯文剛好是第 18 段 `T19n0945_001_p0018_s001`（「`佛言：「善哉！`」），導致一開《楞嚴經》按播放便從第 18 段而非「`如是我聞：`」起讀。
+- **修改內容**：
+  1. [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L2840-L2905)：
+     - 新增 `findMainSutraStartSentenceId(paragraphs)`：優先定位卷首前段以「`如是我聞`」開頭的正經首句；若無則偵測「序／敘」標題後的第一個正經「卷／品」標題之首段；若無序文（如第 2 卷以後）則回傳第一句正文。
+     - `startSutraTts()`、`handleTtsFascicleComplete()`（單卷重複模式）與 `loadFascicle()`（載入預設焦點）全面改用 `findMainSutraStartSentenceId()` 作為預設起讀點；若使用者手動點選／鎖定任一句（含序文），仍以使用者所點位置為準。
+  2. [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html#L505)：更新 `app.js?v=20261207b` 破除快取。
+- **驗證結果**（透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py)）：
+  - `node --check frontend/app.js` 通過（exit 0）。
+  - 逐一驗證全部 17 個預載 bundle：`T19n0945_1.json`（`T19n0945_001_p0012_s001`）與 `T10n0279_1.json`（`T10n0279_001_p0009_s001`）皆精準定位「`如是我聞：`」，其餘卷次皆正確指向卷首第一句正文，**全數 PASS**。
+
+
+
+## Session 162 — 2026-12-07 提交本輪修改（`770f3a6`）並嘗試 `git push`（遇相同 SSL 根憑證錯誤）
+- **User Prompt**：`git push`
+- **執行與結果**：依行動準則第 5b/5c 條透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py) 執行：
+  - `git add` & `git commit` 成功建立本地提交 **`770f3a6`**（`frontend/data/bopomofo_dict.json`、`frontend/app.js`、`frontend/index.html`、`development-log.md`；4 files changed, 146 insertions(+), 22 deletions(-)）。
+  - `git push` 仍因環境 SSL 根憑證問題失敗：`schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - 憑證鏈結是由不受信任的授權單位簽發的。`（與 Session 155 `git pull` 相同）。
+- **後續**：未擅自關閉 SSL 驗證，回報本地已 commit 並請使用者確認憑證／網路環境或切換 SSH remote 後再推送。
+
+
+
+## Session 163 — 2026-12-07 釐清 Git SSL 錯誤根因（`schannel` 忽略 `GIT_SSL_CAINFO`）並成功 `fetch origin`
+- **User Prompt**：`不懂！我什麼都沒改，之前不是都git push好好的？`
+- **根因排查**（透過 [test_safe_command.py](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/test_safe_command.py)）：
+  - 本機環境設定了本機代理與憑證環境變數 `HTTPS_PROXY=http://127.0.0.1:11234` 與 `GIT_SSL_CAINFO=...\proxy_cert_*.pem`。
+  - Git for Windows 預設使用 `http.sslBackend=schannel`，而 `schannel` **會忽略 `GIT_SSL_CAINFO`**、只認 Windows 系統憑證庫，因而報 `SEC_E_UNTRUSTED_ROOT`。
+  - 改用 `git -c http.sslBackend=openssl`（仍維持完整 TLS 憑證驗證、不關閉驗證）立即連線成功並完成 `git fetch origin`（`3b8e7e7..92264ec`）。
+- **分支狀態**：`origin/main` 領先 6 個 commit（`Ver1.16`～`Ver1.18`，含《楞嚴經》1-10 卷 CH380 注音表與設定頁 4 分頁改版），本地領先 1 個 commit（`770f3a6`）。待使用者確認後進行整合（rebase/merge）與推送。

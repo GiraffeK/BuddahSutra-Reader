@@ -1373,7 +1373,7 @@ function normalizeSutraPronunciation(text) {
             const isPolyChar = Boolean(bp && defaultBp && bp !== defaultBp);
             const isRareChar = dict.rareSet.has(ch);
             const isShown = Boolean(bp && (mode === "all" || isPolyChar || isRareChar));
-            const shouldMap = isRareChar || (isShown && (isPolyChar || dict.polySet?.has(ch)));
+            const shouldMap = isRareChar || dict.ttsForceSet?.has(ch) || (isShown && (isPolyChar || dict.polySet?.has(ch)));
             out.push((shouldMap && bp && dict.bopoToCommon[bp]) || ch);
           }
           i += phChars.length;
@@ -1390,7 +1390,7 @@ function normalizeSutraPronunciation(text) {
       }
       const bp = dict.chars[ch];
       const isRareChar = dict.rareSet.has(ch);
-      const shouldMap = isRareChar || (mode === "all" && dict.polySet?.has(ch));
+      const shouldMap = isRareChar || dict.ttsForceSet?.has(ch) || (mode === "all" && dict.polySet?.has(ch));
       out.push((shouldMap && bp && dict.bopoToCommon[bp]) || ch);
       i += 1;
     }
@@ -2767,15 +2767,20 @@ async function handleTtsFascicleComplete(runId) {
 
   if (loopMode === "repeat") {
     clearCloudTtsPrefetch();
-    ttsState.idx = 0;
-    ttsState.pageOriginQIdx = 0;
-    ttsState.queuedUpTo = -1;
+    const repeatStartId = findMainSutraStartSentenceId(state.bundle?.sutra?.paragraphs);
+    const repeatFoundIdx = repeatStartId
+      ? ttsState.queue.findIndex((q) => q.sentence_id === repeatStartId)
+      : -1;
+    const repeatIdx = repeatFoundIdx >= 0 ? repeatFoundIdx : 0;
+    ttsState.idx = repeatIdx;
+    ttsState.pageOriginQIdx = repeatIdx;
+    ttsState.queuedUpTo = repeatIdx - 1;
     ttsState.consecutiveErrors = 0;
-    showCbetaToast("🔁 本卷朗讀完畢，從頭重複朗讀...", 3);
+    showCbetaToast("🔁 本卷朗讀完畢，從正經開頭重複朗讀...", 3);
     if (ttsState.mode === "cloud_mp3") {
-      speakCloudQueueIndex(0, runId);
+      speakCloudQueueIndex(repeatIdx, runId);
     } else {
-      speakQueueIndex(0, runId, false);
+      speakQueueIndex(repeatIdx, runId, false);
     }
     return;
   }
@@ -2832,6 +2837,47 @@ async function handleTtsFascicleComplete(runId) {
   stopSutraTts();
 }
 
+function findMainSutraStartSentenceId(paragraphs) {
+  if (!Array.isArray(paragraphs) || !paragraphs.length) return null;
+
+  // 1. 優先尋找卷首前段內以「如是我聞」開頭的正經首句（自動略過卷首序文）
+  const scanLimit = Math.min(paragraphs.length, 30);
+  for (let i = 0; i < scanLimit; i++) {
+    const p = paragraphs[i];
+    if (p?.type !== "prose") continue;
+    for (const s of p.sentences || []) {
+      const txt = String(s?.text || "").trim();
+      if (txt.startsWith("如是我聞") && s.sentence_id) {
+        return s.sentence_id;
+      }
+    }
+  }
+
+  // 2. 若無「如是我聞」，檢查是否有序文標題（含「序／敘」）後面接正經卷／品標題
+  let seenPrefaceHeading = false;
+  let seenMainHeadingAfterPreface = false;
+  let firstProseId = null;
+  for (const p of paragraphs) {
+    const firstText = String(p?.sentences?.[0]?.text || "").trim();
+    if (p?.type === "heading") {
+      if (/[序敘](?:[一二三四五六七八九十\d]*)$/.test(firstText) || firstText.includes("經序")) {
+        seenPrefaceHeading = true;
+      } else if (seenPrefaceHeading && (firstText.includes("卷") || firstText.includes("品"))) {
+        seenMainHeadingAfterPreface = true;
+      }
+      continue;
+    }
+    if (p?.type !== "prose") continue;
+    for (const s of p.sentences || []) {
+      if (!s?.sentence_id || !String(s.text || "").trim()) continue;
+      if (!firstProseId) firstProseId = s.sentence_id;
+      if (seenMainHeadingAfterPreface) return s.sentence_id;
+    }
+  }
+
+  return firstProseId;
+}
+
 function startSutraTts(options = {}) {
   if (!state.bundle?.sutra?.paragraphs?.length) return;
   const queue = [];
@@ -2849,8 +2895,12 @@ function startSutraTts(options = {}) {
   if (!ttsState.voices.length && !getActiveTtsMp3Endpoint()) populateTtsVoices();
   if (!bopomofoState.dict) ensureBopomofoDictLoaded();
 
-  const anchorId = options.fromBeginning ? null : (state.lockedSentenceId || state.activeSentenceId);
-  const startIdx = anchorId ? Math.max(0, queue.findIndex((q) => q.sentence_id === anchorId)) : 0;
+  const defaultStartId = findMainSutraStartSentenceId(state.bundle.sutra.paragraphs);
+  const anchorId = options.fromBeginning
+    ? defaultStartId
+    : (state.lockedSentenceId || state.activeSentenceId || defaultStartId);
+  const foundIdx = anchorId ? queue.findIndex((q) => q.sentence_id === anchorId) : -1;
+  const startIdx = foundIdx >= 0 ? foundIdx : 0;
   const useCloud = Boolean(getSelectedCloudVoiceId() && getActiveTtsMp3Endpoint());
 
   ttsState.queue = queue;
@@ -3332,7 +3382,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261205g6", { cache: "no-cache" })
+    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261207a", { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -3345,6 +3395,7 @@ async function ensureBopomofoDictLoaded() {
           sortedPhrases: [],
           rareSet: new Set(Array.from(data.rare || "")),
           polySet: new Set(Array.from(data.poly || "")),
+          ttsForceSet: new Set(Array.from(data.tts_force || "")),
           bopoToCommon: data.bopo_to_common || {},
         };
         rebuildBopomofoPhraseIndex();
@@ -5118,9 +5169,11 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     const targetEl = document.querySelector(`[data-sentence-id="${CSS.escape(targetSentenceId)}"]`);
     if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
   } else {
+    const mainStartId = findMainSutraStartSentenceId(bundle.sutra?.paragraphs);
     const firstCachedId = Object.keys(bundle.translations || {})[0];
-    if (firstCachedId) {
-      state.activeSentenceId = firstCachedId;
+    const initialId = mainStartId || firstCachedId || null;
+    if (initialId) {
+      state.activeSentenceId = initialId;
       renderAnalysisPanel();
       syncSentenceHighlight();
     } else {
