@@ -1596,6 +1596,14 @@
 - 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)：新增「楞嚴經注音版（CH380）校訂通用佛學詞組」36 條（含 `白佛=伯佛`、`無有是處=無有是楚`、`安隱=安穩`、`暴流=瀑流`、`同分=同份`、`解脫=謝脫`、`天雨=天玉`、`傍觀=旁觀`、`樂持=藥持`、`呼召=呼邵`、`若存若亡=若存若無`、`重疊=蟲疊`、`佛語=佛玉`、`勝相=勝像`、`勝藏=勝臟` 等，均已去重並核對同音字注音），推送 GitHub 並同步部署 Firebase Hosting。
 
 
+## Session 115 — 2026-12-07 修正「無有是處」「髮長」「瑠璃」三處 TTS 誤讀
+- 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)：
+  - `無有是處 = 無有是觸`、`有是處 = 有是觸`（修正名詞「處」誤讀為 `ㄔㄨˇ`）。
+  - 新增 `髮長 = 髮掌`（`ㄓㄤˇ`，生長義）。
+  - 新增 `瑠璃 = 劉離`、`琉璃 = 劉離`、`瑠 = 劉`（明確二聲 `ㄌㄧㄡˊ ㄌㄧˊ`，避免生僻字與輕聲誤讀）。
+- 修改 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py) 排除名詞「是處／何處／本處」等誤覆寫為 `ㄔㄨˇ`，重新產出 `frontend/data/g2pw/T19n0945_1~10.json` 並推送部署雙站點。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
