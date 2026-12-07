@@ -8,3 +8,4 @@ translation_kb/.index/
 .DS_Store
 .firebase/
 firebase-debug.log
+scripts/.cache/

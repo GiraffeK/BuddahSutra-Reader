@@ -1581,6 +1581,13 @@
 - 一併提交並推送使用者更新之 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)，更新版號 `20261202m2`，通過 `node -c` 檢查並同步部署至 Firebase Hosting 與 GitHub Pages。
 
 
+## Session 112 — 2026-12-07 依《CH380-44-01-001-楞嚴經注音版.PDF》原生字型與行內注音建立《楞嚴經》全 10 卷 TTS 破音覆寫表（2,284 處）
+- 新增 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py)：
+  - 改採內嵌 Unicode 文字＋破音字型（`TTE4` / `TTEA` / `TTE7` / `TT48` / `TT4A` 等 163 個不重複破音字型字元）＋行內 Unicode 注音，免 OCR 於 **1.7 秒**完成全 570 頁、62,522 字提取並對齊 `T19n0945_1~10.json`（卷 2～6、8～10 對齊率 98.5%～99.0%）。
+  - 產出 `frontend/data/g2pw/T19n0945_1.json` ～ `T19n0945_10.json`（共 **2,284 處**精準破音／古音覆寫，涵蓋 `白佛=ㄅㄛˊ`、`相=ㄒㄧㄤˋ`、`處=ㄔㄨˇ`、`塞=ㄙㄜˋ`、`還=ㄏㄨㄢˊ`、`無量=ㄌㄧㄤˊ`、`剎那=ㄋㄨㄛˊ`、`不(否)=ㄈㄡˇ`、`解脫=ㄒㄧㄝˋ`、`樂=ㄧㄠˋ`、`大安隱=ㄨㄣˇ`、`暴流=ㄆㄨˋ`、`雨=ㄩˋ`、`遠=ㄩㄢˋ` 及卷七楞嚴咒 637 處讀音），並更新 [frontend/data/g2pw/index.json](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/g2pw/index.json)（共 27 卷）。
+- 更新 [.gitignore](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/.gitignore) 忽略 `scripts/.cache/`，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
