@@ -1592,6 +1592,10 @@
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)（`APP_VERSION = "Ver1.16"`）與 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)（`#appVersionBadge` `Ver1.16`、`app.js?v=20261207m1`），通過 `node -c` 檢查，推送至 GitHub 並同步部署 Firebase Hosting。
 
 
+## Session 114 — 2026-12-07 將 CH380 楞嚴經校訂之 36 組通用佛學破音詞組補入 `.lst` 詞典
+- 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)：新增「楞嚴經注音版（CH380）校訂通用佛學詞組」36 條（含 `白佛=伯佛`、`無有是處=無有是楚`、`安隱=安穩`、`暴流=瀑流`、`同分=同份`、`解脫=謝脫`、`天雨=天玉`、`傍觀=旁觀`、`樂持=藥持`、`呼召=呼邵`、`若存若亡=若存若無`、`重疊=蟲疊`、`佛語=佛玉`、`勝相=勝像`、`勝藏=勝臟` 等，均已去重並核對同音字注音），推送 GitHub 並同步部署 Firebase Hosting。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
