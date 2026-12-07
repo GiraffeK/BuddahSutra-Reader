@@ -1610,6 +1610,13 @@
 - 升版至 **`Ver1.17`**（[index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) `app.js?v=20261207m2`），通過 `node -c` 檢查並推送部署雙站點。
 
 
+## Session 117 — 2026-12-07 重整「⚙️ 系統設定」為 4 大分類頁籤（AI 引擎／知識庫／鎖屏顯示／關於）（Ver1.18）
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) 與 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：
+  - 於設定彈窗標題列下方新增固定 4 分類頁籤（`.settings-main-tabs`）：`🤖 AI 引擎`、`📦 知識庫`、`📱 鎖屏顯示`、`ℹ️ 關於`。
+  - 「ℹ️ 關於」分頁整合當前運作模式、Firebase / GitHub Pages 線上網址一鍵複製，並新增 **Google Gemini API Key**（`https://aistudio.google.com/app/apikey`）與 **NVIDIA NIM API Key**（`https://build.nvidia.com/settings/api-keys`）申請網址一鍵複製與直接開啟鈕。
+- 升版至 **`Ver1.18`**（`20261207m3`），通過 `node -c` 檢查並推送部署雙站點。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
