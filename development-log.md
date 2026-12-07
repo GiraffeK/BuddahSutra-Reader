@@ -1588,6 +1588,10 @@
 - 更新 [.gitignore](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/.gitignore) 忽略 `scripts/.cache/`，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
 
 
+## Session 113 — 2026-12-07 升版至 Ver1.16 並重新部署（標記《楞嚴經》CH380 全 10 卷 TTS 正音上線）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)（`APP_VERSION = "Ver1.16"`）與 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)（`#appVersionBadge` `Ver1.16`、`app.js?v=20261207m1`），通過 `node -c` 檢查，推送至 GitHub 並同步部署 Firebase Hosting。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
