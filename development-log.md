@@ -1581,6 +1581,42 @@
 - 一併提交並推送使用者更新之 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)，更新版號 `20261202m2`，通過 `node -c` 檢查並同步部署至 Firebase Hosting 與 GitHub Pages。
 
 
+## Session 112 — 2026-12-07 依《CH380-44-01-001-楞嚴經注音版.PDF》原生字型與行內注音建立《楞嚴經》全 10 卷 TTS 破音覆寫表（2,284 處）
+- 新增 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py)：
+  - 改採內嵌 Unicode 文字＋破音字型（`TTE4` / `TTEA` / `TTE7` / `TT48` / `TT4A` 等 163 個不重複破音字型字元）＋行內 Unicode 注音，免 OCR 於 **1.7 秒**完成全 570 頁、62,522 字提取並對齊 `T19n0945_1~10.json`（卷 2～6、8～10 對齊率 98.5%～99.0%）。
+  - 產出 `frontend/data/g2pw/T19n0945_1.json` ～ `T19n0945_10.json`（共 **2,284 處**精準破音／古音覆寫，涵蓋 `白佛=ㄅㄛˊ`、`相=ㄒㄧㄤˋ`、`處=ㄔㄨˇ`、`塞=ㄙㄜˋ`、`還=ㄏㄨㄢˊ`、`無量=ㄌㄧㄤˊ`、`剎那=ㄋㄨㄛˊ`、`不(否)=ㄈㄡˇ`、`解脫=ㄒㄧㄝˋ`、`樂=ㄧㄠˋ`、`大安隱=ㄨㄣˇ`、`暴流=ㄆㄨˋ`、`雨=ㄩˋ`、`遠=ㄩㄢˋ` 及卷七楞嚴咒 637 處讀音），並更新 [frontend/data/g2pw/index.json](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/g2pw/index.json)（共 27 卷）。
+- 更新 [.gitignore](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/.gitignore) 忽略 `scripts/.cache/`，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+## Session 113 — 2026-12-07 升版至 Ver1.16 並重新部署（標記《楞嚴經》CH380 全 10 卷 TTS 正音上線）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)（`APP_VERSION = "Ver1.16"`）與 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)（`#appVersionBadge` `Ver1.16`、`app.js?v=20261207m1`），通過 `node -c` 檢查，推送至 GitHub 並同步部署 Firebase Hosting。
+
+
+## Session 114 — 2026-12-07 將 CH380 楞嚴經校訂之 36 組通用佛學破音詞組補入 `.lst` 詞典
+- 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)：新增「楞嚴經注音版（CH380）校訂通用佛學詞組」36 條（含 `白佛=伯佛`、`無有是處=無有是楚`、`安隱=安穩`、`暴流=瀑流`、`同分=同份`、`解脫=謝脫`、`天雨=天玉`、`傍觀=旁觀`、`樂持=藥持`、`呼召=呼邵`、`若存若亡=若存若無`、`重疊=蟲疊`、`佛語=佛玉`、`勝相=勝像`、`勝藏=勝臟` 等，均已去重並核對同音字注音），推送 GitHub 並同步部署 Firebase Hosting。
+
+
+## Session 115 — 2026-12-07 修正「無有是處」「髮長」「瑠璃」三處 TTS 誤讀
+- 修改 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/data/%E4%BD%9B%E7%B6%93%E9%AB%98%E9%A0%BB%E7%A0%B4%E9%9F%B3%E8%A9%9E%E5%85%B8-%E8%A8%AD%E5%AE%9A.lst)：
+  - `無有是處 = 無有是觸`、`有是處 = 有是觸`（修正名詞「處」誤讀為 `ㄔㄨˇ`）。
+  - 新增 `髮長 = 髮掌`（`ㄓㄤˇ`，生長義）。
+  - 新增 `瑠璃 = 劉離`、`琉璃 = 劉離`、`瑠 = 劉`（明確二聲 `ㄌㄧㄡˊ ㄌㄧˊ`，避免生僻字與輕聲誤讀）。
+- 修改 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py) 排除名詞「是處／何處／本處」等誤覆寫為 `ㄔㄨˇ`，重新產出 `frontend/data/g2pw/T19n0945_1~10.json` 並推送部署雙站點。
+
+
+## Session 116 — 2026-12-07 修復瀏覽器快取舊版 `g2pw` 注音 JSON 導致「處」仍顯示三聲（Ver1.17）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：將 `g2pw/index.json` 與 `g2pw/{key}.json` 的固定舊版號 `?v=20261205g1` 改為動態隨 `APP_VERSION` 連動（`?v=${encodeURIComponent(APP_VERSION)}`），避免瀏覽器／CDN 1 小時快取持續顯示舊版注音。
+- 修改 [scripts/build_shurangama_ch380_overrides.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_shurangama_ch380_overrides.py)：將「處」覆寫 `ㄔㄨˇ` 改為僅限動詞白名單（`處世／處眾／處胎／獨處／共處／相處／處於／處中` 等），一併修正「隨所合處」等名詞誤標，重新產出全 10 卷 `T19n0945_1~10.json`。
+- 升版至 **`Ver1.17`**（[index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html) `app.js?v=20261207m2`），通過 `node -c` 檢查並推送部署雙站點。
+
+
+## Session 117 — 2026-12-07 重整「⚙️ 系統設定」為 4 大分類頁籤（AI 引擎／知識庫／鎖屏顯示／關於）（Ver1.18）
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) 與 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：
+  - 於設定彈窗標題列下方新增固定 4 分類頁籤（`.settings-main-tabs`）：`🤖 AI 引擎`、`📦 知識庫`、`📱 鎖屏顯示`、`ℹ️ 關於`。
+  - 「ℹ️ 關於」分頁整合當前運作模式、Firebase / GitHub Pages 線上網址一鍵複製，並新增 **Google Gemini API Key**（`https://aistudio.google.com/app/apikey`）與 **NVIDIA NIM API Key**（`https://build.nvidia.com/settings/api-keys`）申請網址一鍵複製與直接開啟鈕。
+- 升版至 **`Ver1.18`**（`20261207m3`），通過 `node -c` 檢查並推送部署雙站點。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
@@ -2017,3 +2053,13 @@
   - Git for Windows 預設使用 `http.sslBackend=schannel`，而 `schannel` **會忽略 `GIT_SSL_CAINFO`**、只認 Windows 系統憑證庫，因而報 `SEC_E_UNTRUSTED_ROOT`。
   - 改用 `git -c http.sslBackend=openssl`（仍維持完整 TLS 憑證驗證、不關閉驗證）立即連線成功並完成 `git fetch origin`（`3b8e7e7..92264ec`）。
 - **分支狀態**：`origin/main` 領先 6 個 commit（`Ver1.16`～`Ver1.18`，含《楞嚴經》1-10 卷 CH380 注音表與設定頁 4 分頁改版），本地領先 1 個 commit（`770f3a6`）。待使用者確認後進行整合（rebase/merge）與推送。
+
+
+
+## Session 164 — 2026-12-07 整合遠端 `Ver1.16`～`Ver1.18`、升版至 `Ver1.19` 並完成 `git push`
+- **User Prompt**：`change to Ver1.19 and 成 git push`
+- **整合與修改內容**：
+  1. 執行 `git merge origin/main` 整合遠端 6 筆提交（`Ver1.16`～`Ver1.18`，含《楞嚴經》1–10 卷 CH380 注音表與設定頁 4 分頁改版）。
+  2. 解決 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 衝突：完整保留設定頁 4 大分類頁籤，並於「ℹ️ 關於」分頁移除 `Firebase Hosting`（`https://buddahsutra-reader.web.app`）欄位，僅保留 `GitHub Pages` 與 AI API Key 申請網址。
+  3. 同步將 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L3) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html#L251) 版本號升至 **`Ver1.19`**，更新 `app.js?v=20261207m4`。
+  4. 驗證 `node --check frontend/app.js`、衝突標記清零、`buddahsutra-reader.web.app` 移除、`bopomofo_dict.json`（`豁=ㄏㄨㄛˋ`、`tts_force`）與 `T19n0945_1.json` 相容性，並以 `git -c http.sslBackend=openssl push origin main` 完成推送。

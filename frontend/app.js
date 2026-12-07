@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.15";
+const APP_VERSION = "Ver1.19";
 
 const state = {
   isBackendAvailable: false,
@@ -3454,7 +3454,7 @@ function getG2pwSentenceOverrides(text) {
 async function ensureG2pwIndexLoaded() {
   if (g2pwState.indexSet) return g2pwState.indexSet;
   if (!g2pwState.indexPromise) {
-    g2pwState.indexPromise = fetch("./data/g2pw/index.json?v=20261205g1", { cache: "no-cache" })
+    g2pwState.indexPromise = fetch(`./data/g2pw/index.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         g2pwState.indexSet = new Set(Array.isArray(data?.fascicles) ? data.fascicles : []);
@@ -3482,7 +3482,7 @@ async function ensureG2pwForFascicle(sutraId, fascicle) {
     return null;
   }
   try {
-    const res = await fetch(`./data/g2pw/${encodeURIComponent(key)}.json?v=20261205g1`, { cache: "no-cache" });
+    const res = await fetch(`./data/g2pw/${encodeURIComponent(key)}.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const ov = data?.o || null;
@@ -3824,6 +3824,12 @@ function initByokModal() {
     }
   }
 
+  document.querySelectorAll(".settings-main-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchSettingsMainTab(btn.dataset.settingsTab || "ai");
+    });
+  });
+
   els.tabGeminiBtn?.addEventListener("click", () => switchApiModalTab("gemini"));
   els.tabNvidiaBtn?.addEventListener("click", () => switchApiModalTab("nvidia"));
 
@@ -4056,8 +4062,22 @@ function initByokModal() {
   });
 }
 
+function switchSettingsMainTab(tabName = "ai") {
+  const valid = ["ai", "kb", "lockscreen", "about"].includes(tabName) ? tabName : "ai";
+  document.querySelectorAll(".settings-main-tab").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.settingsTab === valid);
+  });
+  document.querySelectorAll("[data-settings-pane]").forEach((pane) => {
+    pane.style.display = pane.dataset.settingsPane === valid ? "block" : "none";
+  });
+  if (valid === "kb") {
+    updateKbModalStats();
+  }
+}
+
 async function openByokModal(initialTab = null) {
   if (els.byokModal) els.byokModal.style.display = "flex";
+  switchSettingsMainTab("ai");
   if (els.byokApiKeyInput) els.byokApiKeyInput.value = state.userApiKey;
   if (els.nvidiaApiKeyInput) els.nvidiaApiKeyInput.value = state.nvidiaApiKey;
   if (els.nvidiaProxyUrlInput) els.nvidiaProxyUrlInput.value = state.nvidiaProxyUrl;

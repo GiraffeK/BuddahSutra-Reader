@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261205m15" />
+  <link rel="stylesheet" href="./styles.css?v=20261207m3" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -244,44 +244,35 @@
     </nav>
   </div>
 
-  <!-- API Key 與本機知識庫設定 Modal -->
+  <!-- 系統設定 Modal（4 大分類頁籤） -->
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>🔑 個人 AI API Key 與本機知識庫設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.15</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.19</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
+      <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
+        <button type="button" class="settings-main-tab active" data-settings-tab="ai">🤖 AI 引擎</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="kb">📦 知識庫</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="lockscreen">📱 鎖屏顯示</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="about">ℹ️ 關於</button>
+      </div>
       <div class="modal-body">
-        <p class="modal-desc">
-          當前運作模式：<strong id="appModeLabel">偵測中...</strong><br />
-          Gemini 與 NVIDIA NIM 各自使用獨立的 API Key；所有個人金鑰與翻譯記錄僅儲存於您本機瀏覽器（LocalStorage / IndexedDB），絕不上傳至第三方伺服器。
-        </p>
+        <!-- 分頁 1：AI 引擎 -->
+        <div id="settingsPaneAi" data-settings-pane="ai">
+          <div class="modal-provider-row">
+            <label for="modalProviderSelect">目前啟用 AI 引擎：</label>
+            <select id="modalProviderSelect">
+              <option value="gemini">Gemini API</option>
+              <option value="nvidia">NVIDIA NIM</option>
+              <option value="ollama">Ollama 本機</option>
+            </select>
+          </div>
 
-        <div class="modal-provider-row">
-          <label for="lockScreenModeSelect">📱 手機鎖屏顯示：</label>
-          <select id="lockScreenModeSelect">
-            <option value="artwork_page">6行封面（滿6行・倒數2字預切）</option>
-            <option value="artwork_page5">6行封面（第5行完翻頁・第6行接首行）</option>
-            <option value="artwork_page10">10行封面（滿10行・倒數2字預切・精簡字）</option>
-            <option value="artwork_scroll">6行封面（逐行高亮跟讀）</option>
-            <option value="text_2line">雙行即時經文（零閃爍・最即時）</option>
-            <option value="minimal">極簡省電（僅經名與卷／句進度）</option>
-          </select>
-        </div>
-
-        <div class="modal-provider-row" style="margin-top:8px;">
-          <label for="modalProviderSelect">目前啟用 AI 引擎：</label>
-          <select id="modalProviderSelect">
-            <option value="gemini">Gemini API</option>
-            <option value="nvidia">NVIDIA NIM</option>
-            <option value="ollama">Ollama 本機</option>
-          </select>
-        </div>
-
-        <div class="api-provider-tabs">
-          <button id="tabGeminiBtn" type="button" class="api-tab-btn active">✨ Gemini API</button>
-          <button id="tabNvidiaBtn" type="button" class="api-tab-btn">🟢 NVIDIA NIM</button>
-        </div>
+          <div class="api-provider-tabs">
+            <button id="tabGeminiBtn" type="button" class="api-tab-btn active">✨ Gemini API</button>
+            <button id="tabNvidiaBtn" type="button" class="api-tab-btn">🟢 NVIDIA NIM</button>
+          </div>
 
         <!-- Gemini 設定分頁 -->
         <div id="geminiSettingsPane">
@@ -393,37 +384,85 @@
           </div>
           <div id="nvidiaStatusMsg" class="byok-status-msg" style="display:none;"></div>
         </div>
-
-        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e4dccb;" />
-
-        <div class="kb-storage-section">
-          <h4>📦 個人本機知識庫備份與還原（IndexedDB）</h4>
-          <p class="modal-desc" style="font-size:12.5px;">
-            您翻譯的經句、法義解析與關鍵名相，皆保存在此瀏覽器本機知識庫。您可以隨時匯出為 JSON 檔保存，或匯入至其他裝置。
-          </p>
-          <div class="modal-action-row">
-            <button id="exportKbBtn" class="secondary-btn">📥 匯出個人知識庫備份 (JSON)</button>
-            <label class="file-upload-btn secondary-btn">
-              📤 匯入知識庫備份 (JSON)
-              <input type="file" id="importKbInput" accept=".json" style="display:none;" />
-            </label>
-          </div>
-          <div class="modal-action-row" style="margin-top:8px;">
-            <button id="clearCustomSutrasBtn" type="button" class="danger-btn">🗑️ 清除雲端入庫佛經</button>
-            <button id="clearAllIdbBtn" type="button" class="danger-btn">🗑️ 清除全部 IndexedDB 資料</button>
-          </div>
-          <div id="kbStorageStats" style="font-size:12px; color:#766a59; margin-top:8px;"></div>
         </div>
 
-        <hr style="margin: 18px 0 14px; border: none; border-top: 1px solid #e4dccb;" />
+        <!-- 分頁 2：知識庫 -->
+        <div id="settingsPaneKb" data-settings-pane="kb" style="display:none;">
+          <div class="kb-storage-section">
+            <h4 style="margin-top:0;">📦 個人本機知識庫備份與還原（IndexedDB）</h4>
+            <p class="modal-desc" style="font-size:12.5px;">
+              您翻譯的經句、法義解析與關鍵名相，皆保存在此瀏覽器本機知識庫。您可以隨時匯出為 JSON 檔保存，或匯入至其他裝置。
+            </p>
+            <div class="modal-action-row">
+              <button id="exportKbBtn" class="secondary-btn">📥 匯出個人知識庫備份 (JSON)</button>
+              <label class="file-upload-btn secondary-btn">
+                📤 匯入知識庫備份 (JSON)
+                <input type="file" id="importKbInput" accept=".json" style="display:none;" />
+              </label>
+            </div>
+            <div class="modal-action-row" style="margin-top:8px;">
+              <button id="clearCustomSutrasBtn" type="button" class="danger-btn">🗑️ 清除雲端入庫佛經</button>
+              <button id="clearAllIdbBtn" type="button" class="danger-btn">🗑️ 清除全部 IndexedDB 資料</button>
+            </div>
+            <div id="kbStorageStats" style="font-size:12px; color:#766a59; margin-top:8px;"></div>
+          </div>
+        </div>
 
-        <div class="deploy-urls-section">
-          <h4 style="margin:0 0 8px;">🌐 線上佈署網址（方便複製分享）</h4>
+        <!-- 分頁 3：手機鎖屏之顯示 -->
+        <div id="settingsPaneLockscreen" data-settings-pane="lockscreen" style="display:none;">
+          <h4 style="margin-top:0;">📱 手機鎖屏之顯示</h4>
+          <p class="modal-desc" style="font-size:12.5px;">
+            設定手機鎖屏朗讀（MP3 語音服務）時，鎖屏媒體卡片呈現經文的行數、翻頁方式與耗電模式；變更後立即生效並記憶於本機。
+          </p>
           <div class="form-group" style="margin-bottom:0;">
-            <label style="font-size:12px;color:#766a59;">GitHub Pages：</label>
-            <div class="input-with-btn">
-              <input type="text" value="https://giraffek.github.io/BuddahSutra-Reader/" readonly onclick="this.select()" style="font-size:12px;" />
-              <button type="button" class="mini-btn copy-deploy-url-btn" data-copy-url="https://giraffek.github.io/BuddahSutra-Reader/">複製</button>
+            <label for="lockScreenModeSelect">鎖屏顯示模式：</label>
+            <select id="lockScreenModeSelect">
+              <option value="artwork_page">6行封面（滿6行・倒數2字預切）</option>
+              <option value="artwork_page5">6行封面（第5行完翻頁・第6行接首行）</option>
+              <option value="artwork_page10">10行封面（滿10行・倒數2字預切・精簡字）</option>
+              <option value="artwork_scroll">6行封面（逐行高亮跟讀）</option>
+              <option value="text_2line">雙行即時經文（零閃爍・最即時）</option>
+              <option value="minimal">極簡省電（僅經名與卷／句進度）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 分頁 4：關於 -->
+        <div id="settingsPaneAbout" data-settings-pane="about" style="display:none;">
+          <h4 style="margin-top:0;">ℹ️ 系統與隱私說明</h4>
+          <p class="modal-desc" style="font-size:12.5px;">
+            當前運作模式：<strong id="appModeLabel">偵測中...</strong><br />
+            Gemini 與 NVIDIA NIM 各自使用獨立的 API Key；所有個人金鑰與翻譯記錄僅儲存於您本機瀏覽器（LocalStorage / IndexedDB），絕不上傳至第三方伺服器。
+          </p>
+
+          <hr style="margin: 14px 0; border: none; border-top: 1px solid #e4dccb;" />
+
+          <div class="deploy-urls-section">
+            <h4 style="margin:0 0 8px;">🌐 線上佈署網址（一鍵複製）</h4>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label style="font-size:12px;color:#766a59;">GitHub Pages：</label>
+              <div class="input-with-btn">
+                <input type="text" value="https://giraffek.github.io/BuddahSutra-Reader/" readonly onclick="this.select()" style="font-size:12px;" />
+                <button type="button" class="mini-btn copy-deploy-url-btn" data-copy-url="https://giraffek.github.io/BuddahSutra-Reader/">複製</button>
+              </div>
+            </div>
+
+            <h4 style="margin:0 0 8px;">🔑 AI API Key 申請網址（一鍵複製）</h4>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label style="font-size:12px;color:#766a59;">Google Gemini API Key（Google AI Studio）：</label>
+              <div class="input-with-btn">
+                <input type="text" value="https://aistudio.google.com/app/apikey" readonly onclick="this.select()" style="font-size:12px;" />
+                <button type="button" class="mini-btn copy-deploy-url-btn" data-copy-url="https://aistudio.google.com/app/apikey">複製</button>
+                <a class="mini-btn" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">開啟</a>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="font-size:12px;color:#766a59;">NVIDIA NIM API Key（NVIDIA Build）：</label>
+              <div class="input-with-btn">
+                <input type="text" value="https://build.nvidia.com/settings/api-keys" readonly onclick="this.select()" style="font-size:12px;" />
+                <button type="button" class="mini-btn copy-deploy-url-btn" data-copy-url="https://build.nvidia.com/settings/api-keys">複製</button>
+                <a class="mini-btn" href="https://build.nvidia.com/settings/api-keys" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">開啟</a>
+              </div>
             </div>
           </div>
         </div>
@@ -502,6 +541,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261207b"></script>
+  <script src="./app.js?v=20261207m4"></script>
 </body>
 </html>
