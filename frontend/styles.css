@@ -1939,6 +1939,50 @@ mark.comm-hit {
   color: var(--text-main);
 }
 
+.translate-mode-box {
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #faf4e6;
+  border: 1px solid #e2d4b8;
+}
+
+.translate-mode-row,
+.batch-modal-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.batch-modal-mode-row {
+  margin-bottom: 10px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #faf4e6;
+  border: 1px solid #e2d4b8;
+}
+
+.translate-mode-row label,
+.batch-modal-mode-row label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.translate-mode-row select,
+.batch-modal-mode-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  border: 1px solid #d4c5ab;
+  border-radius: 6px;
+  background: #fffdf8;
+  color: var(--text-main);
+}
+
 .sentence.search-hit-current {
   background: #f5c969 !important;
   outline: 2px solid #8c5a2b;

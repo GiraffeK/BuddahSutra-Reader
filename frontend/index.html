@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261208m1" />
+  <link rel="stylesheet" href="./styles.css?v=20261208m2" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -248,7 +248,7 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.20</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.21</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
@@ -268,6 +268,19 @@
               <option value="nvidia">NVIDIA NIM</option>
               <option value="ollama">Ollama 本機</option>
             </select>
+          </div>
+
+          <div class="translate-mode-box">
+            <div class="translate-mode-row">
+              <label for="translateGroupModeSelect">AI 譯經分組模式：</label>
+              <select id="translateGroupModeSelect">
+                <option value="semantic">選項 3｜佛經語意區塊（推薦・自然段與短問答合批）</option>
+                <option value="quote_group">選項 2｜引號「」優先同譯（過長自動切批）</option>
+                <option value="smart_batch">選項 1｜智慧批次（3～5 句／約 120～150 字＋短句併組）</option>
+                <option value="single">傳統模式｜逐句精譯（1 句 1 次 API）</option>
+              </select>
+            </div>
+            <small id="translateGroupModeHint" class="form-hint"></small>
           </div>
 
           <div class="api-provider-tabs">
@@ -430,7 +443,7 @@
 
         <!-- 分頁 4：幫助（內建使用說明書） -->
         <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
-          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.20）</h4>
+          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.21）</h4>
           <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
             點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
           </p>
@@ -478,7 +491,8 @@
               <ul>
                 <li><strong>挑 🟢 綠燈模型：</strong>遇 <code>🔴 失敗 503</code>（尖峰塞車）或 <code>🟡 配額滿 429</code> 時，在「🤖 引擎」按「<strong>🔄 重新檢測全部</strong>」，點開下拉選單挑選標示「<strong>🟢 可連線</strong>」的型號並儲存即可秒恢復！</li>
                 <li><strong>🔄 連續譯經：</strong>手機點經句後按底部「🔄 連續譯經」（電腦版在 AI 面板標題列「收合」旁），可從該句背景自動翻到本卷結束。</li>
-                <li><strong>模式與防卡：</strong>可自選「⏭️ 略過已翻譯」或「🔁 全部重譯」；內建單句 60 秒逾時自動重試／略過、429 自動冷卻倒數續跑與隨時「⏭️ 略過／⏹ 停止」。</li>
+                <li><strong>📦 譯經分組模式（省 70%～80% 額度）：</strong>可於「🤖 引擎」或啟動連續譯經前選擇<strong>「選項 3 佛經語意區塊（推薦）」</strong>、<strong>「選項 2 引號「」優先」</strong>、<strong>「選項 1 智慧批次」</strong>或<strong>「傳統逐句」</strong>；底層仍自動拆回原單句存庫，相容所有舊譯文與金色底線，並於背景靜默自動對齊古大德註疏。</li>
+                <li><strong>模式與防卡：</strong>可自選「⏭️ 略過已翻譯」或「🔁 全部重譯」；內建 60～75 秒逾時自動重試／略過、429 自動冷卻倒數續跑與隨時「⏭️ 略過／⏹ 停止」。</li>
               </ul>
             </div>
           </details>
@@ -629,6 +643,15 @@
       </div>
       <div class="modal-body">
         <p id="batchModalDesc" class="modal-desc" style="margin-bottom:10px;"></p>
+        <div class="batch-modal-mode-row">
+          <label for="batchModalGroupModeSelect">譯經分組模式：</label>
+          <select id="batchModalGroupModeSelect">
+            <option value="semantic">選項 3｜佛經語意區塊（推薦・自然段與短問答合批）</option>
+            <option value="quote_group">選項 2｜引號「」優先同譯（過長自動切批）</option>
+            <option value="smart_batch">選項 1｜智慧批次（3～5 句／約 120～150 字＋短句併組）</option>
+            <option value="single">傳統模式｜逐句精譯（1 句 1 次 API）</option>
+          </select>
+        </div>
         <p id="batchModalModelHint" class="form-hint" style="margin:0 0 14px;"></p>
         <div class="batch-modal-actions">
           <button id="batchStartSkipBtn" type="button" class="primary-btn">⏭️ 略過已翻譯，僅譯未譯句</button>
@@ -639,6 +662,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261208m1"></script>
+  <script src="./app.js?v=20261208m2"></script>
 </body>
 </html>

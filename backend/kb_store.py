@@ -273,8 +273,51 @@ class KnowledgeBaseStore:
                     return int(s["fascicle_count"])
         return 1
 
+    def _collect_surrounding_sentences(
+        self,
+        flat: list[dict[str, Any]],
+        min_idx: int,
+        max_idx: int,
+        window: int = 2,
+        min_chars: int = 60,
+        max_window: int = 5,
+    ) -> tuple[list[str], list[str]]:
+        """收集前後文：至少前後各 window 句；若累積字數不足 min_chars，最多擴展至 max_window 句。"""
+        prev_list: list[str] = []
+        prev_chars = 0
+        for step in range(1, max_window + 1):
+            i = min_idx - step
+            if i < 0:
+                break
+            txt = flat[i].get("text", "")
+            prev_list.append(txt)
+            prev_chars += len(txt)
+            if len(prev_list) >= window and prev_chars >= min_chars:
+                break
+        prev_list.reverse()
+
+        next_list: list[str] = []
+        next_chars = 0
+        for step in range(1, max_window + 1):
+            i = max_idx + step
+            if i >= len(flat):
+                break
+            txt = flat[i].get("text", "")
+            next_list.append(txt)
+            next_chars += len(txt)
+            if len(next_list) >= window and next_chars >= min_chars:
+                break
+
+        return prev_list, next_list
+
     def get_sentence_with_context(
-        self, sutra_id: str, fascicle: int, sentence_id: str, window: int = 2
+        self,
+        sutra_id: str,
+        fascicle: int,
+        sentence_id: str,
+        window: int = 2,
+        min_chars: int = 60,
+        max_window: int = 5,
     ) -> dict[str, Any]:
         fascicle_data = self.get_sutra_fascicle(sutra_id, fascicle)
         flat: list[dict[str, Any]] = []
@@ -284,15 +327,56 @@ class KnowledgeBaseStore:
         idx = next((i for i, s in enumerate(flat) if s["sentence_id"] == sentence_id), None)
         if idx is None:
             raise KeyError(f"找不到句子 ID：{sentence_id}")
-        start = max(0, idx - window)
-        end = min(len(flat), idx + window + 1)
+        prev_sentences, next_sentences = self._collect_surrounding_sentences(
+            flat, idx, idx, window=window, min_chars=min_chars, max_window=max_window
+        )
         return {
             "sutra_title": fascicle_data.get("sutra_title", ""),
             "edition": fascicle_data.get("edition", ""),
             "fascicle_title": fascicle_data.get("fascicle_title", ""),
             "sentence": flat[idx],
-            "prev_sentences": [s["text"] for s in flat[start:idx]],
-            "next_sentences": [s["text"] for s in flat[idx + 1 : end]],
+            "prev_sentences": prev_sentences,
+            "next_sentences": next_sentences,
+        }
+
+    def get_sentences_batch_with_context(
+        self,
+        sutra_id: str,
+        fascicle: int,
+        sentence_ids: list[str],
+        window: int = 2,
+        min_chars: int = 60,
+        max_window: int = 5,
+    ) -> dict[str, Any]:
+        fascicle_data = self.get_sutra_fascicle(sutra_id, fascicle)
+        flat: list[dict[str, Any]] = []
+        idx_map: dict[str, int] = {}
+        for para in fascicle_data.get("paragraphs", []):
+            for sent in para.get("sentences", []):
+                idx_map[sent["sentence_id"]] = len(flat)
+                flat.append(sent)
+
+        target_indices: list[int] = []
+        target_sentences: list[dict[str, Any]] = []
+        for sid in sentence_ids:
+            pos = idx_map.get(sid)
+            if pos is None:
+                raise KeyError(f"找不到句子 ID：{sid}")
+            target_indices.append(pos)
+            target_sentences.append(flat[pos])
+
+        min_idx = min(target_indices)
+        max_idx = max(target_indices)
+        prev_sentences, next_sentences = self._collect_surrounding_sentences(
+            flat, min_idx, max_idx, window=window, min_chars=min_chars, max_window=max_window
+        )
+        return {
+            "sutra_title": fascicle_data.get("sutra_title", ""),
+            "edition": fascicle_data.get("edition", ""),
+            "fascicle_title": fascicle_data.get("fascicle_title", ""),
+            "sentences": target_sentences,
+            "prev_sentences": prev_sentences,
+            "next_sentences": next_sentences,
         }
 
     # ---------- 古大德註疏 ----------
@@ -353,7 +437,7 @@ class KnowledgeBaseStore:
         all_comm = self.get_commentaries_for_fascicle(sutra_id, fascicle)
         matched: list[dict[str, Any]] = []
         for mid, entries in all_comm.items():
-            if selected_masters is not None and mid not in selected_masters:
+            if selected_masters and mid not in selected_masters:
                 continue
             meta = masters_meta.get(mid, {})
             for entry in entries:

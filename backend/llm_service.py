@@ -21,17 +21,21 @@ def _strip_think_tags(raw_text: str) -> str:
     return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
 
 
-def _extract_json_block(raw_text: str) -> dict[str, Any]:
+def _extract_json_block(raw_text: str) -> Any:
     text = _strip_think_tags(raw_text)
     # 移除可能出現的 markdown code fence
-    fence_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    fence_match = re.search(r"```(?:json)?\s*([\{\[].*?[\}\]])\s*```", text, re.DOTALL)
     if fence_match:
         text = fence_match.group(1)
     else:
-        brace_start = text.find("{")
-        brace_end = text.rfind("}")
-        if brace_start != -1 and brace_end != -1 and brace_end > brace_start:
-            text = text[brace_start : brace_end + 1]
+        obj_start = text.find("{")
+        obj_end = text.rfind("}")
+        arr_start = text.find("[")
+        arr_end = text.rfind("]")
+        if arr_start != -1 and (obj_start == -1 or arr_start < obj_start) and arr_end > arr_start:
+            text = text[arr_start : arr_end + 1]
+        elif obj_start != -1 and obj_end != -1 and obj_end > obj_start:
+            text = text[obj_start : obj_end + 1]
     return json.loads(text)
 
 
@@ -94,9 +98,12 @@ class LLMTranslationService:
         if commentaries:
             lines = []
             for c in commentaries:
+                orig = str(c.get("original_commentary", ""))
+                if len(orig) > 700:
+                    orig = orig[:700] + "…"
                 lines.append(
                     f"- 【{c.get('dynasty', '')}・{c.get('master_name', '')} {c.get('work_title', '')}】"
-                    f"（{c.get('section_heading', '')}）：{c.get('original_commentary', '')}"
+                    f"（{c.get('section_heading', '')}）：{orig}"
                 )
             comm_block = "\n".join(lines)
 
@@ -164,6 +171,160 @@ class LLMTranslationService:
             "terms": parsed.get("terms") if isinstance(parsed.get("terms"), list) else [],
         }
         return content, chosen_provider, model_name
+
+    def _build_batch_sentences_prompt(
+        self,
+        sutra_title: str,
+        edition: str,
+        target_items: list[dict[str, str]],
+        prev_sentences: list[str],
+        next_sentences: list[str],
+        commentaries: list[dict[str, Any]],
+        commentaries_by_sentence: dict[str, list[dict[str, Any]]] | None = None,
+    ) -> str:
+        comm_block = "（本批經句目前無對應古大德註疏節錄，請依佛學正統義理謹慎翻譯）"
+        if commentaries_by_sentence is not None:
+            lines = []
+            for item in target_items:
+                sid = item["sentence_id"]
+                sentence_commentaries = commentaries_by_sentence.get(sid, [])
+                if not sentence_commentaries:
+                    lines.append(f"- [ID: {sid}] 無對應註疏節錄")
+                    continue
+                for c in sentence_commentaries:
+                    orig = str(c.get("original_commentary", ""))
+                    if len(orig) > 700:
+                        orig = orig[:700] + "…"
+                    lines.append(
+                        f"- [ID: {sid}] 【{c.get('dynasty', '')}・{c.get('master_name', '')} "
+                        f"{c.get('work_title', '')}】（{c.get('section_heading', '')}）：{orig}"
+                    )
+            comm_block = "\n".join(lines)
+        elif commentaries:
+            lines = []
+            for c in commentaries:
+                orig = str(c.get("original_commentary", ""))
+                if len(orig) > 700:
+                    orig = orig[:700] + "…"
+                lines.append(
+                    f"- 【{c.get('dynasty', '')}・{c.get('master_name', '')} {c.get('work_title', '')}】"
+                    f"（{c.get('section_heading', '')}）：{orig}"
+                )
+            comm_block = "\n".join(lines)
+
+        prev_str = " ".join(prev_sentences) if prev_sentences else "（段首）"
+        next_str = " ".join(next_sentences) if next_sentences else "（段末）"
+        targets_str = "\n".join(
+            f"{idx}. [ID: {it['sentence_id']}] {it['text']}"
+            for idx, it in enumerate(target_items, start=1)
+        )
+
+        return f"""你是一位精通漢傳佛教典籍與歷代祖師註疏的佛學專家。請將以下《{sutra_title}》（{edition}）中連續的 {len(target_items)} 句經文，結合前後文脈與祖師註疏**逐句對應**翻譯並解析，輸出為**繁體中文純 JSON**（不要加額外說明文字）。
+
+【上文脈絡】
+{prev_str}
+
+【待翻譯經句組（請依序為每一句產生對應項目，並原樣保留 sentence_id，不可遺漏或合併項目）】
+{targets_str}
+
+【下文脈絡】
+{next_str}
+
+【參考古大德註疏（請以此為法義核心依據，避免望文生義）】
+{comm_block}
+
+請嚴格輸出以下 JSON 結構（items 陣列長度必須等於 {len(target_items)}）：
+{{
+  "items": [
+    {{
+      "sentence_id": "原樣填入對應句之 ID",
+      "literal_translation": "緊貼該句原文之白話直譯（繁體中文）",
+      "colloquial_translation": "流暢自然、前後文語氣連貫的白話口語化新譯（繁體中文）",
+      "dharma_analysis": "結合前後文與上述古大德註疏的法義解析（1~3句，簡明深刻；若與相鄰短句同屬一組問答，可點明承接關係）",
+      "terms": [
+        {{"term": "該句關鍵佛學名相（無則留空陣列）", "explanation": "簡明精準的佛學解釋"}}
+      ]
+    }}
+  ]
+}}"""
+
+    async def translate_sentences_batch(
+        self,
+        sutra_title: str,
+        edition: str,
+        target_items: list[dict[str, str]],
+        prev_sentences: list[str],
+        next_sentences: list[str],
+        commentaries: list[dict[str, Any]],
+        provider: str | None = None,
+        model_override: str | None = None,
+        api_key_override: str | None = None,
+        commentaries_by_sentence: dict[str, list[dict[str, Any]]] | None = None,
+    ) -> tuple[dict[str, dict[str, Any]], str, str]:
+        chosen_provider = (provider or self.default_provider or "gemini").lower()
+        prompt = self._build_batch_sentences_prompt(
+            sutra_title,
+            edition,
+            target_items,
+            prev_sentences,
+            next_sentences,
+            commentaries,
+            commentaries_by_sentence,
+        )
+
+        if chosen_provider == "gemini":
+            model_name = model_override or self.gemini_model
+            raw = await self._call_gemini(prompt, model_name, expect_json=True, api_key_override=api_key_override)
+        elif chosen_provider == "nvidia":
+            model_name = model_override or self.nvidia_model
+            raw = await self._call_nvidia(
+                prompt,
+                model_name,
+                expect_json=True,
+                api_key_override=api_key_override,
+                max_tokens=6144,
+            )
+        elif chosen_provider == "ollama":
+            model_name = model_override or self.ollama_model
+            raw = await self._call_ollama(prompt, model_name, expect_json=True)
+        else:
+            raise ValueError(f"不支援的 LLM 引擎：{chosen_provider}")
+
+        parsed = _extract_json_block(raw)
+        if isinstance(parsed, list):
+            raw_items = parsed
+        elif isinstance(parsed, dict):
+            raw_items = parsed.get("items") or parsed.get("results") or []
+        else:
+            raw_items = []
+
+        if not isinstance(raw_items, list):
+            raw_items = []
+
+        valid_ids = [it["sentence_id"] for it in target_items]
+        valid_id_set = set(valid_ids)
+        results_by_id: dict[str, dict[str, Any]] = {}
+
+        for idx, item in enumerate(raw_items):
+            if not isinstance(item, dict):
+                continue
+            sid = str(item.get("sentence_id") or "").strip()
+            if sid not in valid_id_set and len(raw_items) == len(valid_ids):
+                sid = valid_ids[idx]
+            if sid not in valid_id_set or sid in results_by_id:
+                continue
+            lit = str(item.get("literal_translation", "")).strip()
+            col = str(item.get("colloquial_translation", "")).strip()
+            if not lit and not col:
+                continue
+            results_by_id[sid] = {
+                "literal_translation": lit or col,
+                "colloquial_translation": col or lit,
+                "dharma_analysis": str(item.get("dharma_analysis", "")).strip(),
+                "terms": item.get("terms") if isinstance(item.get("terms"), list) else [],
+            }
+
+        return results_by_id, chosen_provider, model_name
 
     async def translate_commentary(
         self,
@@ -344,6 +505,7 @@ class LLMTranslationService:
         model_name: str,
         expect_json: bool,
         api_key_override: str | None = None,
+        max_tokens: int = 4096,
     ) -> str:
         load_dotenv(override=True)
         api_key = (api_key_override or os.getenv("NVIDIA_API_KEY", "")).strip()
@@ -362,7 +524,7 @@ class LLMTranslationService:
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2,
             "top_p": 0.9,
-            "max_tokens": 4096,
+            "max_tokens": max_tokens,
             "stream": False,
         }
         async with httpx.AsyncClient(timeout=120.0) as client:

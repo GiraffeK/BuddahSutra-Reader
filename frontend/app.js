@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.20";
+const APP_VERSION = "Ver1.21";
 
 const state = {
   isBackendAvailable: false,
@@ -127,6 +127,9 @@ const els = {
   exportKbBtn: document.getElementById("exportKbBtn"),
   importKbInput: document.getElementById("importKbInput"),
   kbStorageStats: document.getElementById("kbStorageStats"),
+  translateGroupModeSelect: document.getElementById("translateGroupModeSelect"),
+  translateGroupModeHint: document.getElementById("translateGroupModeHint"),
+  batchModalGroupModeSelect: document.getElementById("batchModalGroupModeSelect"),
   // 手機版 UI 元件
   mobileMenuBtn: document.getElementById("mobileMenuBtn"),
   mobileSidebarCloseBtn: document.getElementById("mobileSidebarCloseBtn"),
@@ -478,8 +481,11 @@ function buildSentencePrompt(sutraTitle, edition, targetText, prevSentences, nex
   if (commentaries && commentaries.length) {
     commBlock = commentaries
       .map(
-        (c) =>
-          `- 【${c.dynasty || ""}・${c.master_name || ""} ${c.work_title || ""}】（${c.section_heading || ""}）：${c.original_commentary || ""}`
+        (c) => {
+          const orig = String(c.original_commentary || "");
+          const clipped = orig.length > 700 ? `${orig.slice(0, 700)}…` : orig;
+          return `- 【${c.dynasty || ""}・${c.master_name || ""} ${c.work_title || ""}】（${c.section_heading || ""}）：${clipped}`;
+        }
       )
       .join("\n");
   }
@@ -508,6 +514,79 @@ ${commBlock}
   "dharma_analysis": "結合上述古大德註疏的法義解析（2~4句，準確深刻）",
   "terms": [
     {"term": "句中關鍵佛學名相", "explanation": "簡明精準的佛學解釋"}
+  ]
+}`;
+}
+
+function buildBatchSentencesPrompt(
+  sutraTitle,
+  edition,
+  targetItems,
+  prevSentences,
+  nextSentences,
+  commentaries,
+  commentariesBySentence = null
+) {
+  let commBlock = "（本批經句目前無對應古大德註疏節錄，請依佛學正統義理謹慎翻譯）";
+  if (commentariesBySentence) {
+    const lines = [];
+    for (const item of targetItems) {
+      const sentenceCommentaries = commentariesBySentence[item.sentence_id] || [];
+      if (!sentenceCommentaries.length) {
+        lines.push(`- [ID: ${item.sentence_id}] 無對應註疏節錄`);
+        continue;
+      }
+      for (const c of sentenceCommentaries) {
+        const orig = String(c.original_commentary || "");
+        const clipped = orig.length > 700 ? `${orig.slice(0, 700)}…` : orig;
+        lines.push(
+          `- [ID: ${item.sentence_id}] 【${c.dynasty || ""}・${c.master_name || ""} ${c.work_title || ""}】（${c.section_heading || ""}）：${clipped}`
+        );
+      }
+    }
+    commBlock = lines.join("\n");
+  } else if (commentaries && commentaries.length) {
+    commBlock = commentaries
+      .map((c) => {
+        const orig = String(c.original_commentary || "");
+        const clipped = orig.length > 700 ? `${orig.slice(0, 700)}…` : orig;
+        return `- 【${c.dynasty || ""}・${c.master_name || ""} ${c.work_title || ""}】（${c.section_heading || ""}）：${clipped}`;
+      })
+      .join("\n");
+  }
+
+  const prevStr = prevSentences.length ? prevSentences.join(" ") : "（段首）";
+  const nextStr = nextSentences.length ? nextSentences.join(" ") : "（段末）";
+  const targetsStr = targetItems
+    .map((it, idx) => `${idx + 1}. [ID: ${it.sentence_id}] ${it.text}`)
+    .join("\n");
+
+  return `你是一位精通漢傳佛教典籍與歷代祖師註疏的佛學專家。請將以下《${sutraTitle}》（${edition}）中連續的 ${targetItems.length} 句經文，結合前後文脈與祖師註疏**逐句對應**翻譯並解析，輸出為**繁體中文純 JSON**（不要加額外說明文字）。
+
+【上文脈絡】
+${prevStr}
+
+【待翻譯經句組（請依序為每一句產生對應項目，並原樣保留 sentence_id，不可遺漏或合併項目）】
+${targetsStr}
+
+【下文脈絡】
+${nextStr}
+
+【參考古大德註疏（請以此為法義核心依據，避免望文生義）】
+${commBlock}
+
+請嚴格輸出以下 JSON 結構（items 陣列長度必須等於 ${targetItems.length}）：
+{
+  "items": [
+    {
+      "sentence_id": "原樣填入對應句之 ID",
+      "literal_translation": "緊貼該句原文之白話直譯（繁體中文）",
+      "colloquial_translation": "流暢自然、前後文語氣連貫的白話口語化新譯（繁體中文）",
+      "dharma_analysis": "結合前後文與上述古大德註疏的法義解析（1~3句，簡明深刻；若與相鄰短句同屬一組問答，可點明承接關係）",
+      "terms": [
+        {"term": "該句關鍵佛學名相（無則留空陣列）", "explanation": "簡明精準的佛學解釋"}
+      ]
+    }
   ]
 }`;
 }
@@ -571,15 +650,21 @@ async function _callSingleGeminiModel(apiKey, model, prompt, isJson, signal = nu
 
   if (!isJson) return rawText.trim();
 
-  // JSON 解析與防護
+  // JSON 解析與防護（支援 {...} 與 [...]）
   let text = rawText.trim();
-  const fence = text.match(/```(?:json)?\s*(\{.*?\})\s*```/s);
+  const fence = text.match(/```(?:json)?\s*([\{\[][\s\S]*?[\}\]])\s*```/);
   if (fence) {
     text = fence[1];
   } else {
-    const s = text.indexOf("{");
-    const e = text.lastIndexOf("}");
-    if (s !== -1 && e > s) text = text.slice(s, e + 1);
+    const os = text.indexOf("{");
+    const oe = text.lastIndexOf("}");
+    const as = text.indexOf("[");
+    const ae = text.lastIndexOf("]");
+    if (as !== -1 && (os === -1 || as < os) && ae > as) {
+      text = text.slice(as, ae + 1);
+    } else if (os !== -1 && oe > os) {
+      text = text.slice(os, oe + 1);
+    }
   }
   return JSON.parse(text);
 }
@@ -667,7 +752,7 @@ function getNvidiaChatEndpoint(proxyOverride = null) {
   return `${NVIDIA_BASE_URL}/chat/completions`;
 }
 
-async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = null) {
+async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = null, maxTokens = 4096) {
   const url = getNvidiaChatEndpoint();
   let res;
   try {
@@ -683,7 +768,7 @@ async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = nu
         messages: [{ role: "user", content: prompt }],
         temperature: 0.2,
         top_p: 0.9,
-        max_tokens: 4096,
+        max_tokens: maxTokens,
         stream: false,
       }),
       ...(signal ? { signal } : {}),
@@ -713,18 +798,24 @@ async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = nu
   if (!isJson) return rawText;
 
   let text = rawText;
-  const fence = text.match(/```(?:json)?\s*(\{.*?\})\s*```/s);
+  const fence = text.match(/```(?:json)?\s*([\{\[][\s\S]*?[\}\]])\s*```/);
   if (fence) {
     text = fence[1];
   } else {
-    const s = text.indexOf("{");
-    const e = text.lastIndexOf("}");
-    if (s !== -1 && e > s) text = text.slice(s, e + 1);
+    const os = text.indexOf("{");
+    const oe = text.lastIndexOf("}");
+    const as = text.indexOf("[");
+    const ae = text.lastIndexOf("]");
+    if (as !== -1 && (os === -1 || as < os) && ae > as) {
+      text = text.slice(as, ae + 1);
+    } else if (os !== -1 && oe > os) {
+      text = text.slice(os, oe + 1);
+    }
   }
   return JSON.parse(text);
 }
 
-async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true, signal = null) {
+async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true, signal = null, maxTokens = 4096) {
   const apiKey = state.nvidiaApiKey.trim();
   if (!apiKey) {
     throw new Error("尚未設定 NVIDIA API Key，請點擊頂部「🔑 API 設定」→「🟢 NVIDIA NIM API」填入個人金鑰。");
@@ -756,7 +847,7 @@ async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true, 
       throw abortErr;
     }
     try {
-      const result = await _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal);
+      const result = await _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal, maxTokens);
       state.lastUsedNvidiaModel = model;
       return result;
     } catch (err) {
@@ -3310,6 +3401,10 @@ function initMobileUi() {
     closeBatchTranslateModal();
     startBatchTranslate("retranslate");
   });
+  els.batchModalGroupModeSelect?.addEventListener("change", () => {
+    setTranslateGroupMode(els.batchModalGroupModeSelect.value);
+    refreshBatchTranslateModalInfo();
+  });
   els.mobileGoCommBtn?.addEventListener("click", () => setMobileTab("comm"));
   els.mobileSentenceCloseBtn?.addEventListener("click", () => {
     mobileUiState.sentenceBarDismissedId = state.lockedSentenceId || state.activeSentenceId;
@@ -3770,6 +3865,10 @@ function hideNvidiaStatus() {
 function initByokModal() {
   const verBadge = document.getElementById("appVersionBadge");
   if (verBadge) verBadge.textContent = APP_VERSION;
+  syncTranslateGroupModeSelectors();
+  els.translateGroupModeSelect?.addEventListener("change", () => {
+    setTranslateGroupMode(els.translateGroupModeSelect.value);
+  });
   const lockModeSel = document.getElementById("lockScreenModeSelect");
   if (lockModeSel) {
     lockModeSel.value = getLockScreenMode();
@@ -5733,14 +5832,23 @@ function extractSearchPhrases(sentenceText) {
   return candidates;
 }
 
-function alignCommentaryToSentence(sentenceId) {
-  if (!state.commFull || !state.commFull.paragraphs?.length) return;
+function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0) {
+  if (!state.commFull || !state.commFull.paragraphs?.length) return null;
 
-  const targetSent = findSentenceText(sentenceId);
-  if (!targetSent) return;
-
-  const phrases = extractSearchPhrases(targetSent);
-  if (!phrases.length) return;
+  const texts = Array.isArray(textOrTexts) ? textOrTexts : [textOrTexts];
+  const phrases = [];
+  const seenPhrases = new Set();
+  for (const t of texts) {
+    if (!t) continue;
+    for (const ph of extractSearchPhrases(t)) {
+      if (!seenPhrases.has(ph)) {
+        seenPhrases.add(ph);
+        phrases.push(ph);
+      }
+    }
+  }
+  if (!phrases.length) return null;
+  phrases.sort((a, b) => b.length - a.length);
 
   const paras = state.commFull.paragraphs;
   let bestIdx = null;
@@ -5748,7 +5856,7 @@ function alignCommentaryToSentence(sentenceId) {
   let bestLen = 0;
 
   // 順向搜尋
-  const cursor = Math.max(0, state.commCursorIdx - 1);
+  const cursor = Math.max(0, (Number(startCursorIdx) || 0) - 1);
   for (let i = cursor; i < paras.length; i++) {
     const text = paras[i].text;
     for (const ph of phrases) {
@@ -5780,12 +5888,71 @@ function alignCommentaryToSentence(sentenceId) {
     }
   }
 
-  if (bestIdx !== null) {
-    state.commCursorIdx = bestIdx;
-    state.commAlignedIdx = bestIdx;
-    state.commMatchedPhrase = bestPhrase;
-    highlightAndScrollCommentary(bestIdx, bestPhrase);
-    els.commAlignBadge.textContent = `對齊第 ${bestIdx + 1} 段（引「${bestPhrase}」）`;
+  if (bestIdx === null) return null;
+  return { idx: bestIdx, phrase: bestPhrase, paragraph: paras[bestIdx] };
+}
+
+function buildSilentCommentaryRefForSentences(sentenceTexts, cursorHint = null) {
+  if (!state.commFull || !state.commFull.paragraphs?.length) {
+    return { commentaries: [], matchedIdx: null };
+  }
+  const baseCursor = cursorHint !== null && cursorHint !== undefined ? cursorHint : state.commCursorIdx;
+  const hit = findBestCommentaryMatch(sentenceTexts, baseCursor);
+  let targetPara = hit?.paragraph || null;
+  let matchedIdx = hit ? hit.idx : null;
+
+  // 手動單句點擊且無詞彙直接命中時，保留目前視窗已對齊之註疏段作為參考
+  if (!targetPara && cursorHint === null && state.commAlignedIdx !== null) {
+    targetPara = state.commFull.paragraphs[state.commAlignedIdx] || null;
+    matchedIdx = targetPara ? state.commAlignedIdx : null;
+  }
+
+  if (!targetPara) return { commentaries: [], matchedIdx: null };
+
+  const orig = String(targetPara.text || "");
+  const clipped = orig.length > 700 ? `${orig.slice(0, 700)}…` : orig;
+  return {
+    commentaries: [
+      {
+        master_name: state.commFull.master?.name || "古大德",
+        work_title: state.commFull.master?.work_title || "",
+        dynasty: state.commFull.master?.dynasty || "",
+        section_heading: `第${matchedIdx + 1}段`,
+        original_commentary: clipped,
+      },
+    ],
+    matchedIdx,
+  };
+}
+
+function buildSilentCommentaryRefsBySentence(targetItems, cursorHint = null) {
+  const commentariesBySentence = {};
+  let searchCursor = cursorHint;
+  let matchedIdx = null;
+  for (const item of targetItems) {
+    const ref = buildSilentCommentaryRefForSentences([item.text], searchCursor);
+    commentariesBySentence[item.sentence_id] = ref.commentaries;
+    if (ref.matchedIdx !== null) {
+      searchCursor = ref.matchedIdx;
+      matchedIdx = ref.matchedIdx;
+    }
+  }
+  return { commentariesBySentence, matchedIdx };
+}
+
+function alignCommentaryToSentence(sentenceId) {
+  if (!state.commFull || !state.commFull.paragraphs?.length) return;
+
+  const targetSent = findSentenceText(sentenceId);
+  if (!targetSent) return;
+
+  const hit = findBestCommentaryMatch(targetSent, state.commCursorIdx);
+  if (hit) {
+    state.commCursorIdx = hit.idx;
+    state.commAlignedIdx = hit.idx;
+    state.commMatchedPhrase = hit.phrase;
+    highlightAndScrollCommentary(hit.idx, hit.phrase);
+    els.commAlignBadge.textContent = `對齊第 ${hit.idx + 1} 段（引「${hit.phrase}」）`;
     els.commAlignBadge.className = "align-badge match";
   } else {
     els.commAlignBadge.textContent = `保持第 ${state.commCursorIdx + 1} 段（未明引經文）`;
@@ -5880,10 +6047,10 @@ function syncSentenceHighlight() {
     el.classList.toggle("hovered", sid === state.activeSentenceId);
     el.classList.toggle("locked", sid === state.lockedSentenceId);
     el.classList.toggle("cached", Boolean(state.bundle?.translations?.[sid]));
-    el.classList.toggle(
-      "batch-translating",
-      batchTranslateState.running && sid === batchTranslateState.currentSentenceId
-    );
+    const inActiveBatch =
+      batchTranslateState.running &&
+      (sid === batchTranslateState.currentSentenceId || batchTranslateState.currentSentenceIds?.has(sid));
+    el.classList.toggle("batch-translating", Boolean(inActiveBatch));
   });
 }
 
@@ -5959,26 +6126,463 @@ function findSentenceText(sentenceId) {
   return "";
 }
 
-function findSurroundingSentences(sentenceId) {
-  if (!state.bundle?.sutra) return { prev: [], next: [] };
-  const all = [];
-  let targetIdx = -1;
-  for (const p of state.bundle.sutra.paragraphs || []) {
-    for (const s of p.sentences || []) {
-      all.push(s.text);
-      if (s.sentence_id === sentenceId) targetIdx = all.length - 1;
+// ==================== AI 譯經分組模式與智慧脈絡 ====================
+const TRANSLATE_GROUP_MODE_KEY = "buddhasutra_translate_group_mode";
+const VALID_TRANSLATE_GROUP_MODES = ["semantic", "quote_group", "smart_batch", "single"];
+const TRANSLATE_GROUP_MODE_HINTS = {
+  semantic: "【推薦】自動合併連續短自然段與問答（上限 6 句／160 字），中段整段送譯，長段依「。？！」均勻切分並拆回原句存庫；手動點短句亦自動合批。",
+  quote_group: "遇到「…」引號對話（5 句與 160 字內）優先整組同譯，過長或非對話句自動依 3～5 句／150 字切批；保留逐句存庫與金色底線。",
+  smart_batch: "連續譯經於同段內打包 3～5 句（約 120～150 字）送譯；手動點到不足 10 字短句時自動與鄰句併組同譯。",
+  single: "每句經文單獨呼叫一次 AI API（配額消耗較大，但每次只處理 1 句）。",
+};
+
+function getTranslateGroupMode() {
+  try {
+    const raw = localStorage.getItem(TRANSLATE_GROUP_MODE_KEY);
+    if (VALID_TRANSLATE_GROUP_MODES.includes(raw)) return raw;
+  } catch {}
+  return "semantic";
+}
+
+function setTranslateGroupMode(mode) {
+  const valid = VALID_TRANSLATE_GROUP_MODES.includes(mode) ? mode : "semantic";
+  try {
+    localStorage.setItem(TRANSLATE_GROUP_MODE_KEY, valid);
+  } catch {}
+  syncTranslateGroupModeSelectors(valid);
+  return valid;
+}
+
+function syncTranslateGroupModeSelectors(modeOverride = null) {
+  const mode = modeOverride || getTranslateGroupMode();
+  if (els.translateGroupModeSelect) els.translateGroupModeSelect.value = mode;
+  if (els.batchModalGroupModeSelect) els.batchModalGroupModeSelect.value = mode;
+  if (els.translateGroupModeHint) {
+    els.translateGroupModeHint.textContent = TRANSLATE_GROUP_MODE_HINTS[mode] || "";
+  }
+}
+
+function getAllFascicleSentencesFlat(sutraData = state.bundle?.sutra) {
+  const flat = [];
+  for (const p of sutraData?.paragraphs || []) {
+    const sents = p.sentences || [];
+    for (let i = 0; i < sents.length; i++) {
+      const s = sents[i];
+      if (!s?.sentence_id || !s.text || !s.text.trim()) continue;
+      flat.push({
+        flatIdx: flat.length,
+        paraIndex: p.index,
+        paraId: p.paragraph_id || `p_${p.index}`,
+        paraType: p.type || "prose",
+        sentIdxInPara: i,
+        sentence_id: s.sentence_id,
+        text: s.text,
+      });
     }
   }
-  if (targetIdx === -1) return { prev: [], next: [] };
-  const prev = all.slice(Math.max(0, targetIdx - 2), targetIdx);
-  const next = all.slice(targetIdx + 1, targetIdx + 3);
+  return flat;
+}
+
+function findSurroundingSentencesForRange(sentenceIds, minCount = 2, minChars = 60, maxCount = 5, sutraData = state.bundle?.sutra) {
+  const flat = getAllFascicleSentencesFlat(sutraData);
+  if (!flat.length) return { prev: [], next: [] };
+  const idSet = new Set(Array.isArray(sentenceIds) ? sentenceIds : [sentenceIds]);
+  let minIdx = Infinity;
+  let maxIdx = -1;
+  for (const item of flat) {
+    if (idSet.has(item.sentence_id)) {
+      if (item.flatIdx < minIdx) minIdx = item.flatIdx;
+      if (item.flatIdx > maxIdx) maxIdx = item.flatIdx;
+    }
+  }
+  if (maxIdx < 0) return { prev: [], next: [] };
+
+  const prev = [];
+  let prevChars = 0;
+  for (let step = 1; step <= maxCount; step++) {
+    const i = minIdx - step;
+    if (i < 0) break;
+    const t = flat[i].text || "";
+    prev.push(t);
+    prevChars += t.length;
+    if (prev.length >= minCount && prevChars >= minChars) break;
+  }
+  prev.reverse();
+
+  const next = [];
+  let nextChars = 0;
+  for (let step = 1; step <= maxCount; step++) {
+    const i = maxIdx + step;
+    if (i >= flat.length) break;
+    const t = flat[i].text || "";
+    next.push(t);
+    nextChars += t.length;
+    if (next.length >= minCount && nextChars >= minChars) break;
+  }
+
   return { prev, next };
 }
 
-// ---------- AI 背景連續譯經（從目前所在經句一路翻譯至本卷結束，含 4 層防卡機制） ----------
+function findSurroundingSentences(sentenceId) {
+  return findSurroundingSentencesForRange([sentenceId], 2, 60, 5);
+}
+
+// 逐段掃描「」引號深度（單段為界，避免跨多段才閉合的大引號將整段經文吞併）
+function buildQuoteSegmentsInParagraph(paraSents) {
+  const segments = [];
+  let depth = 0;
+  let curType = null; // "quote" | "plain"
+  let curItems = [];
+
+  for (const sent of paraSents) {
+    const text = String(sent.text || "");
+    const startedInsideQuote = depth > 0;
+    let hasQuoteChar = false;
+    for (const ch of text) {
+      if (ch === "「") {
+        depth += 1;
+        hasQuoteChar = true;
+      } else if (ch === "」") {
+        if (depth > 0) depth -= 1;
+        hasQuoteChar = true;
+      }
+    }
+    const segType = startedInsideQuote || hasQuoteChar || depth > 0 ? "quote" : "plain";
+    if (curType === null || curType === segType) {
+      curType = segType;
+      curItems.push(sent);
+    } else {
+      segments.push({ type: curType, sentences: curItems });
+      curType = segType;
+      curItems = [sent];
+    }
+    // 該句末尾若正好關閉最外層「」，先結束此 quote 段落，避免兩段獨立引文連成一包
+    if (segType === "quote" && depth === 0 && text.includes("」")) {
+      segments.push({ type: curType, sentences: curItems });
+      curType = null;
+      curItems = [];
+    }
+  }
+  if (curItems.length) {
+    segments.push({ type: curType || "plain", sentences: curItems });
+  }
+  return segments;
+}
+
+// 選項 1：同段內依句數上限與字數上限切片
+function chunkSmartBatchWithinParagraph(sents, maxSents = 5, maxChars = 150) {
+  const batches = [];
+  let cur = [];
+  let curChars = 0;
+  for (const s of sents) {
+    const len = (s.text || "").length;
+    if (cur.length > 0 && (cur.length >= maxSents || curChars + len > maxChars)) {
+      batches.push(cur);
+      cur = [];
+      curChars = 0;
+    }
+    cur.push(s);
+    curChars += len;
+  }
+  if (cur.length) batches.push(cur);
+  return batches;
+}
+
+// 選項 3：長段落均勻切分（優先在「。？！」而非「；」收尾處斷批，維持對偶句完整性）
+function chunkBalancedParagraph(sents, targetChars = 140, maxSents = 5) {
+  const totalChars = sents.reduce((sum, s) => sum + (s.text || "").length, 0);
+  if (sents.length <= maxSents && totalChars <= 180) return [sents];
+
+  const k = Math.max(Math.ceil(totalChars / targetChars), Math.ceil(sents.length / maxSents));
+  const avgChars = totalChars / k;
+  const avgSents = sents.length / k;
+  const batches = [];
+  let start = 0;
+
+  for (let b = 0; b < k - 1 && start < sents.length; b++) {
+    const remainingGroups = k - b;
+    const maxEnd = sents.length - (remainingGroups - 1);
+    let bestEnd = Math.min(maxEnd, start + 1);
+    let bestScore = Infinity;
+    let accChars = 0;
+
+    for (let end = start + 1; end <= maxEnd; end++) {
+      accChars += (sents[end - 1].text || "").length;
+      const count = end - start;
+      if (count > maxSents && end > start + 1) break;
+      const charDiff = Math.abs(accChars - avgChars) / Math.max(avgChars, 1);
+      const countDiff = Math.abs(count - avgSents) / Math.max(avgSents, 1);
+      const tailText = (sents[end - 1].text || "").trim();
+      const strongBreakBonus = /[。？！][」』）]?$/.test(tailText) ? -0.18 : /[；][」』）]?$/.test(tailText) ? 0.08 : 0;
+      const score = charDiff * 0.75 + countDiff * 0.25 + strongBreakBonus;
+      if (score < bestScore) {
+        bestScore = score;
+        bestEnd = end;
+      }
+    }
+    batches.push(sents.slice(start, bestEnd));
+    start = bestEnd;
+  }
+  if (start < sents.length) {
+    const tail = sents.slice(start);
+    if (tail.length <= maxSents) {
+      batches.push(tail);
+    } else {
+      batches.push(...chunkSmartBatchWithinParagraph(tail, maxSents, 160));
+    }
+  }
+  return batches;
+}
+
+function splitRunByParagraph(runItems) {
+  const paras = [];
+  let cur = null;
+  for (const it of runItems) {
+    const pid = it.paraId || `p_${it.paraIndex ?? 0}`;
+    if (!cur || cur.paraId !== pid) {
+      cur = { paraId: pid, paraType: it.paraType || "prose", sentences: [] };
+      paras.push(cur);
+    }
+    cur.sentences.push(it);
+  }
+  return paras;
+}
+
+function planBatchesForContiguousRun(runItems, groupMode) {
+  if (!runItems.length) return [];
+  if (groupMode === "single") {
+    return runItems.map((it) => [it]);
+  }
+
+  const paraGroups = splitRunByParagraph(runItems);
+
+  if (groupMode === "smart_batch") {
+    const out = [];
+    for (const pg of paraGroups) {
+      if (pg.paraType === "heading" && pg.sentences.length === 1) {
+        out.push(pg.sentences);
+      } else {
+        out.push(...chunkSmartBatchWithinParagraph(pg.sentences, 5, 150));
+      }
+    }
+    return out;
+  }
+
+  if (groupMode === "quote_group") {
+    const out = [];
+    for (const pg of paraGroups) {
+      const segs = buildQuoteSegmentsInParagraph(pg.sentences);
+      for (const seg of segs) {
+        const segChars = seg.sentences.reduce((sum, s) => sum + (s.text || "").length, 0);
+        if (seg.type === "quote" && seg.sentences.length <= 5 && segChars <= 160) {
+          out.push(seg.sentences);
+        } else {
+          out.push(...chunkSmartBatchWithinParagraph(seg.sentences, 5, 150));
+        }
+      }
+    }
+    return out;
+  }
+
+  // 預設 semantic（選項 3：佛經語意區塊）
+  const out = [];
+  let shortAcc = [];
+  let shortAccChars = 0;
+
+  const flushShortAcc = () => {
+    if (shortAcc.length) {
+      out.push(shortAcc);
+      shortAcc = [];
+      shortAccChars = 0;
+    }
+  };
+
+  for (const pg of paraGroups) {
+    const pgChars = pg.sentences.reduce((sum, s) => sum + (s.text || "").length, 0);
+    if (pg.paraType === "heading") {
+      flushShortAcc();
+      out.push(...chunkSmartBatchWithinParagraph(pg.sentences, 5, 150));
+      continue;
+    }
+    if (pgChars <= 80 && pg.sentences.length <= 4) {
+      if (
+        shortAcc.length > 0 &&
+        (shortAcc.length + pg.sentences.length > 6 || shortAccChars + pgChars > 160)
+      ) {
+        flushShortAcc();
+      }
+      shortAcc.push(...pg.sentences);
+      shortAccChars += pgChars;
+      continue;
+    }
+    flushShortAcc();
+    if (pg.sentences.length <= 6 && pgChars <= 180) {
+      out.push(pg.sentences);
+    } else {
+      out.push(...chunkBalancedParagraph(pg.sentences, 140, 5));
+    }
+  }
+  flushShortAcc();
+  return out;
+}
+
+function planTranslationBatches(queueItems, transMap = {}, batchMode = "skip", groupMode = getTranslateGroupMode()) {
+  if (!Array.isArray(queueItems) || !queueItems.length) {
+    return { batches: [], skippedCount: 0, pendingSentenceCount: 0 };
+  }
+  if (batchMode === "retranslate") {
+    const batches = planBatchesForContiguousRun(queueItems, groupMode);
+    return { batches, skippedCount: 0, pendingSentenceCount: queueItems.length };
+  }
+
+  // skip 模式：遇已翻譯句子時切斷連續區間，避免把隔開的句子強行混批
+  const batches = [];
+  let skippedCount = 0;
+  let pendingSentenceCount = 0;
+  let curRun = [];
+
+  for (const item of queueItems) {
+    const hasExisting = Boolean(transMap?.[item.sentence_id]);
+    if (hasExisting) {
+      if (curRun.length) {
+        batches.push(...planBatchesForContiguousRun(curRun, groupMode));
+        curRun = [];
+      }
+      skippedCount += 1;
+    } else {
+      curRun.push(item);
+      pendingSentenceCount += 1;
+    }
+  }
+  if (curRun.length) {
+    batches.push(...planBatchesForContiguousRun(curRun, groupMode));
+  }
+
+  return { batches, skippedCount, pendingSentenceCount };
+}
+
+function _pickOption1ShortNeighborGroup(paraSents, idxInPara, transMap) {
+  const clicked = paraSents[idxInPara];
+  const group = [clicked];
+  let chars = (clicked.text || "").length;
+
+  for (let i = idxInPara + 1; i < paraSents.length && group.length < 3; i++) {
+    const cand = paraSents[i];
+    if (transMap[cand.sentence_id]) break;
+    const len = (cand.text || "").length;
+    if (chars + len > 100) break;
+    group.push(cand);
+    chars += len;
+  }
+
+  // 若在段尾且後方無未譯句，向前併 1 句相鄰短句
+  if (group.length === 1 && idxInPara > 0) {
+    const prev = paraSents[idxInPara - 1];
+    if (!transMap[prev.sentence_id] && chars + (prev.text || "").length <= 100) {
+      group.unshift(prev);
+    }
+  }
+  return group.map((s) => s.sentence_id);
+}
+
+function resolveManualClickGroup(sentenceId, groupMode = getTranslateGroupMode(), sutraData = state.bundle?.sutra, transMap = state.bundle?.translations || {}) {
+  if (!sutraData?.paragraphs?.length || groupMode === "single") return [sentenceId];
+  let targetPara = null;
+  let idxInPara = -1;
+  for (const p of sutraData.paragraphs) {
+    const sents = (p.sentences || []).filter((s) => s?.sentence_id && s.text && s.text.trim());
+    const idx = sents.findIndex((s) => s.sentence_id === sentenceId);
+    if (idx !== -1) {
+      targetPara = { ...p, sentences: sents };
+      idxInPara = idx;
+      break;
+    }
+  }
+  if (!targetPara || idxInPara === -1) return [sentenceId];
+
+  const paraSents = targetPara.sentences;
+  const clicked = paraSents[idxInPara];
+  const clickedLen = (clicked.text || "").length;
+
+  if (groupMode === "smart_batch") {
+    if (clickedLen >= 10) return [sentenceId];
+    return _pickOption1ShortNeighborGroup(paraSents, idxInPara, transMap);
+  }
+
+  const pickOption1BatchAt = (items, clickedItem) => {
+    const batches = chunkSmartBatchWithinParagraph(items, 5, 150);
+    const picked = batches.find((batch) => batch.some((item) => item.sentence_id === clickedItem.sentence_id));
+    if (!picked) return [sentenceId];
+    let start = 0;
+    while (start < picked.length && transMap[picked[start].sentence_id]) start += 1;
+    let end = picked.length;
+    while (end > start && transMap[picked[end - 1].sentence_id]) end -= 1;
+    const untrans = picked.slice(start, end);
+    return untrans.some((item) => item.sentence_id === sentenceId)
+      ? untrans.map((item) => item.sentence_id)
+      : [sentenceId];
+  };
+
+  if (groupMode === "quote_group") {
+    const segs = buildQuoteSegmentsInParagraph(paraSents);
+    for (const seg of segs) {
+      const segIdx = seg.sentences.findIndex((s) => s.sentence_id === sentenceId);
+      if (segIdx === -1) continue;
+      const segChars = seg.sentences.reduce((sum, s) => sum + (s.text || "").length, 0);
+      if (seg.type === "quote" && seg.sentences.length <= 5 && segChars <= 160) {
+        // 僅取包含點擊句之連續未譯引文區間
+        let start = segIdx;
+        while (start > 0 && !transMap[seg.sentences[start - 1].sentence_id]) start -= 1;
+        let end = segIdx + 1;
+        while (end < seg.sentences.length && !transMap[seg.sentences[end].sentence_id]) end += 1;
+        const picked = seg.sentences.slice(start, end);
+        if (picked.length > 1) return picked.map((s) => s.sentence_id);
+      }
+      return pickOption1BatchAt(seg.sentences, clicked);
+    }
+    if (clickedLen < 10) {
+      return _pickOption1ShortNeighborGroup(paraSents, idxInPara, transMap);
+    }
+    return [sentenceId];
+  }
+
+  // semantic（選項 3）：若位於短散文段內，與同段連續未譯句一併翻譯
+  const paraChars = paraSents.reduce((sum, s) => sum + (s.text || "").length, 0);
+  if (targetPara.type !== "heading" && paraSents.length <= 4 && paraChars <= 120) {
+    let start = idxInPara;
+    while (start > 0 && !transMap[paraSents[start - 1].sentence_id]) start -= 1;
+    let end = idxInPara + 1;
+    while (end < paraSents.length && !transMap[paraSents[end].sentence_id]) end += 1;
+    const run = paraSents.slice(start, end);
+    const runChars = run.reduce((sum, s) => sum + (s.text || "").length, 0);
+    if (run.length > 1 && (clickedLen < 12 || (run.length <= 3 && runChars <= 100))) {
+      return run.map((s) => s.sentence_id);
+    }
+  }
+  if (clickedLen < 12) {
+    return _pickOption1ShortNeighborGroup(paraSents, idxInPara, transMap);
+  }
+  return [sentenceId];
+}
+
+if (typeof globalThis !== "undefined") {
+  globalThis.__buddhaSutraGrouping = {
+    getAllFascicleSentencesFlat,
+    findSurroundingSentencesForRange,
+    buildQuoteSegmentsInParagraph,
+    chunkSmartBatchWithinParagraph,
+    chunkBalancedParagraph,
+    planBatchesForContiguousRun,
+    planTranslationBatches,
+    resolveManualClickGroup,
+  };
+}
+
+// ---------- AI 背景連續譯經（從目前所在經句一路翻譯至本卷結束，含 4 層防卡與批次打包機制） ----------
 const BATCH_SENTENCE_TIMEOUT_MS = 60000; // 單句 60 秒硬性逾時
-const BATCH_PACE_DELAY_MS = 1200; // 句間 1.2 秒友善節流
-const BATCH_RETRY_DELAY_MS = 3000; // 單句逾時／失敗後等 3 秒自動重試 1 次
+const BATCH_GROUP_TIMEOUT_MS = 75000; // 批次組（多句）75 秒硬性逾時
+const BATCH_PACE_DELAY_MS = 1200; // 批間 1.2 秒友善節流
+const BATCH_RETRY_DELAY_MS = 3000; // 逾時／失敗後等 3 秒自動重試 1 次
 const BATCH_429_COOLDOWN_SECS = [15, 30, 45]; // 遇到每分鐘限速 429 時自動冷卻倒數（最多 3 輪）
 
 const batchTranslateState = {
@@ -5992,7 +6596,11 @@ const batchTranslateState = {
   translated: 0,
   skipped: 0,
   failed: 0,
+  totalBatches: 0,
+  doneBatches: 0,
+  currentBatchSize: 1,
   currentSentenceId: null,
+  currentSentenceIds: new Set(),
   sentenceStartedAt: 0,
   statusNote: "", // 例："重試中" | "限速冷卻 14s"
   isSlow: false,
@@ -6003,19 +6611,11 @@ const batchTranslateState = {
 };
 
 function getRemainingSentencesFromCurrent() {
-  if (!state.bundle?.sutra?.paragraphs?.length) return [];
-  const all = [];
-  for (const p of state.bundle.sutra.paragraphs) {
-    for (const s of p.sentences || []) {
-      if (s.sentence_id && s.text && s.text.trim()) {
-        all.push({ sentence_id: s.sentence_id, text: s.text });
-      }
-    }
-  }
-  if (!all.length) return [];
+  const flat = getAllFascicleSentencesFlat();
+  if (!flat.length) return [];
   const anchorId = state.lockedSentenceId || state.activeSentenceId;
-  const idx = anchorId ? all.findIndex((item) => item.sentence_id === anchorId) : 0;
-  return all.slice(idx >= 0 ? idx : 0);
+  const idx = anchorId ? flat.findIndex((item) => item.sentence_id === anchorId) : 0;
+  return flat.slice(idx >= 0 ? idx : 0);
 }
 
 function renderBatchBannerText() {
@@ -6034,13 +6634,21 @@ function renderBatchBannerText() {
 
   if (els.batchTranslateBannerText) {
     const modeLabel = batchTranslateState.mode === "retranslate" ? "含重譯" : "略過已譯";
-    const progress = `${batchTranslateState.done}/${batchTranslateState.total}`;
+    const sentProgress = `${batchTranslateState.done}/${batchTranslateState.total}句`;
+    const batchStep =
+      batchTranslateState.totalBatches > 0
+        ? `第${Math.min(batchTranslateState.doneBatches + 1, batchTranslateState.totalBatches)}/${batchTranslateState.totalBatches}批`
+        : "";
+    const curSizeNote = batchTranslateState.currentBatchSize > 1 ? `(${batchTranslateState.currentBatchSize}句同譯)` : "";
+    const timeoutLimitSec = batchTranslateState.currentBatchSize > 1 ? 75 : 60;
+    const progressLabel = [sentProgress, batchStep ? `${batchStep}${curSizeNote}` : ""].filter(Boolean).join("・");
+
     if (batchTranslateState.statusNote) {
-      els.batchTranslateBannerText.textContent = `⏳ 連續譯經 (${progress})・${batchTranslateState.statusNote}`;
+      els.batchTranslateBannerText.textContent = `⏳ 連續譯經 (${progressLabel})・${batchTranslateState.statusNote}`;
     } else if (elapsedSec >= 20) {
-      els.batchTranslateBannerText.textContent = `⚠️ 回應較慢 (${progress}・已等 ${elapsedSec}s／60s 逾時)`;
+      els.batchTranslateBannerText.textContent = `⚠️ 回應較慢 (${progressLabel}・已等 ${elapsedSec}s／${timeoutLimitSec}s 逾時)`;
     } else {
-      els.batchTranslateBannerText.textContent = `🔄 背景連續譯經 (${progress}・${modeLabel}・已等 ${elapsedSec}s)`;
+      els.batchTranslateBannerText.textContent = `🔄 背景連續譯經 (${progressLabel}・${modeLabel}・已等 ${elapsedSec}s)`;
     }
   }
 }
@@ -6105,6 +6713,48 @@ function closeBatchTranslateModal() {
   if (els.batchTranslateModal) els.batchTranslateModal.style.display = "none";
 }
 
+function refreshBatchTranslateModalInfo() {
+  const queue = getRemainingSentencesFromCurrent();
+  if (!queue.length) return;
+  const transMap = state.bundle?.translations || {};
+  const groupMode = getTranslateGroupMode();
+  const skipPlan = planTranslationBatches(queue, transMap, "skip", groupMode);
+  const allPlan = planTranslationBatches(queue, transMap, "retranslate", groupMode);
+  const alreadyCount = skipPlan.skippedCount;
+  const todoCount = skipPlan.pendingSentenceCount;
+  const skipBatchCount = skipPlan.batches.length;
+  const allBatchCount = allPlan.batches.length;
+  const savePct = todoCount > 0 ? Math.max(0, Math.round((1 - skipBatchCount / todoCount) * 100)) : 0;
+
+  if (els.batchModalDesc) {
+    const batchSummary =
+      groupMode === "single"
+        ? `逐句送出（待譯 ${todoCount} 次 API）`
+        : todoCount > 0
+          ? `預計打包為 ${skipBatchCount} 批（省約 ${savePct}% API 次數）`
+          : `全數已有譯文（重譯共 ${allBatchCount} 批）`;
+    els.batchModalDesc.textContent = `將從目前所在經句開始，於背景連續翻譯至本卷結束（共 ${queue.length} 句：${alreadyCount} 句已有譯文、${todoCount} 句待譯；${batchSummary}）：`;
+  }
+  if (els.batchModalModelHint) {
+    els.batchModalModelHint.innerHTML = `目前使用模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>（${groupMode === "single" ? "單句 60 秒" : "單批 75 秒"}逾時保護、背景靜默對齊註疏、自動重試／限速冷卻，隨時可略過或停止）`;
+  }
+  if (els.batchStartSkipBtn) {
+    els.batchStartSkipBtn.disabled = todoCount === 0;
+    els.batchStartSkipBtn.textContent =
+      todoCount === 0
+        ? "⏭️ 本句之後皆已翻譯（無未譯句）"
+        : groupMode === "single"
+          ? `⏭️ 略過已翻譯（僅譯未譯 ${todoCount} 句）`
+          : `⏭️ 略過已翻譯（僅譯未譯 ${todoCount} 句・共 ${skipBatchCount} 批）`;
+  }
+  if (els.batchStartRetranslateBtn) {
+    els.batchStartRetranslateBtn.textContent =
+      groupMode === "single"
+        ? `🔁 遇到已譯也重譯（共 ${queue.length} 句）`
+        : `🔁 遇到已譯也重譯（共 ${queue.length} 句・共 ${allBatchCount} 批）`;
+  }
+}
+
 function openBatchTranslateModal() {
   const queue = getRemainingSentencesFromCurrent();
   if (!queue.length) {
@@ -6127,26 +6777,8 @@ function openBatchTranslateModal() {
     }
   }
 
-  const transMap = state.bundle?.translations || {};
-  const alreadyCount = queue.filter((q) => Boolean(transMap[q.sentence_id])).length;
-  const todoCount = queue.length - alreadyCount;
-
-  if (els.batchModalDesc) {
-    els.batchModalDesc.textContent = `將從目前所在經句開始，於背景逐句連續翻譯至本卷結束（共 ${queue.length} 句：${alreadyCount} 句已有譯文、${todoCount} 句待譯）。請選擇遇到「已翻譯」經句時的處理方式：`;
-  }
-  if (els.batchModalModelHint) {
-    els.batchModalModelHint.innerHTML = `目前使用模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>（單句 60 秒逾時保護、自動重試／限速冷卻，隨時可略過或停止）`;
-  }
-  if (els.batchStartSkipBtn) {
-    els.batchStartSkipBtn.disabled = todoCount === 0;
-    els.batchStartSkipBtn.textContent =
-      todoCount === 0
-        ? "⏭️ 本句之後皆已翻譯（無未譯句）"
-        : `⏭️ 略過已翻譯（僅譯未譯 ${todoCount} 句）`;
-  }
-  if (els.batchStartRetranslateBtn) {
-    els.batchStartRetranslateBtn.textContent = `🔁 遇到已譯也重譯（共 ${queue.length} 句）`;
-  }
+  syncTranslateGroupModeSelectors();
+  refreshBatchTranslateModalInfo();
   if (els.batchTranslateModal) {
     els.batchTranslateModal.style.display = "flex";
   }
@@ -6171,6 +6803,10 @@ function stopBatchTranslate(silent = false) {
   }
   clearBatchTimer();
   batchTranslateState.currentSentenceId = null;
+  batchTranslateState.currentSentenceIds = new Set();
+  batchTranslateState.totalBatches = 0;
+  batchTranslateState.doneBatches = 0;
+  batchTranslateState.currentBatchSize = 1;
   batchTranslateState.sentenceStartedAt = 0;
   batchTranslateState.statusNote = "";
   batchTranslateState.isSlow = false;
@@ -6183,10 +6819,11 @@ function stopBatchTranslate(silent = false) {
   }
 }
 
-async function runSingleBatchAttempt(sentenceId, forceRefresh, runId) {
+async function runBatchGroupAttempt(sentenceIds, forceRefresh, commCursorHint) {
   const controller = new AbortController();
   batchTranslateState.abortController = controller;
   batchTranslateState.abortReason = "";
+  const timeoutMs = sentenceIds.length > 1 ? BATCH_GROUP_TIMEOUT_MS : BATCH_SENTENCE_TIMEOUT_MS;
   const timeoutId = setTimeout(() => {
     if (batchTranslateState.abortController === controller && !batchTranslateState.abortReason) {
       batchTranslateState.abortReason = "timeout";
@@ -6194,10 +6831,14 @@ async function runSingleBatchAttempt(sentenceId, forceRefresh, runId) {
         controller.abort();
       } catch {}
     }
-  }, BATCH_SENTENCE_TIMEOUT_MS);
+  }, timeoutMs);
 
   try {
-    return await triggerTranslateSentence(sentenceId, forceRefresh, { signal: controller.signal });
+    return await triggerTranslateSentenceGroup(sentenceIds, forceRefresh, {
+      signal: controller.signal,
+      commCursorHint,
+      silentFallback: true,
+    });
   } finally {
     clearTimeout(timeoutId);
     if (batchTranslateState.abortController === controller) {
@@ -6210,18 +6851,32 @@ async function startBatchTranslate(mode = "skip") {
   const queue = getRemainingSentencesFromCurrent();
   if (!queue.length) return;
 
+  const transMap = state.bundle?.translations || {};
+  const batchMode = mode === "retranslate" ? "retranslate" : "skip";
+  const groupMode = getTranslateGroupMode();
+  const plan = planTranslationBatches(queue, transMap, batchMode, groupMode);
+
+  if (!plan.batches.length) {
+    showCbetaToast("✓ 本句之後皆已有譯文，無需重覆翻譯。", 4);
+    return;
+  }
+
   const runId = batchTranslateState.runId + 1;
   batchTranslateState.running = true;
   batchTranslateState.runId = runId;
   batchTranslateState.sutraId = state.currentSutraId;
   batchTranslateState.fascicle = state.currentFascicle;
-  batchTranslateState.mode = mode === "retranslate" ? "retranslate" : "skip";
+  batchTranslateState.mode = batchMode;
   batchTranslateState.total = queue.length;
-  batchTranslateState.done = 0;
+  batchTranslateState.done = plan.skippedCount;
   batchTranslateState.translated = 0;
-  batchTranslateState.skipped = 0;
+  batchTranslateState.skipped = plan.skippedCount;
   batchTranslateState.failed = 0;
+  batchTranslateState.totalBatches = plan.batches.length;
+  batchTranslateState.doneBatches = 0;
+  batchTranslateState.currentBatchSize = 1;
   batchTranslateState.currentSentenceId = null;
+  batchTranslateState.currentSentenceIds = new Set();
   batchTranslateState.sentenceStartedAt = 0;
   batchTranslateState.statusNote = "";
   batchTranslateState.isSlow = false;
@@ -6235,10 +6890,12 @@ async function startBatchTranslate(mode = "skip") {
   }, 1000);
   updateBatchTranslateUi();
 
-  let consecutiveFailedSentences = 0;
+  let consecutiveFailedBatches = 0;
   let consecutiveRateLimits = 0;
+  // 背景靜默註疏游標：不干擾目前畫面閱讀與右側捲動位置
+  let batchCommCursorIdx = state.commCursorIdx || 0;
 
-  for (const item of queue) {
+  for (const batchItems of plan.batches) {
     if (
       !batchTranslateState.running ||
       batchTranslateState.runId !== runId ||
@@ -6249,33 +6906,28 @@ async function startBatchTranslate(mode = "skip") {
       return;
     }
 
-    const hasExisting = Boolean(state.bundle?.translations?.[item.sentence_id]);
-    if (batchTranslateState.mode === "skip" && hasExisting) {
-      batchTranslateState.skipped += 1;
-      batchTranslateState.done += 1;
-      updateBatchTranslateUi();
-      continue;
-    }
-
-    batchTranslateState.currentSentenceId = item.sentence_id;
+    const batchIds = batchItems.map((it) => it.sentence_id);
+    batchTranslateState.currentSentenceId = batchIds[0];
+    batchTranslateState.currentSentenceIds = new Set(batchIds);
+    batchTranslateState.currentBatchSize = batchIds.length;
     batchTranslateState.sentenceStartedAt = Date.now();
     batchTranslateState.statusNote = "";
     batchTranslateState.isSlow = false;
     updateBatchTranslateUi();
 
-    let sentenceDone = false;
+    let batchDone = false;
     let transientRetries = 0;
 
-    while (!sentenceDone) {
+    while (!batchDone) {
       if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
         clearBatchTimer();
         return;
       }
 
-      const res = await runSingleBatchAttempt(
-        item.sentence_id,
+      const res = await runBatchGroupAttempt(
+        batchIds,
         batchTranslateState.mode === "retranslate",
-        runId
+        batchCommCursorIdx
       );
 
       if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
@@ -6283,13 +6935,18 @@ async function startBatchTranslate(mode = "skip") {
         return;
       }
 
+      if (typeof res?.matchedCommIdx === "number") {
+        batchCommCursorIdx = res.matchedCommIdx;
+      }
+
       if (batchTranslateState.abortReason === "user_skip") {
         batchTranslateState.abortReason = "";
-        batchTranslateState.skipped += 1;
-        batchTranslateState.done += 1;
+        batchTranslateState.skipped += batchIds.length;
+        batchTranslateState.done += batchIds.length;
+        batchTranslateState.doneBatches += 1;
         batchTranslateState.statusNote = "";
         batchTranslateState.isSlow = false;
-        sentenceDone = true;
+        batchDone = true;
         updateBatchTranslateUi();
         break;
       }
@@ -6299,20 +6956,25 @@ async function startBatchTranslate(mode = "skip") {
         return;
       }
 
-      if (res?.ok) {
-        consecutiveFailedSentences = 0;
+      if (res?.ok || (res?.translatedCount || 0) > 0) {
+        const failedCount = res?.failedIds?.length || 0;
+        const okCount = res?.translatedCount || 0;
+        consecutiveFailedBatches = failedCount === batchIds.length ? consecutiveFailedBatches + 1 : 0;
         consecutiveRateLimits = 0;
-        if (!res.skippedBusy) batchTranslateState.translated += 1;
-        batchTranslateState.done += 1;
+        batchTranslateState.translated += okCount;
+        batchTranslateState.failed += failedCount;
+        batchTranslateState.done += batchIds.length;
+        batchTranslateState.doneBatches += 1;
         batchTranslateState.statusNote = "";
         batchTranslateState.isSlow = false;
-        sentenceDone = true;
+        batchDone = true;
         updateBatchTranslateUi();
         break;
       }
 
       const isTimeout = batchTranslateState.abortReason === "timeout";
-      const errText = isTimeout ? "單句等待超過 60 秒逾時" : res?.error || "未知錯誤";
+      const timeoutLabel = batchIds.length > 1 ? "75 秒" : "60 秒";
+      const errText = isTimeout ? `等待超過 ${timeoutLabel}逾時` : res?.error || "未知錯誤";
       const isRateLimit = !isTimeout && /429|配額|quota|rate.?limit/i.test(errText);
 
       // 情況 A：429 每分鐘限速（RPM）→ 自動冷卻倒數後重試，而非立刻中斷整卷
@@ -6333,11 +6995,12 @@ async function startBatchTranslate(mode = "skip") {
           }
           if (batchTranslateState.abortReason === "user_skip") {
             batchTranslateState.abortReason = "";
-            batchTranslateState.skipped += 1;
-            batchTranslateState.done += 1;
+            batchTranslateState.skipped += batchIds.length;
+            batchTranslateState.done += batchIds.length;
+            batchTranslateState.doneBatches += 1;
             batchTranslateState.statusNote = "";
             batchTranslateState.isSlow = false;
-            sentenceDone = true;
+            batchDone = true;
             updateBatchTranslateUi();
             break;
           }
@@ -6350,6 +7013,7 @@ async function startBatchTranslate(mode = "skip") {
         // 連續 3 輪冷卻仍 429 → 判定為持續限速或當日配額用盡，安全暫停
         batchTranslateState.running = false;
         batchTranslateState.currentSentenceId = null;
+        batchTranslateState.currentSentenceIds = new Set();
         batchTranslateState.statusNote = "";
         batchTranslateState.isSlow = false;
         clearBatchTimer();
@@ -6358,7 +7022,7 @@ async function startBatchTranslate(mode = "skip") {
         return;
       }
 
-      // 情況 B：單句逾時或一般暫時錯誤 → 等 3 秒自動重試 1 次；仍失敗則略過該句繼續下一句
+      // 情況 B：逾時或一般暫時錯誤 → 等 3 秒自動重試 1 次；仍失敗則略過本批繼續下一批
       if (transientRetries < 1) {
         transientRetries += 1;
         batchTranslateState.isSlow = true;
@@ -6367,11 +7031,12 @@ async function startBatchTranslate(mode = "skip") {
         await batchSleep(BATCH_RETRY_DELAY_MS, runId);
         if (batchTranslateState.abortReason === "user_skip") {
           batchTranslateState.abortReason = "";
-          batchTranslateState.skipped += 1;
-          batchTranslateState.done += 1;
+          batchTranslateState.skipped += batchIds.length;
+          batchTranslateState.done += batchIds.length;
+          batchTranslateState.doneBatches += 1;
           batchTranslateState.statusNote = "";
           batchTranslateState.isSlow = false;
-          sentenceDone = true;
+          batchDone = true;
           updateBatchTranslateUi();
           break;
         }
@@ -6381,27 +7046,29 @@ async function startBatchTranslate(mode = "skip") {
         continue;
       }
 
-      // 重試 1 次後仍失敗 → 標記失敗並自動跳下一句，不卡死整卷
-      batchTranslateState.failed += 1;
-      batchTranslateState.done += 1;
-      consecutiveFailedSentences += 1;
+      // 重試 1 次後仍失敗 → 標記失敗並自動跳下一批，不卡死整卷
+      batchTranslateState.failed += batchIds.length;
+      batchTranslateState.done += batchIds.length;
+      batchTranslateState.doneBatches += 1;
+      consecutiveFailedBatches += 1;
       batchTranslateState.statusNote = "";
       batchTranslateState.isSlow = false;
-      sentenceDone = true;
+      batchDone = true;
       updateBatchTranslateUi();
 
-      if (consecutiveFailedSentences >= 3) {
+      if (consecutiveFailedBatches >= 3) {
         batchTranslateState.running = false;
         batchTranslateState.currentSentenceId = null;
+        batchTranslateState.currentSentenceIds = new Set();
         clearBatchTimer();
         updateBatchTranslateUi();
-        showCbetaToast(`⚠️ AI 連續譯經已自動暫停（連續 3 句失敗）：${errText}`, 8);
+        showCbetaToast(`⚠️ AI 連續譯經已自動暫停（連續 3 批失敗）：${errText}`, 8);
         return;
       }
-      showCbetaToast(`⚠️ 第 ${batchTranslateState.done} 句${isTimeout ? "逾時" : "失敗"}已自動略過，繼續翻譯下一句。`, 4);
+      showCbetaToast(`⚠️ 第 ${batchTranslateState.doneBatches} 批${isTimeout ? "逾時" : "失敗"}已自動略過，繼續翻譯下一批。`, 4);
     }
 
-    // 句間 1.2 秒友善節流（大幅降低 RPM 限速與連線掛起機率）
+    // 批間 1.2 秒友善節流（大幅降低 RPM 限速與連線掛起機率）
     await batchSleep(BATCH_PACE_DELAY_MS, runId);
   }
 
@@ -6411,6 +7078,10 @@ async function startBatchTranslate(mode = "skip") {
     const failed = batchTranslateState.failed;
     batchTranslateState.running = false;
     batchTranslateState.currentSentenceId = null;
+    batchTranslateState.currentSentenceIds = new Set();
+    batchTranslateState.totalBatches = 0;
+    batchTranslateState.doneBatches = 0;
+    batchTranslateState.currentBatchSize = 1;
     batchTranslateState.sentenceStartedAt = 0;
     batchTranslateState.statusNote = "";
     batchTranslateState.isSlow = false;
@@ -6423,11 +7094,101 @@ async function startBatchTranslate(mode = "skip") {
   }
 }
 
-async function triggerTranslateSentence(sentenceId, forceRefresh = false, options = {}) {
-  const { signal = null } = options || {};
-  if (state.translatingSet.has(sentenceId)) return { ok: true, skippedBusy: true };
-  state.translatingSet.add(sentenceId);
-  if (state.activeSentenceId === sentenceId) {
+function parseBatchTranslationResponse(parsed, targetItems) {
+  let rawItems = [];
+  if (Array.isArray(parsed)) {
+    rawItems = parsed;
+  } else if (parsed && typeof parsed === "object") {
+    rawItems = parsed.items || parsed.results || [];
+  }
+  if (!Array.isArray(rawItems)) rawItems = [];
+
+  const validIds = targetItems.map((it) => it.sentence_id);
+  const validIdSet = new Set(validIds);
+  const byId = new Map();
+
+  for (let idx = 0; idx < rawItems.length; idx++) {
+    const item = rawItems[idx];
+    if (!item || typeof item !== "object") continue;
+    let sid = String(item.sentence_id || "").trim();
+    if (!validIdSet.has(sid) && rawItems.length === validIds.length) {
+      sid = validIds[idx];
+    }
+    if (!validIdSet.has(sid) || byId.has(sid)) continue;
+    const lit = String(item.literal_translation || "").trim();
+    const col = String(item.colloquial_translation || "").trim();
+    if (!lit && !col) continue;
+    byId.set(sid, {
+      literal_translation: lit || col,
+      colloquial_translation: col || lit,
+      dharma_analysis: String(item.dharma_analysis || "").trim(),
+      terms: Array.isArray(item.terms) ? item.terms : [],
+    });
+  }
+  return byId;
+}
+
+async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, chosenProvider, signal, commCursorHint = null) {
+  const targetText = findSentenceText(sentenceId);
+  const { prev, next } = findSurroundingSentencesForRange([sentenceId], 2, 60, 5);
+  const commRef = buildSilentCommentaryRefForSentences([targetText], commCursorHint);
+  const prompt = buildSentencePrompt(
+    state.bundle?.sutra?.sutra_title || reqSutraId,
+    state.bundle?.sutra?.edition || "大藏經",
+    targetText,
+    prev,
+    next,
+    commRef.commentaries
+  );
+
+  const isNv = chosenProvider === "nvidia";
+  const parsed = isNv
+    ? await callDirectNvidiaApi(prompt, true, true, signal, 4096)
+    : await callDirectGeminiApi(prompt, true, true, signal);
+  const actualModel = isNv
+    ? state.lastUsedNvidiaModel || state.nvidiaModel
+    : state.lastUsedModel || state.userModel;
+  const entry = {
+    sentence_id: sentenceId,
+    source_text: targetText,
+    active_version_id: "v_byok_1",
+    versions: [
+      {
+        version_id: "v_byok_1",
+        provider: isNv ? "nvidia-byok" : "gemini-byok",
+        model: actualModel,
+        created_at: new Date().toISOString(),
+        content: parsed,
+      },
+    ],
+  };
+
+  await dbHelper.saveTranslation(reqSutraId, reqFascicle, sentenceId, entry);
+  if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
+    state.bundle.translations[sentenceId] = entry;
+    state.bundle.translations[sentenceId]._lastFromKb = false;
+  }
+  return { entry, matchedCommIdx: commRef.matchedIdx };
+}
+
+async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, options = {}) {
+  const { signal = null, commCursorHint = null } = options || {};
+  const uniqueIds = [];
+  const seen = new Set();
+  for (const rawId of Array.isArray(sentenceIds) ? sentenceIds : [sentenceIds]) {
+    const sid = String(rawId || "").trim();
+    if (!sid || seen.has(sid)) continue;
+    seen.add(sid);
+    if (!state.translatingSet.has(sid)) {
+      uniqueIds.push(sid);
+    }
+  }
+  if (!uniqueIds.length) {
+    return { ok: true, skippedBusy: true, translatedCount: 0, failedIds: [] };
+  }
+
+  for (const sid of uniqueIds) state.translatingSet.add(sid);
+  if (uniqueIds.includes(state.activeSentenceId)) {
     renderAnalysisPanel();
   } else {
     updateMobileSentenceBar();
@@ -6435,9 +7196,13 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false, option
 
   let errorMsg = null;
   let wasAborted = false;
+  let matchedCommIdx = null;
+  let translatedCount = 0;
+  let failedIds = [];
   const chosenProvider = els.providerSelect.value;
   const reqSutraId = state.currentSutraId;
   const reqFascicle = state.currentFascicle;
+
   try {
     if (state.isBackendAvailable) {
       const chosenModel =
@@ -6452,95 +7217,156 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false, option
           : chosenProvider === "gemini"
             ? state.userApiKey.trim() || undefined
             : undefined;
-      const res = await apiJson("/api/translate/sentence", {
-        method: "POST",
-        ...(signal ? { signal } : {}),
-        body: JSON.stringify({
-          sutra_id: reqSutraId,
-          fascicle: reqFascicle,
-          sentence_id: sentenceId,
-          provider: chosenProvider,
-          model: chosenModel,
-          api_key: chosenKey,
-          selected_masters: state.selectedMasterId ? [state.selectedMasterId] : [],
-          force_refresh: forceRefresh,
-        }),
-      });
-      if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
-        state.bundle.translations[sentenceId] = res.entry;
-        state.bundle.translations[sentenceId]._lastFromKb = res.from_kb;
+
+      if (uniqueIds.length === 1) {
+        const sid = uniqueIds[0];
+        const res = await apiJson("/api/translate/sentence", {
+          method: "POST",
+          ...(signal ? { signal } : {}),
+          body: JSON.stringify({
+            sutra_id: reqSutraId,
+            fascicle: reqFascicle,
+            sentence_id: sid,
+            provider: chosenProvider,
+            model: chosenModel,
+            api_key: chosenKey,
+            selected_masters: state.selectedMasterId ? [state.selectedMasterId] : [],
+            force_refresh: forceRefresh,
+          }),
+        });
+        if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
+          state.bundle.translations[sid] = res.entry;
+          state.bundle.translations[sid]._lastFromKb = res.from_kb;
+        }
+        translatedCount = res.from_kb ? 0 : 1;
+      } else {
+        const res = await apiJson("/api/translate/batch", {
+          method: "POST",
+          ...(signal ? { signal } : {}),
+          body: JSON.stringify({
+            sutra_id: reqSutraId,
+            fascicle: reqFascicle,
+            sentence_ids: uniqueIds,
+            provider: chosenProvider,
+            model: chosenModel,
+            api_key: chosenKey,
+            selected_masters: state.selectedMasterId ? [state.selectedMasterId] : [],
+            force_refresh: forceRefresh,
+          }),
+        });
+        const entries = res.entries || {};
+        const kbSet = new Set(res.from_kb_ids || []);
+        for (const [sid, entry] of Object.entries(entries)) {
+          if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
+            state.bundle.translations[sid] = entry;
+            state.bundle.translations[sid]._lastFromKb = kbSet.has(sid);
+          }
+        }
+        translatedCount = (res.translated_ids || []).length;
       }
     } else {
       // 純前端 BYOK 模式（支援 Gemini 與 NVIDIA NIM 各自獨立金鑰）
       if (chosenProvider === "nvidia") {
         if (!state.nvidiaApiKey) {
-          state.translatingSet.delete(sentenceId);
+          for (const sid of uniqueIds) state.translatingSet.delete(sid);
           openByokModal("nvidia");
           showNvidiaStatus("請先輸入您的個人 NVIDIA API Key（nvapi-...）即可開啟白話翻譯！", "err");
           renderAnalysisPanel();
-          return { ok: false, authMissing: true };
+          return { ok: false, authMissing: true, translatedCount: 0, failedIds: uniqueIds };
         }
       } else if (!state.userApiKey) {
-        state.translatingSet.delete(sentenceId);
+        for (const sid of uniqueIds) state.translatingSet.delete(sid);
         openByokModal("gemini");
         showByokStatus("請先輸入您的個人 Gemini API Key 即可開啟白話翻譯！", "err");
         renderAnalysisPanel();
-        return { ok: false, authMissing: true };
+        return { ok: false, authMissing: true, translatedCount: 0, failedIds: uniqueIds };
       }
 
-      const targetText = findSentenceText(sentenceId);
-      const { prev, next } = findSurroundingSentences(sentenceId);
-      const commentaries = []; // 前端參考可依目前註疏
-      if (state.commFull && state.commAlignedIdx !== null) {
-        const p = state.commFull.paragraphs[state.commAlignedIdx];
-        if (p) {
-          commentaries.push({
-            master_name: state.commFull.master?.name || "古大德",
-            work_title: state.commFull.master?.work_title || "",
-            dynasty: state.commFull.master?.dynasty || "",
-            section_heading: `第${state.commAlignedIdx + 1}段`,
-            original_commentary: p.text,
-          });
+      if (uniqueIds.length === 1) {
+        const singleRes = await _translateSingleByokCore(
+          uniqueIds[0],
+          reqSutraId,
+          reqFascicle,
+          chosenProvider,
+          signal,
+          commCursorHint
+        );
+        matchedCommIdx = singleRes.matchedCommIdx;
+        translatedCount = 1;
+      } else {
+        const targetItems = uniqueIds.map((sid) => ({
+          sentence_id: sid,
+          text: findSentenceText(sid),
+        }));
+        const { prev, next } = findSurroundingSentencesForRange(uniqueIds, 2, 60, 5);
+        const commRef = buildSilentCommentaryRefsBySentence(targetItems, commCursorHint);
+        matchedCommIdx = commRef.matchedIdx;
+
+        const prompt = buildBatchSentencesPrompt(
+          state.bundle?.sutra?.sutra_title || reqSutraId,
+          state.bundle?.sutra?.edition || "大藏經",
+          targetItems,
+          prev,
+          next,
+          [],
+          commRef.commentariesBySentence
+        );
+
+        const isNv = chosenProvider === "nvidia";
+        const parsed = isNv
+          ? await callDirectNvidiaApi(prompt, true, true, signal, 6144)
+          : await callDirectGeminiApi(prompt, true, true, signal);
+        const actualModel = isNv
+          ? state.lastUsedNvidiaModel || state.nvidiaModel
+          : state.lastUsedModel || state.userModel;
+
+        const byId = parseBatchTranslationResponse(parsed, targetItems);
+        const missingIds = [];
+
+        for (const it of targetItems) {
+          const content = byId.get(it.sentence_id);
+          if (!content) {
+            missingIds.push(it.sentence_id);
+            continue;
+          }
+          const entry = {
+            sentence_id: it.sentence_id,
+            source_text: it.text,
+            active_version_id: "v_byok_1",
+            versions: [
+              {
+                version_id: "v_byok_1",
+                provider: isNv ? "nvidia-byok" : "gemini-byok",
+                model: actualModel,
+                created_at: new Date().toISOString(),
+                content,
+              },
+            ],
+          };
+          await dbHelper.saveTranslation(reqSutraId, reqFascicle, it.sentence_id, entry);
+          if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
+            state.bundle.translations[it.sentence_id] = entry;
+            state.bundle.translations[it.sentence_id]._lastFromKb = false;
+          }
+          translatedCount += 1;
         }
-      }
 
-      const prompt = buildSentencePrompt(
-        state.bundle?.sutra?.sutra_title || reqSutraId,
-        state.bundle?.sutra?.edition || "大藏經",
-        targetText,
-        prev,
-        next,
-        commentaries
-      );
-
-      const isNv = chosenProvider === "nvidia";
-      const parsed = isNv
-        ? await callDirectNvidiaApi(prompt, true, true, signal)
-        : await callDirectGeminiApi(prompt, true, true, signal);
-      const actualModel = isNv
-        ? state.lastUsedNvidiaModel || state.nvidiaModel
-        : state.lastUsedModel || state.userModel;
-      const entry = {
-        sentence_id: sentenceId,
-        source_text: targetText,
-        active_version_id: "v_byok_1",
-        versions: [
-          {
-            version_id: "v_byok_1",
-            provider: isNv ? "nvidia-byok" : "gemini-byok",
-            model: actualModel,
-            created_at: new Date().toISOString(),
-            content: parsed,
-          },
-        ],
-      };
-
-      // 永久儲存至本機 IndexedDB
-      await dbHelper.saveTranslation(reqSutraId, reqFascicle, sentenceId, entry);
-
-      if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
-        state.bundle.translations[sentenceId] = entry;
-        state.bundle.translations[sentenceId]._lastFromKb = false;
+        // 若批次回傳遺漏個別句子，退回單句逐一補譯（限流／取消時不補打）
+        for (const missId of missingIds) {
+          if (signal?.aborted) {
+            const abortErr = new Error("Aborted");
+            abortErr.name = "AbortError";
+            throw abortErr;
+          }
+          try {
+            await _translateSingleByokCore(missId, reqSutraId, reqFascicle, chosenProvider, signal, matchedCommIdx);
+            translatedCount += 1;
+          } catch (missErr) {
+            if (missErr?.name === "AbortError" || signal?.aborted) throw missErr;
+            failedIds.push(missId);
+            errorMsg = errorMsg || missErr?.message || String(missErr);
+          }
+        }
       }
     }
 
@@ -6551,17 +7377,37 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false, option
       wasAborted = true;
     } else {
       errorMsg = err?.message || String(err);
+      failedIds = uniqueIds.filter((sid) => !state.bundle?.translations?.[sid] || forceRefresh);
     }
   } finally {
-    state.translatingSet.delete(sentenceId);
-    if (state.activeSentenceId === sentenceId) {
+    for (const sid of uniqueIds) state.translatingSet.delete(sid);
+    if (uniqueIds.includes(state.activeSentenceId)) {
       renderAnalysisPanel(wasAborted ? null : errorMsg);
     } else {
       updateMobileSentenceBar();
     }
   }
-  if (wasAborted) return { ok: false, aborted: true };
-  return errorMsg ? { ok: false, error: errorMsg } : { ok: true };
+
+  if (wasAborted) {
+    return { ok: false, aborted: true, translatedCount, failedIds, matchedCommIdx };
+  }
+  const overallOk = translatedCount > 0 || (!errorMsg && failedIds.length === 0);
+  return {
+    ok: overallOk,
+    error: overallOk ? null : errorMsg,
+    translatedCount,
+    failedIds,
+    matchedCommIdx,
+  };
+}
+
+async function triggerTranslateSentence(sentenceId, forceRefresh = false, options = {}) {
+  const { disableAutoGroup = false } = options || {};
+  const groupIds =
+    forceRefresh || disableAutoGroup
+      ? [sentenceId]
+      : resolveManualClickGroup(sentenceId, getTranslateGroupMode());
+  return await triggerTranslateSentenceGroup(groupIds, forceRefresh, options);
 }
 
 async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false) {

@@ -85,6 +85,17 @@ class TranslateSentenceRequest(BaseModel):
     force_refresh: bool = False
 
 
+class TranslateBatchRequest(BaseModel):
+    sutra_id: str
+    fascicle: int
+    sentence_ids: list[str]
+    provider: str | None = Field(default=None, description="gemini、nvidia 或 ollama，預設走設定值 gemini")
+    model: str | None = None
+    api_key: str | None = None
+    selected_masters: list[str] | None = None
+    force_refresh: bool = False
+
+
 class TranslateCommentaryRequest(BaseModel):
     sutra_id: str
     master_id: str
@@ -358,6 +369,204 @@ async def translate_sentence(req: TranslateSentenceRequest) -> dict[str, Any]:
             referenced_masters=referenced_masters,
         )
         return {"from_kb": False, "entry": saved, "storage_path": storage_path}
+
+
+@app.post("/api/translate/batch")
+async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str, Any]:
+    """批次打包翻譯多句連續經文，回傳後各自獨立存回原 sentence_id 知識庫。"""
+    unique_ids: list[str] = []
+    seen_ids: set[str] = set()
+    for raw_sid in req.sentence_ids:
+        sid = str(raw_sid or "").strip()
+        if sid and sid not in seen_ids:
+            seen_ids.add(sid)
+            unique_ids.append(sid)
+
+    if not unique_ids:
+        raise HTTPException(status_code=400, detail="sentence_ids 不可為空")
+    if len(unique_ids) > 10:
+        raise HTTPException(status_code=400, detail="單批最多 10 句")
+
+    storage_path = kb.get_storage_paths(req.sutra_id, req.fascicle)["translation_file"]
+    entries_map: dict[str, Any] = {}
+    from_kb_ids: list[str] = []
+    translated_ids: list[str] = []
+    pending_ids: list[str] = []
+
+    if not req.force_refresh:
+        for sid in unique_ids:
+            cached = kb.get_sentence_translation(req.sutra_id, req.fascicle, sid)
+            if cached:
+                entries_map[sid] = cached
+                from_kb_ids.append(sid)
+            else:
+                pending_ids.append(sid)
+    else:
+        pending_ids = list(unique_ids)
+
+    if not pending_ids:
+        return {
+            "entries": entries_map,
+            "from_kb_ids": from_kb_ids,
+            "translated_ids": translated_ids,
+            "storage_path": storage_path,
+        }
+
+    # 若待譯僅剩 1 句，直接沿用單句流程（附擴展前後文）
+    if len(pending_ids) == 1:
+        single_res = await translate_sentence(
+            TranslateSentenceRequest(
+                sutra_id=req.sutra_id,
+                fascicle=req.fascicle,
+                sentence_id=pending_ids[0],
+                provider=req.provider,
+                model=req.model,
+                api_key=req.api_key,
+                selected_masters=req.selected_masters,
+                force_refresh=req.force_refresh,
+            )
+        )
+        entries_map[pending_ids[0]] = single_res["entry"]
+        if single_res.get("from_kb"):
+            from_kb_ids.append(pending_ids[0])
+        else:
+            translated_ids.append(pending_ids[0])
+        return {
+            "entries": entries_map,
+            "from_kb_ids": from_kb_ids,
+            "translated_ids": translated_ids,
+            "storage_path": storage_path,
+        }
+
+    lock_key = f"batch:{req.sutra_id}:{req.fascicle}:{':'.join(pending_ids)}"
+    async with _get_inflight_lock(lock_key):
+        try:
+            ctx = kb.get_sentences_batch_with_context(req.sutra_id, req.fascicle, pending_ids)
+        except (FileNotFoundError, KeyError) as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+        commentaries_by_sentence = {
+            sid: kb.get_commentaries_for_sentence(
+                req.sutra_id, req.fascicle, sid, req.selected_masters
+            )
+            for sid in pending_ids
+        }
+        missing_commentary_ids = [
+            sid for sid, entries in commentaries_by_sentence.items() if not entries
+        ]
+        if missing_commentary_ids:
+            all_masters = kb.get_masters_for_sutra(req.sutra_id)
+            target_masters = (
+                [m for m in all_masters if m["master_id"] in req.selected_masters]
+                if req.selected_masters
+                else all_masters
+            )
+            if target_masters:
+                fetched_by_sentence = await asyncio.gather(
+                    *(
+                        search_cbeta_commentaries_for_sentence(
+                            req.sutra_id,
+                            req.fascicle,
+                            sid,
+                            next(
+                                s["text"] for s in ctx["sentences"] if s["sentence_id"] == sid
+                            ),
+                            target_masters,
+                        )
+                        for sid in missing_commentary_ids
+                    )
+                )
+                for sid, fetched_map in zip(missing_commentary_ids, fetched_by_sentence):
+                    for mid, new_entries in fetched_map.items():
+                        kb.save_commentary_entries(req.sutra_id, mid, req.fascicle, new_entries)
+                    commentaries_by_sentence[sid] = kb.get_commentaries_for_sentence(
+                        req.sutra_id, req.fascicle, sid, req.selected_masters
+                    )
+
+        batch_results: dict[str, dict[str, Any]] = {}
+        used_provider = ""
+        used_model = ""
+        batch_error: Exception | None = None
+        try:
+            batch_results, used_provider, used_model = await llm.translate_sentences_batch(
+                sutra_title=ctx["sutra_title"],
+                edition=ctx["edition"],
+                target_items=[
+                    {"sentence_id": s["sentence_id"], "text": s["text"]} for s in ctx["sentences"]
+                ],
+                prev_sentences=ctx["prev_sentences"],
+                next_sentences=ctx["next_sentences"],
+                commentaries=[],
+                provider=req.provider,
+                model_override=req.model,
+                api_key_override=req.api_key,
+                commentaries_by_sentence=commentaries_by_sentence,
+            )
+        except Exception as exc:
+            batch_error = exc
+
+        sent_text_map = {s["sentence_id"]: s["text"] for s in ctx["sentences"]}
+
+        # 儲存批次成功解析之句子
+        missing_ids: list[str] = []
+        for sid in pending_ids:
+            content = batch_results.get(sid)
+            if content:
+                saved = kb.save_sentence_translation(
+                    sutra_id=req.sutra_id,
+                    fascicle=req.fascicle,
+                    sentence_id=sid,
+                    source_text=sent_text_map.get(sid, ""),
+                    provider=used_provider,
+                    model=used_model,
+                    content=content,
+                    referenced_masters=sorted(
+                        {c["master_id"] for c in commentaries_by_sentence.get(sid, [])}
+                    ),
+                )
+                entries_map[sid] = saved
+                translated_ids.append(sid)
+            else:
+                missing_ids.append(sid)
+
+        # 若整批失敗且完全無任何解析結果，直接向上回報錯誤（避免在限速時又連打單句）
+        if batch_error is not None and not batch_results:
+            raise HTTPException(status_code=503, detail=str(batch_error)) from batch_error
+
+        # 部分遺漏句子以單句流程補齊
+        for sid in missing_ids:
+            s_ctx = kb.get_sentence_with_context(req.sutra_id, req.fascicle, sid)
+            s_comm = commentaries_by_sentence.get(sid, [])
+            content, s_prov, s_model = await llm.translate_sentence(
+                sutra_title=s_ctx["sutra_title"],
+                edition=s_ctx["edition"],
+                target_text=s_ctx["sentence"]["text"],
+                prev_sentences=s_ctx["prev_sentences"],
+                next_sentences=s_ctx["next_sentences"],
+                commentaries=s_comm,
+                provider=req.provider,
+                model_override=req.model,
+                api_key_override=req.api_key,
+            )
+            saved = kb.save_sentence_translation(
+                sutra_id=req.sutra_id,
+                fascicle=req.fascicle,
+                sentence_id=sid,
+                source_text=s_ctx["sentence"]["text"],
+                provider=s_prov,
+                model=s_model,
+                content=content,
+                referenced_masters=sorted({c["master_id"] for c in s_comm}),
+            )
+            entries_map[sid] = saved
+            translated_ids.append(sid)
+
+    return {
+        "entries": entries_map,
+        "from_kb_ids": from_kb_ids,
+        "translated_ids": translated_ids,
+        "storage_path": storage_path,
+    }
 
 
 @app.get("/api/commentaries/fulltext")
