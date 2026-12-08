@@ -184,21 +184,36 @@ class LLMTranslationService:
     ) -> str:
         comm_block = "（本批經句目前無對應古大德註疏節錄，請依佛學正統義理謹慎翻譯）"
         if commentaries_by_sentence is not None:
-            lines = []
+            # 相鄰經句常對到同一段註疏：每段只列一次，並標明對應哪幾句 ID
+            grouped: dict[tuple, dict[str, Any]] = {}
+            no_comm_ids: list[str] = []
             for item in target_items:
                 sid = item["sentence_id"]
                 sentence_commentaries = commentaries_by_sentence.get(sid, [])
                 if not sentence_commentaries:
-                    lines.append(f"- [ID: {sid}] 無對應註疏節錄")
+                    no_comm_ids.append(sid)
                     continue
                 for c in sentence_commentaries:
-                    orig = str(c.get("original_commentary", ""))
-                    if len(orig) > 700:
-                        orig = orig[:700] + "…"
-                    lines.append(
-                        f"- [ID: {sid}] 【{c.get('dynasty', '')}・{c.get('master_name', '')} "
-                        f"{c.get('work_title', '')}】（{c.get('section_heading', '')}）：{orig}"
+                    key = (
+                        c.get("dynasty", ""),
+                        c.get("master_name", ""),
+                        c.get("work_title", ""),
+                        c.get("section_heading", ""),
+                        str(c.get("original_commentary", "")),
                     )
+                    grouped.setdefault(key, {"c": c, "ids": []})["ids"].append(sid)
+            lines = []
+            for g in grouped.values():
+                c = g["c"]
+                orig = str(c.get("original_commentary", ""))
+                if len(orig) > 700:
+                    orig = orig[:700] + "…"
+                lines.append(
+                    f"- [ID: {', '.join(g['ids'])}] 【{c.get('dynasty', '')}・{c.get('master_name', '')} "
+                    f"{c.get('work_title', '')}】（{c.get('section_heading', '')}）：{orig}"
+                )
+            if no_comm_ids:
+                lines.append(f"- [ID: {', '.join(no_comm_ids)}] 無對應註疏節錄")
             comm_block = "\n".join(lines)
         elif commentaries:
             lines = []

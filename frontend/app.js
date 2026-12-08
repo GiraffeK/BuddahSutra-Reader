@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.21";
+const APP_VERSION = "Ver1.22";
 
 const state = {
   isBackendAvailable: false,
@@ -529,21 +529,30 @@ function buildBatchSentencesPrompt(
 ) {
   let commBlock = "（本批經句目前無對應古大德註疏節錄，請依佛學正統義理謹慎翻譯）";
   if (commentariesBySentence) {
-    const lines = [];
+    // 相鄰經句常對到同一段註疏：每段只列一次，並標明對應哪幾句 ID
+    const grouped = new Map();
+    const noCommIds = [];
     for (const item of targetItems) {
       const sentenceCommentaries = commentariesBySentence[item.sentence_id] || [];
       if (!sentenceCommentaries.length) {
-        lines.push(`- [ID: ${item.sentence_id}] 無對應註疏節錄`);
+        noCommIds.push(item.sentence_id);
         continue;
       }
       for (const c of sentenceCommentaries) {
-        const orig = String(c.original_commentary || "");
-        const clipped = orig.length > 700 ? `${orig.slice(0, 700)}…` : orig;
-        lines.push(
-          `- [ID: ${item.sentence_id}] 【${c.dynasty || ""}・${c.master_name || ""} ${c.work_title || ""}】（${c.section_heading || ""}）：${clipped}`
-        );
+        const key = JSON.stringify([c.dynasty, c.master_name, c.work_title, c.section_heading, c.original_commentary]);
+        if (!grouped.has(key)) grouped.set(key, { c, ids: [] });
+        grouped.get(key).ids.push(item.sentence_id);
       }
     }
+    const lines = [];
+    for (const { c, ids } of grouped.values()) {
+      const orig = String(c.original_commentary || "");
+      const clipped = orig.length > 700 ? `${orig.slice(0, 700)}…` : orig;
+      lines.push(
+        `- [ID: ${ids.join(", ")}] 【${c.dynasty || ""}・${c.master_name || ""} ${c.work_title || ""}】（${c.section_heading || ""}）：${clipped}`
+      );
+    }
+    if (noCommIds.length) lines.push(`- [ID: ${noCommIds.join(", ")}] 無對應註疏節錄`);
     commBlock = lines.join("\n");
   } else if (commentaries && commentaries.length) {
     commBlock = commentaries
@@ -6837,7 +6846,7 @@ async function runBatchGroupAttempt(sentenceIds, forceRefresh, commCursorHint) {
     return await triggerTranslateSentenceGroup(sentenceIds, forceRefresh, {
       signal: controller.signal,
       commCursorHint,
-      silentFallback: true,
+      deferMissing: true,
     });
   } finally {
     clearTimeout(timeoutId);
@@ -6895,7 +6904,11 @@ async function startBatchTranslate(mode = "skip") {
   // 背景靜默註疏游標：不干擾目前畫面閱讀與右側捲動位置
   let batchCommCursorIdx = state.commCursorIdx || 0;
 
-  for (const batchItems of plan.batches) {
+  // 批次漏回句子重排之批（每組最多重排 1 次，避免無限循環）
+  const requeuedBatches = new Set();
+
+  for (let batchIdx = 0; batchIdx < plan.batches.length; batchIdx++) {
+    const batchItems = plan.batches[batchIdx];
     if (
       !batchTranslateState.running ||
       batchTranslateState.runId !== runId ||
@@ -6917,6 +6930,8 @@ async function startBatchTranslate(mode = "skip") {
 
     let batchDone = false;
     let transientRetries = 0;
+    // 本批先前嘗試（如逾時中斷前）已存檔之句子，重試時不再重譯
+    const savedInBatch = new Set();
 
     while (!batchDone) {
       if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
@@ -6924,11 +6939,14 @@ async function startBatchTranslate(mode = "skip") {
         return;
       }
 
+      const attemptIds = batchIds.filter((sid) => !savedInBatch.has(sid));
       const res = await runBatchGroupAttempt(
-        batchIds,
+        attemptIds,
         batchTranslateState.mode === "retranslate",
         batchCommCursorIdx
       );
+      const savedEarlierCount = batchIds.length - attemptIds.length;
+      for (const sid of res?.savedIds || []) savedInBatch.add(sid);
 
       if (!batchTranslateState.running || batchTranslateState.runId !== runId) {
         clearBatchTimer();
@@ -6956,14 +6974,24 @@ async function startBatchTranslate(mode = "skip") {
         return;
       }
 
-      if (res?.ok || (res?.translatedCount || 0) > 0) {
-        const failedCount = res?.failedIds?.length || 0;
-        const okCount = res?.translatedCount || 0;
+      if (!res?.aborted && (res?.ok || (res?.translatedCount || 0) > 0)) {
+        // AI 漏回的句子：排在下一批重譯一次（已重排過者則記為失敗）
+        const missingSet = new Set(res?.missingIds || []);
+        const missingItems = batchItems.filter((it) => missingSet.has(it.sentence_id));
+        let requeuedCount = 0;
+        if (missingItems.length && !requeuedBatches.has(batchItems)) {
+          requeuedBatches.add(missingItems);
+          plan.batches.splice(batchIdx + 1, 0, missingItems);
+          batchTranslateState.totalBatches += 1;
+          requeuedCount = missingItems.length;
+        }
+        const failedCount = (res?.failedIds?.length || 0) + (missingItems.length - requeuedCount);
+        const okCount = (res?.translatedCount || 0) + savedEarlierCount;
         consecutiveFailedBatches = failedCount === batchIds.length ? consecutiveFailedBatches + 1 : 0;
         consecutiveRateLimits = 0;
         batchTranslateState.translated += okCount;
         batchTranslateState.failed += failedCount;
-        batchTranslateState.done += batchIds.length;
+        batchTranslateState.done += batchIds.length - requeuedCount;
         batchTranslateState.doneBatches += 1;
         batchTranslateState.statusNote = "";
         batchTranslateState.isSlow = false;
@@ -7046,8 +7074,9 @@ async function startBatchTranslate(mode = "skip") {
         continue;
       }
 
-      // 重試 1 次後仍失敗 → 標記失敗並自動跳下一批，不卡死整卷
-      batchTranslateState.failed += batchIds.length;
+      // 重試 1 次後仍失敗 → 標記失敗並自動跳下一批，不卡死整卷（中途已存檔者計為已譯）
+      batchTranslateState.translated += savedInBatch.size;
+      batchTranslateState.failed += batchIds.length - savedInBatch.size;
       batchTranslateState.done += batchIds.length;
       batchTranslateState.doneBatches += 1;
       consecutiveFailedBatches += 1;
@@ -7172,7 +7201,8 @@ async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, cho
 }
 
 async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, options = {}) {
-  const { signal = null, commCursorHint = null } = options || {};
+  // deferMissing：批次漏回的句子不在此次呼叫內逐句補翻，改回傳 missingIds 由連續譯經排入下一批
+  const { signal = null, commCursorHint = null, deferMissing = false } = options || {};
   const uniqueIds = [];
   const seen = new Set();
   for (const rawId of Array.isArray(sentenceIds) ? sentenceIds : [sentenceIds]) {
@@ -7199,6 +7229,8 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
   let matchedCommIdx = null;
   let translatedCount = 0;
   let failedIds = [];
+  let missingIds = [];
+  const savedIds = []; // 本次已成功存檔之句子（逾時中斷時供重試排除）
   const chosenProvider = els.providerSelect.value;
   const reqSutraId = state.currentSutraId;
   const reqFascicle = state.currentFascicle;
@@ -7218,8 +7250,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             ? state.userApiKey.trim() || undefined
             : undefined;
 
-      if (uniqueIds.length === 1) {
-        const sid = uniqueIds[0];
+      const translateSingleViaBackend = async (sid) => {
         const res = await apiJson("/api/translate/sentence", {
           method: "POST",
           ...(signal ? { signal } : {}),
@@ -7238,7 +7269,12 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
           state.bundle.translations[sid] = res.entry;
           state.bundle.translations[sid]._lastFromKb = res.from_kb;
         }
-        translatedCount = res.from_kb ? 0 : 1;
+        savedIds.push(sid);
+        if (!res.from_kb) translatedCount += 1;
+      };
+
+      if (uniqueIds.length === 1) {
+        await translateSingleViaBackend(uniqueIds[0]);
       } else {
         const res = await apiJson("/api/translate/batch", {
           method: "POST",
@@ -7261,8 +7297,25 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             state.bundle.translations[sid] = entry;
             state.bundle.translations[sid]._lastFromKb = kbSet.has(sid);
           }
+          savedIds.push(sid);
         }
         translatedCount = (res.translated_ids || []).length;
+
+        // 批次漏回的句子：連續譯經交回佇列；手動點擊則於此逐句補譯
+        const backendMissing = res.missing_ids || [];
+        if (deferMissing) {
+          missingIds = backendMissing;
+        } else {
+          for (const missId of backendMissing) {
+            try {
+              await translateSingleViaBackend(missId);
+            } catch (missErr) {
+              if (missErr?.name === "AbortError" || signal?.aborted) throw missErr;
+              failedIds.push(missId);
+              errorMsg = errorMsg || missErr?.message || String(missErr);
+            }
+          }
+        }
       }
     } else {
       // 純前端 BYOK 模式（支援 Gemini 與 NVIDIA NIM 各自獨立金鑰）
@@ -7293,6 +7346,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
         );
         matchedCommIdx = singleRes.matchedCommIdx;
         translatedCount = 1;
+        savedIds.push(uniqueIds[0]);
       } else {
         const targetItems = uniqueIds.map((sid) => ({
           sentence_id: sid,
@@ -7321,7 +7375,6 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
           : state.lastUsedModel || state.userModel;
 
         const byId = parseBatchTranslationResponse(parsed, targetItems);
-        const missingIds = [];
 
         for (const it of targetItems) {
           const content = byId.get(it.sentence_id);
@@ -7349,10 +7402,11 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             state.bundle.translations[it.sentence_id]._lastFromKb = false;
           }
           translatedCount += 1;
+          savedIds.push(it.sentence_id);
         }
 
-        // 若批次回傳遺漏個別句子，退回單句逐一補譯（限流／取消時不補打）
-        for (const missId of missingIds) {
+        // 若批次回傳遺漏個別句子：連續譯經交回佇列；手動點擊則退回單句逐一補譯（取消時不補打）
+        for (const missId of deferMissing ? [] : missingIds) {
           if (signal?.aborted) {
             const abortErr = new Error("Aborted");
             abortErr.name = "AbortError";
@@ -7361,6 +7415,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
           try {
             await _translateSingleByokCore(missId, reqSutraId, reqFascicle, chosenProvider, signal, matchedCommIdx);
             translatedCount += 1;
+            savedIds.push(missId);
           } catch (missErr) {
             if (missErr?.name === "AbortError" || signal?.aborted) throw missErr;
             failedIds.push(missId);
@@ -7377,7 +7432,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
       wasAborted = true;
     } else {
       errorMsg = err?.message || String(err);
-      failedIds = uniqueIds.filter((sid) => !state.bundle?.translations?.[sid] || forceRefresh);
+      failedIds = uniqueIds.filter((sid) => !savedIds.includes(sid));
     }
   } finally {
     for (const sid of uniqueIds) state.translatingSet.delete(sid);
@@ -7389,7 +7444,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
   }
 
   if (wasAborted) {
-    return { ok: false, aborted: true, translatedCount, failedIds, matchedCommIdx };
+    return { ok: false, aborted: true, translatedCount, failedIds, matchedCommIdx, savedIds };
   }
   const overallOk = translatedCount > 0 || (!errorMsg && failedIds.length === 0);
   return {
@@ -7398,6 +7453,8 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
     translatedCount,
     failedIds,
     matchedCommIdx,
+    savedIds,
+    missingIds: deferMissing ? missingIds : [],
   };
 }
 

@@ -440,6 +440,26 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
 
     lock_key = f"batch:{req.sutra_id}:{req.fascicle}:{':'.join(pending_ids)}"
     async with _get_inflight_lock(lock_key):
+        # 進 lock 後再查一次快取：前一個相同請求（例如前端逾時後重送）可能已翻完存檔
+        if not req.force_refresh:
+            still_pending: list[str] = []
+            for sid in pending_ids:
+                cached = kb.get_sentence_translation(req.sutra_id, req.fascicle, sid)
+                if cached:
+                    entries_map[sid] = cached
+                    from_kb_ids.append(sid)
+                else:
+                    still_pending.append(sid)
+            pending_ids = still_pending
+            if not pending_ids:
+                return {
+                    "entries": entries_map,
+                    "from_kb_ids": from_kb_ids,
+                    "translated_ids": translated_ids,
+                    "missing_ids": [],
+                    "storage_path": storage_path,
+                }
+
         try:
             ctx = kb.get_sentences_batch_with_context(req.sutra_id, req.fascicle, pending_ids)
         except (FileNotFoundError, KeyError) as exc:
@@ -533,38 +553,12 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
         if batch_error is not None and not batch_results:
             raise HTTPException(status_code=503, detail=str(batch_error)) from batch_error
 
-        # 部分遺漏句子以單句流程補齊
-        for sid in missing_ids:
-            s_ctx = kb.get_sentence_with_context(req.sutra_id, req.fascicle, sid)
-            s_comm = commentaries_by_sentence.get(sid, [])
-            content, s_prov, s_model = await llm.translate_sentence(
-                sutra_title=s_ctx["sutra_title"],
-                edition=s_ctx["edition"],
-                target_text=s_ctx["sentence"]["text"],
-                prev_sentences=s_ctx["prev_sentences"],
-                next_sentences=s_ctx["next_sentences"],
-                commentaries=s_comm,
-                provider=req.provider,
-                model_override=req.model,
-                api_key_override=req.api_key,
-            )
-            saved = kb.save_sentence_translation(
-                sutra_id=req.sutra_id,
-                fascicle=req.fascicle,
-                sentence_id=sid,
-                source_text=s_ctx["sentence"]["text"],
-                provider=s_prov,
-                model=s_model,
-                content=content,
-                referenced_masters=sorted({c["master_id"] for c in s_comm}),
-            )
-            entries_map[sid] = saved
-            translated_ids.append(sid)
-
+    # 漏回的句子不在此請求內逐句補翻（避免拖過前端逾時），交回前端當作下一批處理
     return {
         "entries": entries_map,
         "from_kb_ids": from_kb_ids,
         "translated_ids": translated_ids,
+        "missing_ids": missing_ids,
         "storage_path": storage_path,
     }
 
