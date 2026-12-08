@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.19";
+const APP_VERSION = "Ver1.20";
 
 const state = {
   isBackendAvailable: false,
@@ -4063,7 +4063,7 @@ function initByokModal() {
 }
 
 function switchSettingsMainTab(tabName = "ai") {
-  const valid = ["ai", "kb", "lockscreen", "about"].includes(tabName) ? tabName : "ai";
+  const valid = ["ai", "kb", "lockscreen", "help", "about"].includes(tabName) ? tabName : "ai";
   document.querySelectorAll(".settings-main-tab").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.settingsTab === valid);
   });

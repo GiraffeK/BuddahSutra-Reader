@@ -1617,6 +1617,10 @@
 - 升版至 **`Ver1.18`**（`20261207m3`），通過 `node -c` 檢查並推送部署雙站點。
 
 
+## Session 118 — 2026-12-08 產出 Word 版完整使用說明書與實戰技巧（含實機操作截圖）
+- 新增 [scripts/build_user_manual_docx.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_user_manual_docx.py) 並產出 [docs/大正新脩大藏經AI閱讀系統_使用說明書.docx](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/docs/%E5%A4%A7%E6%AD%A3%E6%96%B0%E8%84%A9%E5%A4%A7%E8%97%8F%E7%B6%93AI%E9%96%B1%E8%AE%80%E7%B3%BB%E7%B5%B1_%E4%BD%BF%E7%94%A8%E8%AA%AA%E6%98%8E%E6%9B%B8.docx)，涵蓋加入主畫面固定儲存空間技巧、金色底線辨識、AI 模型紅綠燈檢測與實機截圖、連續譯經、聽經正音／注音／鎖屏顯示、JSON 匯出備份與 4 大設定分頁 Q&A。
+
+
 ## Session 110 — 2026-12-05 擴充「做法 B」佛經高頻破音詞典完整版（499 條分類詞組）
 - 更新 [frontend/data/佛經高頻破音詞典-設定.lst](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/data/佛經高頻破音詞典-設定.lst)：
   - 由原本 90 餘條系統化擴充至 **499 條**（11 大主題分類），完整保留使用者既定詞條（如 `地藏=弟奘`、`虛空藏=虛空奘`、`唯長貪=唯掌貪`、`種智=腫智`、`八還顯見=八環顯現`、`決了=決瞭` 等）。
@@ -2063,3 +2067,18 @@
   2. 解決 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 衝突：完整保留設定頁 4 大分類頁籤，並於「ℹ️ 關於」分頁移除 `Firebase Hosting`（`https://buddahsutra-reader.web.app`）欄位，僅保留 `GitHub Pages` 與 AI API Key 申請網址。
   3. 同步將 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js#L3) 與 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html#L251) 版本號升至 **`Ver1.19`**，更新 `app.js?v=20261207m4`。
   4. 驗證 `node --check frontend/app.js`、衝突標記清零、`buddahsutra-reader.web.app` 移除、`bopomofo_dict.json`（`豁=ㄏㄨㄛˋ`、`tts_force`）與 `T19n0945_1.json` 相容性，並以 `git -c http.sslBackend=openssl push origin main` 完成推送。
+
+
+## Session 119 — 2026-12-08 本機安裝中研院／聯發科 g2pW 破音消歧模型（供離線產表）
+- 於專案 `.venv`（Python 3.12）安裝 `g2pw`、`onnxruntime`、`transformers<5`、CPU 版 `torch`、`opencc-python-reimplemented` 等套件；`.venv` 已被 `.gitignore` 排除。
+- 下載 `g2pw.onnx`（約 606 MB）等模型檔至 `~/.cache/g2pw/`。注意：`g2pw` 套件的 `download_model()` 在目標資料夾已存在時會把模型多包一層 `G2PWModel/`，需手動攤平至 `~/.cache/g2pw/` 才與 `scripts/build_g2pw_sutra_overrides.py` 的路徑一致（已處理）。
+- 推論驗證通過（`還至本處`、`無有是處`、`髮長`、`阿難白佛` 等）。前端執行時仍只讀 `frontend/data/g2pw/*.json` 靜態表，不需此模型。
+
+
+## Session 120 — 2026-12-08 擴充 Word 使用說明書（API Key 申請步驟＋鎖屏 6 模式）並於設定新增「❓ 幫助」分頁（Ver1.20）
+- 更新 [scripts/build_user_manual_docx.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/scripts/build_user_manual_docx.py) 並重新產出 [docs/大正新脩大藏經AI閱讀系統_使用說明書.docx](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/docs/%E5%A4%A7%E6%AD%A3%E6%96%B0%E8%84%A9%E5%A4%A7%E8%97%8F%E7%B6%93AI%E9%96%B1%E8%AE%80%E7%B3%BB%E7%B5%B1_%E4%BD%BF%E7%94%A8%E8%AA%AA%E6%98%8E%E6%9B%B8.docx)：
+  - 新增第 3 章「免費 AI API Key 申請教學」，詳列 Google Gemini API（`AIzaSy...`、免費層 RPM/RPD 與台灣 16:00 重置說明）與 NVIDIA NIM API（`nvapi-...` 僅顯示一次提醒、保留預設 Cloudflare Worker 代理網址）申請步驟。
+  - 擴充第 5 章，詳細介紹 `☁️ 手機鎖屏不斷音 MP3` 服務與 `📱 手機鎖屏顯示` 全 6 種模式對照表（6 行滿頁預切、5 行翻頁 6 接首行、10 行精簡、逐行高亮、雙行零閃爍、極簡省電）。
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)、[frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：
+  - 設定彈窗頂部調整為 5 大分類頁籤（`🤖 引擎`／`📦 知識庫`／`📱 鎖屏`／`❓ 幫助`／`ℹ️ 關於`），新增 `#settingsPaneHelp` 內建互動折疊版完整使用說明書，並升版至 **`Ver1.20`**（`20261208m1`）。
+  - 通過 `.docx` OOXML 驗證與 `node -c` 語法檢查，推送 GitHub 並同步部署 Firebase Hosting。

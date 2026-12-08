@@ -2771,24 +2771,24 @@ mark.comm-hit {
   color: #9e4718;
 }
 
-/* 系統設定彈窗 4 大分類頁籤 */
+/* 系統設定彈窗 5 大分類頁籤 */
 .settings-main-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  padding: 8px 12px 6px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 7px 8px 6px;
   background: #f5eee0;
   border-bottom: 1px solid #e2d5bc;
   flex-shrink: 0;
 }
 
 .settings-main-tab {
-  padding: 6px 4px;
+  padding: 6px 2px;
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
   color: #6b5842;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -2807,6 +2807,81 @@ mark.comm-hit {
   color: var(--accent-dark);
   border-color: #d2bc93;
   box-shadow: 0 1px 3px rgba(74, 52, 24, 0.1);
+}
+
+/* 設定彈窗「❓ 幫助」內建使用說明書折疊卡片 */
+.help-acc {
+  border: 1px solid #e2d5bc;
+  border-radius: 8px;
+  background: #fffdf8;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.help-acc summary {
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  background: #f6efe0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.help-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-acc summary::after {
+  content: "▸";
+  font-size: 12px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.help-acc[open] summary::after {
+  content: "▾";
+}
+
+.help-acc[open] summary {
+  border-bottom: 1px solid #e5d8bf;
+}
+
+.help-acc-body {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #3a2b1c;
+}
+
+.help-acc-body ul,
+.help-acc-body ol {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+}
+
+.help-acc-body li {
+  margin-bottom: 4px;
+}
+
+.help-tip-box {
+  background: #fff6e5;
+  border-left: 3px solid #c47a2c;
+  padding: 7px 10px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #5b340e;
+}
+
+.help-mode-list {
+  font-size: 12px;
+  color: #463523;
 }
 
 /* AI 背景連續譯經 */

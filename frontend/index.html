@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=20261207m3" />
+  <link rel="stylesheet" href="./styles.css?v=20261208m1" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -244,17 +244,18 @@
     </nav>
   </div>
 
-  <!-- 系統設定 Modal（4 大分類頁籤） -->
+  <!-- 系統設定 Modal（5 大分類頁籤） -->
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.19</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.20</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
-        <button type="button" class="settings-main-tab active" data-settings-tab="ai">🤖 AI 引擎</button>
+        <button type="button" class="settings-main-tab active" data-settings-tab="ai">🤖 引擎</button>
         <button type="button" class="settings-main-tab" data-settings-tab="kb">📦 知識庫</button>
-        <button type="button" class="settings-main-tab" data-settings-tab="lockscreen">📱 鎖屏顯示</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="lockscreen">📱 鎖屏</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="help">❓ 幫助</button>
         <button type="button" class="settings-main-tab" data-settings-tab="about">ℹ️ 關於</button>
       </div>
       <div class="modal-body">
@@ -427,7 +428,104 @@
           </div>
         </div>
 
-        <!-- 分頁 4：關於 -->
+        <!-- 分頁 4：幫助（內建使用說明書） -->
+        <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
+          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.20）</h4>
+          <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
+            點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
+          </p>
+
+          <details class="help-acc" open>
+            <summary>⭐ 一、30 秒快速上手：固定「放桌面」當 App（必看！）</summary>
+            <div class="help-acc-body">
+              <div class="help-tip-box">
+                <strong>重要觀念：</strong>LINE 內建瀏覽器、Safari、Edge、Chrome 與桌面捷徑各自使用「獨立」的本機儲存空間。請用手機 Safari（iPhone）或 Chrome（Android）打開後點<strong>「加入主畫面」</strong>固定在桌面，以後都從桌面圖示開啟，翻譯好的經文與金鑰就會永遠留著、不用重譯！
+              </div>
+              <ul>
+                <li><strong>iPhone：</strong>Safari 開啟網址 → 點下方「分享（□↑）」→ 選「加入主畫面」。</li>
+                <li><strong>Android：</strong>Chrome 開啟網址 → 點右上「⋮」→ 選「加到主畫面」。</li>
+                <li><strong>金色底線：</strong>經句底下有金色底線代表已譯好存庫，點一下 0 秒秒開，不耗額度。</li>
+                <li><strong>捲動原文凍結：</strong>點開 AI 翻譯往下滑讀解說時，上方原文會自動固定在頂部方便對照。</li>
+                <li><strong>雙搜尋分工：</strong>目錄框內搜「經名／部別」；頂部 🔍 搜「本卷內文」並用 ▲▼ 跳轉。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="help-acc">
+            <summary>🔑 二、免費 AI API Key 申請教學（Gemini 與 NVIDIA NIM）</summary>
+            <div class="help-acc-body">
+              <p style="margin:0 0 6px;">建議兩組免費金鑰都申請並填入（各自獨立儲存，其中一邊塞車或額度滿可隨時切換）：</p>
+              <p style="margin:6px 0 3px;"><strong>A. Google Gemini API Key（約 2 分鐘，免費免卡）：</strong></p>
+              <ol>
+                <li>前往 <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio 申請頁</a> 並登入 Google 帳號（亦可於「ℹ️ 關於」分頁一鍵複製網址）。</li>
+                <li>點「<strong>Create API key</strong>」建立金鑰，複製 <code>AIzaSy...</code> 開頭的代碼。</li>
+                <li>回到本系統「🤖 引擎 → ✨ Gemini API」貼上並按「<strong>儲存 Gemini 金鑰</strong>」。</li>
+                <li><em>小知識：</em>免費層每日配額於台灣時間<strong>下午 16:00</strong> 重置，不同型號各自有獨立額度。</li>
+              </ol>
+              <p style="margin:8px 0 3px;"><strong>B. NVIDIA NIM API Key（約 3 分鐘，免費大額度）：</strong></p>
+              <ol>
+                <li>前往 <a href="https://build.nvidia.com/settings/api-keys" target="_blank" rel="noopener">NVIDIA Build 金鑰頁</a> 註冊／登入免費帳號。</li>
+                <li>點「<strong>Generate API Key</strong>」並命名，立刻複製 <code>nvapi-...</code> 金鑰（僅顯示一次）。</li>
+                <li>貼到「🤖 引擎 → 🟢 NVIDIA NIM」；下方的 <strong>Cloudflare Worker 代理網址保持系統預設</strong>不用改，直接按「<strong>儲存 NVIDIA 金鑰</strong>」。</li>
+                <li>想改用 NVIDIA 譯經時，把「目前啟用 AI 引擎」改選為「NVIDIA NIM」即可。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="help-acc">
+            <summary>🟢 三、選模型看「綠燈」技巧與「🔄 連續譯經」</summary>
+            <div class="help-acc-body">
+              <ul>
+                <li><strong>挑 🟢 綠燈模型：</strong>遇 <code>🔴 失敗 503</code>（尖峰塞車）或 <code>🟡 配額滿 429</code> 時，在「🤖 引擎」按「<strong>🔄 重新檢測全部</strong>」，點開下拉選單挑選標示「<strong>🟢 可連線</strong>」的型號並儲存即可秒恢復！</li>
+                <li><strong>🔄 連續譯經：</strong>手機點經句後按底部「🔄 連續譯經」（電腦版在 AI 面板標題列「收合」旁），可從該句背景自動翻到本卷結束。</li>
+                <li><strong>模式與防卡：</strong>可自選「⏭️ 略過已翻譯」或「🔁 全部重譯」；內建單句 60 秒逾時自動重試／略過、429 自動冷卻倒數續跑與隨時「⏭️ 略過／⏹ 停止」。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="help-acc">
+            <summary>📱 四、聽經朗讀、注音、正音與「手機鎖屏 6 種模式」</summary>
+            <div class="help-acc-body">
+              <ul>
+                <li><strong>🔊 朗讀與注音：</strong>點「朗讀原文」自選取句（未選句則跳過序文從正經）開讀，點任一句即刻跳轉；點「注音:關」切換「關 → 難字 → 全字」（《楞嚴經》10 卷已依 CH380 注音版校訂）。</li>
+                <li><strong>📖 正音詞典：</strong>點朗讀列旁「📖 正音」可新增「原詞 → 改唸為」（只改發音、不改原字）。</li>
+                <li><strong>☁️ 鎖屏不斷音 MP3：</strong>於「📖 正音」最下方填入 HF Space 網址，語音選單即會出現「曉臻／雲哲（鎖屏MP3）」，iPhone 鎖屏也能持續聽經。</li>
+              </ul>
+              <p style="margin:6px 0 4px;"><strong>📱 手機鎖屏 6 種顯示模式（「📱 鎖屏」分頁調整）：</strong></p>
+              <ul class="help-mode-list">
+                <li><strong>6行封面（滿6行・倒數2字預切）</strong>【預設推薦】：大字顯示 6 行，唸至頁末倒數 2 字提前預翻。</li>
+                <li><strong>6行封面（第5行完翻頁・第6行接首行）</strong>：第 5 行唸完即翻頁，保留第 6 行於下頁首行，上下文不斷裂。</li>
+                <li><strong>10行封面（滿10行・倒數2字預切・精簡字）</strong>：精簡字級每行最寬 18 字含避頭尾，單頁容量最大、最少翻頁。</li>
+                <li><strong>6行封面（逐行高亮跟讀）</strong>：唸到哪行即時高亮該行，方便目視對照。</li>
+                <li><strong>雙行即時經文（零閃爍・最即時）</strong>：改用文字雙行同步，切換零閃爍、反應最快。</li>
+                <li><strong>極簡省電（僅經名與卷／句進度）</strong>：只顯示經名與進度，不繪製封面，最省電省流量。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="help-acc">
+            <summary>💾 五、譯文備份與還原技巧（防資料遺失必看）</summary>
+            <div class="help-acc-body">
+              <ul>
+                <li>譯經耗時，建議每譯完一兩卷就至「📦 知識庫」點「<strong>📥 匯出個人知識庫備份 (JSON)</strong>」保存於手機／電腦／雲端。</li>
+                <li>換新手機、換瀏覽器或分享全經譯文給法友時，點「<strong>📤 匯入知識庫備份 (JSON)</strong>」即可自動合併還原，不覆蓋原有資料。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="help-acc">
+            <summary>❓ 六、常見問題速查（Q&amp;A）</summary>
+            <div class="help-acc-body">
+              <ul>
+                <li><strong>Q：昨天譯的今天在 LINE 點開卻不見？</strong><br />LINE 與 Safari/Chrome/桌面捷徑空間彼此獨立。請固定由「加入主畫面」桌面圖示開啟，或用 JSON 匯出／匯入搬移。</li>
+                <li><strong>Q：遇到 503 或 429 錯誤怎麼辦？</strong><br />到「🤖 引擎」按「🔄 重新檢測全部」，改選「🟢 可連線」模型，或切換 Gemini ↔ NVIDIA NIM。</li>
+                <li><strong>Q：我的金鑰和資料安全嗎？</strong><br />100% 僅存於您本機瀏覽器（LocalStorage / IndexedDB），絕不上傳第三方伺服器。</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <!-- 分頁 5：關於 -->
         <div id="settingsPaneAbout" data-settings-pane="about" style="display:none;">
           <h4 style="margin-top:0;">ℹ️ 系統與隱私說明</h4>
           <p class="modal-desc" style="font-size:12.5px;">
@@ -541,6 +639,6 @@
     </div>
   </div>
 
-  <script src="./app.js?v=20261207m4"></script>
+  <script src="./app.js?v=20261208m1"></script>
 </body>
 </html>
