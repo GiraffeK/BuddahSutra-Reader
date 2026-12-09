@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.23";
+const APP_VERSION = "Ver1.24";
 
 const state = {
   isBackendAvailable: false,
@@ -3757,6 +3757,7 @@ function bindEvents() {
     const collapsed = els.aiPanelWrap.classList.toggle("collapsed");
     els.toggleAiCollapseBtn.textContent = collapsed ? "展開" : "收合";
   });
+  initAiCommSplitter();
 
   els.unlockBtn?.addEventListener("click", () => {
     state.lockedSentenceId = null;
@@ -7671,6 +7672,66 @@ function renderAnalysisPanel(errorMsg = null) {
   }
   document.getElementById("backToSutraBtn")?.addEventListener("click", () => scrollBackToSentence(sid));
   updateMobileSentenceBar();
+}
+
+// 電腦版：AI 譯經與古大德註疏之間的可拖曳分隔線（高度比例記於 localStorage，雙擊恢復預設）
+const AI_PANEL_HEIGHT_KEY = "buddhasutra_ai_panel_height_pct";
+
+function initAiCommSplitter() {
+  const splitter = document.getElementById("aiCommSplitter");
+  const wrap = els.aiPanelWrap;
+  const pane = wrap?.parentElement;
+  if (!splitter || !wrap || !pane) return;
+
+  const applyPct = (pct) => {
+    if (pct === null) {
+      wrap.classList.remove("user-sized");
+      wrap.style.removeProperty("--ai-panel-h");
+    } else {
+      wrap.style.setProperty("--ai-panel-h", `${pct}%`);
+      wrap.classList.add("user-sized");
+    }
+  };
+
+  try {
+    const saved = parseFloat(localStorage.getItem(AI_PANEL_HEIGHT_KEY));
+    if (saved >= 20 && saved <= 85) applyPct(saved);
+  } catch {}
+
+  splitter.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    splitter.setPointerCapture(e.pointerId);
+    splitter.classList.add("dragging");
+    document.body.classList.add("pane-resizing");
+    let lastPct = null;
+    const onMove = (ev) => {
+      const r = pane.getBoundingClientRect();
+      lastPct = Math.round(Math.min(85, Math.max(20, ((ev.clientY - r.top) / r.height) * 100)) * 10) / 10;
+      applyPct(lastPct);
+    };
+    const onUp = () => {
+      splitter.removeEventListener("pointermove", onMove);
+      splitter.removeEventListener("pointerup", onUp);
+      splitter.removeEventListener("pointercancel", onUp);
+      splitter.classList.remove("dragging");
+      document.body.classList.remove("pane-resizing");
+      if (lastPct !== null) {
+        try {
+          localStorage.setItem(AI_PANEL_HEIGHT_KEY, String(lastPct));
+        } catch {}
+      }
+    };
+    splitter.addEventListener("pointermove", onMove);
+    splitter.addEventListener("pointerup", onUp);
+    splitter.addEventListener("pointercancel", onUp);
+  });
+
+  splitter.addEventListener("dblclick", () => {
+    applyPct(null);
+    try {
+      localStorage.removeItem(AI_PANEL_HEIGHT_KEY);
+    } catch {}
+  });
 }
 
 // 由 AI 面板返回左側經文中此句所在之處（手機版先切回經文分頁），並短暫閃爍標示

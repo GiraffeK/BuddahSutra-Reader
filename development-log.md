@@ -2094,3 +2094,9 @@
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：`renderAnalysisPanel()` 之 `.source-quote` 右側新增 `#backToSutraBtn`，點擊呼叫新增之 `scrollBackToSentence()`，將左側經文捲回此句並置中、金色閃爍 1.8 秒；手機版若停在 AI 分頁則先切回經文分頁。
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：新增 `.back-to-sutra-btn` 與 `@keyframes backJumpFlash`。
 - 升版至 **`Ver1.23`**（`app.js?v=20261209m1`、`styles.css?v=20261209m1`），以 Edge 無頭模式於桌機與手機寬度驗證捲動、閃爍與分頁切換。
+
+## Session 123 — 2026-12-09 電腦版 AI 譯經／古大德註疏間新增可拖曳分隔線（Ver1.24）
+- 修改 [frontend/index.html](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/index.html)：於 `#aiPanelWrap` 與 `#commFullPanel` 之間新增 `#aiCommSplitter`。
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：AI 面板預設上限由 44% 提高至 60%；`.pane-splitter` 僅於寬度 1101px 以上顯示，拖曳後以 `.user-sized` 與 `--ai-panel-h` 固定高度，收合時隱藏分隔線。
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：新增 `initAiCommSplitter()`，拖曳範圍 20%～85%，比例存於 `localStorage`（`buddhasutra_ai_panel_height_pct`），雙擊恢復預設。
+- 升版至 **`Ver1.24`**（`app.js?v=20261209m2`、`styles.css?v=20261209m2`），以 Edge 無頭模式模擬滑鼠驗證拖曳、上限、重新整理保留、收合、雙擊復原與窄螢幕隱藏。
