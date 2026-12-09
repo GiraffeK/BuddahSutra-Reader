@@ -2089,3 +2089,8 @@
 - 修改 [backend/llm_service.py](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/backend/llm_service.py) 與 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) 批次提示詞：相同註疏段只列一次並標明對應 ID，減少重複輸入 token。
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js) 連續譯經：漏回句子排入下一批重譯（每組至多 1 次）；重試時排除本批已存檔句子；修正「逾時中斷但已存 1 句」被誤判為整批成功而略過其餘句子之 bug。手動點擊仍當下逐句補譯。
 - 升版至 **`Ver1.22`**（`app.js?v=20261208m3`），通過 `node --check`、`py_compile` 及假 AI／假知識庫之行為測試。
+
+## Session 122 — 2026-12-09 AI 面板經句旁新增「↩ 回經文」按鈕（Ver1.23）
+- 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：`renderAnalysisPanel()` 之 `.source-quote` 右側新增 `#backToSutraBtn`，點擊呼叫新增之 `scrollBackToSentence()`，將左側經文捲回此句並置中、金色閃爍 1.8 秒；手機版若停在 AI 分頁則先切回經文分頁。
+- 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：新增 `.back-to-sutra-btn` 與 `@keyframes backJumpFlash`。
+- 升版至 **`Ver1.23`**（`app.js?v=20261209m1`、`styles.css?v=20261209m1`），以 Edge 無頭模式於桌機與手機寬度驗證捲動、閃爍與分頁切換。

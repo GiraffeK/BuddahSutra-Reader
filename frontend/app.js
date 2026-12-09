@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.22";
+const APP_VERSION = "Ver1.23";
 
 const state = {
   isBackendAvailable: false,
@@ -7660,7 +7660,7 @@ function renderAnalysisPanel(errorMsg = null) {
   }
 
   els.analysisPanel.innerHTML = `
-    <div class="source-quote">${escapeHtml(sourceText)}</div>
+    <div class="source-quote has-back-btn"><span>${escapeHtml(sourceText)}</span><button type="button" id="backToSutraBtn" class="back-to-sutra-btn" title="返回左側經文中此句所在之處">↩ 回經文</button></div>
     ${aiBodyHtml}
     ${errorMsg ? `<div class="error-box">⚠️ ${escapeHtml(errorMsg)}</div>` : ""}
   `;
@@ -7669,7 +7669,27 @@ function renderAnalysisPanel(errorMsg = null) {
   if (retranslateBtn) {
     retranslateBtn.addEventListener("click", () => triggerTranslateSentence(sid, true));
   }
+  document.getElementById("backToSutraBtn")?.addEventListener("click", () => scrollBackToSentence(sid));
   updateMobileSentenceBar();
+}
+
+// 由 AI 面板返回左側經文中此句所在之處（手機版先切回經文分頁），並短暫閃爍標示
+function scrollBackToSentence(sentenceId) {
+  const go = () => {
+    const el = document.querySelector(`.sentence[data-sentence-id="${sentenceId}"]`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("back-jump-flash");
+    void el.offsetWidth; // 重新觸發動畫
+    el.classList.add("back-jump-flash");
+    setTimeout(() => el.classList.remove("back-jump-flash"), 1800);
+  };
+  if (isMobileViewport() && mobileUiState.tab !== "sutra") {
+    setMobileTab("sutra");
+    setTimeout(go, 60);
+  } else {
+    go();
+  }
 }
 
 init();
