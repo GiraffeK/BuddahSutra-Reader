@@ -5,9 +5,12 @@
 """
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import re
+import time
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 import httpx
@@ -15,10 +18,76 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# ---------- 逾時預算（前端連續譯經等待上限為 130 秒，後端必須在此之前回覆） ----------
+# 單次 LLM HTTP 呼叫上限
+LLM_CALL_TIMEOUT_SECS = 100.0
+# 一次翻譯請求的總預算（自請求抵達起算，含等待同句鎖、CBETA 補抓註疏與 JSON 修復重試）
+TRANSLATE_REQUEST_BUDGET_SECS = 115.0
+# JSON 修復重試至少需要的剩餘秒數；不足則直接回報，不再重打
+MIN_REPAIR_BUDGET_SECS = 20.0
+
+
+class LLMTimeoutError(RuntimeError):
+    """AI 供應商在時間預算內未回覆。"""
+
+
+def make_deadline(budget_secs: float = TRANSLATE_REQUEST_BUDGET_SECS) -> float:
+    return time.monotonic() + budget_secs
+
+
+def remaining_secs(deadline: float | None) -> float:
+    if deadline is None:
+        return LLM_CALL_TIMEOUT_SECS
+    return deadline - time.monotonic()
+
+
+def _call_timeout(deadline: float | None) -> float:
+    """本次單一 LLM 呼叫可用秒數（不超過單次上限，也不超過整體剩餘預算）。"""
+    return min(LLM_CALL_TIMEOUT_SECS, remaining_secs(deadline))
+
+
+def _timeout_message(secs: float) -> str:
+    return f"AI 回應逾時（超過 {int(round(secs))} 秒仍未回覆），已中斷本次請求；請稍後重試或改用較快的模型。"
+
+
+async def _run_llm_call(coro: Awaitable[str], timeout: float) -> str:
+    """以 asyncio 為最後防線限制單次呼叫時間（供應商 SDK／httpx 本身也各自設有逾時）。"""
+    try:
+        return await asyncio.wait_for(coro, timeout=timeout + 2.0)
+    except TimeoutError as exc:
+        raise LLMTimeoutError(_timeout_message(timeout)) from exc
+
 
 def _strip_think_tags(raw_text: str) -> str:
     """移除推理模型（如 DeepSeek-R1 / Nemotron）可能輸出的 <think>...</think> 思考區塊。"""
-    return re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
+    text = re.sub(r"<think>.*?</think>", "", raw_text or "", flags=re.DOTALL)
+    # 部分模型樣板省略開頭 <think>，只留結尾 </think>：其前方全為思考內容
+    if "</think>" in text:
+        text = text.split("</think>")[-1]
+    return text.strip()
+
+
+def _extract_think_text(raw_text: str) -> str:
+    """取出推理模型的思考內容（僅供畫面顯示，不寫入知識庫）。"""
+    raw_text = raw_text or ""
+    parts = [m.strip() for m in re.findall(r"<think>(.*?)</think>", raw_text, flags=re.DOTALL)]
+    remainder = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL)
+    if "</think>" in remainder:
+        parts.append(remainder.split("</think>")[0].replace("<think>", "").strip())
+    return "\n\n".join(p for p in parts if p)
+
+
+def _with_think_capture(
+    generate: Callable[[str], Awaitable[str]], sink: list[str]
+) -> Callable[[str], Awaitable[str]]:
+    """包裝 generate：記下最後一次回覆的思考內容（JSON 修復重試時以被採用的那次為準）。"""
+
+    async def wrapped(prompt: str) -> str:
+        raw = await generate(prompt)
+        sink[:] = [_extract_think_text(raw)]
+        return raw
+
+    return wrapped
 
 
 def _extract_json_block(raw_text: str) -> Any:
@@ -37,6 +106,56 @@ def _extract_json_block(raw_text: str) -> Any:
         elif obj_start != -1 and obj_end != -1 and obj_end > obj_start:
             text = text[obj_start : obj_end + 1]
     return json.loads(text)
+
+
+def _has_translation_content(value: Any) -> bool:
+    return isinstance(value, dict) and any(
+        str(value.get(key) or "").strip()
+        for key in ("literal_translation", "colloquial_translation")
+    )
+
+
+def _has_batch_translation_content(value: Any) -> bool:
+    if isinstance(value, list):
+        items = value
+    elif isinstance(value, dict):
+        items = value.get("items") or value.get("results") or []
+    else:
+        return False
+    return isinstance(items, list) and any(_has_translation_content(item) for item in items)
+
+
+async def _generate_json_with_repair(
+    prompt: str,
+    generate: Callable[[str], Awaitable[str]],
+    validate: Callable[[Any], bool],
+    deadline: float | None = None,
+) -> Any:
+    retry_prompt = prompt
+    for attempt in range(2):
+        timeout = _call_timeout(deadline)
+        if timeout <= 1.0:
+            raise LLMTimeoutError(_timeout_message(TRANSLATE_REQUEST_BUDGET_SECS))
+        try:
+            raw = await _run_llm_call(generate(retry_prompt), timeout)
+            parsed = _extract_json_block(raw)
+            if not validate(parsed):
+                raise ValueError("回覆缺少有效的翻譯項目")
+            return parsed
+        except ValueError as exc:
+            if attempt:
+                raise RuntimeError("AI 回覆格式無效；已自動重新生成一次仍無效。") from exc
+            if remaining_secs(deadline) < MIN_REPAIR_BUDGET_SECS:
+                raise RuntimeError(
+                    "AI 回覆格式無效；剩餘時間不足以自動重新生成（避免超過等待上限），請稍後重試。"
+                ) from exc
+            retry_prompt = (
+                f"{prompt}\n\n"
+                "【自動格式修復重試】前一次回覆不是完整有效的 JSON，或缺少有效翻譯。"
+                "請根據原始要求重新生成，只輸出完整、合法的 JSON，不要附加說明或 Markdown；"
+                "請縮短解析內容並最多列出 3 個名相，確保 JSON 完整閉合。"
+            )
+    raise RuntimeError("AI 回覆格式無效；已自動重新生成一次仍無效。")
 
 
 class LLMTranslationService:
@@ -145,7 +264,8 @@ class LLMTranslationService:
         provider: str | None = None,
         model_override: str | None = None,
         api_key_override: str | None = None,
-    ) -> tuple[dict[str, Any], str, str]:
+        deadline: float | None = None,
+    ) -> tuple[dict[str, Any], str, str, str]:
         chosen_provider = (provider or self.default_provider or "gemini").lower()
         prompt = self._build_sentence_prompt(
             sutra_title, edition, target_text, prev_sentences, next_sentences, commentaries
@@ -153,24 +273,44 @@ class LLMTranslationService:
 
         if chosen_provider == "gemini":
             model_name = model_override or self.gemini_model
-            raw = await self._call_gemini(prompt, model_name, expect_json=True, api_key_override=api_key_override)
         elif chosen_provider == "nvidia":
             model_name = model_override or self.nvidia_model
-            raw = await self._call_nvidia(prompt, model_name, expect_json=True, api_key_override=api_key_override)
         elif chosen_provider == "ollama":
             model_name = model_override or self.ollama_model
-            raw = await self._call_ollama(prompt, model_name, expect_json=True)
         else:
             raise ValueError(f"不支援的 LLM 引擎：{chosen_provider}")
 
-        parsed = _extract_json_block(raw)
+        async def generate(request_prompt: str) -> str:
+            timeout = _call_timeout(deadline)
+            if chosen_provider == "gemini":
+                return await self._call_gemini(
+                    request_prompt,
+                    model_name,
+                    expect_json=True,
+                    api_key_override=api_key_override,
+                    timeout=timeout,
+                )
+            if chosen_provider == "nvidia":
+                return await self._call_nvidia(
+                    request_prompt,
+                    model_name,
+                    expect_json=True,
+                    api_key_override=api_key_override,
+                    timeout=timeout,
+                )
+            return await self._call_ollama(request_prompt, model_name, expect_json=True, timeout=timeout)
+
+        think: list[str] = []
+        parsed = await _generate_json_with_repair(
+            prompt, _with_think_capture(generate, think), _has_translation_content, deadline
+        )
         content = {
             "literal_translation": str(parsed.get("literal_translation", "")).strip(),
             "colloquial_translation": str(parsed.get("colloquial_translation", "")).strip(),
             "dharma_analysis": str(parsed.get("dharma_analysis", "")).strip(),
             "terms": parsed.get("terms") if isinstance(parsed.get("terms"), list) else [],
         }
-        return content, chosen_provider, model_name
+        return content, chosen_provider, model_name, (think[0] if think else "")
 
     def _build_batch_sentences_prompt(
         self,
@@ -275,7 +415,8 @@ class LLMTranslationService:
         model_override: str | None = None,
         api_key_override: str | None = None,
         commentaries_by_sentence: dict[str, list[dict[str, Any]]] | None = None,
-    ) -> tuple[dict[str, dict[str, Any]], str, str]:
+        deadline: float | None = None,
+    ) -> tuple[dict[str, dict[str, Any]], str, str, str]:
         chosen_provider = (provider or self.default_provider or "gemini").lower()
         prompt = self._build_batch_sentences_prompt(
             sutra_title,
@@ -289,23 +430,38 @@ class LLMTranslationService:
 
         if chosen_provider == "gemini":
             model_name = model_override or self.gemini_model
-            raw = await self._call_gemini(prompt, model_name, expect_json=True, api_key_override=api_key_override)
         elif chosen_provider == "nvidia":
             model_name = model_override or self.nvidia_model
-            raw = await self._call_nvidia(
-                prompt,
-                model_name,
-                expect_json=True,
-                api_key_override=api_key_override,
-                max_tokens=6144,
-            )
         elif chosen_provider == "ollama":
             model_name = model_override or self.ollama_model
-            raw = await self._call_ollama(prompt, model_name, expect_json=True)
         else:
             raise ValueError(f"不支援的 LLM 引擎：{chosen_provider}")
 
-        parsed = _extract_json_block(raw)
+        async def generate(request_prompt: str) -> str:
+            timeout = _call_timeout(deadline)
+            if chosen_provider == "gemini":
+                return await self._call_gemini(
+                    request_prompt,
+                    model_name,
+                    expect_json=True,
+                    api_key_override=api_key_override,
+                    timeout=timeout,
+                )
+            if chosen_provider == "nvidia":
+                return await self._call_nvidia(
+                    request_prompt,
+                    model_name,
+                    expect_json=True,
+                    api_key_override=api_key_override,
+                    max_tokens=6144,
+                    timeout=timeout,
+                )
+            return await self._call_ollama(request_prompt, model_name, expect_json=True, timeout=timeout)
+
+        think: list[str] = []
+        parsed = await _generate_json_with_repair(
+            prompt, _with_think_capture(generate, think), _has_batch_translation_content, deadline
+        )
         if isinstance(parsed, list):
             raw_items = parsed
         elif isinstance(parsed, dict):
@@ -339,7 +495,7 @@ class LLMTranslationService:
                 "terms": item.get("terms") if isinstance(item.get("terms"), list) else [],
             }
 
-        return results_by_id, chosen_provider, model_name
+        return results_by_id, chosen_provider, model_name, (think[0] if think else "")
 
     async def translate_commentary(
         self,
@@ -349,6 +505,7 @@ class LLMTranslationService:
         provider: str | None = None,
         model_override: str | None = None,
         api_key_override: str | None = None,
+        deadline: float | None = None,
     ) -> tuple[str, str, str]:
         chosen_provider = (provider or self.default_provider or "gemini").lower()
         prompt = f"""你是精通漢傳佛學的學者。請將以下古大德文言註疏翻譯為清晰易懂的繁體中文白話導讀（3~5句即可，保留佛學精義）：
@@ -359,17 +516,25 @@ class LLMTranslationService:
 
 請直接輸出白話導讀文字，不需額外標題。"""
 
+        timeout = _call_timeout(deadline)
+        if timeout <= 1.0:
+            raise LLMTimeoutError(_timeout_message(TRANSLATE_REQUEST_BUDGET_SECS))
         if chosen_provider == "gemini":
             model_name = model_override or self.gemini_model
-            raw = await self._call_gemini(prompt, model_name, expect_json=False, api_key_override=api_key_override)
+            call = self._call_gemini(
+                prompt, model_name, expect_json=False, api_key_override=api_key_override, timeout=timeout
+            )
         elif chosen_provider == "nvidia":
             model_name = model_override or self.nvidia_model
-            raw = await self._call_nvidia(prompt, model_name, expect_json=False, api_key_override=api_key_override)
+            call = self._call_nvidia(
+                prompt, model_name, expect_json=False, api_key_override=api_key_override, timeout=timeout
+            )
         elif chosen_provider == "ollama":
             model_name = model_override or self.ollama_model
-            raw = await self._call_ollama(prompt, model_name, expect_json=False)
+            call = self._call_ollama(prompt, model_name, expect_json=False, timeout=timeout)
         else:
             raise ValueError(f"不支援的 LLM 引擎：{chosen_provider}")
+        raw = await _run_llm_call(call, timeout)
 
         return _strip_think_tags(raw), chosen_provider, model_name
 
@@ -379,6 +544,7 @@ class LLMTranslationService:
         model_name: str,
         expect_json: bool,
         api_key_override: str | None = None,
+        timeout: float = LLM_CALL_TIMEOUT_SECS,
     ) -> str:
         # 每次呼叫重新讀取 .env 以支援使用者熱更新金鑰
         load_dotenv(override=True)
@@ -390,15 +556,17 @@ class LLMTranslationService:
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=api_key)
+        # SDK 預設不設逾時：一定要明確指定，否則卡住的執行緒會一直佔住同句鎖
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=max(1000, int(timeout * 1000))),
+        )
         config = types.GenerateContentConfig(
             temperature=0.2,
             max_output_tokens=8192,
             response_mime_type="application/json" if expect_json else "text/plain",
         )
         # google-genai client 呼叫為同步，以 asyncio.to_thread 避免阻塞事件迴圈
-        import asyncio
-
         def _sync_call() -> str:
             resp = client.models.generate_content(
                 model=model_name,
@@ -407,7 +575,14 @@ class LLMTranslationService:
             )
             return resp.text or ""
 
-        return await asyncio.to_thread(_sync_call)
+        try:
+            return await asyncio.to_thread(_sync_call)
+        except httpx.TimeoutException as exc:
+            raise LLMTimeoutError(_timeout_message(timeout)) from exc
+        except Exception as exc:
+            if "timeout" in type(exc).__name__.lower() or "timed out" in str(exc).lower():
+                raise LLMTimeoutError(_timeout_message(timeout)) from exc
+            raise
 
     async def probe_gemini_model(
         self,
@@ -494,7 +669,13 @@ class LLMTranslationService:
                 "message": str(exc)[:180],
             }
 
-    async def _call_ollama(self, prompt: str, model_name: str, expect_json: bool) -> str:
+    async def _call_ollama(
+        self,
+        prompt: str,
+        model_name: str,
+        expect_json: bool,
+        timeout: float = LLM_CALL_TIMEOUT_SECS,
+    ) -> str:
         payload: dict[str, Any] = {
             "model": model_name,
             "messages": [{"role": "user", "content": prompt}],
@@ -504,11 +685,16 @@ class LLMTranslationService:
         if expect_json:
             payload["format"] = "json"
         try:
-            async with httpx.AsyncClient(timeout=120.0) as client:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10.0)) as client:
                 r = await client.post(f"{self.ollama_base_url}/api/chat", json=payload)
                 r.raise_for_status()
                 data = r.json()
-                return data.get("message", {}).get("content", "")
+                message = data.get("message", {}) or {}
+                content = message.get("content", "") or ""
+                thinking = str(message.get("thinking") or "").strip()
+                return f"<think>{thinking}</think>{content}" if thinking else content
+        except httpx.TimeoutException as exc:
+            raise LLMTimeoutError(_timeout_message(timeout)) from exc
         except httpx.ConnectError as exc:
             raise RuntimeError(
                 f"無法連線至本機 Ollama（{self.ollama_base_url}）。請先啟動 Ollama 服務並確認已下載模型 {model_name}。"
@@ -521,6 +707,7 @@ class LLMTranslationService:
         expect_json: bool,
         api_key_override: str | None = None,
         max_tokens: int = 4096,
+        timeout: float = LLM_CALL_TIMEOUT_SECS,
     ) -> str:
         load_dotenv(override=True)
         api_key = (api_key_override or os.getenv("NVIDIA_API_KEY", "")).strip()
@@ -542,24 +729,34 @@ class LLMTranslationService:
             "max_tokens": max_tokens,
             "stream": False,
         }
-        async with httpx.AsyncClient(timeout=120.0) as client:
-            r = await client.post(url, headers=headers, json=payload)
-            if r.status_code != 200:
-                detail = r.text[:240]
-                try:
-                    j = r.json()
-                    detail = str(j.get("detail") or j.get("error", {}).get("message") or detail)
-                except Exception:
-                    pass
-                raise RuntimeError(f"NVIDIA NIM API 錯誤（HTTP {r.status_code}）：{detail}")
-            data = r.json()
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10.0)) as client:
+                r = await client.post(url, headers=headers, json=payload)
+        except httpx.TimeoutException as exc:
+            raise LLMTimeoutError(_timeout_message(timeout)) from exc
+        if r.status_code != 200:
+            detail = r.text[:240]
+            try:
+                j = r.json()
+                detail = str(j.get("detail") or j.get("error", {}).get("message") or detail)
+            except Exception:
+                pass
+            raise RuntimeError(f"NVIDIA NIM API 錯誤（HTTP {r.status_code}）：{detail}")
+        data = r.json()
         choices = data.get("choices") or []
         if not choices:
-            raise RuntimeError("NVIDIA NIM 未回傳有效內容")
-        msg = choices[0].get("message") or {}
+            raise ValueError("NVIDIA NIM 未回傳有效內容")
+        choice = choices[0]
+        if choice.get("finish_reason") in {"length", "max_tokens"}:
+            raise ValueError("NVIDIA NIM 回覆達輸出 token 上限，JSON 可能遭截斷")
+        msg = choice.get("message") or {}
         content = msg.get("content") or ""
+        # 部分 NIM 推理模型把思考放在獨立欄位，統一包成 <think> 以便上層取出顯示
+        reasoning = str(msg.get("reasoning_content") or msg.get("reasoning") or "").strip()
+        if reasoning and "<think>" not in content:
+            content = f"<think>{reasoning}</think>{content}"
         if not content.strip():
-            raise RuntimeError("NVIDIA NIM 回傳空內容")
+            raise ValueError("NVIDIA NIM 回傳空內容")
         return content
 
     async def probe_nvidia_model(

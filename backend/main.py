@@ -5,6 +5,7 @@ BuddhaSutra-Reader FastAPI 主服務。
 from __future__ import annotations
 
 import asyncio
+import time
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +23,12 @@ from backend.cbeta_fetcher import (
 )
 from backend.gaiji import normalize_paragraphs
 from backend.kb_store import KnowledgeBaseStore
-from backend.llm_service import LLMTranslationService
+from backend.llm_service import (
+    LLMTimeoutError,
+    LLMTranslationService,
+    make_deadline,
+    remaining_secs,
+)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 KB_DIR = ROOT_DIR / "translation_kb"
@@ -68,6 +74,57 @@ _NETWORK_HINT = (
 )
 
 
+# ---------- AI 翻譯逾時與重送去重 ----------
+# 向 CBETA 補抓註疏的上限；並至少保留此秒數給 AI 翻譯本身
+COMMENTARY_LOOKUP_TIMEOUT_SECS = 25.0
+LLM_RESERVED_SECS = 60.0
+# 同一個 client_request_id（前端逾時重送沿用同一 ID）已存檔之句子，保留 10 分鐘供重送直接取用
+_REQUEST_MEMO_TTL_SECS = 600.0
+_saved_by_request: dict[str, tuple[float, set[str]]] = {}
+
+
+def _ids_saved_by_request(request_id: str | None) -> set[str]:
+    now = time.monotonic()
+    for rid in [k for k, (t, _) in _saved_by_request.items() if now - t > _REQUEST_MEMO_TTL_SECS]:
+        _saved_by_request.pop(rid, None)
+    if not request_id:
+        return set()
+    hit = _saved_by_request.get(request_id)
+    return set(hit[1]) if hit else set()
+
+
+def _mark_saved_by_request(request_id: str | None, sentence_ids: list[str]) -> None:
+    if not request_id or not sentence_ids:
+        return
+    _, ids = _saved_by_request.get(request_id, (0.0, set()))
+    ids.update(sentence_ids)
+    _saved_by_request[request_id] = (time.monotonic(), ids)
+
+
+async def _within_lookup_budget(coro: Any, deadline: float, default: Any) -> Any:
+    """CBETA 補抓註疏不得吃掉 AI 翻譯的時間預算；逾時則不帶註疏繼續翻譯。"""
+    timeout = min(COMMENTARY_LOOKUP_TIMEOUT_SECS, remaining_secs(deadline) - LLM_RESERVED_SECS)
+    if timeout <= 0:
+        # 協程尚未開始：close()；asyncio.gather 已排程的 future：cancel()
+        if hasattr(coro, "close"):
+            coro.close()
+        else:
+            coro.cancel()
+        return default
+    try:
+        return await asyncio.wait_for(coro, timeout=timeout)
+    except TimeoutError:
+        print(f"[translate] CBETA 註疏補抓超過 {timeout:.0f} 秒，本次不帶註疏繼續翻譯")
+        return default
+
+
+def _llm_http_error(exc: BaseException) -> HTTPException:
+    detail = str(exc).strip() or type(exc).__name__
+    if isinstance(exc, LLMTimeoutError):
+        return HTTPException(status_code=504, detail=detail)
+    return HTTPException(status_code=503, detail=detail)
+
+
 def _is_network_error(exc: BaseException) -> bool:
     import httpx
 
@@ -83,6 +140,9 @@ class TranslateSentenceRequest(BaseModel):
     api_key: str | None = None
     selected_masters: list[str] | None = None
     force_refresh: bool = False
+    client_request_id: str | None = Field(
+        default=None, description="前端逾時重送沿用同一 ID；重譯模式下已由同 ID 譯好的句子直接取用，不重打 API"
+    )
 
 
 class TranslateBatchRequest(BaseModel):
@@ -94,6 +154,7 @@ class TranslateBatchRequest(BaseModel):
     api_key: str | None = None
     selected_masters: list[str] | None = None
     force_refresh: bool = False
+    client_request_id: str | None = None
 
 
 class TranslateCommentaryRequest(BaseModel):
@@ -304,14 +365,20 @@ async def get_fascicle_bundle(sutra_id: str, fascicle: int) -> dict[str, Any]:
 
 @app.post("/api/translate/sentence")
 async def translate_sentence(req: TranslateSentenceRequest) -> dict[str, Any]:
+    return await _translate_sentence_impl(req, make_deadline())
+
+
+async def _translate_sentence_impl(req: TranslateSentenceRequest, deadline: float) -> dict[str, Any]:
     lock_key = f"{req.sutra_id}:{req.fascicle}:{req.sentence_id}"
     storage_path = kb.get_storage_paths(req.sutra_id, req.fascicle)["translation_file"]
     async with _get_inflight_lock(lock_key):
         # Step 1: Cache-First 查詢本地翻譯知識庫
-        if not req.force_refresh:
+        # 重譯模式下，若同一 client_request_id（前端逾時重送）已譯好此句，直接取用，避免重複扣配額
+        reused = req.sentence_id in _ids_saved_by_request(req.client_request_id)
+        if not req.force_refresh or reused:
             cached = kb.get_sentence_translation(req.sutra_id, req.fascicle, req.sentence_id)
             if cached:
-                return {"from_kb": True, "entry": cached, "storage_path": storage_path}
+                return {"from_kb": not reused, "entry": cached, "storage_path": storage_path}
 
         # Step 2: 讀取原文上下文與已勾選古大德註疏
         try:
@@ -330,8 +397,12 @@ async def translate_sentence(req: TranslateSentenceRequest) -> dict[str, Any]:
                 if req.selected_masters
                 else all_masters
             )
-            fetched_map = await search_cbeta_commentaries_for_sentence(
-                req.sutra_id, req.fascicle, req.sentence_id, ctx["sentence"]["text"], target_masters
+            fetched_map = await _within_lookup_budget(
+                search_cbeta_commentaries_for_sentence(
+                    req.sutra_id, req.fascicle, req.sentence_id, ctx["sentence"]["text"], target_masters
+                ),
+                deadline,
+                {},
             )
             for mid, new_entries in fetched_map.items():
                 kb.save_commentary_entries(req.sutra_id, mid, req.fascicle, new_entries)
@@ -342,7 +413,7 @@ async def translate_sentence(req: TranslateSentenceRequest) -> dict[str, Any]:
 
         # Step 3: 呼叫 LLM（支援 Gemini、NVIDIA NIM、Ollama）
         try:
-            content, used_provider, used_model = await llm.translate_sentence(
+            content, used_provider, used_model, reasoning = await llm.translate_sentence(
                 sutra_title=ctx["sutra_title"],
                 edition=ctx["edition"],
                 target_text=ctx["sentence"]["text"],
@@ -352,9 +423,10 @@ async def translate_sentence(req: TranslateSentenceRequest) -> dict[str, Any]:
                 provider=req.provider,
                 model_override=req.model,
                 api_key_override=req.api_key,
+                deadline=deadline,
             )
         except Exception as exc:
-            raise HTTPException(status_code=503, detail=str(exc)) from exc
+            raise _llm_http_error(exc) from exc
 
         # Step 4: 原子寫入本地翻譯知識庫
         referenced_masters = sorted({c["master_id"] for c in commentaries})
@@ -368,12 +440,15 @@ async def translate_sentence(req: TranslateSentenceRequest) -> dict[str, Any]:
             content=content,
             referenced_masters=referenced_masters,
         )
-        return {"from_kb": False, "entry": saved, "storage_path": storage_path}
+        _mark_saved_by_request(req.client_request_id, [req.sentence_id])
+        # reasoning（推理模型思考內容）只隨回應回傳供畫面顯示，不寫入知識庫
+        return {"from_kb": False, "entry": saved, "storage_path": storage_path, "reasoning": reasoning}
 
 
 @app.post("/api/translate/batch")
 async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str, Any]:
     """批次打包翻譯多句連續經文，回傳後各自獨立存回原 sentence_id 知識庫。"""
+    deadline = make_deadline()
     unique_ids: list[str] = []
     seen_ids: set[str] = set()
     for raw_sid in req.sentence_ids:
@@ -391,18 +466,23 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
     entries_map: dict[str, Any] = {}
     from_kb_ids: list[str] = []
     translated_ids: list[str] = []
-    pending_ids: list[str] = []
 
-    if not req.force_refresh:
-        for sid in unique_ids:
-            cached = kb.get_sentence_translation(req.sutra_id, req.fascicle, sid)
-            if cached:
-                entries_map[sid] = cached
-                from_kb_ids.append(sid)
-            else:
-                pending_ids.append(sid)
-    else:
-        pending_ids = list(unique_ids)
+    def take_cached(ids: list[str]) -> list[str]:
+        """取用快取；重譯模式只取用同一 client_request_id 先前已譯好的句子。回傳仍需翻譯者。"""
+        reused_ids = _ids_saved_by_request(req.client_request_id)
+        still: list[str] = []
+        for sid in ids:
+            reused = sid in reused_ids
+            if not req.force_refresh or reused:
+                cached = kb.get_sentence_translation(req.sutra_id, req.fascicle, sid)
+                if cached:
+                    entries_map[sid] = cached
+                    (translated_ids if reused else from_kb_ids).append(sid)
+                    continue
+            still.append(sid)
+        return still
+
+    pending_ids = take_cached(unique_ids)
 
     if not pending_ids:
         return {
@@ -414,7 +494,7 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
 
     # 若待譯僅剩 1 句，直接沿用單句流程（附擴展前後文）
     if len(pending_ids) == 1:
-        single_res = await translate_sentence(
+        single_res = await _translate_sentence_impl(
             TranslateSentenceRequest(
                 sutra_id=req.sutra_id,
                 fascicle=req.fascicle,
@@ -424,7 +504,9 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
                 api_key=req.api_key,
                 selected_masters=req.selected_masters,
                 force_refresh=req.force_refresh,
-            )
+                client_request_id=req.client_request_id,
+            ),
+            deadline,
         )
         entries_map[pending_ids[0]] = single_res["entry"]
         if single_res.get("from_kb"):
@@ -436,29 +518,22 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
             "from_kb_ids": from_kb_ids,
             "translated_ids": translated_ids,
             "storage_path": storage_path,
+            "reasoning": single_res.get("reasoning", ""),
         }
 
     lock_key = f"batch:{req.sutra_id}:{req.fascicle}:{':'.join(pending_ids)}"
     async with _get_inflight_lock(lock_key):
         # 進 lock 後再查一次快取：前一個相同請求（例如前端逾時後重送）可能已翻完存檔
-        if not req.force_refresh:
-            still_pending: list[str] = []
-            for sid in pending_ids:
-                cached = kb.get_sentence_translation(req.sutra_id, req.fascicle, sid)
-                if cached:
-                    entries_map[sid] = cached
-                    from_kb_ids.append(sid)
-                else:
-                    still_pending.append(sid)
-            pending_ids = still_pending
-            if not pending_ids:
-                return {
-                    "entries": entries_map,
-                    "from_kb_ids": from_kb_ids,
-                    "translated_ids": translated_ids,
-                    "missing_ids": [],
-                    "storage_path": storage_path,
-                }
+        # （重譯模式則以 client_request_id 辨認是否為同一批的重送）
+        pending_ids = take_cached(pending_ids)
+        if not pending_ids:
+            return {
+                "entries": entries_map,
+                "from_kb_ids": from_kb_ids,
+                "translated_ids": translated_ids,
+                "missing_ids": [],
+                "storage_path": storage_path,
+            }
 
         try:
             ctx = kb.get_sentences_batch_with_context(req.sutra_id, req.fascicle, pending_ids)
@@ -482,19 +557,23 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
                 else all_masters
             )
             if target_masters:
-                fetched_by_sentence = await asyncio.gather(
-                    *(
-                        search_cbeta_commentaries_for_sentence(
-                            req.sutra_id,
-                            req.fascicle,
-                            sid,
-                            next(
-                                s["text"] for s in ctx["sentences"] if s["sentence_id"] == sid
-                            ),
-                            target_masters,
+                fetched_by_sentence = await _within_lookup_budget(
+                    asyncio.gather(
+                        *(
+                            search_cbeta_commentaries_for_sentence(
+                                req.sutra_id,
+                                req.fascicle,
+                                sid,
+                                next(
+                                    s["text"] for s in ctx["sentences"] if s["sentence_id"] == sid
+                                ),
+                                target_masters,
+                            )
+                            for sid in missing_commentary_ids
                         )
-                        for sid in missing_commentary_ids
-                    )
+                    ),
+                    deadline,
+                    [],
                 )
                 for sid, fetched_map in zip(missing_commentary_ids, fetched_by_sentence):
                     for mid, new_entries in fetched_map.items():
@@ -504,11 +583,12 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
                     )
 
         batch_results: dict[str, dict[str, Any]] = {}
+        batch_reasoning = ""
         used_provider = ""
         used_model = ""
         batch_error: Exception | None = None
         try:
-            batch_results, used_provider, used_model = await llm.translate_sentences_batch(
+            batch_results, used_provider, used_model, batch_reasoning = await llm.translate_sentences_batch(
                 sutra_title=ctx["sutra_title"],
                 edition=ctx["edition"],
                 target_items=[
@@ -521,6 +601,7 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
                 model_override=req.model,
                 api_key_override=req.api_key,
                 commentaries_by_sentence=commentaries_by_sentence,
+                deadline=deadline,
             )
         except Exception as exc:
             batch_error = exc
@@ -546,12 +627,13 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
                 )
                 entries_map[sid] = saved
                 translated_ids.append(sid)
+                _mark_saved_by_request(req.client_request_id, [sid])
             else:
                 missing_ids.append(sid)
 
         # 若整批失敗且完全無任何解析結果，直接向上回報錯誤（避免在限速時又連打單句）
         if batch_error is not None and not batch_results:
-            raise HTTPException(status_code=503, detail=str(batch_error)) from batch_error
+            raise _llm_http_error(batch_error) from batch_error
 
     # 漏回的句子不在此請求內逐句補翻（避免拖過前端逾時），交回前端當作下一批處理
     return {
@@ -560,6 +642,7 @@ async def translate_sentences_batch_api(req: TranslateBatchRequest) -> dict[str,
         "translated_ids": translated_ids,
         "missing_ids": missing_ids,
         "storage_path": storage_path,
+        "reasoning": batch_reasoning,
     }
 
 
@@ -698,6 +781,7 @@ async def lookup_commentaries(req: LookupCommentariesRequest) -> dict[str, Any]:
 
 @app.post("/api/translate/commentary")
 async def translate_commentary(req: TranslateCommentaryRequest) -> dict[str, Any]:
+    deadline = make_deadline()
     if not req.force_refresh:
         cached = kb.get_commentary_translation(
             req.sutra_id, req.master_id, req.fascicle, req.commentary_id
@@ -726,9 +810,10 @@ async def translate_commentary(req: TranslateCommentaryRequest) -> dict[str, Any
             provider=req.provider,
             model_override=req.model,
             api_key_override=req.api_key,
+            deadline=deadline,
         )
     except Exception as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise _llm_http_error(exc) from exc
 
     saved = kb.save_commentary_translation(
         sutra_id=req.sutra_id,

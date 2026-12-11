@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.24";
+const APP_VERSION = "Ver1.27";
 
 const state = {
   isBackendAvailable: false,
@@ -169,6 +169,11 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function isLocalhostOrigin() {
+  const hostname = typeof window === "undefined" ? "" : String(window.location.hostname || "").toLowerCase();
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1" || hostname === "[::1]";
+}
+
 async function apiJson(url, options = {}) {
   const res = await fetch(url, {
     headers: { "Content-Type": "application/json" },
@@ -176,9 +181,22 @@ async function apiJson(url, options = {}) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new Error(data.detail || `HTTP ${res.status}`);
+    const err = new Error(data.detail || `HTTP ${res.status}`);
+    err.status = res.status;
+    throw err;
   }
   return data;
+}
+
+function markBackendUnavailable(err) {
+  if (Number.isInteger(err?.status)) return;
+  state.isBackendAvailable = false;
+  if (els.appModeLabel) {
+    els.appModeLabel.textContent = isLocalhostOrigin()
+      ? "本機後端未連線（不使用 Cloudflare）"
+      : "雲端純前端模式 (Firebase Hosting / Client-Only)";
+    els.appModeLabel.style.color = "#8c5a2b";
+  }
 }
 
 // ==================== 本地 IndexedDB 知識庫管理 ====================
@@ -749,63 +767,47 @@ const NVIDIA_FALLBACK_MODELS = [
 ];
 
 function stripThinkTags(text) {
-  return String(text || "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+  let out = String(text || "").replace(/<think>[\s\S]*?<\/think>/g, "");
+  // 部分模型樣板省略開頭 <think>，只留結尾 </think>：其前方全為思考內容
+  if (out.includes("</think>")) out = out.split("</think>").pop();
+  return out.trim();
 }
 
-function getNvidiaChatEndpoint(proxyOverride = null) {
-  const raw = proxyOverride !== null ? proxyOverride : state.nvidiaProxyUrl;
-  const cleaned = String(raw || "").trim().replace(/\/+$/, "");
-  if (cleaned) {
-    return cleaned.endsWith("/v1/chat/completions") ? cleaned : `${cleaned}/v1/chat/completions`;
+// 取出推理模型的思考內容（僅供畫面顯示，不存檔）
+function extractThinkText(text) {
+  const raw = String(text || "");
+  const parts = [...raw.matchAll(/<think>([\s\S]*?)<\/think>/g)].map((m) => m[1].trim());
+  const remainder = raw.replace(/<think>[\s\S]*?<\/think>/g, "");
+  if (remainder.includes("</think>")) {
+    parts.push(remainder.split("</think>")[0].replace("<think>", "").trim());
   }
-  return `${NVIDIA_BASE_URL}/chat/completions`;
+  return parts.filter(Boolean).join("\n\n");
 }
 
-async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = null, maxTokens = 4096) {
-  const url = getNvidiaChatEndpoint();
-  let res;
-  try {
-    res = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.2,
-        top_p: 0.9,
-        max_tokens: maxTokens,
-        stream: false,
-      }),
-      ...(signal ? { signal } : {}),
-    });
-  } catch (netErr) {
-    if (netErr?.name === "AbortError" || signal?.aborted) throw netErr;
-    const hint = state.nvidiaProxyUrl
-      ? `無法連線至 NVIDIA 代理網址（${state.nvidiaProxyUrl}），請確認 Cloudflare Worker 是否已部署且網址正確。`
-      : "無法由瀏覽器直連 NVIDIA NIM API（瀏覽器 CORS 限制）。請於「🔑 API 設定 → NVIDIA」填入 Cloudflare Worker 代理網址，或改用本機後端模式（python run_app.py）。";
-    const err = new Error(hint);
-    err.status = 0;
-    err.model = model;
-    throw err;
+// 最近一次瀏覽器直連 NVIDIA 回覆之思考內容（呼叫端於 await 後立即取用）
+let lastNvidiaReasoning = "";
+
+// ---------- AI 思考過程（推理模型 <think>）：只存在本次瀏覽記憶體，不寫入知識庫 ----------
+const AI_REASONING_MAX_ENTRIES = 300;
+const aiReasoningCache = new Map(); // `${sutraId}:${fascicle}:${sid}` → { text, batchSize }
+let aiReasoningOpen = false;
+
+function setSentenceReasoning(sutraId, fascicle, sid, text, batchSize = 1) {
+  const key = `${sutraId}:${fascicle}:${sid}`;
+  aiReasoningCache.delete(key);
+  const clean = String(text || "").trim();
+  if (!clean) return;
+  aiReasoningCache.set(key, { text: clean, batchSize });
+  while (aiReasoningCache.size > AI_REASONING_MAX_ENTRIES) {
+    aiReasoningCache.delete(aiReasoningCache.keys().next().value);
   }
+}
 
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const rawMsg = data.detail || data.error?.message || `HTTP ${res.status}`;
-    const err = new Error(rawMsg);
-    err.status = res.status;
-    err.model = model;
-    throw err;
-  }
+function getSentenceReasoning(sid) {
+  return aiReasoningCache.get(`${state.currentSutraId}:${state.currentFascicle}:${sid}`) || null;
+}
 
-  const rawText = stripThinkTags(data.choices?.[0]?.message?.content || "");
-  if (!rawText) throw new Error("NVIDIA NIM 未回傳有效內容");
-  if (!isJson) return rawText;
-
+function parseNvidiaJson(rawText) {
   let text = rawText;
   const fence = text.match(/```(?:json)?\s*([\{\[][\s\S]*?[\}\]])\s*```/);
   if (fence) {
@@ -824,11 +826,102 @@ async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = nu
   return JSON.parse(text);
 }
 
+function buildNvidiaJsonRepairPrompt(prompt) {
+  return `${prompt}\n\n【自動格式修復重試】前一次回覆不是完整有效的 JSON，或輸出遭截斷。請根據原始要求重新生成，只輸出完整、合法的 JSON，不要附加說明或 Markdown；請縮短解析內容並最多列出 3 個名相，確保 JSON 完整閉合。`;
+}
+
+function getNvidiaChatEndpoint(proxyOverride = null) {
+  const raw = proxyOverride !== null ? proxyOverride : state.nvidiaProxyUrl;
+  const cleaned = String(raw || "").trim().replace(/\/+$/, "");
+  if (cleaned) {
+    return cleaned.endsWith("/v1/chat/completions") ? cleaned : `${cleaned}/v1/chat/completions`;
+  }
+  return `${NVIDIA_BASE_URL}/chat/completions`;
+}
+
+async function _callSingleNvidiaModel(apiKey, model, prompt, isJson, signal = null, maxTokens = 4096) {
+  if (isLocalhostOrigin()) {
+    throw new Error("localhost 模式只使用本機 FastAPI 連接 NVIDIA，不會呼叫 Cloudflare Worker。");
+  }
+  const url = getNvidiaChatEndpoint();
+  let requestPrompt = prompt;
+  for (let attempt = 0; attempt < (isJson ? 2 : 1); attempt++) {
+    let res;
+    try {
+      res = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: "user", content: requestPrompt }],
+          temperature: 0.2,
+          top_p: 0.9,
+          max_tokens: maxTokens,
+          stream: false,
+        }),
+        ...(signal ? { signal } : {}),
+      });
+    } catch (netErr) {
+      if (netErr?.name === "AbortError" || signal?.aborted) throw netErr;
+      const hint = state.nvidiaProxyUrl
+        ? `無法連線至 NVIDIA 代理網址（${state.nvidiaProxyUrl}），請確認 Cloudflare Worker 是否已部署且網址正確。`
+        : "無法由瀏覽器直連 NVIDIA NIM API（瀏覽器 CORS 限制）。請於「🔑 API 設定 → NVIDIA」填入 Cloudflare Worker 代理網址，或改用本機後端模式（python run_app.py）。";
+      const err = new Error(hint);
+      err.status = 0;
+      err.model = model;
+      throw err;
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const rawMsg = data.detail || data.error?.message || `HTTP ${res.status}`;
+      const err = new Error(rawMsg);
+      err.status = res.status;
+      err.model = model;
+      throw err;
+    }
+
+    const choice = data.choices?.[0] || {};
+    const rawContent = choice.message?.content || "";
+    lastNvidiaReasoning =
+      extractThinkText(rawContent) ||
+      String(choice.message?.reasoning_content || choice.message?.reasoning || "").trim();
+    const rawText = stripThinkTags(rawContent);
+    if (!isJson) {
+      if (!rawText) throw new Error("NVIDIA NIM 未回傳有效內容");
+      return rawText;
+    }
+
+    try {
+      if (choice.finish_reason === "length" || choice.finish_reason === "max_tokens") {
+        throw new Error("輸出達 token 上限，JSON 可能遭截斷");
+      }
+      if (!rawText) throw new Error("NVIDIA NIM 未回傳有效內容");
+      return parseNvidiaJson(rawText);
+    } catch (formatErr) {
+      if (attempt === 0) {
+        requestPrompt = buildNvidiaJsonRepairPrompt(prompt);
+        continue;
+      }
+      throw new Error(`NVIDIA NIM 回應格式無效；已自動重試一次仍失敗：${formatErr?.message || formatErr}`);
+    }
+  }
+  throw new Error("NVIDIA NIM 回應格式無效；已自動重試一次仍失敗。");
+}
+
 async function callDirectNvidiaApi(prompt, isJson = true, allowFallback = true, signal = null, maxTokens = 4096) {
+  if (isLocalhostOrigin()) {
+    throw new Error("localhost 模式只使用本機 FastAPI 連接 NVIDIA，不會呼叫 Cloudflare Worker。");
+  }
   const apiKey = state.nvidiaApiKey.trim();
   if (!apiKey) {
     throw new Error("尚未設定 NVIDIA API Key，請點擊頂部「🔑 API 設定」→「🟢 NVIDIA NIM API」填入個人金鑰。");
   }
+  lastNvidiaReasoning = "";
   const primaryModel = state.nvidiaModel || "nvidia/nemotron-3-ultra-550b-a55b";
   let candidates = allowFallback
     ? [primaryModel, ...NVIDIA_FALLBACK_MODELS.filter((m) => m !== primaryModel)]
@@ -1193,6 +1286,17 @@ async function probeSingleNvidiaModel(model, apiKeyOverride = "") {
     } catch (err) {
       return { model, ok: false, status: "error", http_status: null, latency_ms: 0, message: err.message };
     }
+  }
+
+  if (isLocalhostOrigin()) {
+    return {
+      model,
+      ok: false,
+      status: "backend_unavailable",
+      http_status: null,
+      latency_ms: 0,
+      message: "localhost 模式只使用本機 FastAPI 連接 NVIDIA，不會呼叫 Cloudflare Worker。",
+    };
   }
 
   if (!key) {
@@ -3721,12 +3825,8 @@ async function init() {
 async function checkBackendAvailability() {
   try {
     const res = await fetch("/api/health", { method: "GET" });
-    if (res.ok) {
-      const data = await res.json().catch(() => ({}));
-      if (data.status === "ok") {
-        state.isBackendAvailable = true;
-      }
-    }
+    const data = res.ok ? await res.json().catch(() => ({})) : {};
+    state.isBackendAvailable = res.ok && data.status === "ok";
   } catch {
     state.isBackendAvailable = false;
   }
@@ -3734,9 +3834,12 @@ async function checkBackendAvailability() {
   if (els.appModeLabel) {
     els.appModeLabel.textContent = state.isBackendAvailable
       ? "本機後端模式 (FastAPI Connected)"
-      : "雲端純前端模式 (Firebase Hosting / Client-Only)";
+      : isLocalhostOrigin()
+        ? "本機後端未連線（不使用 Cloudflare）"
+        : "雲端純前端模式 (Firebase Hosting / Client-Only)";
     els.appModeLabel.style.color = state.isBackendAvailable ? "#2c6e49" : "#8c5a2b";
   }
+  return state.isBackendAvailable;
 }
 
 function bindEvents() {
@@ -4393,8 +4496,8 @@ async function loadLlmStatus() {
       }
       updateLlmBadge();
       return;
-    } catch {
-      state.isBackendAvailable = false;
+    } catch (err) {
+      markBackendUnavailable(err);
     }
   }
 
@@ -4528,8 +4631,8 @@ async function loadCatalog() {
       state.catalog = await apiJson("/api/catalog");
       renderCatalogTree("");
       return;
-    } catch {
-      state.isBackendAvailable = false;
+    } catch (err) {
+      markBackendUnavailable(err);
     }
   }
 
@@ -5196,7 +5299,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     try {
       bundle = await apiJson(`/api/sutras/${sutraId}/fascicles/${fascicle}`);
     } catch (err) {
-      state.isBackendAvailable = false;
+      markBackendUnavailable(err);
     }
   }
 
@@ -5666,8 +5769,8 @@ async function loadCommentaryFulltext(masterId, explicitJuan = null) {
       });
       if (explicitJuan !== null) q.set("juan", String(explicitJuan));
       data = await apiJson(`/api/commentaries/fulltext?${q.toString()}`);
-    } catch {
-      state.isBackendAvailable = false;
+    } catch (err) {
+      markBackendUnavailable(err);
     }
   }
 
@@ -6589,8 +6692,18 @@ if (typeof globalThis !== "undefined") {
 }
 
 // ---------- AI 背景連續譯經（從目前所在經句一路翻譯至本卷結束，含 4 層防卡與批次打包機制） ----------
-const BATCH_SENTENCE_TIMEOUT_MS = 60000; // 單句 60 秒硬性逾時
-const BATCH_GROUP_TIMEOUT_MS = 75000; // 批次組（多句）75 秒硬性逾時
+// 後端每次翻譯請求總預算 115 秒（含等鎖、CBETA 補抓註疏、JSON 修復重試），前端一律多留 15 秒緩衝
+const BATCH_SENTENCE_TIMEOUT_MS = 130000;
+const BATCH_GROUP_TIMEOUT_MS = 130000;
+// 手動點擊翻譯／註疏白話導讀：每個請求的前端等待上限（可隨時按「取消」）
+const MANUAL_TRANSLATE_TIMEOUT_MS = 130000;
+const COMMENTARY_GUIDE_TIMEOUT_MS = 130000;
+// 手動翻譯中之句子 → AbortController（供 AI 面板「⏹ 取消翻譯」按鈕使用）
+const manualTranslateAborts = new Map();
+
+function isTimeoutErrorText(text) {
+  return /逾時|timed?\s?out|HTTP 504/i.test(String(text || ""));
+}
 const BATCH_PACE_DELAY_MS = 1200; // 批間 1.2 秒友善節流
 const BATCH_RETRY_DELAY_MS = 3000; // 逾時／失敗後等 3 秒自動重試 1 次
 const BATCH_429_COOLDOWN_SECS = [15, 30, 45]; // 遇到每分鐘限速 429 時自動冷卻倒數（最多 3 輪）
@@ -6650,7 +6763,9 @@ function renderBatchBannerText() {
         ? `第${Math.min(batchTranslateState.doneBatches + 1, batchTranslateState.totalBatches)}/${batchTranslateState.totalBatches}批`
         : "";
     const curSizeNote = batchTranslateState.currentBatchSize > 1 ? `(${batchTranslateState.currentBatchSize}句同譯)` : "";
-    const timeoutLimitSec = batchTranslateState.currentBatchSize > 1 ? 75 : 60;
+    const timeoutLimitSec = Math.ceil(
+      (batchTranslateState.currentBatchSize > 1 ? BATCH_GROUP_TIMEOUT_MS : BATCH_SENTENCE_TIMEOUT_MS) / 1000
+    );
     const progressLabel = [sentProgress, batchStep ? `${batchStep}${curSizeNote}` : ""].filter(Boolean).join("・");
 
     if (batchTranslateState.statusNote) {
@@ -6746,7 +6861,7 @@ function refreshBatchTranslateModalInfo() {
     els.batchModalDesc.textContent = `將從目前所在經句開始，於背景連續翻譯至本卷結束（共 ${queue.length} 句：${alreadyCount} 句已有譯文、${todoCount} 句待譯；${batchSummary}）：`;
   }
   if (els.batchModalModelHint) {
-    els.batchModalModelHint.innerHTML = `目前使用模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>（${groupMode === "single" ? "單句 60 秒" : "單批 75 秒"}逾時保護、背景靜默對齊註疏、自動重試／限速冷卻，隨時可略過或停止）`;
+    els.batchModalModelHint.innerHTML = `目前使用模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>（${groupMode === "single" ? "單句 130 秒" : "單批 130 秒"}逾時保護（多句批次逾時自動拆小批）、無效 JSON 自動修復、背景靜默對齊註疏、自動重試／限速冷卻，隨時可略過或停止）`;
   }
   if (els.batchStartSkipBtn) {
     els.batchStartSkipBtn.disabled = todoCount === 0;
@@ -6829,7 +6944,7 @@ function stopBatchTranslate(silent = false) {
   }
 }
 
-async function runBatchGroupAttempt(sentenceIds, forceRefresh, commCursorHint) {
+async function runBatchGroupAttempt(sentenceIds, forceRefresh, commCursorHint, requestId = null) {
   const controller = new AbortController();
   batchTranslateState.abortController = controller;
   batchTranslateState.abortReason = "";
@@ -6848,6 +6963,7 @@ async function runBatchGroupAttempt(sentenceIds, forceRefresh, commCursorHint) {
       signal: controller.signal,
       commCursorHint,
       deferMissing: true,
+      requestId,
     });
   } finally {
     clearTimeout(timeoutId);
@@ -6907,6 +7023,8 @@ async function startBatchTranslate(mode = "skip") {
 
   // 批次漏回句子重排之批（每組最多重排 1 次，避免無限循環）
   const requeuedBatches = new Set();
+  // 逾時後拆半重排之批（每原批至多拆 1 次；拆出的小批逾時則走一般重試）
+  const splitBatches = new Set();
 
   for (let batchIdx = 0; batchIdx < plan.batches.length; batchIdx++) {
     const batchItems = plan.batches[batchIdx];
@@ -6921,6 +7039,10 @@ async function startBatchTranslate(mode = "skip") {
     }
 
     const batchIds = batchItems.map((it) => it.sentence_id);
+    // 同一批之逾時重送沿用同一 ID：重譯模式下後端已譯好的句子直接取用，不重複扣配額
+    if (!batchItems._requestId) {
+      batchItems._requestId = `run${runId}-b${batchIdx}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    }
     batchTranslateState.currentSentenceId = batchIds[0];
     batchTranslateState.currentSentenceIds = new Set(batchIds);
     batchTranslateState.currentBatchSize = batchIds.length;
@@ -6944,7 +7066,8 @@ async function startBatchTranslate(mode = "skip") {
       const res = await runBatchGroupAttempt(
         attemptIds,
         batchTranslateState.mode === "retranslate",
-        batchCommCursorIdx
+        batchCommCursorIdx,
+        batchItems._requestId
       );
       const savedEarlierCount = batchIds.length - attemptIds.length;
       for (const sid of res?.savedIds || []) savedInBatch.add(sid);
@@ -7001,10 +7124,42 @@ async function startBatchTranslate(mode = "skip") {
         break;
       }
 
-      const isTimeout = batchTranslateState.abortReason === "timeout";
-      const timeoutLabel = batchIds.length > 1 ? "75 秒" : "60 秒";
-      const errText = isTimeout ? `等待超過 ${timeoutLabel}逾時` : res?.error || "未知錯誤";
+      // 逾時來源：前端等待上限（abort）或後端回報 AI 回應逾時（HTTP 504）
+      const isTimeout =
+        batchTranslateState.abortReason === "timeout" || isTimeoutErrorText(res?.error);
+      const timeoutLabel = `${Math.ceil(
+        (batchIds.length > 1 ? BATCH_GROUP_TIMEOUT_MS : BATCH_SENTENCE_TIMEOUT_MS) / 1000
+      )} 秒`;
+      const errText =
+        batchTranslateState.abortReason === "timeout"
+          ? `等待超過 ${timeoutLabel}逾時`
+          : res?.error || "未知錯誤";
       const isRateLimit = !isTimeout && /429|配額|quota|rate.?limit/i.test(errText);
+
+      // 情況 0：多句批次逾時 → 拆成兩小批重排（原樣重送同樣大小的批次多半還是逾時）
+      const unsavedItems = batchItems.filter((it) => !savedInBatch.has(it.sentence_id));
+      if (isTimeout && unsavedItems.length > 1 && !splitBatches.has(batchItems)) {
+        const mid = Math.ceil(unsavedItems.length / 2);
+        const halves = [unsavedItems.slice(0, mid), unsavedItems.slice(mid)];
+        for (const half of halves) {
+          splitBatches.add(half);
+          half._requestId = batchItems._requestId;
+        }
+        plan.batches.splice(batchIdx + 1, 0, ...halves);
+        batchTranslateState.totalBatches += halves.length;
+        batchTranslateState.translated += savedInBatch.size;
+        batchTranslateState.done += savedInBatch.size;
+        batchTranslateState.doneBatches += 1;
+        batchTranslateState.statusNote = "";
+        batchTranslateState.isSlow = false;
+        batchDone = true;
+        updateBatchTranslateUi();
+        showCbetaToast(
+          `⏱️ 本批 ${unsavedItems.length} 句逾時，已拆成 ${halves.map((h) => h.length).join("＋")} 句兩小批自動重試。`,
+          4
+        );
+        break;
+      }
 
       // 情況 A：429 每分鐘限速（RPM）→ 自動冷卻倒數後重試，而非立刻中斷整卷
       if (isRateLimit) {
@@ -7175,6 +7330,7 @@ async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, cho
   const parsed = isNv
     ? await callDirectNvidiaApi(prompt, true, true, signal, 4096)
     : await callDirectGeminiApi(prompt, true, true, signal);
+  const reasoning = isNv ? lastNvidiaReasoning : "";
   const actualModel = isNv
     ? state.lastUsedNvidiaModel || state.nvidiaModel
     : state.lastUsedModel || state.userModel;
@@ -7194,6 +7350,7 @@ async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, cho
   };
 
   await dbHelper.saveTranslation(reqSutraId, reqFascicle, sentenceId, entry);
+  setSentenceReasoning(reqSutraId, reqFascicle, sentenceId, reasoning, 1);
   if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
     state.bundle.translations[sentenceId] = entry;
     state.bundle.translations[sentenceId]._lastFromKb = false;
@@ -7203,7 +7360,12 @@ async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, cho
 
 async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, options = {}) {
   // deferMissing：批次漏回的句子不在此次呼叫內逐句補翻，改回傳 missingIds 由連續譯經排入下一批
-  const { signal = null, commCursorHint = null, deferMissing = false } = options || {};
+  const {
+    signal: externalSignal = null,
+    commCursorHint = null,
+    deferMissing = false,
+    requestId = null,
+  } = options || {};
   const uniqueIds = [];
   const seen = new Set();
   for (const rawId of Array.isArray(sentenceIds) ? sentenceIds : [sentenceIds]) {
@@ -7217,6 +7379,29 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
   if (!uniqueIds.length) {
     return { ok: true, skippedBusy: true, translatedCount: 0, failedIds: [] };
   }
+
+  // 手動點擊（未由連續譯經傳入 signal）：自備逾時與「取消翻譯」按鈕
+  let signal = externalSignal;
+  let ownController = null;
+  let ownTimer = null;
+  let ownTimedOut = false;
+  if (!signal) {
+    ownController = new AbortController();
+    signal = ownController.signal;
+    for (const sid of uniqueIds) manualTranslateAborts.set(sid, ownController);
+  }
+  // 每發出一個 AI 請求就重新計時（手動補譯漏回句子時會連續發出多個請求）
+  const armOwnTimeout = () => {
+    if (!ownController) return;
+    clearTimeout(ownTimer);
+    ownTimer = setTimeout(() => {
+      ownTimedOut = true;
+      try {
+        ownController.abort();
+      } catch {}
+    }, MANUAL_TRANSLATE_TIMEOUT_MS);
+  };
+  armOwnTimeout();
 
   for (const sid of uniqueIds) state.translatingSet.add(sid);
   if (uniqueIds.includes(state.activeSentenceId)) {
@@ -7237,6 +7422,14 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
   const reqFascicle = state.currentFascicle;
 
   try {
+    if (isLocalhostOrigin() && !state.isBackendAvailable) {
+      if (await checkBackendAvailability()) {
+        await loadLlmStatus();
+      } else {
+        throw new Error("本機 FastAPI 尚未連線；localhost 模式不會改走 Cloudflare Worker。");
+      }
+    }
+
     if (state.isBackendAvailable) {
       const chosenModel =
         chosenProvider === "nvidia"
@@ -7252,6 +7445,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             : undefined;
 
       const translateSingleViaBackend = async (sid) => {
+        armOwnTimeout();
         const res = await apiJson("/api/translate/sentence", {
           method: "POST",
           ...(signal ? { signal } : {}),
@@ -7264,8 +7458,10 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             api_key: chosenKey,
             selected_masters: state.selectedMasterId ? [state.selectedMasterId] : [],
             force_refresh: forceRefresh,
+            client_request_id: requestId || undefined,
           }),
         });
+        if (!res.from_kb) setSentenceReasoning(reqSutraId, reqFascicle, sid, res.reasoning, 1);
         if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
           state.bundle.translations[sid] = res.entry;
           state.bundle.translations[sid]._lastFromKb = res.from_kb;
@@ -7289,6 +7485,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             api_key: chosenKey,
             selected_masters: state.selectedMasterId ? [state.selectedMasterId] : [],
             force_refresh: forceRefresh,
+            client_request_id: requestId || undefined,
           }),
         });
         const entries = res.entries || {};
@@ -7301,6 +7498,9 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
           savedIds.push(sid);
         }
         translatedCount = (res.translated_ids || []).length;
+        for (const sid of res.translated_ids || []) {
+          setSentenceReasoning(reqSutraId, reqFascicle, sid, res.reasoning, uniqueIds.length);
+        }
 
         // 批次漏回的句子：連續譯經交回佇列；手動點擊則於此逐句補譯
         const backendMissing = res.missing_ids || [];
@@ -7371,6 +7571,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
         const parsed = isNv
           ? await callDirectNvidiaApi(prompt, true, true, signal, 6144)
           : await callDirectGeminiApi(prompt, true, true, signal);
+        const batchReasoning = isNv ? lastNvidiaReasoning : "";
         const actualModel = isNv
           ? state.lastUsedNvidiaModel || state.nvidiaModel
           : state.lastUsedModel || state.userModel;
@@ -7398,6 +7599,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             ],
           };
           await dbHelper.saveTranslation(reqSutraId, reqFascicle, it.sentence_id, entry);
+          setSentenceReasoning(reqSutraId, reqFascicle, it.sentence_id, batchReasoning, targetItems.length);
           if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
             state.bundle.translations[it.sentence_id] = entry;
             state.bundle.translations[it.sentence_id]._lastFromKb = false;
@@ -7414,6 +7616,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             throw abortErr;
           }
           try {
+            armOwnTimeout();
             await _translateSingleByokCore(missId, reqSutraId, reqFascicle, chosenProvider, signal, matchedCommIdx);
             translatedCount += 1;
             savedIds.push(missId);
@@ -7429,13 +7632,22 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
     updateKbStats();
     syncSentenceHighlight();
   } catch (err) {
-    if (err?.name === "AbortError" || signal?.aborted) {
+    if ((err?.name === "AbortError" || signal?.aborted) && !ownTimedOut) {
       wasAborted = true;
+      if (ownController) showCbetaToast("⏹ 已取消本次 AI 翻譯。", 3);
     } else {
-      errorMsg = err?.message || String(err);
+      errorMsg = ownTimedOut
+        ? `AI 回應逾時（等待超過 ${Math.round(MANUAL_TRANSLATE_TIMEOUT_MS / 1000)} 秒），已中斷本次請求；可再點擊經句重試，或改用較快的模型。`
+        : err?.message || String(err);
       failedIds = uniqueIds.filter((sid) => !savedIds.includes(sid));
     }
   } finally {
+    clearTimeout(ownTimer);
+    if (ownController) {
+      for (const sid of uniqueIds) {
+        if (manualTranslateAborts.get(sid) === ownController) manualTranslateAborts.delete(sid);
+      }
+    }
     for (const sid of uniqueIds) state.translatingSet.delete(sid);
     if (uniqueIds.includes(state.activeSentenceId)) {
       renderAnalysisPanel(wasAborted ? null : errorMsg);
@@ -7469,8 +7681,24 @@ async function triggerTranslateSentence(sentenceId, forceRefresh = false, option
 }
 
 async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false) {
-  btnEl.disabled = true;
-  btnEl.textContent = "導讀生成中...";
+  // 生成中再按一次 = 取消
+  if (btnEl._guideAbort) {
+    try {
+      btnEl._guideAbort.abort();
+    } catch {}
+    return;
+  }
+  const controller = new AbortController();
+  const signal = controller.signal;
+  let timedOut = false;
+  const guideTimer = setTimeout(() => {
+    timedOut = true;
+    try {
+      controller.abort();
+    } catch {}
+  }, COMMENTARY_GUIDE_TIMEOUT_MS);
+  btnEl._guideAbort = controller;
+  btnEl.textContent = "⏹ 導讀生成中…（點此取消）";
 
   const chosenProvider = els.providerSelect.value;
   try {
@@ -7489,6 +7717,7 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
             : undefined;
       const res = await apiJson("/api/translate/commentary", {
         method: "POST",
+        signal,
         body: JSON.stringify({
           sutra_id: state.currentSutraId,
           master_id: state.selectedMasterId,
@@ -7506,14 +7735,12 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
       // 純前端 BYOK 模式（支援 Gemini 與 NVIDIA NIM 獨立金鑰）
       const isNv = chosenProvider === "nvidia";
       if (isNv && !state.nvidiaApiKey) {
-        btnEl.disabled = false;
         btnEl.textContent = "✨ AI 白話導讀";
         openByokModal("nvidia");
         showNvidiaStatus("請先輸入您的個人 NVIDIA API Key（nvapi-...）即可開啟註疏導讀！", "err");
         return;
       }
       if (!isNv && !state.userApiKey) {
-        btnEl.disabled = false;
         btnEl.textContent = "✨ AI 白話導讀";
         openByokModal("gemini");
         showByokStatus("請先輸入您的個人 Gemini API Key 即可開啟註疏導讀！", "err");
@@ -7526,8 +7753,8 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
         para.text
       );
       const guideText = isNv
-        ? await callDirectNvidiaApi(prompt, false, true)
-        : await callDirectGeminiApi(prompt, false, true);
+        ? await callDirectNvidiaApi(prompt, false, true, signal)
+        : await callDirectGeminiApi(prompt, false, true, signal);
 
       const record = {
         plain_guide: guideText,
@@ -7552,9 +7779,20 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
       highlightAndScrollCommentary(state.commAlignedIdx, state.commMatchedPhrase);
     }
   } catch (err) {
-    alert(`古大德註疏白話導讀失敗：${err.message}`);
-    btnEl.disabled = false;
+    const aborted = err?.name === "AbortError" || signal.aborted;
+    if (aborted && !timedOut) {
+      showCbetaToast("⏹ 已取消註疏白話導讀。", 3);
+    } else if (aborted) {
+      alert(
+        `古大德註疏白話導讀失敗：AI 回應逾時（等待超過 ${Math.round(COMMENTARY_GUIDE_TIMEOUT_MS / 1000)} 秒），已中斷；請稍後重試或改用較快的模型。`
+      );
+    } else {
+      alert(`古大德註疏白話導讀失敗：${err.message}`);
+    }
     btnEl.textContent = "✨ AI 白話導讀";
+  } finally {
+    clearTimeout(guideTimer);
+    btnEl._guideAbort = null;
   }
 }
 
@@ -7607,6 +7845,9 @@ function renderAnalysisPanel(errorMsg = null) {
           : state.userModel;
     setAiHeaderStatus(`⏳ 翻譯中 · ${shortModel}`, "badge-ai is-translating", `AI 翻譯中（${p} / ${shortModel}）`);
     aiBodyHtml = `<p style="color:#766a59;font-size:13.5px;margin:0;">正在結合前後文與古大德法義翻譯，完成後自動存入 <code>${escapeHtml(transPath)}</code>...</p>`;
+    if (manualTranslateAborts.has(sid)) {
+      aiBodyHtml += `<div class="action-row"><button class="secondary-btn" id="cancelTranslateBtn" title="中斷等待中的 AI 請求（最長 ${Math.round(MANUAL_TRANSLATE_TIMEOUT_MS / 1000)} 秒自動逾時）">⏹ 取消翻譯</button></div>`;
+    }
   } else if (entry) {
     const activeVer =
       entry.versions?.find((v) => v.version_id === entry.active_version_id) ||
@@ -7629,11 +7870,24 @@ function renderAnalysisPanel(errorMsg = null) {
       )
       .join("");
 
+    const reasoningRec = getSentenceReasoning(sid);
+    const reasoningHtml = reasoningRec
+      ? `<details class="ai-reasoning" id="aiReasoningDetails"${aiReasoningOpen ? " open" : ""}>
+          <summary>🧠 AI 思考過程 <span class="ai-reasoning-note">（${reasoningRec.text.length.toLocaleString()} 字${reasoningRec.batchSize > 1 ? `・本批 ${reasoningRec.batchSize} 句共用` : ""}・僅本次顯示，不存檔）</span></summary>
+          <pre class="ai-reasoning-body">${escapeHtml(reasoningRec.text)}</pre>
+        </details>`
+      : `<div class="ai-reasoning-hint">🧠 AI 思考過程：${
+          fromKb
+            ? "此句譯文讀自知識庫；思考內容不存檔，只有本次新譯（或按下方「重譯」）的句子才會顯示。"
+            : "此模型本次未回傳思考內容（非推理模型，或供應商未提供）。"
+        }</div>`;
+
     aiBodyHtml = `
       <div class="section-block"><h4>白話直譯</h4><p>${escapeHtml(c.literal_translation)}</p></div>
       <div class="section-block"><h4>白話口語化新譯</h4><p>${escapeHtml(c.colloquial_translation)}</p></div>
       <div class="section-block"><h4>法義解析</h4><p>${escapeHtml(c.dharma_analysis)}</p></div>
       ${termsHtml ? `<div class="section-block"><h4>名相註解</h4>${termsHtml}</div>` : ""}
+      ${reasoningHtml}
       <div class="action-row">
         <button class="secondary-btn" id="retranslateBtn">以目前引擎重譯並保留新版本</button>
         <span style="font-size:11.5px;color:#766a59;">已存版本數：${entry.versions?.length || 1}</span>
@@ -7670,6 +7924,14 @@ function renderAnalysisPanel(errorMsg = null) {
   if (retranslateBtn) {
     retranslateBtn.addEventListener("click", () => triggerTranslateSentence(sid, true));
   }
+  document.getElementById("aiReasoningDetails")?.addEventListener("toggle", (ev) => {
+    aiReasoningOpen = ev.currentTarget.open;
+  });
+  document.getElementById("cancelTranslateBtn")?.addEventListener("click", () => {
+    try {
+      manualTranslateAborts.get(sid)?.abort();
+    } catch {}
+  });
   document.getElementById("backToSutraBtn")?.addEventListener("click", () => scrollBackToSentence(sid));
   updateMobileSentenceBar();
 }

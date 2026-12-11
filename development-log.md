@@ -2100,3 +2100,47 @@
 - 修改 [frontend/styles.css](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/styles.css)：AI 面板預設上限由 44% 提高至 60%；`.pane-splitter` 僅於寬度 1101px 以上顯示，拖曳後以 `.user-sized` 與 `--ai-panel-h` 固定高度，收合時隱藏分隔線。
 - 修改 [frontend/app.js](file:///c:/Users/Hsueh/Coding/Personal/BuddhaSutra-Reader/frontend/app.js)：新增 `initAiCommSplitter()`，拖曳範圍 20%～85%，比例存於 `localStorage`（`buddhasutra_ai_panel_height_pct`），雙擊恢復預設。
 - 升版至 **`Ver1.24`**（`app.js?v=20261209m2`、`styles.css?v=20261209m2`），以 Edge 無頭模式模擬滑鼠驗證拖曳、上限、重新整理保留、收合、雙擊復原與窄螢幕隱藏。
+## Session 165 — 2026-12-07 說明 iOS 18 刪除主畫面 Web App 圖示對 IndexedDB 譯經資料的影響與搶救建議
+- **User Prompt**：詢問將 `https://giraffek.github.io/BuddahSutra-Reader/` 從 iPhone（iOS 18）主畫面刪除後，原本翻譯好的《楞嚴經》全部 AI 譯經資料會如何處理。
+- **AI 說明**：
+  - 由於本系統啟用 `apple-mobile-web-app-capable`（獨立主畫面 Web App / PWA），iOS 會為該桌面圖示配置與 Safari 本體完全隔離的獨立儲存容器（含 `IndexedDB` 與 `localStorage`）。
+  - 刪除桌面圖示時，iOS 會一併清除該獨立容器內的 `IndexedDB`（`BuddhaSutraReaderDB`）譯經資料，重新「加入主畫面」會建立全新的空容器。
+  - 提供 3 個搶救檢查方向（先確認 Safari 本體分頁是否留有資料、檢查「檔案」App 是否有先前匯出的 JSON 備份、或評估刪除前的 iCloud／電腦整機備份），並建議日後譯完即匯出 JSON 或併入專案預載 bundle 永久保存。
+
+## Session 166 — 2026-12-11 AI 譯經逾時與無效 JSON 自動修復
+- 檢查確認截圖中的 23 秒是前端慢速提示，尚未逾時；前端原本 60／75 秒上限短於後端 NVIDIA 120 秒請求上限。
+- 將連續譯經前端逾時保護調整為 130 秒；偵測 NVIDIA 輸出達 token 上限、空內容、JSON 無效或缺少翻譯時，以縮短輸出的修復提示自動重試一次。
+- 新增批次 JSON 修復與 NVIDIA token 截斷測試；5 項 Python 測試、前端模擬修復重試及 `node --check frontend/app.js` 均通過。
+
+## Session 167 — 2026-12-11 修正 localhost 誤走 NVIDIA Cloudflare Worker
+- 驗證本機 `/api/health`、目錄與經卷 API 回應 HTTP 200，且後端 NVIDIA base URL 為官方 NIM endpoint；截圖中的 Worker 錯誤來自瀏覽器直連分支。
+- 修正前端把任何 API HTTP 錯誤（包含資料 404／服務 500）都當成後端離線的行為；localhost 現在重新檢查 FastAPI，並禁止退回 Cloudflare Worker 直連。
+- 將前端版本升至 **`Ver1.25`** 並更新 `app.js` cache-busting 版本號。
+
+## Session 168 — 2026-12-11 AI 請求逾時機制全面補強（Ver1.26）
+- **User Prompt**：`目前在call雲端ai api時，對於prompt給過去後，雲端的ai feedback 逾時的處理機制合理嗎？` → 檢視後提出 6 項問題，使用者回覆 `123456全改`。
+- **檢視結論**：連續譯經已有 130 秒前端逾時、429 冷卻、重送查快取等機制，但有以下漏洞：(1) 後端 Gemini（google-genai 3.6.1）`HttpOptions.timeout` 預設 `None`，卡住時 `to_thread` 執行緒與同句鎖永不釋放；(2) 後端最壞耗時（CBETA 補抓 + 2 次 × 120 秒 LLM）遠超前端 130 秒；(3) 「含重譯」模式逾時重送會再打一次 API；(4) 手動翻譯與註疏導讀沒有前端逾時、無法取消；(5) 逾時後原樣重送同大小批次；(6) `httpx.ReadTimeout` 字串為空，使用者只看到「未知錯誤」。
+- **後端修改**：
+  - [backend/llm_service.py](backend/llm_service.py)：新增 `LLMTimeoutError`、單次呼叫上限 `LLM_CALL_TIMEOUT_SECS=100`、每請求總預算 `TRANSLATE_REQUEST_BUDGET_SECS=115`（自請求抵達起算）；Gemini 明確設定 SDK 逾時並以 `asyncio.wait_for` 作最後防線；NVIDIA／Ollama 依剩餘預算設定 httpx 逾時；JSON 修復重試僅在剩餘 ≥20 秒時進行；逾時一律轉為「AI 回應逾時（超過 N 秒）」明確訊息。
+  - [backend/main.py](backend/main.py)：CBETA 補抓註疏上限 25 秒且至少保留 60 秒給 AI（逾時則不帶註疏續譯）；新增 `client_request_id`，重譯模式下同一 ID 已譯好的句子直接取用、不重扣配額；逾時回 HTTP 504、其他錯誤 503 且訊息不為空。
+- **前端修改**（[frontend/app.js](frontend/app.js)）：
+  - 連續譯經每批帶 `client_request_id`（重送沿用）；多句批次逾時（前端 abort 或後端 504）改拆成兩小批重排（每原批至多拆 1 次），單句才走原有「等 3 秒重試 1 次」。
+  - 手動點擊翻譯自備 130 秒逾時（每個請求重新計時），AI 面板顯示「⏹ 取消翻譯」；逾時顯示明確錯誤。
+  - 註疏白話導讀加 130 秒逾時，生成中再按一次按鈕即取消。
+  - 升版至 **`Ver1.26`**（`app.js?v=20261211m3`）。
+- **驗證**：新增 [backend/test_translate_timeouts.py](backend/test_translate_timeouts.py)（重譯重送去重、並行重送只呼叫 AI 一次、504 對應、空訊息、CBETA 補抓上限）並擴充 [backend/test_llm_service.py](backend/test_llm_service.py)（卡住呼叫被預算截斷、預算不足不做修復、NVIDIA ReadTimeout 轉明確訊息）；15 項 Python 測試全數通過，`node --check frontend/app.js` 通過。尚未以真實 API 於瀏覽器端實測。
+
+## Session 169 — 2026-12-12 說明為何 AI 逾時上限設為 130 秒
+- **User Prompt**：`我不懂的是翻譯一段佛經為何要花130sec`
+- **AI 說明**：130 秒是「最慢容許上限」而非預期耗時；正常單句約數秒至 20～30 秒。會拉長的因素：每句需輸出直譯＋口語譯＋法義解析＋名相（輸出 token 多）、多句打包一次輸出數千 token、推理型模型（如 Nemotron Ultra）先產生 `<think>` 思考內容、免費層排隊、JSON 修復重試。提出加速選項（改用非推理快模型、縮短輸出欄位、縮小分組、串流顯示、記錄實際耗時），待使用者決定。
+
+## Session 170 — 2026-12-12 顯示推理模型 `<think>` 思考過程（僅顯示、不存檔，Ver1.27）
+- **User Prompt**：`大型推理模型正式回答前會先產生一段 <think> 思考內容。這段請找地方顯示出來`；經詢問存檔方式，使用者選擇「只顯示不存檔」。
+- **後端**（[backend/llm_service.py](backend/llm_service.py)、[backend/main.py](backend/main.py)）：新增 `_extract_think_text()`；NVIDIA 的 `reasoning_content`／`reasoning` 欄位與 Ollama 的 `message.thinking` 統一包成 `<think>` 後取出；JSON 修復重試時以被採用那次的思考為準；`/api/translate/sentence`、`/api/translate/batch` 回應新增 `reasoning` 欄位，**不寫入知識庫**。`_strip_think_tags` 另支援「只有結尾 `</think>`」的模型樣板，避免思考中的 `{` 干擾 JSON 解析。
+- **前端**（[frontend/app.js](frontend/app.js)、[frontend/styles.css](frontend/styles.css)）：瀏覽器直連 NVIDIA 亦擷取思考；思考內容存於記憶體 `aiReasoningCache`（上限 300 句，重新整理即消失）；AI 面板名相註解下方新增可折疊「🧠 AI 思考過程」（標示字數、同批共用句數、僅本次顯示），展開狀態於切換句子時保留。
+- 升版 **`Ver1.27`**（`app.js?v=20261212m1`、`styles.css?v=20261212m1`）。20 項 Python 測試通過、`node --check` 通過；尚未以真實推理模型於瀏覽器實測。Gemini 預設不回傳思考內容，本次未處理。
+
+## Session 171 — 2026-12-12 釐清「🧠 AI 思考過程」找不到的原因並加提示
+- **User Prompt**：附截圖表示找不到思考過程區塊。
+- **原因**：截圖中句子標頭為「知識庫 · nemotron…」，譯文讀自知識庫；思考內容依使用者選擇不存檔，故無可顯示內容。本機伺服器（`reload=True`）已載入新版程式。
+- **修改**：[frontend/app.js](frontend/app.js) 於無思考內容時改顯示灰色提示：讀自知識庫 → 說明只有本次新譯／重譯才顯示；本次新譯卻無內容 → 說明模型未回傳。新增 `.ai-reasoning-hint` 樣式，更新 `app.js?v=20261212m2`、`styles.css?v=20261212m2`。
