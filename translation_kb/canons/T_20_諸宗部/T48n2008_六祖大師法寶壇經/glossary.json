@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "sutra_id": "T48n2008",
+  "sutra_title": "六祖大師法寶壇經",
+  "updated_at": "2026-11-28T22:55:21+08:00",
+  "terms": {
+    "妙道": {
+      "term": "妙道",
+      "explanation": "指佛法真理之微妙勝妙，超越世間言語戲論，乃諸佛所證之究竟實相。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-11-28T22:55:21+08:00"
+    },
+    "虛玄": {
+      "term": "虛玄",
+      "explanation": "形容法性空寂無相（虛）而深奧微妙（玄），非尋常分別心識所能測度。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-11-28T22:55:21+08:00"
+    },
+    "不可思議": {
+      "term": "不可思議",
+      "explanation": "引維摩經、金剛經義，謂法性非心思所及、非言議所詮，包含理空絕待與神用無方二義。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-11-28T22:55:21+08:00"
+    },
+    "忘言得旨": {
+      "term": "忘言得旨",
+      "explanation": "源自莊子『得魚忘筌』，佛門用以表達不立文字、教外別傳，於語言斷處親證法味。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-11-28T22:55:21+08:00"
+    },
+    "悟明": {
+      "term": "悟明",
+      "explanation": "指開悟明了自心本性，斷除無明，證得般若智慧光明。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-11-28T22:55:21+08:00"
+    }
+  }
+}

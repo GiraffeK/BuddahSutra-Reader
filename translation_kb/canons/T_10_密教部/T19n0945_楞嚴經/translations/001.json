@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "sutra_id": "T19n0945",
   "fascicle": 1,
-  "updated_at": "2026-11-24T09:54:20+08:00",
+  "updated_at": "2026-12-12T00:31:19+08:00",
   "entries": {
     "T19n0945_001_p0018_s001": {
       "sentence_id": "T19n0945_001_p0018_s001",
@@ -295,6 +295,1690 @@
               {
                 "term": "我聞",
                 "explanation": "指阿難尊者隨順世俗假稱為「我」，並親自以耳根聆聽佛陀言教，保證經文之真實傳承。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0013_s008": {
+      "sentence_id": "T19n0945_001_p0013_s008",
+      "source_text": "法筵清眾得未曾有，迦陵仙音遍十方界。",
+      "source_hash": "sha256:8a245c447b08",
+      "active_version_id": "v_20261211_230413_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230413_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:04:13+08:00",
+          "content": {
+            "literal_translation": "法會清淨大眾獲得未曾有的經歷，迦陵頻伽鳥的仙音遍滿十方世界。",
+            "colloquial_translation": "法會上的清淨大眾都獲得了前所未有的法喜體驗，佛陀那如迦陵鳥般美妙的音聲響徹十方世界。",
+            "dharma_analysis": "憨山大師將此列為「別序」，顯示如來敷座宣示深奧法門時，大眾得大法益、聞希有音聲之瑞相。迦陵音喻佛音圓滿、隨類普應，為說法度化之方便。",
+            "terms": [
+              {
+                "term": "法筵",
+                "explanation": "說法之會座，喻如筵席供養法食。"
+              },
+              {
+                "term": "清眾",
+                "explanation": "持戒清淨、身心調柔之大眾，指聲聞、菩薩等聖賢集會。"
+              },
+              {
+                "term": "得未曾有",
+                "explanation": "獲證或聞法獲益超越以往經驗，生大歡喜心。"
+              },
+              {
+                "term": "迦陵仙音",
+                "explanation": "迦陵頻伽鳥（Kalaviṅka）美妙音聲之異稱，喻佛音圓滿、柔軟、遍滿十方。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0013_s009": {
+      "sentence_id": "T19n0945_001_p0013_s009",
+      "source_text": "恒沙菩薩來聚道場，文殊師利而為上首。",
+      "source_hash": "sha256:fd3b9006fc73",
+      "active_version_id": "v_20261211_230413_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230413_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:04:13+08:00",
+          "content": {
+            "literal_translation": "恒河沙數菩薩來聚集道場，文殊師利菩薩作為首座上首。",
+            "colloquial_translation": "無數如恒河沙數的菩薩雲集道場，由文殊師利菩薩擔任首席上首。",
+            "dharma_analysis": "承上句瑞相，顯示十方菩薩響應如來宣說密義而來集會。文殊為諸菩薩之師、般若德主，居上首位，後文即奉佛敕分領聖眾應供，彰顯智慧領眾、悲智雙運。",
+            "terms": [
+              {
+                "term": "恒沙",
+                "explanation": "恒河沙數，喻極大無量之數量。"
+              },
+              {
+                "term": "道場",
+                "explanation": "菩提道場，指佛成道或說法之處，此指楞嚴法會現場。"
+              },
+              {
+                "term": "文殊師利",
+                "explanation": "Mañjuśrī，妙吉祥，表大智慧，為菩薩上首，統領諸大菩薩。"
+              },
+              {
+                "term": "上首",
+                "explanation": "首座、領袖，表示地位最高、德行最尊，居領眾之位。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s001": {
+      "sentence_id": "T19n0945_001_p0014_s001",
+      "source_text": "時波斯匿王為其父王諱日營齋，請佛宮掖。",
+      "source_hash": "sha256:fa1847c669e0",
+      "active_version_id": "v_20261211_230616_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230616_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:06:16+08:00",
+          "content": {
+            "literal_translation": "當時波斯匿王為了父王的忌日設置齋會，請求佛陀到宮廷內殿應供。",
+            "colloquial_translation": "那時波斯匿王為了父王的忌辰在宮中備辦齋供，親自請佛陀到宮裡應供。",
+            "dharma_analysis": "此為本經「別序」因緣起點。波斯匿王追報父恩（為父王諱日）營齋請佛，展現孝德感通，成就後續阿難循乞、遇難顯密之機緣。憨山大師判此屬別序，異於前文通序之大會雲集。",
+            "terms": [
+              {
+                "term": "波斯匿王",
+                "explanation": "梵語 Prasenajit，舍衛國王，佛教護法優婆塞，常為諸經因緣主角。"
+              },
+              {
+                "term": "諱日",
+                "explanation": "父王忌辰，佛教提倡追薦亡親，以功德迴向，稱「報恩齋」或「諱日齋」。"
+              },
+              {
+                "term": "營齋",
+                "explanation": "備辦齋供供養三寶，乃在家居士修福主要法門。"
+              },
+              {
+                "term": "宮掖",
+                "explanation": "宮廷內殿，指王宮深處，王請佛入內供養，表極恭敬。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s002": {
+      "sentence_id": "T19n0945_001_p0014_s002",
+      "source_text": "自迎如來，廣設珍羞無上妙味，兼復親延諸大菩薩。",
+      "source_hash": "sha256:27fe313a29aa",
+      "active_version_id": "v_20261211_230616_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230616_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:06:16+08:00",
+          "content": {
+            "literal_translation": "親自迎接如來，廣泛設置珍貴美味無上的妙味，同時也親自邀請諸大菩薩。",
+            "colloquial_translation": "國王親自出宮迎接佛陀，備辦極豐盛精細的供養，也親自邀請各位大菩薩一同應供。",
+            "dharma_analysis": "王「自迎」表至誠，「珍羞無上妙味」表供養莊嚴，「親延諸大菩薩」表緣覺聲聞與菩薩同會，顯大乘法會無分別平等供養之義，為後文文殊分領菩薩羅漢伏筆。",
+            "terms": [
+              {
+                "term": "自迎",
+                "explanation": "國王親身迎接，不遣使臣，表對佛陀至高無上的恭敬心。"
+              },
+              {
+                "term": "如來",
+                "explanation": "佛十號之一，真如而來，不生不滅，應供養之最高對境。"
+              },
+              {
+                "term": "珍羞無上妙味",
+                "explanation": "極盡人間美味之供養，象徵上供如來、下施眾僧之圓滿福田。"
+              },
+              {
+                "term": "諸大菩薩",
+                "explanation": "大乘聖眾，文殊為上首，與阿羅漢同受王供，顯經會大乘勝義。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s003": {
+      "sentence_id": "T19n0945_001_p0014_s003",
+      "source_text": "城中復有長者、居士，同時飯僧，佇佛來應。",
+      "source_hash": "sha256:c1a295c44999",
+      "active_version_id": "v_20261211_230616_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230616_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:06:16+08:00",
+          "content": {
+            "literal_translation": "城中又有長者、居士，同時供養僧眾，等待佛陀前來應供。",
+            "colloquial_translation": "城裡也有長者和居士同時辦齋供養僧團，都在等候佛陀前來應供。",
+            "dharma_analysis": "舍衛城信風熾盛，長者居士「同時飯僧、佇佛來應」，顯大眾歸依心切，共構供養佛僧之盛會。此與王宮齋供遙相呼應，襯托阿難獨缺供緣之特殊因緣。",
+            "terms": [
+              {
+                "term": "長者",
+                "explanation": "梵語 Gṛhapati，富有德望之在家男眾，為佛教主要護持檀越。"
+              },
+              {
+                "term": "居士",
+                "explanation": "梵語 Gṛhapati 同義，指修持淨戒、住家行道之優婆塞。"
+              },
+              {
+                "term": "飯僧",
+                "explanation": "供養僧眾飲食，乃在家眾植福田核心行為。"
+              },
+              {
+                "term": "佇",
+                "explanation": "久立等候，形容大眾渴望佛陀降臨應供之殷切心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s004": {
+      "sentence_id": "T19n0945_001_p0014_s004",
+      "source_text": "佛勅文殊，分領菩薩及阿羅漢，應諸齋主。",
+      "source_hash": "sha256:528d69b80423",
+      "active_version_id": "v_20261211_230616_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230616_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:06:16+08:00",
+          "content": {
+            "literal_translation": "佛敕令文殊，率領菩薩和阿羅漢，去應對各位齋主的供養。",
+            "colloquial_translation": "佛陀吩咐文殊師利菩薩率領菩薩僧團和阿羅漢聖眾，分別前往各位齋主處應供。",
+            "dharma_analysis": "佛以神通化權（勅）命文殊（表大智慧）分領二乘聖眾（菩薩、阿羅漢）遍應諸齋，展現如來隨緣利生、不捨一眾之悲智雙運，亦為阿難未獲分派、須自行循乞作鋪墊。",
+            "terms": [
+              {
+                "term": "勅",
+                "explanation": "佛以威德命令，非世間王命，表如來自在化權。"
+              },
+              {
+                "term": "文殊",
+                "explanation": "妙吉祥菩薩，表大智慧，奉佛命分領聖眾，智悲雙運。"
+              },
+              {
+                "term": "分領",
+                "explanation": "分派率領，安排聖眾前往不同齋主處，令供養圓滿無遺漏。"
+              },
+              {
+                "term": "阿羅漢",
+                "explanation": "梵語 Arhat，聲聞乘極果，殺賊盡、不受生、應供養，與菩薩同受王民供。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s005": {
+      "sentence_id": "T19n0945_001_p0014_s005",
+      "source_text": "唯有阿難先受別請，遠遊未還，不遑僧次。",
+      "source_hash": "sha256:9ae601651579",
+      "active_version_id": "v_20261211_230616_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261211_230616_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-11T23:06:16+08:00",
+          "content": {
+            "literal_translation": "只有阿難先前接受了別的邀請，遠行尚未返回，來不及參加僧團的分配次序。",
+            "colloquial_translation": "唯獨阿難尊者因為早先答應了別處的供養，遠出遊化尚未趕回，錯過了僧團分派應供的順序。",
+            "dharma_analysis": "此乃全經說法之關鍵「別緣」。阿難「先受別請、遠遊未還、不遑僧次」，致次日獨自循乞、不擇貧賤剎利旃陀羅，引發摩登伽女魔難、如來頂放光說楞嚴咒、開示見性成佛密因。憨山大師云：此為阿難發意圓成一切眾生無量功德之起點。",
+            "terms": [
+              {
+                "term": "阿難",
+                "explanation": "佛陀堂弟、侍者第一，多聞總持，此時未證無漏，因緣成熟而為法器。"
+              },
+              {
+                "term": "別請",
+                "explanation": "別處檀越先行邀請供養，非屬當日王宮及城中統一安排之齋會。"
+              },
+              {
+                "term": "僧次",
+                "explanation": "僧團應供之輪次名單，佛敕文殊分領即按此安排，阿難因缺席而落單。"
+              },
+              {
+                "term": "不遑",
+                "explanation": "無暇、來不及，指因時間地點衝突，無法參與僧團統一分派。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0013_s003": {
+      "sentence_id": "T19n0945_001_p0013_s003",
+      "source_text": "應身無量，度脫眾生，拔濟未來，越諸塵累。",
+      "source_hash": "sha256:694d1a603af0",
+      "active_version_id": "v_20261212_000532_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_000532_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:05:32+08:00",
+          "content": {
+            "literal_translation": "應化身無量無邊，度脫眾生，拔除拯濟未來世眾生，超越一切塵勞煩惱。",
+            "colloquial_translation": "他們能現無量應化身度脫眾生，拔濟未來世有情，使其超越一切塵勞煩惱。",
+            "dharma_analysis": "此句承接上文「大阿羅漢」德行，憨山德清大師於《楞嚴經通議》判屬「通序」，說明此會千二百五十羅漢皆具神通變化，能隨機應化、度脫當下與未來眾生，令其出離三界塵累，顯示聲聞極果亦具廣大悲智威德。",
+            "terms": [
+              {
+                "term": "應身",
+                "explanation": "應化身（Nirmāṇakāya），佛或聖者為度化眾生，隨緣示現之色身；此處指阿羅漢得神通自在，能現無量身化度。"
+              },
+              {
+                "term": "度脫",
+                "explanation": "度者渡也，脫者解也；指以法船渡有情出生死海，解脫煩惱繫縛。"
+              },
+              {
+                "term": "拔濟",
+                "explanation": "拔出救濟，喻將沉溺苦海之眾生拔出，予以安樂。"
+              },
+              {
+                "term": "未來",
+                "explanation": "未來世，三世之一；此指發願度脫當下與未來世一切有情。"
+              },
+              {
+                "term": "塵累",
+                "explanation": "塵勞煩惱之異稱，猶如塵垢染污自性，累繫眾生輪迴不得解脫。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0013_s004": {
+      "sentence_id": "T19n0945_001_p0013_s004",
+      "source_text": "——其名曰大智舍利弗、摩訶目犍連、摩訶拘絺羅、富樓那彌多羅尼子、須菩提、優波尼沙陀等而為上首。",
+      "source_hash": "sha256:70002e0cc5d2",
+      "active_version_id": "v_20261212_000532_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_000532_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:05:32+08:00",
+          "content": {
+            "literal_translation": "——其名字說是：大智舍利弗、大目犍連、大拘絺羅、富樓那彌多羅尼子、須菩提、優波尼沙陀等作為上首。",
+            "colloquial_translation": "他們的名字是：大智舍利弗、大目犍連、大拘絺羅、富樓那彌多羅尼子、須菩提、優波尼沙陀等，作為這群大阿羅漢的上首領眾。",
+            "dharma_analysis": "此句列舉六大聲聞上首姓名，憨山大師依梵本釋名：舍利弗（鶖子/身子，表智慧第一）、目犍連（采菽氏，表神通第一）、拘絺羅（大膝，表論議第一）、富樓那彌多羅尼子（滿慈子，表說法第一）、須菩提（空生，表解空第一）、優波尼沙陀（塵性空，表持律第一），彰顯此會聖眾德行圓滿、機緣成熟，堪為法會證信之眾。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "Śāriputra，舊譯鶖子、身子，佛十大弟子中智慧第一。"
+              },
+              {
+                "term": "目犍連",
+                "explanation": "Mahāmaudgalyāyana，舊譯采菽氏、摩訶目犍連，佛十大弟子中神通第一。"
+              },
+              {
+                "term": "拘絺羅",
+                "explanation": "Mahākāśyapa，舊譯大膝、飲光，佛十大弟子中論議第一，結集經典之長老。"
+              },
+              {
+                "term": "富樓那彌多羅尼子",
+                "explanation": "Pūrṇamaitrāyaṇīputra，舊譯滿慈子，佛十大弟子中說法第一。"
+              },
+              {
+                "term": "須菩提",
+                "explanation": "Subhūti，舊譯空生、善吉，佛十大弟子中解空第一、無諍第一。"
+              },
+              {
+                "term": "優波尼沙陀",
+                "explanation": "Upasena，舊譯塵性空、優波尼沙陀，佛十大弟子中持律第一。"
+              },
+              {
+                "term": "上首",
+                "explanation": "首領、最上位；指此六大阿羅漢為千二百五十人眾中之領袖代表。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0013_s005": {
+      "sentence_id": "T19n0945_001_p0013_s005",
+      "source_text": "復有無量辟支無學，并其初心同來佛所。",
+      "source_hash": "sha256:4920c603da6a",
+      "active_version_id": "v_20261212_000629_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_000629_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:06:29+08:00",
+          "content": {
+            "literal_translation": "又有無量辟支佛無學者，並其初心者同來佛所。",
+            "colloquial_translation": "又有無量辟支佛阿羅漢（無學位），連同發心初學的辟支佛，一同前來佛陀住處。",
+            "dharma_analysis": "此句承接上文大聲聞眾，補列緣覺聖眾（辟支無學）與初心者同參法會，顯示大小乘機緣普被。憨山大師註疏指出「今密呪之功一生克果」，暗示此會緣覺眾亦依楞嚴密義速證無學，印證「二種般若其功等也」，為通序「列眾」段落之尾聲。",
+            "terms": [
+              {
+                "term": "辟支無學",
+                "explanation": "辟支佛（Pratyekabuddha）證得無學果位（阿羅漢果），不由師教、獨悟十二因緣而證道者。"
+              },
+              {
+                "term": "初心",
+                "explanation": "指發心初學、尚未證果的辟支佛種性眾生，顯示法會普攝聖凡。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0013_s006": {
+      "sentence_id": "T19n0945_001_p0013_s006",
+      "source_text": "屬諸比丘休夏自恣，十方菩薩諮決心疑，欽奉慈嚴，將求密義。",
+      "source_hash": "sha256:c776e114706a",
+      "active_version_id": "v_20261212_000629_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_000629_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:06:29+08:00",
+          "content": {
+            "literal_translation": "屬於諸比丘休夏自恣，十方菩薩諮決心疑，欽奉慈嚴，將求密義。",
+            "colloquial_translation": "正值諸比丘結夏安居圓滿、行自恣說戒之際，十方菩薩雲集，為決斷心中疑惑，欽仰佛德慈嚴，專程請求宣說祕密深義。",
+            "dharma_analysis": "此句轉入「別序」，點明法會因緣：時值夏安居結束（休夏）、比丘行自恣（Pavarana）之期，十方菩薩乘機諮決疑網，欽求如來宣示「密義」（即楞嚴三昧/如來密因）。憨山大師判此為「別序法會之由」，接續下文如來「敷座宴安、宣示深奧」，揭開本經核心修證大旨。",
+            "terms": [
+              {
+                "term": "休夏",
+                "explanation": "即「解夏」，比丘結束三個月雨季安居（結夏）的期限。"
+              },
+              {
+                "term": "自恣",
+                "explanation": "梵語 Pravāraṇa，安居結束時，比丘眾集體公開懺悔、互相勸誡的儀式。"
+              },
+              {
+                "term": "諮決",
+                "explanation": "諮詢並決定、斷除疑惑。"
+              },
+              {
+                "term": "密義",
+                "explanation": "祕密深義，指楞嚴經核心所說「如來密因修證了義」即首楞嚴三昧。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s009": {
+      "sentence_id": "T19n0945_001_p0014_s009",
+      "source_text": "欽仰如來，開闡無遮，度諸疑謗。",
+      "source_hash": "sha256:e6b293c73193",
+      "active_version_id": "v_20261212_001253_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001253_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:12:53+08:00",
+          "content": {
+            "literal_translation": "欽敬仰望如來，開闡無遮之法，度脫一切疑惑謗毀。",
+            "colloquial_translation": "深深欽仰如來開示無遮無礙的法門，化解一切疑惑與謗毀。",
+            "dharma_analysis": "阿難知佛訶責須菩提、大迦葉二阿羅漢心不平等，故欽仰如來宣說「無遮」平等法門，能斷除眾生對乞食平等心的疑謗，顯發菩薩等慈大悲。",
+            "terms": [
+              {
+                "term": "無遮",
+                "explanation": "指無障礙、不選擇、平等普被，此處指乞食不擇淨穢貴賤之平等心。"
+              },
+              {
+                "term": "度諸疑謗",
+                "explanation": "化解眾生對佛法平等義的懷疑與誹謗。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s010": {
+      "sentence_id": "T19n0945_001_p0014_s010",
+      "source_text": "經彼城隍，徐步郭門，嚴整威儀，肅恭齋法。",
+      "source_hash": "sha256:7dd287f4bbef",
+      "active_version_id": "v_20261212_001253_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001253_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:12:53+08:00",
+          "content": {
+            "literal_translation": "經過那城牆護壕，緩步走過外城門，嚴肅整齊威儀，恭敬肅穆齋戒法則。",
+            "colloquial_translation": "走過城池護壕，從容步入外城門，威儀整肅，恭敬奉持齋法。",
+            "dharma_analysis": "承上句欽仰無遮法門，阿難實踐平等乞食，行經城隍郭門之際，仍嚴持威儀、恭敬齋法，身心不散，展現比丘應有之莊嚴與定力，亦為後遇摩登伽女魔難伏藏伏筆。",
+            "terms": [
+              {
+                "term": "城隍",
+                "explanation": "城牆與護壕，泛指城市防禦設施，此處指阿難乞食經過的城市邊界。"
+              },
+              {
+                "term": "齋法",
+                "explanation": "指佛教戒律中關於過午不食、乞食儀軌等齋戒規範。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s001": {
+      "sentence_id": "T19n0945_001_p0015_s001",
+      "source_text": "爾時，阿難因乞食次，經歷婬室，遭大幻術摩登伽女，以娑毘迦羅先梵天呪攝入婬席，婬躬撫摩，將毀戒體。",
+      "source_hash": "sha256:e712e44117b3",
+      "active_version_id": "v_20261212_001510_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001510_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:15:10+08:00",
+          "content": {
+            "literal_translation": "那時，阿難因為乞食的次序，經過婬女的房室，遇到大幻術摩登伽女，以娑毘迦羅先梵天咒攝入婬席，婬身撫摩，將要毀壞戒體。",
+            "colloquial_translation": "當時，阿難尊者按次序乞食，路經一婬女住處，遇到摩登伽女施展大幻術，誦持娑毘迦羅先梵天咒，將阿難攝入婬床，以婬身撫摩他，眼看就要破壞他的戒體。",
+            "dharma_analysis": "此句為本經別序發起緣起，顯示阿難雖具多聞第一、威儀嚴整、平等慈悲不擇微賤，然未證圓通實相，定力不足，故為外道幻術所攝，將毀淨戒。憨山大師指出此乃阿難獨行乞食、無上座阿闍黎護持所致，亦為如來說楞嚴咒、開示首楞嚴三昧之因緣。",
+            "terms": [
+              {
+                "term": "娑毘迦羅先梵天呪",
+                "explanation": "外道幻術咒語，摩登伽女所持，能攝奪他人神識，屬梵天外道法術，非佛法正咒。"
+              },
+              {
+                "term": "戒體",
+                "explanation": "受戒時所得無表色，為防非止惡之功能體性，毀戒體即喪失比丘戒法身分。"
+              },
+              {
+                "term": "大幻術",
+                "explanation": "高強度之幻惑術法，能變亂見聞覺知，使人顛倒失據，非尋常幻化可比。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s002": {
+      "sentence_id": "T19n0945_001_p0015_s002",
+      "source_text": "如來知彼婬術所加，齋畢旋歸，王及大臣、長者、居士，俱來隨佛，願聞法要。",
+      "source_hash": "sha256:b9fa78f8561b",
+      "active_version_id": "v_20261212_001510_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001510_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:15:10+08:00",
+          "content": {
+            "literal_translation": "如來知道彼婬術所加，齋畢迴歸，王及大臣、長者、居士，俱來隨佛，願聞法要。",
+            "colloquial_translation": "佛陀知曉阿難遭受婬術加持，齋供結束後回歸精舍，國王、大臣、長者、居士都跟隨佛陀，祈請聽聞法要。",
+            "dharma_analysis": "承上句阿難遇險，此顯如來神通鑒照、大悲救護不捨弟子。齋畢旋歸、大眾隨佛願聞法要，正是如來為破外道幻術、宣說神咒、開示真心妙覺之機緣成熟。憨山大師謂此為別序發啟經教由致，休夏自恣後大眾集會，法緣殊勝。",
+            "terms": [
+              {
+                "term": "齋畢旋歸",
+                "explanation": "齋供供養結束，佛陀率眾返回住處；此時阿難尚未歸來，佛陀以神力知其遭難。"
+              },
+              {
+                "term": "願聞法要",
+                "explanation": "大眾發誠懇請法之心，顯示機緣成熟，為如來宣說楞嚴咒及首楞嚴三昧創設聽眾條件。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s003": {
+      "sentence_id": "T19n0945_001_p0015_s003",
+      "source_text": "于時世尊頂放百寶無畏光明，光中出生千葉寶蓮，有佛化身結跏趺坐，宣說神呪。",
+      "source_hash": "sha256:ca8b8025d68d",
+      "active_version_id": "v_20261212_001602_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001602_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:16:02+08:00",
+          "content": {
+            "literal_translation": "於是時，世尊頂上放出百寶無畏光明，光明中出生千葉寶蓮花，有一尊佛化身結跏趺坐，宣說神呪。",
+            "colloquial_translation": "當時，世尊從頂門放出百寶莊嚴的無畏光明，光芒中浮現一朵千葉寶蓮，蓮花上有一尊佛的化身結跏趺坐，正在宣說神呪。",
+            "dharma_analysis": "憨山大師指出此為本經「別序」，顯示如來以頂相放光、化佛說呪，以無畏三昧力破摩登伽幻術，救護阿難戒體。頂放光表佛果極位、無畏表大悲威德，寶蓮化身說呪表密教加持即顯教實相，一念回光即證首楞嚴三昧。",
+            "terms": [
+              {
+                "term": "頂放百寶無畏光明",
+                "explanation": "佛三十二相中『頂上肉髻』放光，百寶表莊嚴圓滿，無畏表大悲威力能除眾生恐懼，乃如來救度阿難之大神通相。"
+              },
+              {
+                "term": "千葉寶蓮",
+                "explanation": "千葉蓮花表法界重重無盡、性德莊嚴，光中生蓮表妙覺明心隨緣顯現，為化佛說法之依止處。"
+              },
+              {
+                "term": "佛化身",
+                "explanation": "如來應化身，非報身化身，示現結跏趺坐宣說神呪，表真如妙性隨機應現，以密印總持破邪顯正。"
+              },
+              {
+                "term": "結跏趺坐",
+                "explanation": "全跏趺坐（雙足反置於對側大腿），表定慧雙運、身心安住不動，為修證三摩地之標準儀軌。"
+              },
+              {
+                "term": "神呪",
+                "explanation": "即大佛頂首楞嚴陀羅尼，『神』表妙用不測、『呪』表總持無漏，乃十方如來心印，能破一切幻術、成就菩提。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s004": {
+      "sentence_id": "T19n0945_001_p0015_s004",
+      "source_text": "勅文殊師利將呪往護，惡呪銷滅，提㢡阿難及摩登伽歸來佛所。",
+      "source_hash": "sha256:704c9dabe5b4",
+      "active_version_id": "v_20261212_001907_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001907_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:19:07+08:00",
+          "content": {
+            "literal_translation": "佛敕令文殊師利菩薩持咒前往守護，惡咒銷滅，提攜阿難和摩登伽返回佛所。",
+            "colloquial_translation": "佛陀命令文殊師利菩薩持著神咒前去救護，那惡咒便即刻銷滅，文殊師利便將阿難與摩登伽女一同帶回佛陀處。",
+            "dharma_analysis": "此句顯示如來頂放光明、化身說咒、敕文殊持咒往護的三重加持，惡咒自滅，非以力勝力，乃真實妙理本自銷伏妄幻；文殊表大智，持咒表正定，提獎阿難表覺海本無迷悟，摩登伽同歸表煩惱即菩提。",
+            "terms": [
+              {
+                "term": "勅",
+                "explanation": "佛的命令、敕令，顯示如來威神力。"
+              },
+              {
+                "term": "文殊師利",
+                "explanation": "大智文殊菩薩，表妙覺真心中的大智慧力。"
+              },
+              {
+                "term": "惡呪",
+                "explanation": "外道娑毗迦羅咒，象徵邪知邪見、淫欲幻術的妄想力。"
+              },
+              {
+                "term": "提㢡",
+                "explanation": "提攜、扶持，指以神力接引令其歸正。"
+              },
+              {
+                "term": "摩登伽",
+                "explanation": "摩登伽女，此處表煩惱塵勞，得咒力加持同歸佛所，喻煩惱即菩提。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s005": {
+      "sentence_id": "T19n0945_001_p0015_s005",
+      "source_text": "阿難見佛，頂禮悲泣，恨無始來一向多聞未全道力，殷勤啟請十方如來得成菩提、妙奢摩他、三摩、禪那最初方便。",
+      "source_hash": "sha256:6fd9171a5de9",
+      "active_version_id": "v_20261212_001907_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001907_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:19:07+08:00",
+          "content": {
+            "literal_translation": "阿難見到佛，頂禮悲泣，懊恨無始以來一向多聞卻未能全備道力，殷切請求十方如來得成菩提、妙奢摩他、三摩、禪那最初的方便法門。",
+            "colloquial_translation": "阿難見到佛陀，頂禮膜拜、悲泣交加，痛恨自己無始以來雖然廣博多聞，卻未能真正發揮道力，於是懇切請求十方如來開示成就菩提、妙奢摩他、三摩、禪那的最初方便法門。",
+            "dharma_analysis": "阿難因墮幻術而驚覺多聞非道，發露懺悔、啟請正行，標誌經文從「序分」入「正宗分」；其請「妙奢摩他、三摩、禪那」即請十方如來同一修證路——奢摩他(止)、三摩(定)、禪那(慧)三學圓融之初門，憨山云「乃十方如來得成菩提之妙門」，阿難一向聞熟而非己智分，故須親證。",
+            "terms": [
+              {
+                "term": "頂禮",
+                "explanation": "五體投地，表至誠歸命、捨慢發敬。"
+              },
+              {
+                "term": "無始",
+                "explanation": "眾生流轉生死無有窮盡的起點。"
+              },
+              {
+                "term": "多聞",
+                "explanation": "廣聞佛法教理，屬聞慧，非思慧、修慧。"
+              },
+              {
+                "term": "道力",
+                "explanation": "修道實證的功力，指定慧力能斷惑證真。"
+              },
+              {
+                "term": "妙奢摩他",
+                "explanation": "妙止，指真心本然寂照、止息妄動的勝義奢摩他。"
+              },
+              {
+                "term": "三摩",
+                "explanation": "三摩地，正定，心一境性，止深而生定。"
+              },
+              {
+                "term": "禪那",
+                "explanation": "禪那，靜慮，定發真慧，照破無明。"
+              },
+              {
+                "term": "方便",
+                "explanation": "善巧方便法門，指入道的初門次第。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s006": {
+      "sentence_id": "T19n0945_001_p0015_s006",
+      "source_text": "於時復有恒沙菩薩，及諸十方大阿羅漢、辟支佛等，俱願樂聞。",
+      "source_hash": "sha256:a3a7df0a3091",
+      "active_version_id": "v_20261212_001954_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001954_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:19:54+08:00",
+          "content": {
+            "literal_translation": "那時又有恒河沙數的菩薩，以及諸十方大阿羅漢、辟支佛等，一起發願樂意聽聞。",
+            "colloquial_translation": "當時，又有恒河沙數的菩薩，以及十方世界的大阿羅漢、辟支佛等聖眾，全都發願樂意聆聽佛法。",
+            "dharma_analysis": "承接阿難請問十方如來成菩提的最初方便（奢摩他、三摩、禪那），大會聖眾同聲願聞，顯示此法門乃大小乘共同所依的根本修證入口。憨山大師判此為「當機請行」科，阿難因魔難覺悟多聞非道，發憤請行，大眾隨機同聞，證明此定慧等持之法為斷除愛習、證入如來藏性的普遍初門。",
+            "terms": [
+              {
+                "term": "恒沙菩薩",
+                "explanation": "恒河沙數菩薩，形容菩薩數量極多，不可計數；亦表法界菩薩普皆集會。"
+              },
+              {
+                "term": "大阿羅漢",
+                "explanation": "大聲聞聖者，已斷盡見思惑、證得無生法忍，雖已究竟聲聞果，仍願聞佛說修證初門，表大小乘同歸一道。"
+              },
+              {
+                "term": "辟支佛",
+                "explanation": "緣覺聖者，獨悟十二因緣而證道，雖非佛說法時出世，此會示現同聞，表緣覺亦依此定慧法門入真空藏性。"
+              },
+              {
+                "term": "俱願樂聞",
+                "explanation": "大眾同發願樂欲聽聞，顯示此經所說「奢摩他、三摩、禪那」為十方如來成菩提的共同妙門，機教相應。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0015_s007": {
+      "sentence_id": "T19n0945_001_p0015_s007",
+      "source_text": "退坐默然，承受聖旨。",
+      "source_hash": "sha256:5b8efea15e1b",
+      "active_version_id": "v_20261212_001954_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_001954_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:19:54+08:00",
+          "content": {
+            "literal_translation": "退下坐位保持默然，恭敬承受佛的教旨。",
+            "colloquial_translation": "於是大眾退坐肅靜，默然靜待，恭敬承受佛陀的聖旨開示。",
+            "dharma_analysis": "緊承上句「俱願樂聞」，大眾退坐默然，表「敬順聽法」之儀，更彰「奢摩他」（止）之初門——身心止息、妄念不生，方能「承受聖旨」契入真心。憨山大師指此為阿難發憤造修、不知「最初下手工夫」時，大眾同作定慧等持之預備，正是修證如來藏觀的起手式。",
+            "terms": [
+              {
+                "term": "退坐",
+                "explanation": "從原座位退後就座，古禮表恭敬聽法、斂攝身心之相。"
+              },
+              {
+                "term": "默然",
+                "explanation": "靜默無語，內心止觀雙運、妄想不起，乃「奢摩他」止相的現前，為入定受法的必要前提。"
+              },
+              {
+                "term": "承受聖旨",
+                "explanation": "恭敬領受佛陀教旨；「承」表順應，「受」表內容納持，即以定心如實契入佛所說真如實相。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0016_s001": {
+      "sentence_id": "T19n0945_001_p0016_s001",
+      "source_text": "佛告阿難：「汝我同氣，情均天倫，當初發心，於我法中見何勝相？",
+      "source_hash": "sha256:6ef4ab6aa602",
+      "active_version_id": "v_20261212_002044_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002044_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:20:44+08:00",
+          "content": {
+            "literal_translation": "佛陀告訴阿難：「你我同氣連枝，情感均等天然人倫，當初發心時，在我法中見到什麼勝妙相貌？",
+            "colloquial_translation": "佛陀對阿難說：「阿難，你我本是同胞手足，骨肉情深。請你回想當初發心出家時，究竟在我佛法中看到了什麼殊勝的相貌，",
+            "dharma_analysis": "此為如來「初審發心」，點出修行必須從發心處下手。佛以「同氣天倫」強調世間恩愛極重，若非見「勝相」無法「頓捨」，引導阿難自省初心，對治多聞未全道力之病。憨山大師云此乃「觀解結當心便是下手之處」。",
+            "terms": [
+              {
+                "term": "同氣",
+                "explanation": "指同宗同族，佛陀與阿難皆淨飯王族，為堂兄弟。"
+              },
+              {
+                "term": "天倫",
+                "explanation": "天然人倫關係，指父子兄弟夫婦等世間親情倫常。"
+              },
+              {
+                "term": "發心",
+                "explanation": "生起出離心、菩提心，修行之始基。"
+              },
+              {
+                "term": "勝相",
+                "explanation": "殊勝妙相，指如來三十二相八十種好等莊嚴相好。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0016_s002": {
+      "sentence_id": "T19n0945_001_p0016_s002",
+      "source_text": "頓捨世間深重恩愛！」",
+      "source_hash": "sha256:358a34908e62",
+      "active_version_id": "v_20261212_002044_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002044_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:20:44+08:00",
+          "content": {
+            "literal_translation": "竟然捨棄世間深重恩愛！」",
+            "colloquial_translation": "以致於能斬斷、放下世間這般深重難捨的親情愛欲！」",
+            "dharma_analysis": "承上句「見何勝相」而來，點出「見勝相」與「頓捨恩愛」因果關係。憨山大師判此屬「初審發心」，意示修行入門須以智慧觀照斷除愛結，非單靠多聞。阿難後答見「三十二相非欲愛所生」，印證此處「勝相」即指法身相好。",
+            "terms": [
+              {
+                "term": "頓捨",
+                "explanation": "突然、徹底地捨棄，形容出家決心之猛利。"
+              },
+              {
+                "term": "深重恩愛",
+                "explanation": "指世間父母妻子骨肉之情極深極重，為輪迴根本繫縛。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0017_s001": {
+      "sentence_id": "T19n0945_001_p0017_s001",
+      "source_text": "阿難白佛：「我見如來三十二相勝妙殊絕，形體映徹猶如瑠璃。",
+      "source_hash": "sha256:bf81dbb0abee",
+      "active_version_id": "v_20261212_002155_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002155_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:21:55+08:00",
+          "content": {
+            "literal_translation": "阿難對佛說：「我見到如來三十二種相好勝妙殊絕，形體映徹猶如琉璃。",
+            "colloquial_translation": "阿難白佛言：「我見到佛陀三十二相勝妙絕倫，身形光透如琉璃一般。",
+            "dharma_analysis": "阿難因緣際會，佛問發心因緣，阿難直陳見佛三十二相勝妙殊絕、身如琉璃映徹，乃發心出家之緣起。憨山大師判此為「初審發心」，破色受二蘊之端緒。",
+            "terms": [
+              {
+                "term": "三十二相",
+                "explanation": "佛陀殊勝色身之三十二種莊嚴相好，乃修福德智慧三阿僧祇劫所感得。"
+              },
+              {
+                "term": "瑠璃",
+                "explanation": "琉璃寶，質地純淨透徹，喻佛身光明內外映徹、無有障礙。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0017_s002": {
+      "sentence_id": "T19n0945_001_p0017_s002",
+      "source_text": "常自思惟：『此相非是欲愛所生。",
+      "source_hash": "sha256:59a2d735cb85",
+      "active_version_id": "v_20261212_002155_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002155_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:21:55+08:00",
+          "content": {
+            "literal_translation": "常自思惟：『此相非是欲愛所生。",
+            "colloquial_translation": "經常自己思惟：『這相好不是貪欲愛染所生出的。",
+            "dharma_analysis": "阿難以智慧觀察，了知佛相非欲愛業感所生，乃斷除貪愛、修清淨業之果報，顯示正見力。",
+            "terms": [
+              {
+                "term": "思惟",
+                "explanation": "以慧心審諦觀察，非妄想分別。"
+              },
+              {
+                "term": "欲愛",
+                "explanation": "貪欲與愛染，眾生輪迴根本煩惱之一。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0017_s003": {
+      "sentence_id": "T19n0945_001_p0017_s003",
+      "source_text": "何以故？",
+      "source_hash": "sha256:78567a572ad3",
+      "active_version_id": "v_20261212_002155_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002155_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:21:55+08:00",
+          "content": {
+            "literal_translation": "何以故？",
+            "colloquial_translation": "什麼緣故呢？",
+            "dharma_analysis": "發問語氣，引導下文說明佛相非欲愛所生之具體理由，屬問答結構之轉折。",
+            "terms": [
+              {
+                "term": "何以故",
+                "explanation": "佛經常用問語，引發釋義，顯示因果邏輯。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0017_s004": {
+      "sentence_id": "T19n0945_001_p0017_s004",
+      "source_text": "欲氣麁濁，腥臊交遘，膿血雜亂，不能發生勝淨妙明紫金光聚。』是以渴仰，從佛剃落。」",
+      "source_hash": "sha256:00e9a2d97e23",
+      "active_version_id": "v_20261212_002155_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002155_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:21:55+08:00",
+          "content": {
+            "literal_translation": "欲氣麁濁，腥臊交遘，膿血雜亂，不能發生勝淨妙明紫金光聚。』是以渴仰，從佛剃落。",
+            "colloquial_translation": "欲氣粗濁，腥臭交雜，膿血混亂，無法產生勝妙清淨微妙光明的紫金光聚。』因此我渴慕仰望，跟隨佛陀剃度出家。",
+            "dharma_analysis": "阿難對比欲界身穢與佛身淨，決斷出家。憨山大師引此說明「欲氣麁濁」不能感「紫金光聚」，印證發心真切，非世間情愛所能比擬，為「審發心」之結語。",
+            "terms": [
+              {
+                "term": "欲氣",
+                "explanation": "欲界眾生業感之粗濁氣息，即精血交遘之不淨業力。"
+              },
+              {
+                "term": "紫金光聚",
+                "explanation": "佛身金色光聚，喻真金不壞、光明遍照之功德莊嚴身。"
+              },
+              {
+                "term": "剃落",
+                "explanation": "剃除鬚髮、披著袈裟，出家受戒之異稱。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s006": {
+      "sentence_id": "T19n0945_001_p0014_s006",
+      "source_text": "既無上座及阿闍黎，途中獨歸，其日無供，即時阿難執持應器，於所遊城次第循乞。",
+      "source_hash": "sha256:fa7ec7b3e659",
+      "active_version_id": "v_20261212_002246_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002246_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:22:46+08:00",
+          "content": {
+            "literal_translation": "既然沒有上座及阿闍黎，在途中獨自返回，那一天沒有供養，當時阿難手持應器，在所遊歷的城邑中次第循門乞食。",
+            "colloquial_translation": "因為身邊沒有上座大德和阿闍黎師長同行，阿難只好獨自在路上趕回，結果那天錯過了齋供，沒得吃。於是他當下拿起缽盂，在遊化途經的城裡，挨家挨戶、按次序地去托缽乞食。",
+            "dharma_analysis": "此句交代阿難陷入摩登伽女幻術的緣起因緣。憨山大師註疏指出，當時佛敕文殊分領聖眾應供，阿難因先受別請遠遊未歸，且無上座、阿闍黎隨行，致使『不遑僧次』而斷供。阿難不因缺供而生怨懟，反即時執持應器循乞，展現比丘『乞食養身、隨緣度化』的清淨威儀，亦為後文『不擇微賤、等慈普度』鋪陳伏筆。",
+            "terms": [
+              {
+                "term": "上座",
+                "explanation": "梵語 Sthavira，指出家資歷深、德高望重的長老比丘，僧團中依戒臘排序居前者。"
+              },
+              {
+                "term": "阿闍黎",
+                "explanation": "梵語 Ācārya，意譯『軌範師』，指傳授戒律、教授威儀的師父，為五種阿闍黎之一。"
+              },
+              {
+                "term": "應器",
+                "explanation": "梵語 Pātra，意譯『應量器』，即缽盂。比丘受持之器，表『量腹受食、不貪多味』之義。"
+              },
+              {
+                "term": "循乞",
+                "explanation": "按次序挨家乞食，不擇貧富善惡，為比丘如法乞食儀軌之一。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s007": {
+      "sentence_id": "T19n0945_001_p0014_s007",
+      "source_text": "心中初求最後檀越以為齋主，無問淨穢、剎利尊姓及旃陀羅。",
+      "source_hash": "sha256:785133b0ada1",
+      "active_version_id": "v_20261212_002246_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002246_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:22:46+08:00",
+          "content": {
+            "literal_translation": "心中最初祈求最後一位檀越作為齋主，不論淨穢、剎利尊姓及旃陀羅。",
+            "colloquial_translation": "他心裡發願，要把遇到的最後一家施主當作今天的齋主，完全不在乎對方居住環境的乾淨髒亂，也不分剎利王族的尊貴姓氏，或是旃陀羅賤民的卑微身分。",
+            "dharma_analysis": "承上句『循乞』而發『等慈心』。憨山大師強調『心中初求最後檀越』，顯示阿難捨斷『揀擇心』，以『最後檀越』為齋主，打破世間『淨穢、貴賤、種姓』的分別執著。此乃菩薩『無緣大慈、同體大悲』的實踐，亦為後句『方行等慈』的具體發心處。",
+            "terms": [
+              {
+                "term": "檀越",
+                "explanation": "梵語 Dānapati，意譯『施主』、『能捨者』，指供養三寶、佈施財法無畏之人。"
+              },
+              {
+                "term": "齋主",
+                "explanation": "發心供養僧眾齋食的主辦者，功德殊勝，阿難願以最後乞食之家為齋主，表無分別心。"
+              },
+              {
+                "term": "剎利",
+                "explanation": "梵語 Kṣatriya，印度四姓之首，王族、剎帝利種姓，象徵尊貴身分。"
+              },
+              {
+                "term": "旃陀羅",
+                "explanation": "梵語 Caṇḍāla，意譯『屠獵者』、『旃陀羅』，印度種姓制度外最下賤之賤民，從事屠宰、掃除污穢等工作，社會地位極低。"
+              },
+              {
+                "term": "淨穢",
+                "explanation": "指環境、身分、飲食等的清淨與不清淨，凡夫心易生分別取捨，菩薩行則平等不二。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0014_s008": {
+      "sentence_id": "T19n0945_001_p0014_s008",
+      "source_text": "方行等慈，不擇微賤，發意圓成一切眾生無量功德，阿難已知如來世尊訶須菩提及大迦葉，為阿羅漢心不均平。",
+      "source_hash": "sha256:6f9e61659ece",
+      "active_version_id": "v_20261212_002246_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002246_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:22:46+08:00",
+          "content": {
+            "literal_translation": "正行平等慈悲，不揀擇卑微賤陋，發起這個心意圓滿成就一切眾生無量功德。阿難已經知道世尊責備須菩提及大迦葉，因為阿羅漢心不平等。",
+            "colloquial_translation": "阿難這樣實際行持平等無別的大慈大悲，絲毫不挑揀貧賤低微的眾生。就在他發起這念平等心的當下，已圓滿成就了度化一切眾生的無量功德。其實阿難早已知道，佛曾經責備須菩提和大迦葉，因為他們雖證阿羅漢果，但乞食時心存高下、取捨貧富，心行尚未究竟平等。",
+            "dharma_analysis": "此句揭示阿難乞食的深層法義：『方行等慈』非口號，乃『發意圓成一切眾生無量功德』的實證行門。憨山大師註疏引佛訶須菩提（偏好富貴施主）及大迦葉（偏好貧賤施主）之公案，點出『阿羅漢心不均平』的微細分別，反襯阿難此時『不擇微賤、發意圓成』已超越二乘偏真，契入菩薩『無住相布施』的大乘行願，為後文進入摩登伽幻境、佛說楞嚴咒破邪顯正埋下伏筆。",
+            "terms": [
+              {
+                "term": "等慈",
+                "explanation": "平等慈悲，不分怨親賤貴、善惡賢愚，普緣一切眾生同予樂心，為四無量心之首。"
+              },
+              {
+                "term": "發意",
+                "explanation": "發起菩提心、慈悲心或誓願心；此處指阿難當下『不擇微賤、以最後檀越為齋主』的決定性心念。"
+              },
+              {
+                "term": "圓成",
+                "explanation": "圓滿成就。指一念清淨平等心，即能圓滿一切種智、成就無量功德，不假時節因緣漸次。"
+              },
+              {
+                "term": "須菩提",
+                "explanation": "佛十大弟子之一，號『解空第一』，曾因乞食偏好富貴長者供養，被佛訶責心不平等。"
+              },
+              {
+                "term": "大迦葉",
+                "explanation": "佛十大弟子之一，號『頭陀第一』，曾因乞食偏好貧賤施主以植福田，同被佛訶責心有取捨。"
+              },
+              {
+                "term": "阿羅漢心不均平",
+                "explanation": "指二乘聖者雖斷見思惑、證涅槃果，若未發大乘心，於緣起法門中仍存『分別心』、『取捨心』，未能究竟平等，故非大乘究竟行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0018_s002": {
+      "sentence_id": "T19n0945_001_p0018_s002",
+      "source_text": "阿難！",
+      "source_hash": "sha256:f4aab294e48a",
+      "active_version_id": "v_20261212_002329_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002329_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-12T00:23:29+08:00",
+          "content": {
+            "literal_translation": "阿難！",
+            "colloquial_translation": "阿難！",
+            "dharma_analysis": "佛讚「善哉」肯定阿難出家動機純正後，喚名轉折，進入「斥妄本」正論。憨山大師判此為「二斥妄本」之端緒，佛將由肯定發心轉向揭示輪迴根源，喚醒阿難及大眾迴光返照。",
+            "terms": [
+              {
+                "term": "阿難",
+                "explanation": "梵語 Ānanda 譯為「歡喜」。佛十大弟子中多聞第一、侍者，佛堂弟。此處表法「聞持教理之識心」，為當機聽眾代表。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0018_s003": {
+      "sentence_id": "T19n0945_001_p0018_s003",
+      "source_text": "汝等當知：一切眾生從無始來生死相續，皆由不知常住真心性淨明體，用諸妄想，此想不真故有輪轉。",
+      "source_hash": "sha256:9cbfc6a4adcd",
+      "active_version_id": "v_20261212_002329_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002329_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:23:29+08:00",
+          "content": {
+            "literal_translation": "汝等應當知道：一切眾生從無始以來生死相續，都是因為不認識常住真心性淨明體，使用種種妄想，這妄想不真實所以有輪轉。",
+            "colloquial_translation": "你們應當清楚知道：一切眾生從無始以來在生死裡輪迴不斷，根本原因就是不認識自己本具的常住真心——性淨明體，反而執取虛妄分別影像，因這妄想非真，所以導致輪迴流轉。",
+            "dharma_analysis": "經文核心診斷：輪迴非外力所使，乃「不知真心」而「用諸妄想」。憨山《通議》判為「二斥妄本」，直指「常住真心性淨明體」為體、「妄想」為用、非真故輪轉。下文即接「應當直心詶我所問」，令當機者於聞思中返妄歸真。",
+            "terms": [
+              {
+                "term": "常住真心性淨明體",
+                "explanation": "即如來藏、真如、佛性。常住不滅、性自清淨、靈明不昧之真心本體，非因緣生、非自然有，為一切法所依止。"
+              },
+              {
+                "term": "妄想",
+                "explanation": "虛妄分別心，即阿賴耶識中第七識執我分別及第六識緣慮分別。不緣真境、顛倒執取，為生死根本業力。"
+              },
+              {
+                "term": "無始",
+                "explanation": "無有開端之始際。佛法謂眾生惑業苦流轉無窮盡，非從某時起，故云無始。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0018_s005": {
+      "sentence_id": "T19n0945_001_p0018_s005",
+      "source_text": "十方如來同一道故出離生死，皆以直心！",
+      "source_hash": "sha256:0076bf18469b",
+      "active_version_id": "v_20261212_002832_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002832_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:28:32+08:00",
+          "content": {
+            "literal_translation": "十方諸如來同一道故能出離生死，都是以直心。",
+            "colloquial_translation": "十方諸佛走的是同一條路而脫離生死，全都依靠一顆直心。",
+            "dharma_analysis": "佛告誡阿難答問必須「直心」，因十方如來出離生死同一道門，皆以直心為本。憨山大師《楞嚴經通議》卷一（見下句註疏引文）指出：修行從發心至成佛，始終不離「直心」一法，直心即真心，無虛妄彎曲，乃修證不二法門之要樞。",
+            "terms": [
+              {
+                "term": "十方如來",
+                "explanation": "指十方世界一切已證無上正等正覺之佛，代表究極覺悟的普遍性與平等性。"
+              },
+              {
+                "term": "同一道",
+                "explanation": "指一切佛出離生死、證得菩提的根本路徑唯一，即「直心」真如一乘道。"
+              },
+              {
+                "term": "直心",
+                "explanation": "心無諂曲、虛偽、分別，心口意行一致，直指本覺真心，為菩薩道場及成佛之因基。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0018_s006": {
+      "sentence_id": "T19n0945_001_p0018_s006",
+      "source_text": "心言直故，如是乃至終始地位，中間永無諸委曲相。",
+      "source_hash": "sha256:3394b3263e51",
+      "active_version_id": "v_20261212_002832_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002832_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:28:32+08:00",
+          "content": {
+            "literal_translation": "心與言語直故，像這樣乃至始終地位，中間永遠沒有彎曲的相狀。",
+            "colloquial_translation": "因為心口如一、直截了當，所以從初發心到究竟成佛的一切階位中間，永無虛偽彎曲的現象。",
+            "dharma_analysis": "承上句「皆以直心」，釋「直心」之實相：心語一致（心言直），貫徹因地至果地（終始地位），中無諂曲（委曲相）。憨山大師《通議》將此列為「二斥妄本」後之正示，強調修證全程以直心為準則，無方便假設之彎曲。",
+            "terms": [
+              {
+                "term": "心言直",
+                "explanation": "心念與言語表達完全一致，內外無違，真誠無偽，為直心在語業上的體現。"
+              },
+              {
+                "term": "終始地位",
+                "explanation": "從初發心（始）至等覺妙覺（終）一切菩薩位次，乃至佛地，通稱因果始終諸位。"
+              },
+              {
+                "term": "委曲相",
+                "explanation": "彎曲、諂誑、虛偽、方便假設之相狀；直心真修則無此相，直入真實。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0019_s001": {
+      "sentence_id": "T19n0945_001_p0019_s001",
+      "source_text": "「阿難！",
+      "source_hash": "sha256:38216f041121",
+      "active_version_id": "v_20261212_002832_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002832_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:28:32+08:00",
+          "content": {
+            "literal_translation": "「阿難！",
+            "colloquial_translation": "「阿難！",
+            "dharma_analysis": "佛呼喚阿難，啟動「三詰妄元」觀行（憨山《通議》分科：一斥妄心、二斥妄本、三詰妄元、四審妄處）。由總說「直心」轉入別詰發心緣起，直指阿難緣相發心之妄，為下文「將何所見？誰為愛樂？」作伏筆，揭示知見非真心。",
+            "terms": [
+              {
+                "term": "阿難",
+                "explanation": "佛陀堂弟，多聞第一，結集經藏關鍵人物。此處代表有學位聲聞、乃至凡夫以知見妄心為真心的典型。"
+              },
+              {
+                "term": "三詰妄元",
+                "explanation": "憨山《通議》科判名，指佛連環三問（緣相發心、見精明元、妄想根源），層層遮遣阿難妄認六塵緣影為心之根本錯誤。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0019_s002": {
+      "sentence_id": "T19n0945_001_p0019_s002",
+      "source_text": "我今問汝，當汝發心緣於如來三十二相，將何所見？",
+      "source_hash": "sha256:73681e989a36",
+      "active_version_id": "v_20261212_002920_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002920_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:29:20+08:00",
+          "content": {
+            "literal_translation": "我現在問你，當你發心緣於如來三十二相時，將會看見什麼？",
+            "colloquial_translation": "我現在問你：當年你發心緣念如來三十二相時，究竟看見了什麼？",
+            "dharma_analysis": "佛陀直指阿難出家因緣，追問「緣相發心」的所緣境與能緣心，揭示修行初心若著相緣相，即屬妄想非真心，為後文審察「心目所在」鋪陳伏筆。",
+            "terms": [
+              {
+                "term": "三十二相",
+                "explanation": "佛身三十二種殊勝莊嚴相好，乃福德莊嚴所感，屬色法邊攝。"
+              },
+              {
+                "term": "緣",
+                "explanation": "心緣取境，作意取相，為心所法中作意或尋伺等作用。"
+              },
+              {
+                "term": "發心",
+                "explanation": "生起希求出離、修習菩提之心念，此處指阿難見佛相好而發出家心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0019_s003": {
+      "sentence_id": "T19n0945_001_p0019_s003",
+      "source_text": "誰為愛樂？」",
+      "source_hash": "sha256:e5e47d3ecadd",
+      "active_version_id": "v_20261212_002920_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_002920_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:29:20+08:00",
+          "content": {
+            "literal_translation": "誰是愛樂者？",
+            "colloquial_translation": "究竟是誰在生起愛樂？",
+            "dharma_analysis": "承上句「將何所見」追問能愛樂之主體，直指「愛樂」一念非屬真心，乃妄想分別心所，若不識此妄心根源，無從降伏塵勞，呼應憨山「三詰妄元」旨趣。",
+            "terms": [
+              {
+                "term": "愛樂",
+                "explanation": "貪愛喜樂，屬煩惱分別心所，此處指阿難見佛相好生起欣慕渴仰之情。"
+              },
+              {
+                "term": "誰",
+                "explanation": "佛以「誰」字拶詰能緣主體，揭示無我實相，令修行者反觀能緣之心不可得。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0020_s001": {
+      "sentence_id": "T19n0945_001_p0020_s001",
+      "source_text": "阿難白佛言：「世尊！",
+      "source_hash": "sha256:37fa7385f907",
+      "active_version_id": "v_20261212_003030_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003030_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:30:30+08:00",
+          "content": {
+            "literal_translation": "阿難白佛言：「世尊！」",
+            "colloquial_translation": "阿難回答佛陀說：「世尊！」",
+            "dharma_analysis": "此為阿難承接佛陀「將何所見？誰為愛樂」二問而起答端。憨山大師判為「三詰妄元」中之答語，顯示阿難仍執著於六塵緣影之妄心、妄根，未識真心本體，故佛隨即進入「四審妄處」追究心目所在。",
+            "terms": [
+              {
+                "term": "阿難",
+                "explanation": "佛十大弟子之一，尊者名「阿難陀」，義為「歡喜」。佛陀侍者，多聞第一，結集經藏關鍵人物。此處代表未悟真心之行者，以妄心答覆佛問。"
+              },
+              {
+                "term": "世尊",
+                "explanation": "對佛陀之尊稱，梵語 Bhagavat 音譯「薄伽梵」，意譯「世尊」。具足六種殊勝義（自在、熾盛、端嚴、名聞、吉祥、威德），表敬重與歸依。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0020_s002": {
+      "sentence_id": "T19n0945_001_p0020_s002",
+      "source_text": "如是愛樂，用我心目。",
+      "source_hash": "sha256:f2c70dc0a004",
+      "active_version_id": "v_20261212_003030_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003030_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:30:30+08:00",
+          "content": {
+            "literal_translation": "如是愛樂，用我心目。",
+            "colloquial_translation": "這樣的愛樂，是用我的心和眼睛（產生的)。",
+            "dharma_analysis": "阿難直指「愛樂」所依之處——「心目」。憨山大師釋此為「四審妄處」之機緣：阿難執「目」為能見之根、「心」為能緣之識，認定愛樂生於根塵相觸，不知即此心目本是顛倒妄緣，非真見性。佛遂喻「賊在心目」須窮源捕賊。",
+            "terms": [
+              {
+                "term": "愛樂",
+                "explanation": "貪著喜樂之心所。此指阿難初見佛三十二相時，對佛色身功德生起欣慕渴仰之情，成為發心出家、願捨生死之動機（所緣緣）。"
+              },
+              {
+                "term": "心目",
+                "explanation": "合稱眼根（目）與意根/識心（心）。「目」屬色根，對色塵；「心」屬識心，緣法塵。阿難執此二為能見能愛之實體，即憨山所云「使汝流轉心目為咎」之妄認根識。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0020_s003": {
+      "sentence_id": "T19n0945_001_p0020_s003",
+      "source_text": "由目觀見如來勝相，心生愛樂，故我發心，願捨生死。」",
+      "source_hash": "sha256:aa02230e16e7",
+      "active_version_id": "v_20261212_003031_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003031_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:30:31+08:00",
+          "content": {
+            "literal_translation": "由於眼睛看見如來殊勝相好，心生愛樂，所以我發心，願意捨離生死。",
+            "colloquial_translation": "是因為眼睛看見了如來殊勝的相好，心裡才生起愛樂，所以我才發心，想要捨離生死輪迴。",
+            "dharma_analysis": "具體陳述「根、塵、識」三緣和合生愛之次第：目根（根）觀如來相（塵）→ 心識（識）生愛樂 → 發心出家（行）。憨山大師指出此乃凡夫「緣塵發識」之妄修，非「直心」真修。佛因此喻「國王討賊須知賊處」，直指心目所在非內非外非中間，逼令回光返照。",
+            "terms": [
+              {
+                "term": "如來勝相",
+                "explanation": "指佛陀三十二大丈夫相、八十隨形好等色身莊嚴。屬色法塵境，為阿難眼根所緣之對象，引發後續心識貪著。"
+              },
+              {
+                "term": "發心願捨生死",
+                "explanation": "發菩提心、出家修道以求解脫輪迴。此處揭示阿難初發心動機雖善，但因「緣相取相、認賊為子」，屬有為法門，非楞嚴「直心」頓悟真心之無上菩提道。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0021_s001": {
+      "sentence_id": "T19n0945_001_p0021_s001",
+      "source_text": "佛告阿難：「如汝所說真所愛樂因于心目，若不識知心目所在，則不能得降伏塵勞。",
+      "source_hash": "sha256:49b9b556407f",
+      "active_version_id": "v_20261212_003119_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003119_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:31:19+08:00",
+          "content": {
+            "literal_translation": "佛告阿難：「如汝所說真所愛樂因於心目，若不識知心目所在，則不能得降伏塵勞。",
+            "colloquial_translation": "佛陀告訴阿難：「正如你所說，真正的愛樂是因為心和眼睛；如果不認識知道心目在什麼地方，就無法降伏塵勞煩惱。",
+            "dharma_analysis": "佛陀順著阿難的話頭（愛樂因心目）轉入正破妄心。憨山大師《通議》判此為「四審妄處」之首句，點出「不識心目所在」即是流轉生死的癥結。若不知妄心安立處，便無法如醫治病、將軍擒賊般對症下藥，斷除塵勞根本。",
+            "terms": [
+              {
+                "term": "心目",
+                "explanation": "指能緣慮知的「心識」（第六意識）與能見色相的「眼根」（或眼識），阿難以此二種為發心出家、愛樂佛相的所依。"
+              },
+              {
+                "term": "塵勞",
+                "explanation": "煩惱異名。如塵垢染污、勞擾身心，指貪瞋癡等煩惱使眾生流轉生死。"
+              },
+              {
+                "term": "降伏",
+                "explanation": "調伏、制服。此指以正智破除妄執，令煩惱不再作主。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0021_s002": {
+      "sentence_id": "T19n0945_001_p0021_s002",
+      "source_text": "譬如國王為賊所侵，發兵討除，是兵要當知賊所在。",
+      "source_hash": "sha256:6ad490326692",
+      "active_version_id": "v_20261212_003119_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003119_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:31:19+08:00",
+          "content": {
+            "literal_translation": "譬如國王為賊所侵，發兵討除，是兵要當知賊所在。",
+            "colloquial_translation": "好比國王被賊人侵擾，派兵討伐，這兵馬必須知道賊人藏身之處。",
+            "dharma_analysis": "舉世間喻顯出世法：國王喻真心/行者，賊喻妄心/塵勞，兵喻智慧/方便。憨山大師釋云：神醫治病先審病根，將軍擒賊先知賊處。若不知「心目」安立何處（賊在何方），修行（發兵）便成盲目，無法直搗黃龍。",
+            "terms": [
+              {
+                "term": "國王",
+                "explanation": "比喻本覺真心或修行主體，原應統御身心國土。"
+              },
+              {
+                "term": "賊",
+                "explanation": "比喻妄心、六塵煩惱，竊取真心家珍（功德法財），使眾生流轉生死。"
+              },
+              {
+                "term": "發兵討除",
+                "explanation": "比喻修習戒定慧、參究心源以對治煩惱。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0021_s003": {
+      "sentence_id": "T19n0945_001_p0021_s003",
+      "source_text": "使汝流轉，心目為咎；",
+      "source_hash": "sha256:29c56962d4f3",
+      "active_version_id": "v_20261212_003119_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003119_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:31:19+08:00",
+          "content": {
+            "literal_translation": "使汝流轉，心目為咎；",
+            "colloquial_translation": "使你流轉生死，心目就是禍首；",
+            "dharma_analysis": "直指病根：眾生無始流轉，非他人所使，乃自心目（妄識與根塵相緣）為咎。憨山大師強調：見色生愛即是妄想之心，此句緊承上喻，判定「心目」即是侵擾真心的「賊」，點醒阿難返觀自心。",
+            "terms": [
+              {
+                "term": "流轉",
+                "explanation": "指眾生在六道生死中輪迴不息。"
+              },
+              {
+                "term": "咎",
+                "explanation": "過失、罪咎、禍根。此指心目顛倒緣塵，造業受報之根本原因。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0021_s004": {
+      "sentence_id": "T19n0945_001_p0021_s004",
+      "source_text": "吾今問汝，唯心與目，今何所在？」",
+      "source_hash": "sha256:f38d7915e414",
+      "active_version_id": "v_20261212_003119_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003119_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:31:19+08:00",
+          "content": {
+            "literal_translation": "吾今問汝，唯心與目，今何所在？」",
+            "colloquial_translation": "我現在問你，只有心和眼睛，現在到底在什麼地方？」",
+            "dharma_analysis": "佛親發問，逼令阿難當下回光返照，尋覓「心目」實際安立處。此為全經「七處徵心」的起手式。憨山大師《通議》卷二更進一步指出：此問非問生滅妄心，乃揩定見量、揀緣塵之機鋒，直指真心本然所在。",
+            "terms": [
+              {
+                "term": "七處徵心",
+                "explanation": "楞嚴經初會佛陀七次詰問阿難「汝心今在何處」，層層破除妄執，顯發真心。此為第一處（在身內）。"
+              },
+              {
+                "term": "返觀/回光返照",
+                "explanation": "將向外馳求的妄心轉向內觀，尋覓能緣之心體。"
               }
             ]
           }

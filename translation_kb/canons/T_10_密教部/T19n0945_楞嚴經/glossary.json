@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "sutra_id": "T19n0945",
   "sutra_title": "大佛頂如來密因修證了義諸菩薩萬行首楞嚴經（楞嚴經）",
-  "updated_at": "2026-11-24T10:27:21+08:00",
+  "updated_at": "2026-12-12T00:31:19+08:00",
   "terms": {
     "如是我聞": {
       "term": "如是我聞",
@@ -25,8 +25,8 @@
     "世尊": {
       "term": "世尊",
       "explanation": "佛陀十號之一，梵語薄伽梵（Bhagavān）。意譯為具足無量功德、為世間與出世間所共同尊崇敬仰者。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:30:30+08:00"
     },
     "一心": {
       "term": "一心",
@@ -163,14 +163,14 @@
     "應身": {
       "term": "應身",
       "explanation": "佛三身之一。佛菩薩為應眾生根機與因緣，隨宜化現的身相。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
     },
     "塵累": {
       "term": "塵累",
       "explanation": "塵勞與牽累，指世俗煩惱惑業對心性的染污與生死束縛。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
     },
     "自恣日": {
       "term": "自恣日",
@@ -199,8 +199,8 @@
     "密義": {
       "term": "密義",
       "explanation": "指如來至極深奧、不可思議的修證了義法門，即本經所闡明之「妙奢摩他、三摩、禪那」等首楞嚴大定與成佛最初方便。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:06:29+08:00"
     },
     "無漏": {
       "term": "無漏",
@@ -211,8 +211,8 @@
     "大阿羅漢": {
       "term": "大阿羅漢",
       "explanation": "梵語 Arhat。譯為殺賊、應供、無生。此處指斷盡煩惱、德高望重之大比丘，註疏常指大權示現之十地菩薩。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
     },
     "佛子住持": {
       "term": "佛子住持",
@@ -253,8 +253,8 @@
     "得未曾有": {
       "term": "得未曾有",
       "explanation": "獲得過去從未曾體驗過的殊勝法喜、奇特感應或深刻體悟。為見聞希有妙法時的讚歎之詞。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
     },
     "如是": {
       "term": "如是",
@@ -295,8 +295,8 @@
     "直心": {
       "term": "直心",
       "explanation": "指正直無偽、離諸諂曲的清淨心。在佛法中指直下承當、契合本覺真性的心，為入道與解脫之本。",
-      "first_seen_fascicle": null,
-      "updated_at": "2026-11-24T10:27:21+08:00"
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
     },
     "詶": {
       "term": "詶",
@@ -369,6 +369,744 @@
       "explanation": "即《楞嚴呪》。因其乃如來頂頭化佛所說，具備至高無上、至極不可思議的密化威德力，故稱「無上神呪」。",
       "first_seen_fascicle": null,
       "updated_at": "2026-11-24T10:27:21+08:00"
+    },
+    "法筵": {
+      "term": "法筵",
+      "explanation": "說法之會座，喻如筵席供養法食。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "清眾": {
+      "term": "清眾",
+      "explanation": "持戒清淨、身心調柔之大眾，指聲聞、菩薩等聖賢集會。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "迦陵仙音": {
+      "term": "迦陵仙音",
+      "explanation": "迦陵頻伽鳥（Kalaviṅka）美妙音聲之異稱，喻佛音圓滿、柔軟、遍滿十方。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "恒沙": {
+      "term": "恒沙",
+      "explanation": "恒河沙數，喻極大無量之數量。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "道場": {
+      "term": "道場",
+      "explanation": "菩提道場，指佛成道或說法之處，此指楞嚴法會現場。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "文殊師利": {
+      "term": "文殊師利",
+      "explanation": "Mañjuśrī，妙吉祥，表大智慧，為菩薩上首，統領諸大菩薩。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "上首": {
+      "term": "上首",
+      "explanation": "首座、領袖，表示地位最高、德行最尊，居領眾之位。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:04:13+08:00"
+    },
+    "波斯匿王": {
+      "term": "波斯匿王",
+      "explanation": "梵語 Prasenajit，舍衛國王，佛教護法優婆塞，常為諸經因緣主角。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "諱日": {
+      "term": "諱日",
+      "explanation": "父王忌辰，佛教提倡追薦亡親，以功德迴向，稱「報恩齋」或「諱日齋」。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "營齋": {
+      "term": "營齋",
+      "explanation": "備辦齋供供養三寶，乃在家居士修福主要法門。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "宮掖": {
+      "term": "宮掖",
+      "explanation": "宮廷內殿，指王宮深處，王請佛入內供養，表極恭敬。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "自迎": {
+      "term": "自迎",
+      "explanation": "國王親身迎接，不遣使臣，表對佛陀至高無上的恭敬心。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "如來": {
+      "term": "如來",
+      "explanation": "佛十號之一，真如而來，不生不滅，應供養之最高對境。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "珍羞無上妙味": {
+      "term": "珍羞無上妙味",
+      "explanation": "極盡人間美味之供養，象徵上供如來、下施眾僧之圓滿福田。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "諸大菩薩": {
+      "term": "諸大菩薩",
+      "explanation": "大乘聖眾，文殊為上首，與阿羅漢同受王供，顯經會大乘勝義。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "長者": {
+      "term": "長者",
+      "explanation": "梵語 Gṛhapati，富有德望之在家男眾，為佛教主要護持檀越。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "居士": {
+      "term": "居士",
+      "explanation": "梵語 Gṛhapati 同義，指修持淨戒、住家行道之優婆塞。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "飯僧": {
+      "term": "飯僧",
+      "explanation": "供養僧眾飲食，乃在家眾植福田核心行為。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "佇": {
+      "term": "佇",
+      "explanation": "久立等候，形容大眾渴望佛陀降臨應供之殷切心。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "勅": {
+      "term": "勅",
+      "explanation": "佛以威德命令，非世間王命，表如來自在化權。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "文殊": {
+      "term": "文殊",
+      "explanation": "妙吉祥菩薩，表大智慧，奉佛命分領聖眾，智悲雙運。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "分領": {
+      "term": "分領",
+      "explanation": "分派率領，安排聖眾前往不同齋主處，令供養圓滿無遺漏。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "阿羅漢": {
+      "term": "阿羅漢",
+      "explanation": "梵語 Arhat，聲聞乘極果，殺賊盡、不受生、應供養，與菩薩同受王民供。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "阿難": {
+      "term": "阿難",
+      "explanation": "佛陀堂弟、侍者第一，多聞總持，此時未證無漏，因緣成熟而為法器。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "別請": {
+      "term": "別請",
+      "explanation": "別處檀越先行邀請供養，非屬當日王宮及城中統一安排之齋會。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "僧次": {
+      "term": "僧次",
+      "explanation": "僧團應供之輪次名單，佛敕文殊分領即按此安排，阿難因缺席而落單。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "不遑": {
+      "term": "不遑",
+      "explanation": "無暇、來不及，指因時間地點衝突，無法參與僧團統一分派。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-11T23:06:16+08:00"
+    },
+    "度脫": {
+      "term": "度脫",
+      "explanation": "度者渡也，脫者解也；指以法船渡有情出生死海，解脫煩惱繫縛。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "拔濟": {
+      "term": "拔濟",
+      "explanation": "拔出救濟，喻將沉溺苦海之眾生拔出，予以安樂。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "未來": {
+      "term": "未來",
+      "explanation": "未來世，三世之一；此指發願度脫當下與未來世一切有情。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "舍利弗": {
+      "term": "舍利弗",
+      "explanation": "Śāriputra，舊譯鶖子、身子，佛十大弟子中智慧第一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "目犍連": {
+      "term": "目犍連",
+      "explanation": "Mahāmaudgalyāyana，舊譯采菽氏、摩訶目犍連，佛十大弟子中神通第一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "拘絺羅": {
+      "term": "拘絺羅",
+      "explanation": "Mahākāśyapa，舊譯大膝、飲光，佛十大弟子中論議第一，結集經典之長老。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "富樓那彌多羅尼子": {
+      "term": "富樓那彌多羅尼子",
+      "explanation": "Pūrṇamaitrāyaṇīputra，舊譯滿慈子，佛十大弟子中說法第一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "須菩提": {
+      "term": "須菩提",
+      "explanation": "Subhūti，舊譯空生、善吉，佛十大弟子中解空第一、無諍第一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "優波尼沙陀": {
+      "term": "優波尼沙陀",
+      "explanation": "Upasena，舊譯塵性空、優波尼沙陀，佛十大弟子中持律第一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:05:32+08:00"
+    },
+    "辟支無學": {
+      "term": "辟支無學",
+      "explanation": "辟支佛（Pratyekabuddha）證得無學果位（阿羅漢果），不由師教、獨悟十二因緣而證道者。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:06:29+08:00"
+    },
+    "初心": {
+      "term": "初心",
+      "explanation": "指發心初學、尚未證果的辟支佛種性眾生，顯示法會普攝聖凡。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:06:29+08:00"
+    },
+    "休夏": {
+      "term": "休夏",
+      "explanation": "即「解夏」，比丘結束三個月雨季安居（結夏）的期限。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:06:29+08:00"
+    },
+    "自恣": {
+      "term": "自恣",
+      "explanation": "梵語 Pravāraṇa，安居結束時，比丘眾集體公開懺悔、互相勸誡的儀式。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:06:29+08:00"
+    },
+    "諮決": {
+      "term": "諮決",
+      "explanation": "諮詢並決定、斷除疑惑。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:06:29+08:00"
+    },
+    "無遮": {
+      "term": "無遮",
+      "explanation": "指無障礙、不選擇、平等普被，此處指乞食不擇淨穢貴賤之平等心。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:12:53+08:00"
+    },
+    "度諸疑謗": {
+      "term": "度諸疑謗",
+      "explanation": "化解眾生對佛法平等義的懷疑與誹謗。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:12:53+08:00"
+    },
+    "城隍": {
+      "term": "城隍",
+      "explanation": "城牆與護壕，泛指城市防禦設施，此處指阿難乞食經過的城市邊界。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:12:53+08:00"
+    },
+    "齋法": {
+      "term": "齋法",
+      "explanation": "指佛教戒律中關於過午不食、乞食儀軌等齋戒規範。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:12:53+08:00"
+    },
+    "娑毘迦羅先梵天呪": {
+      "term": "娑毘迦羅先梵天呪",
+      "explanation": "外道幻術咒語，摩登伽女所持，能攝奪他人神識，屬梵天外道法術，非佛法正咒。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:15:10+08:00"
+    },
+    "戒體": {
+      "term": "戒體",
+      "explanation": "受戒時所得無表色，為防非止惡之功能體性，毀戒體即喪失比丘戒法身分。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:15:10+08:00"
+    },
+    "大幻術": {
+      "term": "大幻術",
+      "explanation": "高強度之幻惑術法，能變亂見聞覺知，使人顛倒失據，非尋常幻化可比。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:15:10+08:00"
+    },
+    "齋畢旋歸": {
+      "term": "齋畢旋歸",
+      "explanation": "齋供供養結束，佛陀率眾返回住處；此時阿難尚未歸來，佛陀以神力知其遭難。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:15:10+08:00"
+    },
+    "願聞法要": {
+      "term": "願聞法要",
+      "explanation": "大眾發誠懇請法之心，顯示機緣成熟，為如來宣說楞嚴咒及首楞嚴三昧創設聽眾條件。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:15:10+08:00"
+    },
+    "頂放百寶無畏光明": {
+      "term": "頂放百寶無畏光明",
+      "explanation": "佛三十二相中『頂上肉髻』放光，百寶表莊嚴圓滿，無畏表大悲威力能除眾生恐懼，乃如來救度阿難之大神通相。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:16:02+08:00"
+    },
+    "千葉寶蓮": {
+      "term": "千葉寶蓮",
+      "explanation": "千葉蓮花表法界重重無盡、性德莊嚴，光中生蓮表妙覺明心隨緣顯現，為化佛說法之依止處。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:16:02+08:00"
+    },
+    "佛化身": {
+      "term": "佛化身",
+      "explanation": "如來應化身，非報身化身，示現結跏趺坐宣說神呪，表真如妙性隨機應現，以密印總持破邪顯正。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:16:02+08:00"
+    },
+    "結跏趺坐": {
+      "term": "結跏趺坐",
+      "explanation": "全跏趺坐（雙足反置於對側大腿），表定慧雙運、身心安住不動，為修證三摩地之標準儀軌。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:16:02+08:00"
+    },
+    "神呪": {
+      "term": "神呪",
+      "explanation": "即大佛頂首楞嚴陀羅尼，『神』表妙用不測、『呪』表總持無漏，乃十方如來心印，能破一切幻術、成就菩提。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:16:02+08:00"
+    },
+    "惡呪": {
+      "term": "惡呪",
+      "explanation": "外道娑毗迦羅咒，象徵邪知邪見、淫欲幻術的妄想力。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "提㢡": {
+      "term": "提㢡",
+      "explanation": "提攜、扶持，指以神力接引令其歸正。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "摩登伽": {
+      "term": "摩登伽",
+      "explanation": "摩登伽女，此處表煩惱塵勞，得咒力加持同歸佛所，喻煩惱即菩提。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "頂禮": {
+      "term": "頂禮",
+      "explanation": "五體投地，表至誠歸命、捨慢發敬。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "無始": {
+      "term": "無始",
+      "explanation": "眾生流轉生死無有窮盡的起點。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "多聞": {
+      "term": "多聞",
+      "explanation": "廣聞佛法教理，屬聞慧，非思慧、修慧。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "道力": {
+      "term": "道力",
+      "explanation": "修道實證的功力，指定慧力能斷惑證真。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "妙奢摩他": {
+      "term": "妙奢摩他",
+      "explanation": "妙止，指真心本然寂照、止息妄動的勝義奢摩他。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "三摩": {
+      "term": "三摩",
+      "explanation": "三摩地，正定，心一境性，止深而生定。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "禪那": {
+      "term": "禪那",
+      "explanation": "禪那，靜慮，定發真慧，照破無明。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "方便": {
+      "term": "方便",
+      "explanation": "善巧方便法門，指入道的初門次第。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:07+08:00"
+    },
+    "恒沙菩薩": {
+      "term": "恒沙菩薩",
+      "explanation": "恒河沙數菩薩，形容菩薩數量極多，不可計數；亦表法界菩薩普皆集會。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
+    },
+    "辟支佛": {
+      "term": "辟支佛",
+      "explanation": "緣覺聖者，獨悟十二因緣而證道，雖非佛說法時出世，此會示現同聞，表緣覺亦依此定慧法門入真空藏性。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
+    },
+    "俱願樂聞": {
+      "term": "俱願樂聞",
+      "explanation": "大眾同發願樂欲聽聞，顯示此經所說「奢摩他、三摩、禪那」為十方如來成菩提的共同妙門，機教相應。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
+    },
+    "退坐": {
+      "term": "退坐",
+      "explanation": "從原座位退後就座，古禮表恭敬聽法、斂攝身心之相。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
+    },
+    "默然": {
+      "term": "默然",
+      "explanation": "靜默無語，內心止觀雙運、妄想不起，乃「奢摩他」止相的現前，為入定受法的必要前提。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
+    },
+    "承受聖旨": {
+      "term": "承受聖旨",
+      "explanation": "恭敬領受佛陀教旨；「承」表順應，「受」表內容納持，即以定心如實契入佛所說真如實相。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:19:54+08:00"
+    },
+    "同氣": {
+      "term": "同氣",
+      "explanation": "指同宗同族，佛陀與阿難皆淨飯王族，為堂兄弟。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:20:44+08:00"
+    },
+    "天倫": {
+      "term": "天倫",
+      "explanation": "天然人倫關係，指父子兄弟夫婦等世間親情倫常。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:20:44+08:00"
+    },
+    "發心": {
+      "term": "發心",
+      "explanation": "生起出離心、菩提心，修行之始基。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:20:44+08:00"
+    },
+    "勝相": {
+      "term": "勝相",
+      "explanation": "殊勝妙相，指如來三十二相八十種好等莊嚴相好。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:20:44+08:00"
+    },
+    "頓捨": {
+      "term": "頓捨",
+      "explanation": "突然、徹底地捨棄，形容出家決心之猛利。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:20:44+08:00"
+    },
+    "深重恩愛": {
+      "term": "深重恩愛",
+      "explanation": "指世間父母妻子骨肉之情極深極重，為輪迴根本繫縛。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:20:44+08:00"
+    },
+    "三十二相": {
+      "term": "三十二相",
+      "explanation": "佛陀殊勝色身之三十二種莊嚴相好，乃修福德智慧三阿僧祇劫所感得。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "瑠璃": {
+      "term": "瑠璃",
+      "explanation": "琉璃寶，質地純淨透徹，喻佛身光明內外映徹、無有障礙。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "思惟": {
+      "term": "思惟",
+      "explanation": "以慧心審諦觀察，非妄想分別。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "欲愛": {
+      "term": "欲愛",
+      "explanation": "貪欲與愛染，眾生輪迴根本煩惱之一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "何以故": {
+      "term": "何以故",
+      "explanation": "佛經常用問語，引發釋義，顯示因果邏輯。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "欲氣": {
+      "term": "欲氣",
+      "explanation": "欲界眾生業感之粗濁氣息，即精血交遘之不淨業力。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "紫金光聚": {
+      "term": "紫金光聚",
+      "explanation": "佛身金色光聚，喻真金不壞、光明遍照之功德莊嚴身。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "剃落": {
+      "term": "剃落",
+      "explanation": "剃除鬚髮、披著袈裟，出家受戒之異稱。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:21:55+08:00"
+    },
+    "上座": {
+      "term": "上座",
+      "explanation": "梵語 Sthavira，指出家資歷深、德高望重的長老比丘，僧團中依戒臘排序居前者。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "阿闍黎": {
+      "term": "阿闍黎",
+      "explanation": "梵語 Ācārya，意譯『軌範師』，指傳授戒律、教授威儀的師父，為五種阿闍黎之一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "應器": {
+      "term": "應器",
+      "explanation": "梵語 Pātra，意譯『應量器』，即缽盂。比丘受持之器，表『量腹受食、不貪多味』之義。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "循乞": {
+      "term": "循乞",
+      "explanation": "按次序挨家乞食，不擇貧富善惡，為比丘如法乞食儀軌之一。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "檀越": {
+      "term": "檀越",
+      "explanation": "梵語 Dānapati，意譯『施主』、『能捨者』，指供養三寶、佈施財法無畏之人。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "齋主": {
+      "term": "齋主",
+      "explanation": "發心供養僧眾齋食的主辦者，功德殊勝，阿難願以最後乞食之家為齋主，表無分別心。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "剎利": {
+      "term": "剎利",
+      "explanation": "梵語 Kṣatriya，印度四姓之首，王族、剎帝利種姓，象徵尊貴身分。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "旃陀羅": {
+      "term": "旃陀羅",
+      "explanation": "梵語 Caṇḍāla，意譯『屠獵者』、『旃陀羅』，印度種姓制度外最下賤之賤民，從事屠宰、掃除污穢等工作，社會地位極低。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "淨穢": {
+      "term": "淨穢",
+      "explanation": "指環境、身分、飲食等的清淨與不清淨，凡夫心易生分別取捨，菩薩行則平等不二。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "等慈": {
+      "term": "等慈",
+      "explanation": "平等慈悲，不分怨親賤貴、善惡賢愚，普緣一切眾生同予樂心，為四無量心之首。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "發意": {
+      "term": "發意",
+      "explanation": "發起菩提心、慈悲心或誓願心；此處指阿難當下『不擇微賤、以最後檀越為齋主』的決定性心念。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "圓成": {
+      "term": "圓成",
+      "explanation": "圓滿成就。指一念清淨平等心，即能圓滿一切種智、成就無量功德，不假時節因緣漸次。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "大迦葉": {
+      "term": "大迦葉",
+      "explanation": "佛十大弟子之一，號『頭陀第一』，曾因乞食偏好貧賤施主以植福田，同被佛訶責心有取捨。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "阿羅漢心不均平": {
+      "term": "阿羅漢心不均平",
+      "explanation": "指二乘聖者雖斷見思惑、證涅槃果，若未發大乘心，於緣起法門中仍存『分別心』、『取捨心』，未能究竟平等，故非大乘究竟行。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:22:46+08:00"
+    },
+    "常住真心性淨明體": {
+      "term": "常住真心性淨明體",
+      "explanation": "即如來藏、真如、佛性。常住不滅、性自清淨、靈明不昧之真心本體，非因緣生、非自然有，為一切法所依止。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:23:29+08:00"
+    },
+    "妄想": {
+      "term": "妄想",
+      "explanation": "虛妄分別心，即阿賴耶識中第七識執我分別及第六識緣慮分別。不緣真境、顛倒執取，為生死根本業力。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:23:29+08:00"
+    },
+    "十方如來": {
+      "term": "十方如來",
+      "explanation": "指十方世界一切已證無上正等正覺之佛，代表究極覺悟的普遍性與平等性。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
+    },
+    "同一道": {
+      "term": "同一道",
+      "explanation": "指一切佛出離生死、證得菩提的根本路徑唯一，即「直心」真如一乘道。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
+    },
+    "心言直": {
+      "term": "心言直",
+      "explanation": "心念與言語表達完全一致，內外無違，真誠無偽，為直心在語業上的體現。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
+    },
+    "終始地位": {
+      "term": "終始地位",
+      "explanation": "從初發心（始）至等覺妙覺（終）一切菩薩位次，乃至佛地，通稱因果始終諸位。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
+    },
+    "委曲相": {
+      "term": "委曲相",
+      "explanation": "彎曲、諂誑、虛偽、方便假設之相狀；直心真修則無此相，直入真實。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
+    },
+    "三詰妄元": {
+      "term": "三詰妄元",
+      "explanation": "憨山《通議》科判名，指佛連環三問（緣相發心、見精明元、妄想根源），層層遮遣阿難妄認六塵緣影為心之根本錯誤。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:28:32+08:00"
+    },
+    "緣": {
+      "term": "緣",
+      "explanation": "心緣取境，作意取相，為心所法中作意或尋伺等作用。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:29:20+08:00"
+    },
+    "愛樂": {
+      "term": "愛樂",
+      "explanation": "貪愛喜樂，屬煩惱分別心所，此處指阿難見佛相好生起欣慕渴仰之情。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:29:20+08:00"
+    },
+    "誰": {
+      "term": "誰",
+      "explanation": "佛以「誰」字拶詰能緣主體，揭示無我實相，令修行者反觀能緣之心不可得。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:29:20+08:00"
+    },
+    "心目": {
+      "term": "心目",
+      "explanation": "合稱眼根（目）與意根/識心（心）。「目」屬色根，對色塵；「心」屬識心，緣法塵。阿難執此二為能見能愛之實體，即憨山所云「使汝流轉心目為咎」之妄認根識。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:30:30+08:00"
+    },
+    "如來勝相": {
+      "term": "如來勝相",
+      "explanation": "指佛陀三十二大丈夫相、八十隨形好等色身莊嚴。屬色法塵境，為阿難眼根所緣之對象，引發後續心識貪著。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:30:31+08:00"
+    },
+    "發心願捨生死": {
+      "term": "發心願捨生死",
+      "explanation": "發菩提心、出家修道以求解脫輪迴。此處揭示阿難初發心動機雖善，但因「緣相取相、認賊為子」，屬有為法門，非楞嚴「直心」頓悟真心之無上菩提道。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:30:31+08:00"
+    },
+    "塵勞": {
+      "term": "塵勞",
+      "explanation": "煩惱異名。如塵垢染污、勞擾身心，指貪瞋癡等煩惱使眾生流轉生死。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "降伏": {
+      "term": "降伏",
+      "explanation": "調伏、制服。此指以正智破除妄執，令煩惱不再作主。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "國王": {
+      "term": "國王",
+      "explanation": "比喻本覺真心或修行主體，原應統御身心國土。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "賊": {
+      "term": "賊",
+      "explanation": "比喻妄心、六塵煩惱，竊取真心家珍（功德法財），使眾生流轉生死。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "發兵討除": {
+      "term": "發兵討除",
+      "explanation": "比喻修習戒定慧、參究心源以對治煩惱。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "流轉": {
+      "term": "流轉",
+      "explanation": "指眾生在六道生死中輪迴不息。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "咎": {
+      "term": "咎",
+      "explanation": "過失、罪咎、禍根。此指心目顛倒緣塵，造業受報之根本原因。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "七處徵心": {
+      "term": "七處徵心",
+      "explanation": "楞嚴經初會佛陀七次詰問阿難「汝心今在何處」，層層破除妄執，顯發真心。此為第一處（在身內）。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
+    },
+    "返觀/回光返照": {
+      "term": "返觀/回光返照",
+      "explanation": "將向外馳求的妄心轉向內觀，尋覓能緣之心體。",
+      "first_seen_fascicle": 1,
+      "updated_at": "2026-12-12T00:31:19+08:00"
     }
   }
 }

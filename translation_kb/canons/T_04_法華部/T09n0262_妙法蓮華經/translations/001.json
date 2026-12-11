@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "sutra_id": "T09n0262",
+  "fascicle": 1,
+  "updated_at": "2026-11-28T23:03:00+08:00",
+  "entries": {
+    "T09n0262_001_p0002_s001": {
+      "sentence_id": "T09n0262_001_p0002_s001",
+      "source_text": "昔如來於耆闍崛山中，與大阿羅漢阿若憍陳如、摩訶迦葉無量等眾，演說大乘真經，名無量義。",
+      "source_hash": "sha256:04a2d468c35f",
+      "active_version_id": "v_20261128_230245_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_230245_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_fahua_tongyi"
+          ],
+          "created_at": "2026-11-28T23:02:45+08:00",
+          "content": {
+            "literal_translation": "往昔 如來 在 耆闍崛山 中，與 大阿羅漢 阿若憍陳如、摩訶迦葉 等 無量 大眾，演說 大乘 真經，名 為 無量義。",
+            "colloquial_translation": "從前，佛陀在靈鷲山上，與阿若憍陳如、大迦葉等許多大阿羅漢及無數大眾共會一處，宣說了這部大乘真實經典，名叫《無量義經》。",
+            "dharma_analysis": "此序文點出《法華經》之緣起：佛先說《無量義經》為方便開顯，集結聲聞、菩薩二乘機緣。憨山大師《通義》釋阿若憍陳如等後於《法華》會上得授記、悟本有佛性，正印證此處『演說大乘真經』乃為拔滯溺、拯昏迷、開佛知見之秘密藏教端緒。",
+            "terms": [
+              {
+                "term": "耆闍崛山",
+                "explanation": "又譯靈鷲山、鷲峰山，位於摩揭陀國王舍城東北，為佛陀住錫說法最久、演說《法華》、《無量義》等大乘經典之核心道場。"
+              },
+              {
+                "term": "阿若憍陳如",
+                "explanation": "梵名 Ājñāta-kauṇḍinya，意譯『已知』、『火器』等。佛初轉法輪時五比丘之首，首證阿羅漢果，於《法華經》〈授學無學人記品〉獲授記作佛，號『普明佛』。"
+              },
+              {
+                "term": "摩訶迦葉",
+                "explanation": "梵名 Mahākāśyapa，意譯『大迦葉』、『飲光』。佛十大弟子中頭陀第一，結集經典之首座，於《法華經》〈授學無學人記品〉獲授記作佛，號『光明佛』。"
+              },
+              {
+                "term": "無量義",
+                "explanation": "即《無量義經》（Sūtra of Infinite Meanings），為《法華經》之開經（方便前導），說一法門出生無量義理，顯示大乘圓融無礙之義，為接引二乘入大乘之關鍵伏筆。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T09n0262_001_p0001_s001": {
+      "sentence_id": "T09n0262_001_p0001_s001",
+      "source_text": "御製大乘妙法蓮華經序",
+      "source_hash": "sha256:25227787bc7a",
+      "active_version_id": "v_20261128_230300_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_230300_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_fahua_tongyi"
+          ],
+          "created_at": "2026-11-28T23:03:00+08:00",
+          "content": {
+            "literal_translation": "皇帝親自撰寫 的 大乘 妙法蓮華經 之 序言",
+            "colloquial_translation": "皇帝御筆親寫的《妙法蓮華經》序言",
+            "dharma_analysis": "此「御製序」屬經外別序，功能與經內「序品」同為「序分」，皆為闡述說法因緣、開示一乘真意之入門。憨山大師判教以「開、示、悟、入」四字科經文二十八品，首品「序品」屬序分，正彰「說法由致」；今御序雖非佛說，然代佛宣揚，同啟法華一乘祕密藏義，引攝二乘、令入佛知見。",
+            "terms": [
+              {
+                "term": "御製",
+                "explanation": "皇帝親自撰寫或敕令撰寫，代表國家最高統治者崇護佛法、弘揚大乘之政治與宗教權威象徵。"
+              },
+              {
+                "term": "大乘",
+                "explanation": "佛教主要派別之一，意為「偉大的載具」，以菩薩道為核心，誓度一切眾生成佛，對應聲聞、緣覺之「小乘」，法華經為顯示一乘究竟之大乘經典。"
+              },
+              {
+                "term": "妙法蓮華經",
+                "explanation": "梵名 Saddharma-pundarika-sutra，意為「妙法蓮華」，「妙法」喻佛果真理不可思議，「蓮華」喻因果同時、出污泥而不染，乃開權顯實、會三歸一之圓教經王。"
+              },
+              {
+                "term": "序",
+                "explanation": "序言、引言。佛經結構分「序分、正宗分、流通分」，「序」屬序分，功能在「彰說法之由致」（交代時、處、主、眾、法五重因緣），為進入經義之門戶。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "sutra_id": "T48n2008",
+  "fascicle": 1,
+  "updated_at": "2026-11-28T22:55:21+08:00",
+  "entries": {
+    "T48n2008_001_p0008_s001": {
+      "sentence_id": "T48n2008_001_p0008_s001",
+      "source_text": "妙道虛玄不可思議，忘言得旨端可悟明。",
+      "source_hash": "sha256:cfb3f3428190",
+      "active_version_id": "v_20261128_225521_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261128_225521_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "dingfubao_tanjing_jianzhu"
+          ],
+          "created_at": "2026-11-28T22:55:21+08:00",
+          "content": {
+            "literal_translation": "妙道虛曠深玄，不可思議；忘卻言說而得其要旨，端的可以覺悟明了。",
+            "colloquial_translation": "微妙的佛道虛曠深玄，超越思維言語的範疇；只要放下執著於文字語言，領會其核心意旨，就能真切地開悟明瞭。",
+            "dharma_analysis": "此句揭示佛法「理空非惑情所測，神奇非淺識所量」之不可思議體性。言語道斷、心行處滅，非離言說別有旨趣，乃於忘言絕慮中直指心源。若執著文字尋求，反失真旨；唯有忘緣忘慮，方能契悟本來面目。",
+            "terms": [
+              {
+                "term": "妙道",
+                "explanation": "指佛法真理之微妙勝妙，超越世間言語戲論，乃諸佛所證之究竟實相。"
+              },
+              {
+                "term": "虛玄",
+                "explanation": "形容法性空寂無相（虛）而深奧微妙（玄），非尋常分別心識所能測度。"
+              },
+              {
+                "term": "不可思議",
+                "explanation": "引維摩經、金剛經義，謂法性非心思所及、非言議所詮，包含理空絕待與神用無方二義。"
+              },
+              {
+                "term": "忘言得旨",
+                "explanation": "源自莊子『得魚忘筌』，佛門用以表達不立文字、教外別傳，於語言斷處親證法味。"
+              },
+              {
+                "term": "悟明",
+                "explanation": "指開悟明了自心本性，斷除無明，證得般若智慧光明。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

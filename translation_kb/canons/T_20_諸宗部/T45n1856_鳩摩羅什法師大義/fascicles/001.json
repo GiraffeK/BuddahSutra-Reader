@@ -1,0 +1,3402 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA Online Data API (cbdata.dila.edu.tw)",
+  "sutra_id": "T45n1856",
+  "sutra_title": "鳩摩羅什法師大義",
+  "edition": "3卷本",
+  "translator": "東晉 慧遠問．羅什答",
+  "fascicle": 1,
+  "fascicle_count": 3,
+  "fascicle_title": "卷第1",
+  "paragraphs": [
+    {
+      "paragraph_id": "T45n1856_001_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0001_s001",
+          "index": 1,
+          "text": "鳩摩羅什法師大義卷上",
+          "source_hash": "sha256:ae32bf77401e"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0002",
+      "index": 2,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0002_s001",
+          "index": 1,
+          "text": "宋國廬山慧遠法師，公少瞻儒道，擅堅白之名，及脫俗高尚，亦江左須彌，凡所述作，莫非皆是實歸之路。",
+          "source_hash": "sha256:b6fa15920d66"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s002",
+          "index": 2,
+          "text": "默問常安草堂摩訶乘法師鳩摩羅什。",
+          "source_hash": "sha256:cad88b9b9333"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s003",
+          "index": 3,
+          "text": "苻書云「什是天竺大婆羅門鳩摩羅炎之子也。",
+          "source_hash": "sha256:e3d5c3d4ce61"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s004",
+          "index": 4,
+          "text": "其母，須陀洹人。",
+          "source_hash": "sha256:72463c2ffca6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s005",
+          "index": 5,
+          "text": "什初誕生，圓光一丈。",
+          "source_hash": "sha256:b208b9556078"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s006",
+          "index": 6,
+          "text": "暨長，超絕獨步閻浮，至乎歸伏異學，歷國風靡。",
+          "source_hash": "sha256:346c6257ac2d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s007",
+          "index": 7,
+          "text": "法集之盛，雲萃草堂。",
+          "source_hash": "sha256:4a9210a4f607"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s008",
+          "index": 8,
+          "text": "其甘雨所洽者，融、倫、影、肇、淵、生、成、叡八子也。",
+          "source_hash": "sha256:754d90040208"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0002_s009",
+          "index": 9,
+          "text": "照明之祥，信有徵也。」大乘經中深義十有八途，什法師一一開答，今分為上中下三卷，上卷有六事、中卷有七事、下卷有五事。",
+          "source_hash": "sha256:76b36164a89d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0003",
+      "index": 3,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0003_s001",
+          "index": 1,
+          "text": "初問答真法身次重問答法身次問答法身像類次問答法身壽量次問答三十二相次問答受決",
+          "source_hash": "sha256:ab713932ae20"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0004",
+      "index": 4,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0004_s001",
+          "index": 1,
+          "text": "初問答真法身",
+          "source_hash": "sha256:8f0b7ce8b9bf"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0005_s001",
+          "index": 1,
+          "text": "遠問曰：佛於法身中為菩薩說經，法身菩薩乃能見之，如此則有四大五根。",
+          "source_hash": "sha256:9b430ef18c72"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0005_s002",
+          "index": 2,
+          "text": "若然者，與色身復何差別，而云法身耶？",
+          "source_hash": "sha256:c142a31c2d2d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0005_s003",
+          "index": 3,
+          "text": "經云「法身無去無來、無有起滅、泥洹同像」，云何可見而復講說乎？",
+          "source_hash": "sha256:403a84924804"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0006",
+      "index": 6,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0006_s001",
+          "index": 1,
+          "text": "什答曰：佛法身者，同於變化。",
+          "source_hash": "sha256:fa761d706065"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s002",
+          "index": 2,
+          "text": "化無四大五根。",
+          "source_hash": "sha256:c3679e5d2701"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s003",
+          "index": 3,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s004",
+          "index": 4,
+          "text": "造色之法不離四大，而今有香之物必有四法，色、香、味、觸；",
+          "source_hash": "sha256:ed8b59774a1e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s005",
+          "index": 5,
+          "text": "有味之物必有三法，色、味、觸；",
+          "source_hash": "sha256:3ab9c77b1b88"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s006",
+          "index": 6,
+          "text": "有色之物必有二法，有色、有觸；",
+          "source_hash": "sha256:3de889ef19e4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s007",
+          "index": 7,
+          "text": "有觸之物必有一法，即觸法也。",
+          "source_hash": "sha256:2e3198f54259"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s008",
+          "index": 8,
+          "text": "餘者或有或無，如地必有色、香、味、觸，水有色、味、觸。",
+          "source_hash": "sha256:b386cd4ff86a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s009",
+          "index": 9,
+          "text": "若水有香，即是地香。",
+          "source_hash": "sha256:7920eba839f7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s010",
+          "index": 10,
+          "text": "何以知之？",
+          "source_hash": "sha256:39d60f239553"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s011",
+          "index": 11,
+          "text": "真金之器用承天雨則無香也。",
+          "source_hash": "sha256:87655c168ee2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s012",
+          "index": 12,
+          "text": "火必有觸，若有香者即是木香。",
+          "source_hash": "sha256:c6f213cf1766"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s013",
+          "index": 13,
+          "text": "何以知之？",
+          "source_hash": "sha256:39d60f239553"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s014",
+          "index": 14,
+          "text": "火從白石出者則無香也。",
+          "source_hash": "sha256:417bc504f8b0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s015",
+          "index": 15,
+          "text": "風但有觸而無色也。",
+          "source_hash": "sha256:da1595d27559"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s016",
+          "index": 16,
+          "text": "若非色之物則異今事，如鏡中像、水中月，見如有色而無觸等，則非色也。",
+          "source_hash": "sha256:9dccaae7dbaa"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s017",
+          "index": 17,
+          "text": "化亦如是，法身亦然。",
+          "source_hash": "sha256:8c1c192c42b6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s018",
+          "index": 18,
+          "text": "又經言法身者，或說佛所化身，或說妙行法身性生身。",
+          "source_hash": "sha256:8727b028acfa"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s019",
+          "index": 19,
+          "text": "妙行法性生身者，真為法身也。",
+          "source_hash": "sha256:4637f14b82a7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s020",
+          "index": 20,
+          "text": "如無生菩薩，捨此肉身，得清淨行身。",
+          "source_hash": "sha256:6d1c56d38645"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s021",
+          "index": 21,
+          "text": "又如《法華經》說「羅漢受起為佛」，經復云「羅漢末後之身」，是二經者皆出佛口，可不信乎？",
+          "source_hash": "sha256:cbb17b26b7fc"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s022",
+          "index": 22,
+          "text": "但以羅漢更不受結業形故，說言後邊耳。",
+          "source_hash": "sha256:1ec37dff2d87"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s023",
+          "index": 23,
+          "text": "譬如法身菩薩，淨行生故，說言作佛。",
+          "source_hash": "sha256:12bee3bacc9c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s024",
+          "index": 24,
+          "text": "如是佛事雖皆是實，而有參差，有真、有偽。",
+          "source_hash": "sha256:a444e04b86a1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s025",
+          "index": 25,
+          "text": "真法身者，遍滿十方虛空法界，光明悉照無量國土，說法音聲常周十方無數之國，具足十住菩薩之眾乃得聞法。",
+          "source_hash": "sha256:5b340b516c2a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s026",
+          "index": 26,
+          "text": "從是佛身方便現化，常有無量無邊化佛遍於十方，隨眾生類若干差品而為現形，光明色像精麁不同。",
+          "source_hash": "sha256:c35e476f656d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s027",
+          "index": 27,
+          "text": "如來真身，九住菩薩尚不能見，何況惟越致及餘眾生。",
+          "source_hash": "sha256:14e7bbf1d249"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s028",
+          "index": 28,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s029",
+          "index": 29,
+          "text": "佛法身者出於三界，不依身口心行，無量無漏諸淨功德本行所成，而能久住似若泥洹。",
+          "source_hash": "sha256:f34654a957de"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s030",
+          "index": 30,
+          "text": "真法身者猶如日現，所化之身同若日光。",
+          "source_hash": "sha256:ff41ccf11cdc"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s031",
+          "index": 31,
+          "text": "如《首楞嚴經》「燈明王佛壽七百阿僧祇劫，與此釋迦同，是彼一身無有異也。」若一佛者，此應從彼而有；",
+          "source_hash": "sha256:d333463ae7f3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s032",
+          "index": 32,
+          "text": "法性生佛所化之佛亦復如是。",
+          "source_hash": "sha256:72001000780c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s033",
+          "index": 33,
+          "text": "若言法身無來無去者，即是法身實相，同於泥洹無為無作。",
+          "source_hash": "sha256:6c55c0590a7f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s034",
+          "index": 34,
+          "text": "又云「法身雖復久住，有為之法終歸於無，其性空寂。」若然者，亦法身實相無來無去。",
+          "source_hash": "sha256:a49c18db3057"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0006_s035",
+          "index": 35,
+          "text": "如是，雖云法身說經，其相不生不滅，則無過也。",
+          "source_hash": "sha256:0440ca0d06b8"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0007",
+      "index": 7,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0007_s001",
+          "index": 1,
+          "text": "遠領解曰：尋來答要，其義有三：一謂法身實相無來無去，與泥洹同像；",
+          "source_hash": "sha256:4a78818631e0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0007_s002",
+          "index": 2,
+          "text": "二謂法身同化，無四大五根，如水月鏡像之類；",
+          "source_hash": "sha256:7af26b569a77"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0007_s003",
+          "index": 3,
+          "text": "三謂法性生身是真法身，能久住於世，猶如日現。",
+          "source_hash": "sha256:2373c10d25b9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0007_s004",
+          "index": 4,
+          "text": "此三各異，統以一名，故總謂法身。",
+          "source_hash": "sha256:a580bbaab6b4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0007_s005",
+          "index": 5,
+          "text": "而傳者未詳辨，徒存名而濫實，故致前問耳。",
+          "source_hash": "sha256:afcef1f129ec"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0007_s006",
+          "index": 6,
+          "text": "君位序有判為善。",
+          "source_hash": "sha256:1498aed94da6"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0008",
+      "index": 8,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0008_s001",
+          "index": 1,
+          "text": "次重問法身并答",
+          "source_hash": "sha256:80e5e5907370"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0009",
+      "index": 9,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0009_s001",
+          "index": 1,
+          "text": "遠問曰：法身實相無去無來，《般若經》中法上菩薩答常悲已有成觀；",
+          "source_hash": "sha256:16b7361fe4c9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s002",
+          "index": 2,
+          "text": "又法身同化，如鏡像之類，方等諸經引喻言「日月宮殿不移，而光影現於江河」。",
+          "source_hash": "sha256:7ff73d574888"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s003",
+          "index": 3,
+          "text": "此二條是所不疑。",
+          "source_hash": "sha256:6eb0bd0cd394"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s004",
+          "index": 4,
+          "text": "今所問者，謂法性生身妙行所成，《毘摩羅詰經．善權品》云「如來身者，法化所成」。",
+          "source_hash": "sha256:2f14c34c6e6b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s005",
+          "index": 5,
+          "text": "來答之要，似同此說。",
+          "source_hash": "sha256:57e28971d04a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s006",
+          "index": 6,
+          "text": "此一章所說列法，為是法性生身所因。",
+          "source_hash": "sha256:4fcc9f799d84"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s007",
+          "index": 7,
+          "text": "非若是前因者，必由之以致果。",
+          "source_hash": "sha256:f5cc2132ae18"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s008",
+          "index": 8,
+          "text": "聞致果之法，為與實相合。",
+          "source_hash": "sha256:975b5845c987"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s009",
+          "index": 9,
+          "text": "不若所因，與實相合；",
+          "source_hash": "sha256:3f34e69f600b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s010",
+          "index": 10,
+          "text": "不離餘垢，則不應受生。",
+          "source_hash": "sha256:810f0058773e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s011",
+          "index": 11,
+          "text": "請推受生之本，以求其例。",
+          "source_hash": "sha256:3a0e4b0cd192"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s012",
+          "index": 12,
+          "text": "從凡夫人至聲聞得無著果最後邊身，皆從煩惱生，結業所化也。",
+          "source_hash": "sha256:6e083b78dcf1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s013",
+          "index": 13,
+          "text": "從得法忍菩薩受清淨身，上至補處大士坐樹王下取正覺者，皆從煩惱殘氣生，本習餘垢之所化也。",
+          "source_hash": "sha256:7b6b8c4d96c0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s014",
+          "index": 14,
+          "text": "自斯以後，生理都絕。",
+          "source_hash": "sha256:c4555648af74"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s015",
+          "index": 15,
+          "text": "夫生者，宜相與癡言。",
+          "source_hash": "sha256:7387a6191854"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s016",
+          "index": 16,
+          "text": "若大義所明，為同此不？",
+          "source_hash": "sha256:6a0196242252"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s017",
+          "index": 17,
+          "text": "若同此，請問所疑：得忍菩薩捨結業受法性生身時，以何理而得生耶？",
+          "source_hash": "sha256:ddd2d3292d29"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s018",
+          "index": 18,
+          "text": "若由愛習之殘氣，得忍菩薩煩惱既除、著行亦斷，尚無法中之愛，豈有本習之餘愛？",
+          "source_hash": "sha256:14645cf2f801"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s019",
+          "index": 19,
+          "text": "設有此餘，云何得起？",
+          "source_hash": "sha256:681e6254c099"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s020",
+          "index": 20,
+          "text": "而云受身，為實生為生耶？",
+          "source_hash": "sha256:945f2780e4ca"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s021",
+          "index": 21,
+          "text": "不生為生乎？",
+          "source_hash": "sha256:c3cec5fbd400"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s022",
+          "index": 22,
+          "text": "若以不生為生，則名實生，便當生理無窮。",
+          "source_hash": "sha256:f7c2a8f29bb7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s023",
+          "index": 23,
+          "text": "若以生為生，則受生之類皆類有道。",
+          "source_hash": "sha256:764df5fbd00e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s024",
+          "index": 24,
+          "text": "假令法身菩薩以實相為已住、妙法為善因，至於受生之際，必資餘垢以成化；",
+          "source_hash": "sha256:79b166455846"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s025",
+          "index": 25,
+          "text": "但當換之，以論所有理耳。",
+          "source_hash": "sha256:299fc90b43e5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s026",
+          "index": 26,
+          "text": "今所未了者，謂止處已斷，所宅之形非復本器，昔習之餘無由得起。",
+          "source_hash": "sha256:01b04ff5292b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s027",
+          "index": 27,
+          "text": "何以知其然？",
+          "source_hash": "sha256:d527e0cadcc5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s028",
+          "index": 28,
+          "text": "煩惱殘氣要從結業後邊身生。",
+          "source_hash": "sha256:c7661dd2e2ed"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s029",
+          "index": 29,
+          "text": "諸以効明之。",
+          "source_hash": "sha256:ba954b9c4264"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s030",
+          "index": 30,
+          "text": "向使問舍利弗常禪定三昧，聲色交陳於前，耳目無用，則受淡泊而過。",
+          "source_hash": "sha256:ff7bf22922d0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s031",
+          "index": 31,
+          "text": "及其在用暫過鼻眼之凡夫，便損𮓪大乘，失賢支想。",
+          "source_hash": "sha256:5576bf9b711d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s032",
+          "index": 32,
+          "text": "所以爾者，由止處未斷，耳目有所對故也。",
+          "source_hash": "sha256:47367f66927c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s033",
+          "index": 33,
+          "text": "至於忘對，由尚無用，而況絕五根者乎？",
+          "source_hash": "sha256:993a56c86dac"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s034",
+          "index": 34,
+          "text": "此既煩惱殘氣要由結業五根之効也。",
+          "source_hash": "sha256:3ba7b972bb6d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s035",
+          "index": 35,
+          "text": "假使慈悲之性，化於受習之氣，發自神本、不待諸根。",
+          "source_hash": "sha256:2483198af66d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s036",
+          "index": 36,
+          "text": "四大既絕，將何所攝而有斯形？",
+          "source_hash": "sha256:dfcf88ff6b8d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s037",
+          "index": 37,
+          "text": "陰陽之表，豈可感而成化乎？",
+          "source_hash": "sha256:8e6fba9c5a92"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s038",
+          "index": 38,
+          "text": "如其不可，則道窮數盡，理無所出。",
+          "source_hash": "sha256:ab7fa1048b32"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s039",
+          "index": 39,
+          "text": "水鏡之喻，有因而像，真法性生。",
+          "source_hash": "sha256:8c94c5072d29"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0009_s040",
+          "index": 40,
+          "text": "復何由哉？",
+          "source_hash": "sha256:8ba998ab7b27"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0010",
+      "index": 10,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0010_s001",
+          "index": 1,
+          "text": "什答曰：後後五百歲來，隨諸論師遂各附所安，大小判別。",
+          "source_hash": "sha256:63b93a0c207f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s002",
+          "index": 2,
+          "text": "小乘部者，以諸賢聖所得無漏功德，謂三十七品，及佛十力、四無所畏、十八不共等，以為法身。",
+          "source_hash": "sha256:d89b583566d6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s003",
+          "index": 3,
+          "text": "又以三藏經顯示此理，亦名法身。",
+          "source_hash": "sha256:36094f2babc7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s004",
+          "index": 4,
+          "text": "是故天竺諸國皆云「雖無佛生身，法身猶存」。",
+          "source_hash": "sha256:162ea3c557db"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s005",
+          "index": 5,
+          "text": "大乘部者，謂一切法無生無滅，語言道斷、心行處滅，無漏無為、無量無邊，如涅槃相，是名法身。",
+          "source_hash": "sha256:0613da70a74c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s006",
+          "index": 6,
+          "text": "及諸無漏功德并諸經法，亦名法身。",
+          "source_hash": "sha256:f1a32be98f8a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s007",
+          "index": 7,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s008",
+          "index": 8,
+          "text": "以此因緣得實相故。",
+          "source_hash": "sha256:c0c1ee001ff1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s009",
+          "index": 9,
+          "text": "又大乘法中，無決定分別是生身、是法身。",
+          "source_hash": "sha256:f4ab2ec8fdc7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s010",
+          "index": 10,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s011",
+          "index": 11,
+          "text": "法相畢竟清淨故，而隨俗分別。",
+          "source_hash": "sha256:bea0320f30a9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s012",
+          "index": 12,
+          "text": "菩薩得無生法忍，捨肉身次受後身，名為法身。",
+          "source_hash": "sha256:54046c1afbcd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s013",
+          "index": 13,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s014",
+          "index": 14,
+          "text": "體無生忍力，無諸煩惱，亦不取二乘證。",
+          "source_hash": "sha256:cae53a061057"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s015",
+          "index": 15,
+          "text": "又未成佛，於其中間所受之身，名為法性生身。",
+          "source_hash": "sha256:cc118854f026"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s016",
+          "index": 16,
+          "text": "然諸論師，於此法身而生異論。",
+          "source_hash": "sha256:4fe5dafef53c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s017",
+          "index": 17,
+          "text": "或言：無諸煩惱者已得涅槃，不應復生。",
+          "source_hash": "sha256:c94ce7050825"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s018",
+          "index": 18,
+          "text": "如如《自在王經》說「佛告自在王菩薩：『我於燃灯佛時，通達四自在，即於爾時已得佛道、入於涅槃，是吾末身也。』自在菩薩言：『若爾時得涅槃者，從是以來復何所作？』佛言：『自利已辦。",
+          "source_hash": "sha256:4b1984a2aa67"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s019",
+          "index": 19,
+          "text": "但為教化眾生、淨佛國土，具足諸神通力威德故。』」以此因緣，可知身分雖盡，常以化身度脫眾生。",
+          "source_hash": "sha256:da1d99353f46"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s020",
+          "index": 20,
+          "text": "或言：是事不然。",
+          "source_hash": "sha256:15ed96bafbab"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s021",
+          "index": 21,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s022",
+          "index": 22,
+          "text": "若爾時得涅槃實道者，身分都盡，又無心意，云何能現化五道，度脫眾生、淨佛土耶？",
+          "source_hash": "sha256:2fd3bbcc9506"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s023",
+          "index": 23,
+          "text": "譬如實有幻師，然後能幻事；",
+          "source_hash": "sha256:9bd4a0d408bf"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s024",
+          "index": 24,
+          "text": "若無幻師，則無幻事。",
+          "source_hash": "sha256:e4fe99ae2e9c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s025",
+          "index": 25,
+          "text": "是故菩薩得無生法忍，雖無煩惱，應有餘習。",
+          "source_hash": "sha256:47a2a151192e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s026",
+          "index": 26,
+          "text": "如阿羅漢成道時，諸漏雖盡，而有殘氣。",
+          "source_hash": "sha256:76d7e86ce7c8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s027",
+          "index": 27,
+          "text": "但諸羅漢，於諸眾生中無大悲心，諸有餘習更不受生。",
+          "source_hash": "sha256:cce161734177"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s028",
+          "index": 28,
+          "text": "而菩薩於一切眾生，深入大悲徹於骨髓，及本願力並證實際，隨應度眾生，於中受身存亡自在，不隨煩惱，至坐道場餘氣及盡。",
+          "source_hash": "sha256:f3d06ef94874"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s029",
+          "index": 29,
+          "text": "若不爾者，佛與菩薩不應有別。",
+          "source_hash": "sha256:2b0382f486e2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s030",
+          "index": 30,
+          "text": "或言：得無生法忍菩薩有二，一者得五神通、二者六神通。",
+          "source_hash": "sha256:be7dc1b64c0a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s031",
+          "index": 31,
+          "text": "得五神通者，煩惱成就，但不現前。",
+          "source_hash": "sha256:bd58999388a8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s032",
+          "index": 32,
+          "text": "如人捕得怨賊，繫之在獄，不能為患。",
+          "source_hash": "sha256:212d41ee6ddf"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s033",
+          "index": 33,
+          "text": "如是諸菩薩，無生忍力故，制諸煩惱永不復生，但以清淨心修六波羅蜜功德。",
+          "source_hash": "sha256:ddbe6a70071b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s034",
+          "index": 34,
+          "text": "如凡夫人，成就三界煩惱，上二界煩惱不現在前，雖有煩惱無所能為。",
+          "source_hash": "sha256:54e30c310162"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s035",
+          "index": 35,
+          "text": "住五神通，種種現化度脫眾生，故留餘結續復受生；",
+          "source_hash": "sha256:b7086fefbca7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s036",
+          "index": 36,
+          "text": "若無殘結則無復生。",
+          "source_hash": "sha256:45fa47d21101"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s037",
+          "index": 37,
+          "text": "猶如責米故留穀種，漸漸具足六波羅蜜，教化眾生、淨佛國土，乃坐道場捨煩惱結，然後成佛。",
+          "source_hash": "sha256:ede2376197e8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s038",
+          "index": 38,
+          "text": "具六神通者，所作已辦、自利足，如阿羅漢辟支佛無復異也。",
+          "source_hash": "sha256:03b0841608f0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s039",
+          "index": 39,
+          "text": "此身盡已，更不受生。",
+          "source_hash": "sha256:df1381a0f151"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s040",
+          "index": 40,
+          "text": "但以本願大悲力故，應化之身相續不絕，度眾生已自然成佛。",
+          "source_hash": "sha256:ff0a32799afd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s041",
+          "index": 41,
+          "text": "所度既畢，自然而滅。",
+          "source_hash": "sha256:1482aa31151b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s042",
+          "index": 42,
+          "text": "先是實滅，以汲引眾生故變化其身，令復示其都滅。",
+          "source_hash": "sha256:f052ad7e4760"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s043",
+          "index": 43,
+          "text": "又三藏論師，菩薩雖得六神通，不盡諸漏，行四無量心生色界中。",
+          "source_hash": "sha256:9a390f3c9704"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s044",
+          "index": 44,
+          "text": "乃至末後身，生羅睺羅，於尼連禪河浴，為大水所漂，力不能制，嫌憒五人捨我而去。",
+          "source_hash": "sha256:67a1c7679601"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s045",
+          "index": 45,
+          "text": "坐道場時，以十六心得阿那含，以十八心斷無色界結，以三十四心破一切煩惱、得一切智。",
+          "source_hash": "sha256:51bffbd2f700"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s046",
+          "index": 46,
+          "text": "成佛已，具受人法飢渴寒熱老病死等。",
+          "source_hash": "sha256:4c006f226ded"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s047",
+          "index": 47,
+          "text": "雖心得解脫，身猶有礙，但以一切智慧大悲心為勝耳。",
+          "source_hash": "sha256:7f446374aadc"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s048",
+          "index": 48,
+          "text": "如是等諸論義師，皆因佛語說菩薩相，於是各生異端，得中者少。",
+          "source_hash": "sha256:ff26f72b8c7c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s049",
+          "index": 49,
+          "text": "意謂菩薩得無生法忍，捨生死身即墮無量無邊法中，如阿羅漢既入無餘涅槃，墮在無量無邊法中，不得說言若天若人、若在若滅。",
+          "source_hash": "sha256:36940ccbb652"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s050",
+          "index": 50,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s051",
+          "index": 51,
+          "text": "因緣故名為人，因緣散自然而息，無有一定實滅者，但名有變異身。",
+          "source_hash": "sha256:e5307923a1d8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s052",
+          "index": 52,
+          "text": "得如是法門，便欲滅度時，十方佛告言：「善男子！",
+          "source_hash": "sha256:7ee7ce005b06"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s053",
+          "index": 53,
+          "text": "汝未得如是無量無邊見頓佛身，又未得無量禪定智慧等諸佛功德。",
+          "source_hash": "sha256:284765d72923"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s054",
+          "index": 54,
+          "text": "汝但得一法門，勿以一法門故自以為足。",
+          "source_hash": "sha256:2b1d78d650dd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s055",
+          "index": 55,
+          "text": "當念本願，憐愍眾生令不知如是寂滅相故，墮三惡道、受諸苦惱。",
+          "source_hash": "sha256:d6ac38885b8e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s056",
+          "index": 56,
+          "text": "汝所得者雖是究竟真實之法，但未是證時。」爾時菩薩受佛教已，自念本願，還以大悲入於生死。",
+          "source_hash": "sha256:3cd8e27f9488"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s057",
+          "index": 57,
+          "text": "是菩薩名之不在涅槃、不在世間，無有定相，以種種方便度脫眾生。",
+          "source_hash": "sha256:44fa7a6679b5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s058",
+          "index": 58,
+          "text": "設有問言，菩薩答：爾！",
+          "source_hash": "sha256:02bd480be367"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s059",
+          "index": 59,
+          "text": "無復實生受懃苦、無諸惱患、功勳甚少。",
+          "source_hash": "sha256:0c48e6af89f3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s060",
+          "index": 60,
+          "text": "應答：是事不然。",
+          "source_hash": "sha256:02bb27c32f98"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s061",
+          "index": 61,
+          "text": "著於凡夫時，以顛倒著心要期果報，雖修苦行皆非實行。",
+          "source_hash": "sha256:eb4f9d7e45b5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s062",
+          "index": 62,
+          "text": "今得諸法實相、具涅槃樂，而入生死化度眾生，是為希有。",
+          "source_hash": "sha256:066342b0f168"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s063",
+          "index": 63,
+          "text": "設復問言：若此人戲想都滅，又無我心，何復以功德希有耶？",
+          "source_hash": "sha256:46e01ba73601"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s064",
+          "index": 64,
+          "text": "應答：菩薩之心無有斯事，但為分別者言有大有。",
+          "source_hash": "sha256:f78eaa1ac68e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s065",
+          "index": 65,
+          "text": "如師子有大力，不以為大，但餘狩以為大耳。",
+          "source_hash": "sha256:b053bcd2186d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s066",
+          "index": 66,
+          "text": "又如神藥，為益眾生故出於世間，而無分別，但餘人知有大力。",
+          "source_hash": "sha256:227a47da57d9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s067",
+          "index": 67,
+          "text": "如之人言身畢竟寂滅相，如幻如夢，如鏡中像，不可以生相、不生相為難。",
+          "source_hash": "sha256:a4c5442918f3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s068",
+          "index": 68,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s069",
+          "index": 69,
+          "text": "此人墮在無數量，不應以戲論求之。",
+          "source_hash": "sha256:699e31aebe7b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s070",
+          "index": 70,
+          "text": "但以人妄謂菩薩有至道場、盡諸結使；",
+          "source_hash": "sha256:7a8667467b4b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s071",
+          "index": 71,
+          "text": "斷彼意故，說言菩薩唯有結使殘氣耳。",
+          "source_hash": "sha256:45fc71680cd2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s072",
+          "index": 72,
+          "text": "如大乘論中說「結有二種：一者凡夫結使，三界所繫；",
+          "source_hash": "sha256:c616e27847fb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s073",
+          "index": 73,
+          "text": "二者諸菩薩得法實相，滅三界結使，唯有甚深佛法中愛慢無明等細微之結，受于法身。」愛者，深著佛身及諸佛法，乃至不惜身命。",
+          "source_hash": "sha256:8e34f3f6cb78"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s074",
+          "index": 74,
+          "text": "無明者，於深法中不能通達。",
+          "source_hash": "sha256:780f1dae7f03"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s075",
+          "index": 75,
+          "text": "慢者，得是深法，若心不在無生忍定，或起高心：我於凡夫得如是寂滅殊異之法。",
+          "source_hash": "sha256:9eff9a2f50b3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s076",
+          "index": 76,
+          "text": "此言殘氣者，是法身菩薩結使也。",
+          "source_hash": "sha256:413e619cdbf9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s077",
+          "index": 77,
+          "text": "以人不識故，說名為氣。",
+          "source_hash": "sha256:2d8bebaa11e0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s078",
+          "index": 78,
+          "text": "是殘氣不能使人生於三界，唯能令諸菩薩受於法身，教化眾生、具足佛法。",
+          "source_hash": "sha256:ce3c241456ea"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s079",
+          "index": 79,
+          "text": "譬如凡夫結使，或有障天人道者，所謂邪見、瞋恚、慳嫉等，以甚惱害眾生故。",
+          "source_hash": "sha256:d326eeab2329"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s080",
+          "index": 80,
+          "text": "或有不障者，所謂身見、戒取、愛、慢、無明等，以其不惱眾生故。",
+          "source_hash": "sha256:821415f6eda6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s081",
+          "index": 81,
+          "text": "結使或生三界亦如是，是故菩薩亦名得解、亦名未脫，於凡夫結使為脫，於佛功德結使未脫。",
+          "source_hash": "sha256:40ab7e9c243c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s082",
+          "index": 82,
+          "text": "或言：得六神通，為盡三界結使故。",
+          "source_hash": "sha256:b3859523edd2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s083",
+          "index": 83,
+          "text": "或言：得五神通，為未破菩薩結使故。",
+          "source_hash": "sha256:60a28330c6c3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s084",
+          "index": 84,
+          "text": "又言尚無法中之愛者，謂無凡夫二乘法中之愛。",
+          "source_hash": "sha256:43987c004b99"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s085",
+          "index": 85,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s086",
+          "index": 86,
+          "text": "菩薩出過二地故。",
+          "source_hash": "sha256:be34061900c7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s087",
+          "index": 87,
+          "text": "如須陀洹，知一切法無常苦患，即不生愛；",
+          "source_hash": "sha256:3c2f5c757fb0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s088",
+          "index": 88,
+          "text": "若心不在道，即有所愛。",
+          "source_hash": "sha256:f1fe39fa8ec8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s089",
+          "index": 89,
+          "text": "又如羅漢，於一切中無所愛，於佛法中而有所愛。",
+          "source_hash": "sha256:4c6e5363faed"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s090",
+          "index": 90,
+          "text": "如舍利弗、摩訶迦葉，聞佛甚深智慧無量神力，便與以言：「若我本知佛功德如是者，在於地獄中寧一脇著地乃至逕劫，於佛道中，心不應有悔。」又諸聲聞皆大號泣，聲振三千大千世界，云何乃失如是大利！",
+          "source_hash": "sha256:d52954e29417"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s091",
+          "index": 91,
+          "text": "是故二乘成道雖斷三界愛結，於佛功德法中。",
+          "source_hash": "sha256:a41151143931"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s092",
+          "index": 92,
+          "text": "愛心未斷。",
+          "source_hash": "sha256:629058638287"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s093",
+          "index": 93,
+          "text": "諸菩薩忽如是無生忍力故，總言一切無所愛，而念佛恩重、深愛佛法，但不起戲論耳。",
+          "source_hash": "sha256:cce6203d1f2e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s094",
+          "index": 94,
+          "text": "若於一切法中已斷愛者，即不復能具足上地，而此人未滿應滿、未得應得。",
+          "source_hash": "sha256:699a2d124624"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s095",
+          "index": 95,
+          "text": "又言正處已斷，所宅之形非復本器，昔習之餘無由得起者，三界外形現妙、愛習之餘亦微，是故設復異形，理相因發，即無過也。",
+          "source_hash": "sha256:97b1142525b5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s096",
+          "index": 96,
+          "text": "又此涅槃而為障，如大乘經「一切法從本以來常寂滅相」，一切眾生所作已辦，但無明等諸結使障故，不能自知我等即是寂滅相。",
+          "source_hash": "sha256:a71551ac398b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s097",
+          "index": 97,
+          "text": "菩薩如是滅除障礙，爾乃自知我今作佛。",
+          "source_hash": "sha256:963d9ac35243"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s098",
+          "index": 98,
+          "text": "若無菩薩結使障者，先已是佛，有三種障：一者三界諸煩惱障涅槃道；",
+          "source_hash": "sha256:42d4bf91da5a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s099",
+          "index": 99,
+          "text": "二乘、菩薩結使障於佛道。",
+          "source_hash": "sha256:1cc028f4b0bd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s100",
+          "index": 100,
+          "text": "此最難斷，以其微隱故。",
+          "source_hash": "sha256:4d47bc7fff12"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s101",
+          "index": 101,
+          "text": "譬如怨賊界避，內賊難識難知。",
+          "source_hash": "sha256:191b4dbd4428"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s102",
+          "index": 102,
+          "text": "得無生法忍時，世間實相雖破凡夫結使，未除佛道結使，於佛道中猶有錯謬。",
+          "source_hash": "sha256:da6d6027a8a8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s103",
+          "index": 103,
+          "text": "若無錯謬，得無生法忍時即應是佛，若欲教化眾生、淨佛國土，便可一時頓具。",
+          "source_hash": "sha256:8e8ac2351297"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s104",
+          "index": 104,
+          "text": "何以故得？",
+          "source_hash": "sha256:c57557a51c2d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s105",
+          "index": 105,
+          "text": "先礙實智故。",
+          "source_hash": "sha256:6cf118f72a3c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s106",
+          "index": 106,
+          "text": "所以不得爾者，以有微障故。",
+          "source_hash": "sha256:b87d5662628c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s107",
+          "index": 107,
+          "text": "又無生忍力但能破邪戲論等，示諸法實相。",
+          "source_hash": "sha256:0df918a87f61"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s108",
+          "index": 108,
+          "text": "後得佛時，乃於一切法中通達無近無遠、無深無淺。",
+          "source_hash": "sha256:e489592746df"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s109",
+          "index": 109,
+          "text": "問有菩薩阿毘曇，當廣分別結使相，如聲聞阿毘曇廣分別根本十結。",
+          "source_hash": "sha256:19a71986fcd0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s110",
+          "index": 110,
+          "text": "又言四大既絕，將何所搆而有斯形者，既云生塗不絕，法身之應無所疑也。",
+          "source_hash": "sha256:23e40934fb6c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s111",
+          "index": 111,
+          "text": "但阿毘曇法、摩訶衍法所明各異。",
+          "source_hash": "sha256:03aeafda52d8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s112",
+          "index": 112,
+          "text": "如《迦旃延阿毘曇》說「幻、化、夢、響、鏡像、水月，是可見法」，亦可識知三界所繫、陰界入所攝。",
+          "source_hash": "sha256:16414b897a93"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s113",
+          "index": 113,
+          "text": "大乘法中，幻化水月但誑心眼，無有定法。",
+          "source_hash": "sha256:4825e96b9a28"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s114",
+          "index": 114,
+          "text": "又小乘經說「化人為何界所攝？",
+          "source_hash": "sha256:d9be32ac4d72"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s115",
+          "index": 115,
+          "text": "答：無處所。」今以大乘法論說法身無有四大五根幻化之事，肉眼所見尚無所攝，何況法身微妙耶。",
+          "source_hash": "sha256:9a4f6ad382e7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s116",
+          "index": 116,
+          "text": "是故但無三界麁四大五根耳，為度眾生因緣故現，緣盡則滅。",
+          "source_hash": "sha256:fe8ebe92ab94"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s117",
+          "index": 117,
+          "text": "譬如日現清水，濁則不見。",
+          "source_hash": "sha256:ee4a433156aa"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s118",
+          "index": 118,
+          "text": "如是諸菩薩常在法性中，若眾生利根福德清淨者，即隨其所見應度之身。",
+          "source_hash": "sha256:c138480e1d71"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s119",
+          "index": 119,
+          "text": "復次若欲求其實事者，唯有聖人初得道時所觀之法，滅一切戲論、畢竟寂滅相。",
+          "source_hash": "sha256:1dbc48dd0fc0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s120",
+          "index": 120,
+          "text": "此中涅槃相、生死相尚不可得，何況四大五根。",
+          "source_hash": "sha256:617dba59604c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s121",
+          "index": 121,
+          "text": "如是不應以四大五根為實，謂無此者即不得有法身也。",
+          "source_hash": "sha256:f00fa8870f7c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s122",
+          "index": 122,
+          "text": "如一有為法，皆虛妄不實。",
+          "source_hash": "sha256:695561c8b8d6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s123",
+          "index": 123,
+          "text": "有為法者即是五陰。",
+          "source_hash": "sha256:316d1dd68370"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s124",
+          "index": 124,
+          "text": "五陰中最麁者，所謂色陰。",
+          "source_hash": "sha256:9f1f3c0d0c75"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s125",
+          "index": 125,
+          "text": "若然者，虛妄之甚不過四大。",
+          "source_hash": "sha256:4f65ef4022cb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s126",
+          "index": 126,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s127",
+          "index": 127,
+          "text": "思惟分裂乃至微麁，亦復不有。",
+          "source_hash": "sha256:d30372f491d7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s128",
+          "index": 128,
+          "text": "論中廣說，但於凡夫數法和合，得名色陰。",
+          "source_hash": "sha256:1d5d6a8fc477"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s129",
+          "index": 129,
+          "text": "色陰無有決定，何況四大五根。",
+          "source_hash": "sha256:dd8f44909702"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s130",
+          "index": 130,
+          "text": "是故不得以凡夫虛妄所見色陰以為實證，而難無量功德所成之身。",
+          "source_hash": "sha256:784643eb99f1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s131",
+          "index": 131,
+          "text": "若欲取信者，應信法身。",
+          "source_hash": "sha256:e2f9607055ba"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s132",
+          "index": 132,
+          "text": "如經中說「所有色，皆從四大有為三界繫使因緣故」。",
+          "source_hash": "sha256:4a934d420a2e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s133",
+          "index": 133,
+          "text": "說菩薩法身四大五根同如變化，不得以之為一也。",
+          "source_hash": "sha256:0b0882d24da4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s134",
+          "index": 134,
+          "text": "又欲界色界眾生，以四大五根桎梏，不得自在。",
+          "source_hash": "sha256:41372bd68a95"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s135",
+          "index": 135,
+          "text": "乃至阿羅漢、辟支佛，心雖得離三界之累，形猶未勉寒熱飢渴等患。",
+          "source_hash": "sha256:5790f14a5072"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0010_s136",
+          "index": 136,
+          "text": "法身菩薩即不然，無有生死、存亡自在，隨所變現無所罣礙。",
+          "source_hash": "sha256:58e9a8f4cf8d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0011",
+      "index": 11,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0011_s001",
+          "index": 1,
+          "text": "次問真法身像類并答",
+          "source_hash": "sha256:237f3afb4f57"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0012",
+      "index": 12,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0012_s001",
+          "index": 1,
+          "text": "遠問曰：眾經說佛形，皆云身相具足、光明徹照，端正無比、披服德式，即是沙門法像。",
+          "source_hash": "sha256:b97696e79137"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s002",
+          "index": 2,
+          "text": "真法身者可類此乎？",
+          "source_hash": "sha256:24c5b69d5157"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s003",
+          "index": 3,
+          "text": "若類於此，即有所疑。",
+          "source_hash": "sha256:771739e4835c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s004",
+          "index": 4,
+          "text": "何者？",
+          "source_hash": "sha256:8afe71905304"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s005",
+          "index": 5,
+          "text": "佛變化之形，託生於人。",
+          "source_hash": "sha256:a3b0c74a812b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s006",
+          "index": 6,
+          "text": "於人中之上，不過於轉輪聖王。",
+          "source_hash": "sha256:6c1521e97231"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s007",
+          "index": 7,
+          "text": "是故世尊表出家之形、殊妙之體以引凡俗。",
+          "source_hash": "sha256:58fc8870de4a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s008",
+          "index": 8,
+          "text": "此像類大同，宜以精麁為階差耳。",
+          "source_hash": "sha256:8854c71c28fb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s009",
+          "index": 9,
+          "text": "且如來真法身者，唯十住之所見，與群麁隔絕。",
+          "source_hash": "sha256:39b85e99e6d2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s010",
+          "index": 10,
+          "text": "十住無師，又非所須。",
+          "source_hash": "sha256:5e37e3a19852"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s011",
+          "index": 11,
+          "text": "縱使有待於來足，不俟之以進業，將何所引而有斯形？",
+          "source_hash": "sha256:3ebf44016346"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0012_s012",
+          "index": 12,
+          "text": "若以功報自然、不期而後應，即菩薩不應標𢱈有位以立德本。",
+          "source_hash": "sha256:76bf806ff0af"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0013",
+      "index": 13,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0013_s001",
+          "index": 1,
+          "text": "什答曰：佛法身、菩薩法身，名同而實異。",
+          "source_hash": "sha256:aac10228fb2c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s002",
+          "index": 2,
+          "text": "菩薩法身雖以微結如先說，佛法身即不然，但以本願業行因緣，自然施作佛事。",
+          "source_hash": "sha256:352f6e965b7c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s003",
+          "index": 3,
+          "text": "如《密迹經》說「佛身者，無方之應。",
+          "source_hash": "sha256:66e1c46b3a22"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s004",
+          "index": 4,
+          "text": "一會之眾生，有見佛身金色，或見銀色、車渠馬瑙等種種之色。",
+          "source_hash": "sha256:5f1ded556030"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s005",
+          "index": 5,
+          "text": "或有眾生見佛身與人無異，或有見丈六之身，或見三丈、或見千萬丈形，或見如須彌山等，或見無量無邊身。",
+          "source_hash": "sha256:52bd83450e39"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s006",
+          "index": 6,
+          "text": "如以一音，而眾生隨意所聞，或有聞佛音聲崇濡微妙，如迦陵頻伽鳥、白鵠之聲，如獅子吼聲、如野牛王聲、如打大鼓之聲、如大雷聲、如梵王聲等，種種不同。",
+          "source_hash": "sha256:6368813615da"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s007",
+          "index": 7,
+          "text": "有於音聲中，或聞說布施，或聞說持戒、禪定、智慧、解脫、大乘等，各各自謂為我說法。」是法身神力無所不能。",
+          "source_hash": "sha256:5cd177ff96af"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s008",
+          "index": 8,
+          "text": "若不爾者，何得一時演布種種音聲種種法門耶？",
+          "source_hash": "sha256:17f668e72c1c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s009",
+          "index": 9,
+          "text": "當知可皆是法身分也。",
+          "source_hash": "sha256:f38cf24613e5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s010",
+          "index": 10,
+          "text": "白淨王宮佛身，即是法身分，不得容有像類。",
+          "source_hash": "sha256:cce6fdb727fd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s011",
+          "index": 11,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s012",
+          "index": 12,
+          "text": "釋迦牟尼佛身，能一時於千萬國土皆作佛事，種種名號、種種之身教化眾生。",
+          "source_hash": "sha256:a9bb1b84128a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s013",
+          "index": 13,
+          "text": "言十住無師者，為下凡夫、二乘、九住已還，可非於諸佛言無師也。",
+          "source_hash": "sha256:a2b152285e1c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s014",
+          "index": 14,
+          "text": "乃至坐道場菩薩尚亦有師，何況十住。",
+          "source_hash": "sha256:557fd9f52b3a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s015",
+          "index": 15,
+          "text": "如《十住經》中說「菩薩坐道場欲作佛，爾時十方佛口中放光明來入其頂。",
+          "source_hash": "sha256:b2b01e8e8216"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s016",
+          "index": 16,
+          "text": "是菩薩即時深入無量三昧、諸佛三昧、陀羅尼、解脫等，通達過去未來劫數，無量劫為一劫、一劫為無量劫，一微塵為無量色、無量色為一微塵，分別無量十方三世國土名號，及眾生名字行業因緣本末，種種解脫道門次第。」以一心相應慧，通達一切法，得無礙解脫，名之為佛。",
+          "source_hash": "sha256:f81b0478c3d3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s017",
+          "index": 17,
+          "text": "無礙解脫是佛法之根本。",
+          "source_hash": "sha256:3cefc6110536"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s018",
+          "index": 18,
+          "text": "如經說「十住菩薩當知如佛」，是佛讚歎十地功德，如讚誦法華者即為是佛。",
+          "source_hash": "sha256:63385e852989"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s019",
+          "index": 19,
+          "text": "又言「我以兩肩荷負此人」。",
+          "source_hash": "sha256:abd3bc80ae09"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s020",
+          "index": 20,
+          "text": "又如《放鉢經》中文殊師利語彌勒大士：「汝可取鉢。」彌勒不能取之。",
+          "source_hash": "sha256:7c8bca24c772"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s021",
+          "index": 21,
+          "text": "文殊師利即申其臂，下方取鉢。",
+          "source_hash": "sha256:eaa625ae44cf"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s022",
+          "index": 22,
+          "text": "爾時彌勒語文殊師利：「汝今雖有如是之力。",
+          "source_hash": "sha256:39bd131bd115"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s023",
+          "index": 23,
+          "text": "我作佛時，如汝之比無量無數，不能知我舉足下足之事。」而此大菩薩皆是十住，施佛法不可思議，皆不能及。",
+          "source_hash": "sha256:3681e7abf002"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s024",
+          "index": 24,
+          "text": "又文殊彌勒等，於佛法中處處多有所問，或為利益眾生故、或復自為利益，使得甚深佛法故。",
+          "source_hash": "sha256:8dd6208a6078"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s025",
+          "index": 25,
+          "text": "若然者，云何言十住無師耶？",
+          "source_hash": "sha256:3cc71547247e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s026",
+          "index": 26,
+          "text": "又諸大菩薩，不分別是麁是細，能觀一切法皆細、能觀一切法皆麁。",
+          "source_hash": "sha256:c8d3c14e00e6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s027",
+          "index": 27,
+          "text": "如《般若波羅蜜經》中說「須菩提言：『世尊！",
+          "source_hash": "sha256:34a97302bd03"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s028",
+          "index": 28,
+          "text": "般若波羅蜜甚深。』佛言：『菩薩觀般若波羅蜜，觀淺亦失。』」是故不得說，如眼所見為麁、心所見為細。",
+          "source_hash": "sha256:004237d8d647"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s029",
+          "index": 29,
+          "text": "大菩薩聞已，離於眼等諸根，但以法界從佛聞法。",
+          "source_hash": "sha256:c5382f89fabe"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s030",
+          "index": 30,
+          "text": "如《不可思議解脫經》中說：文殊師利與十方菩薩，在佛會中共坐聽法，而能有身南國遊行。",
+          "source_hash": "sha256:03917aed7b3c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s031",
+          "index": 31,
+          "text": "又大菩薩常在定中，而能見佛聽法，聲所不能及。",
+          "source_hash": "sha256:09758f4accb2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s032",
+          "index": 32,
+          "text": "如《思益中》說「普華菩薩問舍利弗：『汝入滅盡定，能聽法不？』答言：『不能。』」菩薩即能。",
+          "source_hash": "sha256:19a102b9ea63"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s033",
+          "index": 33,
+          "text": "如是法身菩薩所能行，無量不可思議。",
+          "source_hash": "sha256:1b59f9cf5cc7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s034",
+          "index": 34,
+          "text": "若有果報生身三根者，可有此難，精麁不同；",
+          "source_hash": "sha256:56c7ec21df17"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s035",
+          "index": 35,
+          "text": "然體平等者，身心無復差別之相。",
+          "source_hash": "sha256:bbc9df5f17c4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s036",
+          "index": 36,
+          "text": "復有人言：法身菩薩利益眾生故，以眼等見佛聞法施立供養，而有所聞。",
+          "source_hash": "sha256:4a2856534b5d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s037",
+          "index": 37,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0013_s038",
+          "index": 38,
+          "text": "欲為開引新發意菩薩故。",
+          "source_hash": "sha256:cba1bd23f415"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0014",
+      "index": 14,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0014_s001",
+          "index": 1,
+          "text": "次問真法身壽量并答",
+          "source_hash": "sha256:36ff21c6a57b"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0015",
+      "index": 15,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0015_s001",
+          "index": 1,
+          "text": "遠問曰：凡夫壽，皆行業之所成，成之有本。",
+          "source_hash": "sha256:417d678fc386"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s002",
+          "index": 2,
+          "text": "是故雖精麁異，體必因果。",
+          "source_hash": "sha256:9210e0b9076c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s003",
+          "index": 3,
+          "text": "乘來答云：法身菩薩非身口意業所造。",
+          "source_hash": "sha256:c718b6176f2a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s004",
+          "index": 4,
+          "text": "若非意業，即是無因而受果。",
+          "source_hash": "sha256:9d7d89c76f60"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s005",
+          "index": 5,
+          "text": "其可然乎？",
+          "source_hash": "sha256:a08c84918bb3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s006",
+          "index": 6,
+          "text": "如其不然，妙體之來，由何而得？",
+          "source_hash": "sha256:49c1b91312cb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s007",
+          "index": 7,
+          "text": "又問：從法忍菩薩始還法身，暨于十住，精麁優劣不可勝言。",
+          "source_hash": "sha256:c663299ece66"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s008",
+          "index": 8,
+          "text": "其中所受，皆有命根長短，亦應隨精麁而為壽量。",
+          "source_hash": "sha256:ee61bdbc267b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s009",
+          "index": 9,
+          "text": "自十住已還不復精論，今所聞者旨在十住。",
+          "source_hash": "sha256:a03fcf28949e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s010",
+          "index": 10,
+          "text": "《十住經》說「十住菩薩極多有千生補處，極少至一生補處」者，此即是法身生。",
+          "source_hash": "sha256:4c7685a00de8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s011",
+          "index": 11,
+          "text": "非若是者，必為功報轉積、漸造於極，以至一生也。",
+          "source_hash": "sha256:a3721ce17350"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s012",
+          "index": 12,
+          "text": "為餘垢轉消、生理轉盡，以至一生乎？",
+          "source_hash": "sha256:519b39b676b5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s013",
+          "index": 13,
+          "text": "若餘垢轉消，即同須陀洹七生之義，以聖道力故不至於八。",
+          "source_hash": "sha256:766cec156185"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s014",
+          "index": 14,
+          "text": "今十住不過千生者，為是何力耶？",
+          "source_hash": "sha256:5e4e14aa3999"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s015",
+          "index": 15,
+          "text": "若是遍學時道力所制者，即生理有限，不得至千。",
+          "source_hash": "sha256:9a8a8468a8f0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s016",
+          "index": 16,
+          "text": "以是而推，即不同生七可知。",
+          "source_hash": "sha256:d3adb7c6f739"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s017",
+          "index": 17,
+          "text": "若功報轉積、理極故唯一生者，一生即是後邊身。",
+          "source_hash": "sha256:f785f75e88dc"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s018",
+          "index": 18,
+          "text": "身盡於後邊，即不得不取正覺。",
+          "source_hash": "sha256:0ca4bf106b79"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s019",
+          "index": 19,
+          "text": "若不得不成，何故菩薩有自誓不取正覺者？",
+          "source_hash": "sha256:bd4532af6f30"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s020",
+          "index": 20,
+          "text": "自誓之言，為是變化形、為真法身乎？",
+          "source_hash": "sha256:5f2862d30607"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s021",
+          "index": 21,
+          "text": "若變化形者，便是推假之說。",
+          "source_hash": "sha256:a91ec287ab58"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0015_s022",
+          "index": 22,
+          "text": "若是真法身者，數有定極，即不得有自誓無窮之言也。",
+          "source_hash": "sha256:7703498e7602"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0016",
+      "index": 16,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0016_s001",
+          "index": 1,
+          "text": "什答曰：今重略敘，法身有二種：一者法性，常住如虛空，無有為無為等戲論；",
+          "source_hash": "sha256:3567a6c98b23"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s002",
+          "index": 2,
+          "text": "二者菩薩得六神通，又未作佛，中間所有之形，名為後法身。",
+          "source_hash": "sha256:95e480ec6344"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s003",
+          "index": 3,
+          "text": "法性者，有佛無佛，常住不壞，如虛空無作無盡。",
+          "source_hash": "sha256:500094d5ff34"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s004",
+          "index": 4,
+          "text": "以是法，八聖道分、六波羅蜜等得名為法，乃至經文章句亦名為法。",
+          "source_hash": "sha256:dc080be506fe"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s005",
+          "index": 5,
+          "text": "如須陀洹得是法分，名為初得法身，乃至阿羅漢、辟支佛，名後得法身。",
+          "source_hash": "sha256:afea072b9de2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s006",
+          "index": 6,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s007",
+          "index": 7,
+          "text": "羅漢、辟支佛得法身已，即不復生二界。",
+          "source_hash": "sha256:4ab8f2007a81"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s008",
+          "index": 8,
+          "text": "是佛分別三乘義，故不說有法所去處。",
+          "source_hash": "sha256:7ac1558ca07b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s009",
+          "index": 9,
+          "text": "准《法華經》有此說耳。",
+          "source_hash": "sha256:98d36f6f235f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s010",
+          "index": 10,
+          "text": "若處處說者，《法華經》不名為祕要之藏，又亦不能令人多修習涅槃道、盡諸漏結。",
+          "source_hash": "sha256:5b4565eb6aeb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s011",
+          "index": 11,
+          "text": "是故天竺但言歌耶，秦言或名為身、或名為眾、或名為部、或名法之體相、或以心心數法名為身。",
+          "source_hash": "sha256:d5290be80006"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s012",
+          "index": 12,
+          "text": "如經說六識身、六觸身、六受身、六愛身、六相身、六思身等。",
+          "source_hash": "sha256:7da1c60be98f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s013",
+          "index": 13,
+          "text": "始八聖道等眾事和合、不相離故，得名為身。",
+          "source_hash": "sha256:57efd2cd6a09"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s014",
+          "index": 14,
+          "text": "得無生法忍菩薩，雖是變化虛空之形，而與肉身相似，故得名為身。",
+          "source_hash": "sha256:424411deb8d4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s015",
+          "index": 15,
+          "text": "而此中真法身者，實法體相也，言無身口意業者是真法身中說。",
+          "source_hash": "sha256:0f9d9fa4857c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s016",
+          "index": 16,
+          "text": "或有人言：得無生法忍菩薩解能業相，壞三界業故，但以大悲心起菩薩事。",
+          "source_hash": "sha256:397ffcf558fd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s017",
+          "index": 17,
+          "text": "以壞業故，名為無業，謂無如凡夫分別之業耳。",
+          "source_hash": "sha256:c4ac388a5a15"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s018",
+          "index": 18,
+          "text": "如佛言「我從得佛已來，不復起業」，滅業相故，名為非業。",
+          "source_hash": "sha256:0ed75e15aeca"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s019",
+          "index": 19,
+          "text": "又諸菩薩有所起業，皆與無生忍合故，名為無業。",
+          "source_hash": "sha256:b965db0e8583"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s020",
+          "index": 20,
+          "text": "是故菩薩施業中，不分別取相，名為無業。",
+          "source_hash": "sha256:fa5759c26df6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s021",
+          "index": 21,
+          "text": "經言千生者，所未聞故，不得委要相答耳。",
+          "source_hash": "sha256:ee8e4af64a75"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s022",
+          "index": 22,
+          "text": "如普賢、觀世音、文殊師利等，是十住菩薩，具足佛十力、四無所畏、十八不共法，以本願廣度眾生，故不作佛。",
+          "source_hash": "sha256:efa641cb301d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s023",
+          "index": 23,
+          "text": "如《文殊師利受記經中》說：若干阿僧祇劫，當得作佛。",
+          "source_hash": "sha256:370a2df6b7e8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s024",
+          "index": 24,
+          "text": "而釋迦文佛等，皆以文殊師利為發意因緣，爾時勢力已成。",
+          "source_hash": "sha256:f8326df08da1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s025",
+          "index": 25,
+          "text": "如是推求本末，即不限千生也。",
+          "source_hash": "sha256:472012e5a28e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s026",
+          "index": 26,
+          "text": "若經言有千生者，即是本無別願久住世間，或是鈍根未具足諸佛法故，即有多生。",
+          "source_hash": "sha256:254b778156e6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s027",
+          "index": 27,
+          "text": "若功德具足者，即是一生。",
+          "source_hash": "sha256:ea629e885ccb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s028",
+          "index": 28,
+          "text": "又功德積滿，唯有一生，不得不成正覺。",
+          "source_hash": "sha256:e0168e521ae0"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s029",
+          "index": 29,
+          "text": "菩薩有二種：一者、功德具足，自然成佛。",
+          "source_hash": "sha256:60d484415ded"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s030",
+          "index": 30,
+          "text": "如一切菩薩初發心時，皆立過度言：「我當度一切眾生。」而後漸漸心智轉明，思惟籌量：「無有一佛能度一切眾生。",
+          "source_hash": "sha256:e6ef6ac959d5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s031",
+          "index": 31,
+          "text": "以是故諸佛得一切智，度可度已而取滅度。",
+          "source_hash": "sha256:b013185a9305"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s032",
+          "index": 32,
+          "text": "我亦如是。」二者、或有菩薩猶在肉身，思惟分別理實如此，必不得已，我當別自立願，久住世間，廣與眾生為緣，不得成佛。",
+          "source_hash": "sha256:145b396c869e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s033",
+          "index": 33,
+          "text": "譬如有人，知一切世間皆歸無常、不可常住，而有修習長壽業行，往非有相非無相處乃至八萬劫者；",
+          "source_hash": "sha256:a0266dcf5dbe"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0016_s034",
+          "index": 34,
+          "text": "又阿彌陀等清淨佛國，壽命無量。",
+          "source_hash": "sha256:644b482f6359"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0017",
+      "index": 17,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0017_s001",
+          "index": 1,
+          "text": "次問修三十二相并答",
+          "source_hash": "sha256:e38689fbcf17"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0018",
+      "index": 18,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0018_s001",
+          "index": 1,
+          "text": "遠問曰：三十二相，於何而修？",
+          "source_hash": "sha256:592764378cbe"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s002",
+          "index": 2,
+          "text": "為修之於結業形、為修之於法身乎？",
+          "source_hash": "sha256:4712805f6b3d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s003",
+          "index": 3,
+          "text": "若修之結業形，即三十二相非下位之所能；",
+          "source_hash": "sha256:bd45cc836e67"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s004",
+          "index": 4,
+          "text": "若修之於法身，法身無身口業，復云何而修？",
+          "source_hash": "sha256:5dc2a7093e84"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s005",
+          "index": 5,
+          "text": "若思有二種，其一不造身口業，而能修三十二相。",
+          "source_hash": "sha256:a9b5fccb2e1d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s006",
+          "index": 6,
+          "text": "問：所緣之佛，為是真法身佛、為變化身乎？",
+          "source_hash": "sha256:0cde1daf8e5a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s007",
+          "index": 7,
+          "text": "若緣真法身佛，即非九住所見；",
+          "source_hash": "sha256:a420484e7f71"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s008",
+          "index": 8,
+          "text": "若緣變化，深詣之功復何由而盡耶？",
+          "source_hash": "sha256:ab5d6732e4bd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0018_s009",
+          "index": 9,
+          "text": "若真形與變化無異，應感之功必同，如此復何為獨稱真法身佛妙色九住哉？",
+          "source_hash": "sha256:63834408bad7"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0019",
+      "index": 19,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0019_s001",
+          "index": 1,
+          "text": "什答曰：法身可以假名說，不可以取相求。",
+          "source_hash": "sha256:de1fa8be2c95"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s002",
+          "index": 2,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s003",
+          "index": 3,
+          "text": "聲聞三藏法中，唯說佛十力等諸無漏法為法身，佛滅度後以經法為法身，更無餘法身名也。",
+          "source_hash": "sha256:4c1006858af2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s004",
+          "index": 4,
+          "text": "摩訶衍中說，菩薩無生法忍斷諸煩惱，為度眾生故而為受身。",
+          "source_hash": "sha256:1401158a1def"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s005",
+          "index": 5,
+          "text": "諸論議師名此為法身。",
+          "source_hash": "sha256:a6bf7c736ef9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s006",
+          "index": 6,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s007",
+          "index": 7,
+          "text": "是中無有結使及有漏罪業，但是無為清淨六波羅蜜果報。",
+          "source_hash": "sha256:699c06a01642"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s008",
+          "index": 8,
+          "text": "此身常有，自在無礙，乃至成佛也。",
+          "source_hash": "sha256:62c65ba41a58"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s009",
+          "index": 9,
+          "text": "轉輪聖王，人中第一，唯有三十二相，是故菩薩應世之身有三十二相。",
+          "source_hash": "sha256:87aad8cff314"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s010",
+          "index": 10,
+          "text": "於生死中種其因緣，於菩薩法身令增益明淨。",
+          "source_hash": "sha256:5d3e965b0af9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s011",
+          "index": 11,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s012",
+          "index": 12,
+          "text": "三十二相，凡夫亦有，非為難事。",
+          "source_hash": "sha256:c8262572f7f3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s013",
+          "index": 13,
+          "text": "如佛弟難陀，前身以雌黃盡辟支佛塔，而作是願：「願我當得金色相好之身。」如是福德因緣，壽終之後，為波羅捺國造利奢王子。",
+          "source_hash": "sha256:8117cabe1572"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s014",
+          "index": 14,
+          "text": "復見迦葉塔，心懷歡喜，即中作蓋。",
+          "source_hash": "sha256:e5d5ae212b7e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s015",
+          "index": 15,
+          "text": "以是因緣故，天人中受無量福樂。",
+          "source_hash": "sha256:6c3f270ce85e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s016",
+          "index": 16,
+          "text": "末後生為迦毘羅婆國白淨王子，具三十二相，出家學道得阿羅漢，於諸端正比丘中最為第一。",
+          "source_hash": "sha256:9a60347eab6b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s017",
+          "index": 17,
+          "text": "阿泥律陀，供養波利陀辟支佛，七世生忉利天上，七世生人中作轉輪聖王，七寶具足，得三十二相。",
+          "source_hash": "sha256:c987f7a8f1ac"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s018",
+          "index": 18,
+          "text": "又如佛言：「汝等比丘！",
+          "source_hash": "sha256:f1c72ff069f4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s019",
+          "index": 19,
+          "text": "見有受最上樂者，當知我亦曾受如是樂。",
+          "source_hash": "sha256:0a7c08b08fbb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s020",
+          "index": 20,
+          "text": "所以者何？",
+          "source_hash": "sha256:44e1f92edcc6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s021",
+          "index": 21,
+          "text": "從無始世界以來，所生之處無不逕歷。",
+          "source_hash": "sha256:d150e76df602"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s022",
+          "index": 22,
+          "text": "而今雖復惡世，猶有得一相二相五三相者。」以是故知，生死身中修諸相好。",
+          "source_hash": "sha256:8a54fa294e22"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s023",
+          "index": 23,
+          "text": "但相好所得，莊嚴清淨、光明照耀、威德具足名為佛。",
+          "source_hash": "sha256:0834b88904aa"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s024",
+          "index": 24,
+          "text": "所問三十二思者，迦旃延弟子自以意說耳，非佛所說。",
+          "source_hash": "sha256:4797aae30def"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s025",
+          "index": 25,
+          "text": "又所謂三十二思者，非一念中具也。",
+          "source_hash": "sha256:d5a39aee5e64"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s026",
+          "index": 26,
+          "text": "一念時促不住，事不成辨，一切有為法要須和合能有所成。",
+          "source_hash": "sha256:f8fd98b429ce"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s027",
+          "index": 27,
+          "text": "如人見三十二人過惡，若欲害者非但一念，然當斷命時乃名殺心。",
+          "source_hash": "sha256:65b8101a934c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s028",
+          "index": 28,
+          "text": "雖前後多有殺心，但是得名，稱三十二相。",
+          "source_hash": "sha256:bc031a0522ad"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s029",
+          "index": 29,
+          "text": "有人言：菩薩若見佛身、若見佛有三十二相，以所修福德迴向，願我得如是果報。",
+          "source_hash": "sha256:cbce95732cc1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s030",
+          "index": 30,
+          "text": "或時佛為人說修三十二相法，人眼見佛三十二相，便發願言：「我當於未來世得如是相。」然後以淨功德令其成就。",
+          "source_hash": "sha256:ef31576ec038"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s031",
+          "index": 31,
+          "text": "如先下種後加溉灌，如施草蓯林等，得立安相。",
+          "source_hash": "sha256:1c22b8e09696"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s032",
+          "index": 32,
+          "text": "施燃灯明等，得大光明相。",
+          "source_hash": "sha256:effb43d691e6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s033",
+          "index": 33,
+          "text": "慈悲等觀眾生，得紺清眼。",
+          "source_hash": "sha256:fe4e61639a32"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s034",
+          "index": 34,
+          "text": "常以頭面敬師長賢聖，及施蓋帽等因緣故，得肉髻相。",
+          "source_hash": "sha256:1dd5388a6d7a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s035",
+          "index": 35,
+          "text": "或有人不從佛聞，亦不從佛，但聞他說有三十二相，或自讀經書，便發願言：「我得三十二相。」漸漸滿足，如上所說。",
+          "source_hash": "sha256:b9cdae790448"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s036",
+          "index": 36,
+          "text": "或有人，若見佛若不見佛，其心無在。",
+          "source_hash": "sha256:e738f021649a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s037",
+          "index": 37,
+          "text": "但聞大乘義，於眾生起慈悲心，欲以諸法實相利益眾生，願我當得第一心身，汲引眾生，令信我說。",
+          "source_hash": "sha256:f1524cdbd71a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s038",
+          "index": 38,
+          "text": "如《印經》中佛為彌勒說「有七因緣，發阿耨多羅三藐三菩提心。",
+          "source_hash": "sha256:dd7758dc58b6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s039",
+          "index": 39,
+          "text": "一者、佛令發心；",
+          "source_hash": "sha256:64947df67dbf"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s040",
+          "index": 40,
+          "text": "二者、見正法壞時，護持法故發心；",
+          "source_hash": "sha256:3c10cbca9bd8"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s041",
+          "index": 41,
+          "text": "三者、見眾生可愍故發心；",
+          "source_hash": "sha256:ad84e38cb734"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s042",
+          "index": 42,
+          "text": "四者、菩薩令發心；",
+          "source_hash": "sha256:5a1d7a60c2de"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s043",
+          "index": 43,
+          "text": "五者、見人發心亦發心；",
+          "source_hash": "sha256:2e9fb4aff205"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s044",
+          "index": 44,
+          "text": "六者、大布施故發心；",
+          "source_hash": "sha256:828077f96f88"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s045",
+          "index": 45,
+          "text": "七者、聞佛有三十二相八十隨形好而發心。",
+          "source_hash": "sha256:2feadb09becf"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s046",
+          "index": 46,
+          "text": "佛告彌勒：『前三發心必得成佛，不復退轉。",
+          "source_hash": "sha256:54e1ed4c2f30"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s047",
+          "index": 47,
+          "text": "後四發心，不能當定，多有退轉。』」是故當知，種三十二相，其事不同。",
+          "source_hash": "sha256:6f3cabeb0903"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s048",
+          "index": 48,
+          "text": "又法身菩薩者，經亦不了了說有法身國土處所也。",
+          "source_hash": "sha256:d943765757f9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s049",
+          "index": 49,
+          "text": "但以理推之，應有法身。",
+          "source_hash": "sha256:cb6d7dd47389"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s050",
+          "index": 50,
+          "text": "若諸菩薩，滅諸煩惱、出於三界，既無生身亦不入涅槃。",
+          "source_hash": "sha256:71410d3f20cb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s051",
+          "index": 51,
+          "text": "於是中間，若無法身，其事云何？",
+          "source_hash": "sha256:ad70a8744d28"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s052",
+          "index": 52,
+          "text": "是故諸論師言：於此中間，從無漏法性生身，名為法身。",
+          "source_hash": "sha256:5da066aac89a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s053",
+          "index": 53,
+          "text": "又此非從一身而已，隨本功力多少而有其身，或有二身三身十身、百千萬無量阿僧祇身，乃至無量十方世界皆現其身，為具足餘佛法兼度眾生故。",
+          "source_hash": "sha256:58f0229f3a3b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s054",
+          "index": 54,
+          "text": "《迦旃延阿毘曇》中，無漏法元有果報。",
+          "source_hash": "sha256:237bbcdbba67"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s055",
+          "index": 55,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s056",
+          "index": 56,
+          "text": "聲聞法中但說三界事及小涅槃門。",
+          "source_hash": "sha256:2826c7e484c6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s057",
+          "index": 57,
+          "text": "大乘中過凡夫法及小涅槃門，更說清淨大乘事，如《不可思議經》等。",
+          "source_hash": "sha256:a895e52c43a6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s058",
+          "index": 58,
+          "text": "如凡夫雖起善業，煩惱未斷故，侵奪福德。",
+          "source_hash": "sha256:91600ebb2e81"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s059",
+          "index": 59,
+          "text": "以性相違故，不令善業增益。",
+          "source_hash": "sha256:8fc9e93d3c80"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s060",
+          "index": 60,
+          "text": "諸阿羅漢雖無煩惱，毀損善法、證涅槃故，其心不發，不能增長佛道善根。",
+          "source_hash": "sha256:dc19c82d6b69"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s061",
+          "index": 61,
+          "text": "是菩薩滅煩惱，無有𮓪損善法故，復不證涅槃故，心即不復功德增長，爾時起一切德，勝本從無始世界來所為福德。",
+          "source_hash": "sha256:5f56b60fccdf"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s062",
+          "index": 62,
+          "text": "如《思益經》說「我以五華施佛，勝本一切所施頭目髓腦等。",
+          "source_hash": "sha256:e5d2fd140132"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s063",
+          "index": 63,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s064",
+          "index": 64,
+          "text": "本布施皆是虛妄、雜諸結使，顛倒非實。",
+          "source_hash": "sha256:06b8407fe570"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s065",
+          "index": 65,
+          "text": "此施雖少，清淨真。」如人夢中得無量珠寶，不如覺時少有所得。",
+          "source_hash": "sha256:b03cc5c36826"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s066",
+          "index": 66,
+          "text": "以菩薩三界障礙都滅，唯有佛道微障未盡耳。",
+          "source_hash": "sha256:76f391e95e74"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s067",
+          "index": 67,
+          "text": "如以一灯破暗，不能破第二燈分。",
+          "source_hash": "sha256:1a0f5941eb18"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s068",
+          "index": 68,
+          "text": "若能破者，第二燈即無所增益。",
+          "source_hash": "sha256:45fd0aff8609"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s069",
+          "index": 69,
+          "text": "而第二燈所破闇與初灯合，但無初灯所破之闇。",
+          "source_hash": "sha256:d39470e2e7ad"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s070",
+          "index": 70,
+          "text": "菩薩得無生法忍亦如是，捨生死身受法身，破三界凡夫障礙，不能破諸菩薩障礙；",
+          "source_hash": "sha256:5f7a6f220128"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s071",
+          "index": 71,
+          "text": "若破者，即是十住，便應作佛。",
+          "source_hash": "sha256:dee45d6d819e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s072",
+          "index": 72,
+          "text": "是人爾時起業，無有三界結縛，唯有菩薩結縛微礙。",
+          "source_hash": "sha256:a38ddb6dde00"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s073",
+          "index": 73,
+          "text": "有所超業，皆悉真實清淨無量。",
+          "source_hash": "sha256:579c867ed642"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s074",
+          "index": 74,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s075",
+          "index": 75,
+          "text": "不為生死所拘、不與煩惱共合故，心志廣大。",
+          "source_hash": "sha256:7ee0cbb45562"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s076",
+          "index": 76,
+          "text": "從法身以後所受之身如幻、如鏡中像，業亦如是。",
+          "source_hash": "sha256:f984ea29dc87"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s077",
+          "index": 77,
+          "text": "心所起業隨、所得果報隨。",
+          "source_hash": "sha256:693f9b85ab5f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s078",
+          "index": 78,
+          "text": "不可以三界麁身難，菩薩微妙出過三界之形也。",
+          "source_hash": "sha256:0821be3b5ecb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s079",
+          "index": 79,
+          "text": "問所緣佛為真法身、為變化身者，是事先已答，如上說。",
+          "source_hash": "sha256:bd702d8ca3cc"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s080",
+          "index": 80,
+          "text": "或有見者、或有聞者，或自為眾生故莊嚴其身。",
+          "source_hash": "sha256:b09827141906"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s081",
+          "index": 81,
+          "text": "或有人不見佛不聞法，尚能發阿耨多羅三藐三菩提心，何況見佛聞法者。",
+          "source_hash": "sha256:d875187413d2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s082",
+          "index": 82,
+          "text": "此人以心眼，緣三世佛相，「過去佛身相，我當知是念，現在未來世佛身相，我身亦當如是。」或有人隨所好樂，自生憶想：「我所作功德，迴向佛道。",
+          "source_hash": "sha256:9b7057968dd4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s083",
+          "index": 83,
+          "text": "後作佛時，壽命國土、功德相好。",
+          "source_hash": "sha256:d0dd108e710f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s084",
+          "index": 84,
+          "text": "當如是。」此緣釋迦文佛本初發心經說「於無佛無佛法國中，為大王名光明。",
+          "source_hash": "sha256:d752c783fc73"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s085",
+          "index": 85,
+          "text": "時有小王，以好白象子，奉光明王。",
+          "source_hash": "sha256:ff17594379ba"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s086",
+          "index": 86,
+          "text": "王見已歡喜，令象師如法調伏。",
+          "source_hash": "sha256:f7a75d3eebed"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s087",
+          "index": 87,
+          "text": "象師如法善治，令王乘之，遊戲林野。",
+          "source_hash": "sha256:cff18b01f989"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s088",
+          "index": 88,
+          "text": "是象於林中，聞牝象香氣，婬欲心發，馳走趣向。",
+          "source_hash": "sha256:5aa40c9e9cc4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s089",
+          "index": 89,
+          "text": "王語象師，制之令住。",
+          "source_hash": "sha256:5304809e9bca"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s090",
+          "index": 90,
+          "text": "象師即以鉤制，不能令止。",
+          "source_hash": "sha256:ce02fbe7a0b5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s091",
+          "index": 91,
+          "text": "時王眼視外物，物皆運轉。",
+          "source_hash": "sha256:add3c29e3ccc"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s092",
+          "index": 92,
+          "text": "深入榛藪，壞衣傷體。",
+          "source_hash": "sha256:08e2273f80a2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s093",
+          "index": 93,
+          "text": "即仰攀樹枝，得免濟。",
+          "source_hash": "sha256:303424b1a868"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s094",
+          "index": 94,
+          "text": "象後念人間飲食，還來至宮。",
+          "source_hash": "sha256:9626e2e9d592"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s095",
+          "index": 95,
+          "text": "王問大臣：『若人為王作此因緣者，應何治之？』大臣言：『罪應極法。』時象師言：『莫誑殺，我已善治。』王言：『象惡如此，如何善治？』象師即於王前燒大鐵丸，語象言：『取赤鐵丸吞之。",
+          "source_hash": "sha256:516f6f9081b9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s096",
+          "index": 96,
+          "text": "若不吞者，還以本法治汝。』象自籌量，寧須臾而死，不能久受苦痛。",
+          "source_hash": "sha256:f29b4b500108"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s097",
+          "index": 97,
+          "text": "便取鐵凡吞之，燒身徹過，大吼而死。",
+          "source_hash": "sha256:7e4290e92569"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s098",
+          "index": 98,
+          "text": "王見此已，知其調伏，即問象師：『調伏如此。",
+          "source_hash": "sha256:d52614c6d90c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s099",
+          "index": 99,
+          "text": "近以何因緣，有此惡事？』象師言：『心有婬欲重病，勢用發故，無所領計。』王聞已驚怖：『婬欲大病，此從何來？』象師言：『我亦不知所從來，及其增減時。』王言：『如是之病，無人能治耶？』象師言：『欲治之者，眾皆不得其法，還自墜浴。",
+          "source_hash": "sha256:ea5ade892338"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s100",
+          "index": 100,
+          "text": "有人為破婬欲賊故，離五欲、受苦行。",
+          "source_hash": "sha256:0b78908791ba"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s101",
+          "index": 101,
+          "text": "或有人其受五欲，情即厭離。",
+          "source_hash": "sha256:b05ac9de9f67"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s102",
+          "index": 102,
+          "text": "以是因緣，得脫此病。",
+          "source_hash": "sha256:58b31d527ed5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s103",
+          "index": 103,
+          "text": "或有出家，種種因緣，欲免斯患，皆不拔此婬毒樹之根。』王聞已憂怖，說象師言：『如此之病，難可得治。",
+          "source_hash": "sha256:8c4431dd476c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s104",
+          "index": 104,
+          "text": "於天人之中，有能破此病者耶？』象師言：『我傳聞有大人出世，身體金色，有三十二相八十隨形好，常光遠照，愍哀眾生，號之為佛。",
+          "source_hash": "sha256:a52e47450d30"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s105",
+          "index": 105,
+          "text": "是人了知婬欲生滅之道，愍眾生故為說之。』王聞是已，即便下床，右膝著地合掌而言：『我以如法治國及布施等功德，以此福德因緣，當得成佛，治一切眾生婬欲重病。』從是發心已後初值佛，號名釋迦文，於壽百歲眾生中作佛，今釋迦佛事皆同彼佛。",
+          "source_hash": "sha256:347c28e9d502"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s106",
+          "index": 106,
+          "text": "時光明王作陶師，字廣炤。",
+          "source_hash": "sha256:8761aca04c87"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s107",
+          "index": 107,
+          "text": "彼釋迦文佛度眾生已，與五百阿羅漢度廣炤，極行圓出至其家。",
+          "source_hash": "sha256:66310f400eeb"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s108",
+          "index": 108,
+          "text": "廣炤即以煖湯塗油燃灯，石蜜漿等供養於佛。",
+          "source_hash": "sha256:8330b00b7d10"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s109",
+          "index": 109,
+          "text": "陶師從聞佛法，而發其心：『我當來世作佛，亦當如是。』」是人於無佛法世尚能發心，何況見佛聞法種三十二相者。",
+          "source_hash": "sha256:d5c033a81679"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s110",
+          "index": 110,
+          "text": "若初發心了了不錯者，復何貴成佛耶？",
+          "source_hash": "sha256:7bdc86399f3a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s111",
+          "index": 111,
+          "text": "唯佛一人得無錯耳。",
+          "source_hash": "sha256:008a0cd7e1b1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s112",
+          "index": 112,
+          "text": "是故當知，如光明王遇得因緣便自發心，以是因緣復得人身、值釋迦文佛，從佛聞法然後願。",
+          "source_hash": "sha256:ceab66610760"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s113",
+          "index": 113,
+          "text": "昔於暗中發願，但為破婬欲病者。",
+          "source_hash": "sha256:6417106d6e7e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s114",
+          "index": 114,
+          "text": "後得值佛，了了分別名號而發其願，漸漸心轉微妙，能自以身施轉。",
+          "source_hash": "sha256:c29cd3ecb10e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s115",
+          "index": 115,
+          "text": "後於諸法中無所取相，安住畢竟空，具足六波羅蜜，發清淨願。",
+          "source_hash": "sha256:cd76548919ba"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s116",
+          "index": 116,
+          "text": "本願與吾我貪著心雜；",
+          "source_hash": "sha256:8fbbcdca988d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s117",
+          "index": 117,
+          "text": "今之所願，清淨無垢。",
+          "source_hash": "sha256:ca0ac766660f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s118",
+          "index": 118,
+          "text": "又不可無因唯願而得淨願，是事為難。",
+          "source_hash": "sha256:7e3a798cae58"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s119",
+          "index": 119,
+          "text": "如蓮華雖淨，必因泥生，不可生於金山上，如《維摩詰經》中說。",
+          "source_hash": "sha256:c051c2097157"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s120",
+          "index": 120,
+          "text": "又佛法離一異相故，無決定真身；",
+          "source_hash": "sha256:27207ff82d2d"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s121",
+          "index": 121,
+          "text": "離異相故，無決定麁身。",
+          "source_hash": "sha256:ce00ed9c9277"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s122",
+          "index": 122,
+          "text": "但以人顛倒罪因緣故，不能見佛。",
+          "source_hash": "sha256:05aa519e5a3e"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s123",
+          "index": 123,
+          "text": "顛倒漸薄、淨眼轉開乃能見也。",
+          "source_hash": "sha256:7b0197317407"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s124",
+          "index": 124,
+          "text": "佛身微妙，無有麁穢；",
+          "source_hash": "sha256:e74a9c7b36ad"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s125",
+          "index": 125,
+          "text": "為眾生故，現有不同。",
+          "source_hash": "sha256:2973046edea1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s126",
+          "index": 126,
+          "text": "又眾生先世種見佛因緣厚薄名異，薄者如今見形像、舍利等，厚者得見相好生身、施作佛事。",
+          "source_hash": "sha256:78aa4354866c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s127",
+          "index": 127,
+          "text": "見生佛亦有二種：或有見佛如須彌山等、或有見佛無量無邊之身。",
+          "source_hash": "sha256:e71d43bdd298"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s128",
+          "index": 128,
+          "text": "如轉法輪時，持力菩薩欲量佛身，是見上身也。",
+          "source_hash": "sha256:c08be71f9806"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s129",
+          "index": 129,
+          "text": "如上諸身能度眾生、破除塵勞者，雖精妙不同，皆為是實。",
+          "source_hash": "sha256:1beb059a8517"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s130",
+          "index": 130,
+          "text": "於妙中又有妙焉，乃至真法身，十住菩薩亦不能具見，唯諸佛佛眼乃能具見。",
+          "source_hash": "sha256:29c02cd37c1b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s131",
+          "index": 131,
+          "text": "又諸佛所見之佛，亦從眾緣和合而生，虛妄非實，畢竟性空，同如法性。",
+          "source_hash": "sha256:8e1ab91050d5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s132",
+          "index": 132,
+          "text": "若此身實，彼應虛妄；",
+          "source_hash": "sha256:129eb799887f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s133",
+          "index": 133,
+          "text": "以不實故，彼不獨虛妄。",
+          "source_hash": "sha256:11b1f264070b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s134",
+          "index": 134,
+          "text": "虛妄不異，故麁妙同。",
+          "source_hash": "sha256:78a6f8184d27"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0019_s135",
+          "index": 135,
+          "text": "宜以麁身能為眾生作微妙因緣，令出三界、安住佛道，亦不名為麁也。",
+          "source_hash": "sha256:5c94e765b2fa"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0020",
+      "index": 20,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0020_s001",
+          "index": 1,
+          "text": "次問受決法并答",
+          "source_hash": "sha256:b6a362e62300"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0021",
+      "index": 21,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0021_s001",
+          "index": 1,
+          "text": "遠問曰：受決菩薩，為受真法身決、為變化之決？",
+          "source_hash": "sha256:2111f1b57c3c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s002",
+          "index": 2,
+          "text": "若受變化之決，則釋迦受決於定光、彌勒受莂於釋迦是也。",
+          "source_hash": "sha256:ca71c978e632"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s003",
+          "index": 3,
+          "text": "斯類甚廣，皆非真言。",
+          "source_hash": "sha256:5626dbc235c9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s004",
+          "index": 4,
+          "text": "若受真法身決，後成佛時則與群麁永唯絕，當十住菩薩共為國土，此復何功何德也？",
+          "source_hash": "sha256:a36175061021"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s005",
+          "index": 5,
+          "text": "若功德有實，應無師自貴，復何人哉？",
+          "source_hash": "sha256:6a0b2d727546"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s006",
+          "index": 6,
+          "text": "如其無實，則是權假之一數。",
+          "source_hash": "sha256:b77ebc2709b7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s007",
+          "index": 7,
+          "text": "經云「或有菩薩，後成佛時，其國皆一處補處。」此則十住共為國土明矣。",
+          "source_hash": "sha256:66023be88609"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s008",
+          "index": 8,
+          "text": "若果有十住之國，則是諸菩薩終期之所同，不應云說或有；",
+          "source_hash": "sha256:e37700b09cff"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s009",
+          "index": 9,
+          "text": "或有而非真，則是變化之流。",
+          "source_hash": "sha256:f5f265423759"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0021_s010",
+          "index": 10,
+          "text": "如此真法身佛，正當獨處於玄廓之境。",
+          "source_hash": "sha256:8fbcf2ba3e96"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0022",
+      "index": 22,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0022_s001",
+          "index": 1,
+          "text": "什答曰：說菩薩受記者，各各不同。",
+          "source_hash": "sha256:b033db362a50"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s002",
+          "index": 2,
+          "text": "或有人言：為利眾生故，與其受記。",
+          "source_hash": "sha256:dbc720f89082"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s003",
+          "index": 3,
+          "text": "或以肉身菩薩，於無量劫久行菩薩道，為彼受記，示其果報，安慰其心耳。",
+          "source_hash": "sha256:8e9b8292f015"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s004",
+          "index": 4,
+          "text": "或云：變化麁中有受記義，義於法身則無此事。",
+          "source_hash": "sha256:47700a2303db"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s005",
+          "index": 5,
+          "text": "或有人言：受記是實事，唯應與法身受記，不應為變化身也。",
+          "source_hash": "sha256:765ac23ef684"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s006",
+          "index": 6,
+          "text": "復此何功德者，如來智德無量無邊，利益十住其功最勝，以彼利根所受彌廣故也。",
+          "source_hash": "sha256:5308980baccd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s007",
+          "index": 7,
+          "text": "如《般若》中說「供養無量阿惟越致，不如一人疾作佛」者。",
+          "source_hash": "sha256:072c51359366"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s008",
+          "index": 8,
+          "text": "言無師自覺者，但不目外道為師耳，此義上以明。",
+          "source_hash": "sha256:11421fcb3763"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s009",
+          "index": 9,
+          "text": "若如實諸者，諸佛威儀麁事尚不可知，何況受記深奧義乎？",
+          "source_hash": "sha256:709e7e73c118"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s010",
+          "index": 10,
+          "text": "有眾生未發心，而佛與受記。",
+          "source_hash": "sha256:7bf176ec8c1a"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s011",
+          "index": 11,
+          "text": "有人現前發心，不與受記。",
+          "source_hash": "sha256:e0e6e8755862"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s012",
+          "index": 12,
+          "text": "有人發心時，便與受記。",
+          "source_hash": "sha256:e451ed728562"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s013",
+          "index": 13,
+          "text": "於生死身得無生法，而為受記。",
+          "source_hash": "sha256:53688befc446"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s014",
+          "index": 14,
+          "text": "有捨生死身受法身，而得受記，如文殊師利等是也。",
+          "source_hash": "sha256:fddb635fcb20"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s015",
+          "index": 15,
+          "text": "有菩薩從無量諸佛受記，如釋迦牟尼，從燃灯佛、蓮華上佛、華上名佛乃至迦葉佛，皆從受記。",
+          "source_hash": "sha256:1687f119d169"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s016",
+          "index": 16,
+          "text": "有天王佛，與釋迦牟尼真身受記。",
+          "source_hash": "sha256:216fa1334b68"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s017",
+          "index": 17,
+          "text": "或於大法身菩薩眾中，是菩薩雖於大眾中，佛先受記，不以為說。",
+          "source_hash": "sha256:59f85f4cbb8f"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s018",
+          "index": 18,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s019",
+          "index": 19,
+          "text": "自知處處身受記故，不以一身受記為喜，亦不可見喜事故。",
+          "source_hash": "sha256:b1491bf0e8c3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s020",
+          "index": 20,
+          "text": "譬如阿那婆達多龍王受記時，阿闍世王言：「汝得大利，於大眾中受記為佛。」龍王言：「誰受記者？",
+          "source_hash": "sha256:0615d2db5f85"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s021",
+          "index": 21,
+          "text": "若身也，身如瓦石。",
+          "source_hash": "sha256:e45a55fedfa3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s022",
+          "index": 22,
+          "text": "若心也，心如幻化。",
+          "source_hash": "sha256:a599cc4f278c"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s023",
+          "index": 23,
+          "text": "離此二法，無受記者。",
+          "source_hash": "sha256:d1a096743ab3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s024",
+          "index": 24,
+          "text": "當知有何利而生歡喜也？",
+          "source_hash": "sha256:b029adc0280b"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s025",
+          "index": 25,
+          "text": "若我受記，一切眾生亦當受記，其相同故。」如是無量不可思議，不應以事迹為難。",
+          "source_hash": "sha256:9e37a4624fde"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s026",
+          "index": 26,
+          "text": "又諸佛菩薩身量、音聲說法、無量神通方便，為利益菩薩兼利眾生故，而與受決。",
+          "source_hash": "sha256:60987f724aca"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s027",
+          "index": 27,
+          "text": "難言：眾生不應說云或有者，佛法無量，不可頓盡，隨時應物，漸為開示。",
+          "source_hash": "sha256:1015e5820629"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s028",
+          "index": 28,
+          "text": "十住之國，是諸菩薩終期所同，理故然矣。",
+          "source_hash": "sha256:5a6deb23dcc3"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s029",
+          "index": 29,
+          "text": "佛種種廣分別諸菩薩相，故〈住生品〉中說言「或有獨處玄廓之境」者，若以獨處玄廓為本，來化眾生，此復何咎？",
+          "source_hash": "sha256:e4dfa5266c78"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s030",
+          "index": 30,
+          "text": "諸佛從無量無邊智慧方便生，其身微妙不可窮盡。",
+          "source_hash": "sha256:7c740e6b39a2"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s031",
+          "index": 31,
+          "text": "眾生功德未具足故，不能具見佛身，唯佛與佛乃能盡耳。",
+          "source_hash": "sha256:1085437b95ed"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s032",
+          "index": 32,
+          "text": "功德智慧等，皆亦如是。",
+          "source_hash": "sha256:a71bac0be3a7"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s033",
+          "index": 33,
+          "text": "如四大河從阿那婆多池出，皆歸大海。",
+          "source_hash": "sha256:2f64d4cdb8fd"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s034",
+          "index": 34,
+          "text": "人但見四河，而不見其源，唯有神通者乃能見之。",
+          "source_hash": "sha256:37a7478e1e25"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s035",
+          "index": 35,
+          "text": "人雖不見，推其所由，必知有本。",
+          "source_hash": "sha256:d65df48d5bb9"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s036",
+          "index": 36,
+          "text": "又彼池中清淨之水，少福眾生不能得用。",
+          "source_hash": "sha256:d6fe50b2cfa4"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s037",
+          "index": 37,
+          "text": "從彼池出，流諸方域，爾乃得用。",
+          "source_hash": "sha256:5ae9893e94d1"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s038",
+          "index": 38,
+          "text": "其佛法身亦復如是。",
+          "source_hash": "sha256:d04ac48adbb6"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s039",
+          "index": 39,
+          "text": "當其獨絕於玄廓之中，人不蒙益。",
+          "source_hash": "sha256:3076ade0dce5"
+        },
+        {
+          "sentence_id": "T45n1856_001_p0022_s040",
+          "index": 40,
+          "text": "若從其身化無量身，一切眾生爾乃蒙益。",
+          "source_hash": "sha256:40c0fa38c235"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T45n1856_001_p0023",
+      "index": 23,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T45n1856_001_p0023_s001",
+          "index": 1,
+          "text": "鳩摩羅什法師大義卷上",
+          "source_hash": "sha256:ae32bf77401e"
+        }
+      ]
+    }
+  ]
+}
