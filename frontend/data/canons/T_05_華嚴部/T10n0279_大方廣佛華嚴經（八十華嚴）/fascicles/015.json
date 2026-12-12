@@ -1,0 +1,1693 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA GitHub xml-p5a (T10n0279.xml)",
+  "sutra_id": "T10n0279",
+  "sutra_title": "大方廣佛華嚴經",
+  "edition": "八十華嚴（唐・實叉難陀譯）",
+  "translator": "唐 實叉難陀譯",
+  "fascicle": 15,
+  "fascicle_count": 80,
+  "fascicle_title": "卷第15・12 賢首品",
+  "paragraphs": [
+    {
+      "paragraph_id": "T10n0279_015_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_015_p0001_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第十五",
+          "source_hash": "sha256:54282a1d7121"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_015_p0002",
+      "index": 2,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_015_p0002_s001",
+          "index": 1,
+          "text": "于闐國三藏實叉難陀奉制譯",
+          "source_hash": "sha256:21bcf9513e55"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_015_p0003",
+      "index": 3,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_015_p0003_s001",
+          "index": 1,
+          "text": "賢首品第十二之二",
+          "source_hash": "sha256:e53ca1568e9a"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_015_p0004",
+      "index": 4,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_015_p0004_s001",
+          "index": 1,
+          "text": "「有勝三昧名安樂，能普救度諸群生，放大光明不思議，令其見者悉調伏。",
+          "source_hash": "sha256:d6f5807e7950"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s002",
+          "index": 2,
+          "text": "所放光明名善現，若有眾生遇此光，必令獲益不唐捐，因是得成無上智。",
+          "source_hash": "sha256:d449aac271a2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s003",
+          "index": 3,
+          "text": "彼光示現於諸佛，示法示僧示正道，亦示佛塔及形像，是故得成此光明。",
+          "source_hash": "sha256:85ebc9784604"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s004",
+          "index": 4,
+          "text": "又放光明名照耀，映蔽一切諸天光，所有闇障靡不除，普為眾生作饒益。",
+          "source_hash": "sha256:8714d3f06fac"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s005",
+          "index": 5,
+          "text": "此光覺悟一切眾，令執燈明供養佛，以燈供養諸佛故，得成世中無上燈。",
+          "source_hash": "sha256:f9da0fa164eb"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s006",
+          "index": 6,
+          "text": "然諸油燈及酥燈，亦然種種諸明炬，眾香妙藥上寶燭，以是供佛獲此光。",
+          "source_hash": "sha256:3e5f806ca8ab"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s007",
+          "index": 7,
+          "text": "又放光明名濟度，此光能覺一切眾，令其普發大誓心，度脫欲海諸群生。",
+          "source_hash": "sha256:9f7dcc6182e2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s008",
+          "index": 8,
+          "text": "若能普發大誓心，度脫欲海諸群生，則能越度四瀑流，示導無憂解脫城。",
+          "source_hash": "sha256:8da44aff20b6"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s009",
+          "index": 9,
+          "text": "於諸行路大水處，造立橋梁及船筏，毀呰有為讚寂靜，是故得成此光明。",
+          "source_hash": "sha256:1594072a91d1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s010",
+          "index": 10,
+          "text": "又放光明名滅愛，此光能覺一切眾，令其捨離於五欲，專思解脫妙法味。",
+          "source_hash": "sha256:367ede590c99"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s011",
+          "index": 11,
+          "text": "若能捨離於五欲，專思解脫妙法味，則能以佛甘露雨，普滅世間諸渴愛。",
+          "source_hash": "sha256:59053ac130ab"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s012",
+          "index": 12,
+          "text": "惠施池井及泉流，專求無上菩提道，毀呰五欲讚禪定，是故得成此光明。",
+          "source_hash": "sha256:68de52027236"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s013",
+          "index": 13,
+          "text": "又放光明名歡喜，此光能覺一切眾，令其愛慕佛菩提，發心願證無師道。",
+          "source_hash": "sha256:bfb7b4e6cb72"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s014",
+          "index": 14,
+          "text": "造立如來大悲像，眾相莊嚴坐華座，恒歎最勝諸功德，是故得成此光明。",
+          "source_hash": "sha256:36300f257738"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s015",
+          "index": 15,
+          "text": "又放光明名愛樂，此光能覺一切眾，令其心樂於諸佛，及以樂法樂眾僧。",
+          "source_hash": "sha256:5df5d4ab4f41"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s016",
+          "index": 16,
+          "text": "若常心樂於諸佛，及以樂法樂眾僧，則在如來眾會中，逮成無上深法忍。",
+          "source_hash": "sha256:a63e61370455"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s017",
+          "index": 17,
+          "text": "開悟眾生無有量，普使念佛法僧寶，及示發心功德行，是故得成此光明。",
+          "source_hash": "sha256:4e56a856eac0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s018",
+          "index": 18,
+          "text": "又放光明名福聚，此光能覺一切眾，令行種種無量施，以此願求無上道。",
+          "source_hash": "sha256:89f91f65e62b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s019",
+          "index": 19,
+          "text": "設大施會無遮限，有來求者皆滿足，不令其心有所乏，是故得成此光明。",
+          "source_hash": "sha256:af1913df37e2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s020",
+          "index": 20,
+          "text": "又放光明名具智，此光能覺一切眾，令於一法一念中，悉解無量諸法門。",
+          "source_hash": "sha256:0266145d146f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s021",
+          "index": 21,
+          "text": "為諸眾生分別法，及以決了真實義，善說法義無虧減，是故得成此光明。",
+          "source_hash": "sha256:5c2d41ba8c7f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s022",
+          "index": 22,
+          "text": "又放光明名慧燈，此光能覺一切眾，令知眾生性空寂，一切諸法無所有。",
+          "source_hash": "sha256:f6a517f6b71e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s023",
+          "index": 23,
+          "text": "演說諸法空無主，如幻如焰水中月，乃至猶如夢影像，是故得成此光明。",
+          "source_hash": "sha256:5827d5311973"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s024",
+          "index": 24,
+          "text": "又放光名法自在，此光能覺一切眾，令得無盡陀羅尼，悉持一切諸佛法。",
+          "source_hash": "sha256:454f0b47b4a7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s025",
+          "index": 25,
+          "text": "恭敬供養持法者，給侍守護諸賢聖，以種種法施眾生，是故得成此光明。",
+          "source_hash": "sha256:505cd99fa62b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s026",
+          "index": 26,
+          "text": "又放光明名能捨，此光覺悟慳眾生，令知財寶悉非常，恒樂惠施心無著。",
+          "source_hash": "sha256:60a4ec134441"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s027",
+          "index": 27,
+          "text": "慳心難調而能調，解財如夢如浮雲，增長惠施清淨心，是故得成此光明。",
+          "source_hash": "sha256:781f52471f23"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s028",
+          "index": 28,
+          "text": "又放光明名除熱，此光能覺毀禁者，普使受持清淨戒，發心願證無師道。",
+          "source_hash": "sha256:d283ec8b6b3f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s029",
+          "index": 29,
+          "text": "勸引眾生受持戒，十善業道悉清淨，又令發向菩提心，是故得成此光明。",
+          "source_hash": "sha256:7c282f7fc4e3"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s030",
+          "index": 30,
+          "text": "又放光明名忍嚴，此光覺悟瞋恚者，令彼除瞋離我慢，常樂忍辱柔和法。",
+          "source_hash": "sha256:cf23894c0cba"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s031",
+          "index": 31,
+          "text": "眾生暴惡難可忍，為菩提故心不動，常樂稱揚忍功德，是故得成此光明。",
+          "source_hash": "sha256:7df18c695b0a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s032",
+          "index": 32,
+          "text": "又放光明名勇猛，此光覺悟嬾墮者，令彼常於三寶中，恭敬供養無疲厭。",
+          "source_hash": "sha256:4e8845d64ec0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s033",
+          "index": 33,
+          "text": "若彼常於三寶中，恭敬供養無疲厭，則能超出四魔境，速成無上佛菩提。",
+          "source_hash": "sha256:babb5cbf39bd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s034",
+          "index": 34,
+          "text": "勸化眾生令進策，常勤供養於三寶，法欲滅時專守護，是故得成此光明。",
+          "source_hash": "sha256:7aae3f6c6243"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s035",
+          "index": 35,
+          "text": "又放光明名寂靜，此光能覺亂意者，令其遠離貪恚癡，心不動搖而正定。",
+          "source_hash": "sha256:4025200a6837"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s036",
+          "index": 36,
+          "text": "捨離一切惡知識，無義談說雜染行，讚歎禪定阿蘭若，是故得成此光明。",
+          "source_hash": "sha256:a0fdb3e2733b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s037",
+          "index": 37,
+          "text": "又放光明名慧嚴，此光覺悟愚迷者，令其證諦解緣起，諸根智慧悉通達。",
+          "source_hash": "sha256:8358a59653f2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s038",
+          "index": 38,
+          "text": "若能證諦解緣起，諸根智慧悉通達，則得日燈三昧法，智慧光明成佛果。",
+          "source_hash": "sha256:8e25eac77ee6"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s039",
+          "index": 39,
+          "text": "國財及己皆能捨，為菩提故求正法，聞已專勤為眾說，是故得成此光明。",
+          "source_hash": "sha256:b3074a86b7e3"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s040",
+          "index": 40,
+          "text": "又放光明名佛慧，此光覺悟諸含識，令見無量無邊佛，各各坐寶蓮華上。",
+          "source_hash": "sha256:a92d6a7c23e2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s041",
+          "index": 41,
+          "text": "讚佛威德及解脫，說佛自在無有量，顯示佛力及神通，是故得成此光明。",
+          "source_hash": "sha256:8c6770ed9e79"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s042",
+          "index": 42,
+          "text": "又放光明名無畏，此光照觸恐怖者，非人所持諸毒害，一切皆令疾除滅。",
+          "source_hash": "sha256:9dfd56876cc4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s043",
+          "index": 43,
+          "text": "能於眾生施無畏，遇有惱害皆勸止，拯濟厄難孤窮者，以是得成此光明。",
+          "source_hash": "sha256:6a9f9c28fb20"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s044",
+          "index": 44,
+          "text": "又放光明名安隱，此光能照疾病者，令除一切諸苦痛，悉得正定三昧樂。",
+          "source_hash": "sha256:2651d486236e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s045",
+          "index": 45,
+          "text": "施以良藥救眾患，妙寶延命香塗體，酥油乳蜜充飲食，以是得成此光明。",
+          "source_hash": "sha256:6b8d3f7b7f7b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s046",
+          "index": 46,
+          "text": "又放光明名見佛，此光覺悟將沒者，令隨憶念見如來，命終得生其淨國。",
+          "source_hash": "sha256:4bec2f918926"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s047",
+          "index": 47,
+          "text": "見有臨終勸念佛，又示尊像令瞻敬，俾於佛所深歸仰，是故得成此光明。",
+          "source_hash": "sha256:36aaee0d0eae"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s048",
+          "index": 48,
+          "text": "又放光明名樂法，此光能覺一切眾，令於正法常欣樂，聽聞演說及書寫。",
+          "source_hash": "sha256:02dd93b1e047"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s049",
+          "index": 49,
+          "text": "法欲盡時能演說，令求法者意充滿，於法愛樂勤修行，是故得成此光明。",
+          "source_hash": "sha256:549d8e168efa"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s050",
+          "index": 50,
+          "text": "又放光明名妙音，此光開悟諸菩薩，能令三界所有聲，聞者皆是如來音。",
+          "source_hash": "sha256:0230e318899a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s051",
+          "index": 51,
+          "text": "以大音聲稱讚佛，及施鈴鐸諸音樂，普使世間聞佛音，是故得成此光明。",
+          "source_hash": "sha256:c7f8558ba7bd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s052",
+          "index": 52,
+          "text": "又放光名施甘露，此光開悟一切眾，令捨一切放逸行，具足修習諸功德。",
+          "source_hash": "sha256:20a863b9372e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s053",
+          "index": 53,
+          "text": "說有為法非安隱，無量苦惱悉充遍，恒樂稱揚寂滅樂，是故得成此光明。",
+          "source_hash": "sha256:d44610091078"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s054",
+          "index": 54,
+          "text": "又放光明名最勝，此光開悟一切眾，令於佛所普聽聞，戒定智慧增上法。",
+          "source_hash": "sha256:60986c7e5f3f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s055",
+          "index": 55,
+          "text": "常樂稱揚一切佛，勝戒勝定殊勝慧，如是為求無上道，是故得成此光明。",
+          "source_hash": "sha256:f1ee989e8f56"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s056",
+          "index": 56,
+          "text": "又放光明名寶嚴，此光能覺一切眾，令得寶藏無窮盡，以此供養諸如來。",
+          "source_hash": "sha256:7878ed0452e5"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s057",
+          "index": 57,
+          "text": "以諸種種上妙寶，奉施於佛及佛塔，亦以惠施諸貧乏，是故得成此光明。",
+          "source_hash": "sha256:41d6ccff2980"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s058",
+          "index": 58,
+          "text": "又放光明名香嚴，此光能覺一切眾，令其聞者悅可意，決定當成佛功德。",
+          "source_hash": "sha256:a516d13498a1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s059",
+          "index": 59,
+          "text": "人天妙香以塗地，供養一切最勝主，亦以造塔及佛像，是故得成此光明。",
+          "source_hash": "sha256:eb572efa01ac"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s060",
+          "index": 60,
+          "text": "又放光名雜莊嚴，寶幢幡蓋無央數，焚香散華奏眾樂，城邑內外皆充滿。",
+          "source_hash": "sha256:b21c3029b394"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s061",
+          "index": 61,
+          "text": "本以微妙妓樂音，眾香妙華幢蓋等，種種莊嚴供養佛，是故得成此光明。",
+          "source_hash": "sha256:40fb8c9ce7be"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s062",
+          "index": 62,
+          "text": "又放光明名嚴潔，令地平坦猶如掌，莊嚴佛塔及其處，是故得成此光明。",
+          "source_hash": "sha256:6443632d4ac6"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s063",
+          "index": 63,
+          "text": "又放光明名大雲，能起香雲雨香水，以水灑塔及庭院，是故得成此光明。",
+          "source_hash": "sha256:b398a02f1b7d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s064",
+          "index": 64,
+          "text": "又放光明名嚴具，令裸形者得上服，嚴身妙物而為施，是故得成此光明。",
+          "source_hash": "sha256:65a5e43ddea4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s065",
+          "index": 65,
+          "text": "又放光明名上味，能令飢者獲美食，種種珍饌而為施，是故得成此光明。",
+          "source_hash": "sha256:c0595ecf1ae1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s066",
+          "index": 66,
+          "text": "又放光明名大財，令貧乏者獲寶藏，以無盡物施三寶，是故得成此光明。",
+          "source_hash": "sha256:ef8fdd3b2f52"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s067",
+          "index": 67,
+          "text": "又放光名眼清淨，能令盲者見眾色，以燈施佛及佛塔，是故得成此光明。",
+          "source_hash": "sha256:72e6f1c30d86"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s068",
+          "index": 68,
+          "text": "又放光名耳清淨，能令聾者悉善聽，鼓樂娛佛及佛塔，是故得成此光明。",
+          "source_hash": "sha256:f37e67cf256d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s069",
+          "index": 69,
+          "text": "又放光名鼻清淨，昔未聞香皆得聞，以香施佛及佛塔，是故得成此光明。",
+          "source_hash": "sha256:a27f95fe6936"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s070",
+          "index": 70,
+          "text": "又放光名舌清淨，能以美音稱讚佛，永除麁惡不善語，是故得成此光明。",
+          "source_hash": "sha256:5626553bd863"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s071",
+          "index": 71,
+          "text": "又放光名身清淨，諸根缺者令具足，以身禮佛及佛塔，是故得成此光明。",
+          "source_hash": "sha256:c84793619b54"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s072",
+          "index": 72,
+          "text": "又放光名意清淨，令失心者得正念，修行三昧悉自在，是故得成此光明。",
+          "source_hash": "sha256:91f49ac59eb8"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s073",
+          "index": 73,
+          "text": "又放光名色清淨，令見難思諸佛色，以眾妙色莊嚴塔，是故得成此光明。",
+          "source_hash": "sha256:935dd8af7dc7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s074",
+          "index": 74,
+          "text": "又放光名聲清淨，令知聲性本空寂，觀聲緣起如谷響，是故得成此光明。",
+          "source_hash": "sha256:d3c4fcf52ff2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s075",
+          "index": 75,
+          "text": "又放光名香清淨，令諸臭穢悉香潔，香水洗塔菩提樹，是故得成此光明。",
+          "source_hash": "sha256:db00e42956d4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s076",
+          "index": 76,
+          "text": "又放光名味清淨，能除一切味中毒，恒供佛僧及父母，是故得成此光明。",
+          "source_hash": "sha256:6d62b7d70d5a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s077",
+          "index": 77,
+          "text": "又放光名觸清淨，能令惡觸皆柔軟，戈鋋劍戟從空雨，皆令變作妙華鬘。",
+          "source_hash": "sha256:005364cad5eb"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s078",
+          "index": 78,
+          "text": "以昔曾於道路中，塗香散華布衣服，迎送如來令蹈上，是故今獲光如是。",
+          "source_hash": "sha256:95866482678d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s079",
+          "index": 79,
+          "text": "又放光名法清淨，能令一切諸毛孔，悉演妙法不思議，眾生聽者咸欣悟。",
+          "source_hash": "sha256:b37183c24225"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s080",
+          "index": 80,
+          "text": "因緣所生無有生，諸佛法身非是身，法性常住如虛空，以說其義光如是。",
+          "source_hash": "sha256:a75d60bf9698"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s081",
+          "index": 81,
+          "text": "如是等比光明門，如恒河沙無限數，悉從大仙毛孔出，一一作業各差別。",
+          "source_hash": "sha256:376e15ab026e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s082",
+          "index": 82,
+          "text": "如一毛孔所放光，無量無數如恒沙，一切毛孔悉亦然，此是大仙三昧力。",
+          "source_hash": "sha256:75db16949e1d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s083",
+          "index": 83,
+          "text": "如其本行所得光，隨彼宿緣同行者，今放光明故如是，此是大仙智自在。",
+          "source_hash": "sha256:981ca8c05962"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s084",
+          "index": 84,
+          "text": "往昔同修於福業，及有愛樂能隨喜，見其所作亦復然，彼於此光咸得見。",
+          "source_hash": "sha256:0a79ceac0d57"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s085",
+          "index": 85,
+          "text": "若有自修眾福業，供養諸佛無央數，於佛功德常願求，是此光明所開覺。",
+          "source_hash": "sha256:044fda68174d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s086",
+          "index": 86,
+          "text": "譬如生盲不見日，非為無日出世間，諸有目者悉明見，各隨所務修其業。",
+          "source_hash": "sha256:25841c72e40e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s087",
+          "index": 87,
+          "text": "大士光明亦如是，有智慧者皆悉見，凡夫邪信劣解人，於此光明莫能覩。",
+          "source_hash": "sha256:3ad1e958b853"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s088",
+          "index": 88,
+          "text": "摩尼宮殿及輦乘，妙寶靈香以塗瑩，有福德者自然備，非無德者所能處。",
+          "source_hash": "sha256:1edf180353a2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s089",
+          "index": 89,
+          "text": "大士光明亦如是，有深智者咸照觸，邪信劣解凡愚人，無有能見此光明。",
+          "source_hash": "sha256:452dd10b46ab"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s090",
+          "index": 90,
+          "text": "若有聞此光差別，能生清淨深信解，永斷一切諸疑網，速成無上功德幢。",
+          "source_hash": "sha256:e319df8e430a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s091",
+          "index": 91,
+          "text": "有勝三昧能出現，眷屬莊嚴皆自在，一切十方諸國土，佛子眾會無倫匹。",
+          "source_hash": "sha256:1d231acfc9ce"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s092",
+          "index": 92,
+          "text": "有妙蓮華光莊嚴，量等三千大千界，其身端坐悉充滿，是此三昧神通力。",
+          "source_hash": "sha256:027777ab9fce"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s093",
+          "index": 93,
+          "text": "復有十剎微塵數，妙好蓮華所圍遶，諸佛子眾於中坐，住此三昧威神力。",
+          "source_hash": "sha256:d7ef3f66ff07"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s094",
+          "index": 94,
+          "text": "宿世成就善因緣，具足修行佛功德，此等眾生遶菩薩，悉共合掌觀無厭。",
+          "source_hash": "sha256:bd4ce1a1fa6c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s095",
+          "index": 95,
+          "text": "譬如明月在星中，菩薩處眾亦復然，大士所行法如是，入此三昧威神力。",
+          "source_hash": "sha256:74aea32815fc"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s096",
+          "index": 96,
+          "text": "如於一方所示現，諸佛子眾共圍遶，一切方中悉如是，住此三昧威神力。",
+          "source_hash": "sha256:62f7e643ecf9"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s097",
+          "index": 97,
+          "text": "有勝三昧名方網，菩薩住此廣開示，一切方中普現身，或現入定或從出。",
+          "source_hash": "sha256:3efeede1cd47"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s098",
+          "index": 98,
+          "text": "或於東方入正定，而於西方從定出；",
+          "source_hash": "sha256:79125bb59826"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s099",
+          "index": 99,
+          "text": "或於西方入正定，而於東方從定出；",
+          "source_hash": "sha256:df3a6b67a990"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s100",
+          "index": 100,
+          "text": "或於餘方入正定，而於餘方從定出。",
+          "source_hash": "sha256:8e12ea975501"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s101",
+          "index": 101,
+          "text": "如是入出遍十方，是名菩薩三昧力。",
+          "source_hash": "sha256:bf513756ecff"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s102",
+          "index": 102,
+          "text": "盡於東方諸國土，所有如來無數量，悉現其前普親近，住於三昧寂不動。",
+          "source_hash": "sha256:4084b987a4e0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s103",
+          "index": 103,
+          "text": "而於西方諸世界，一切諸佛如來所，皆現從於三昧起，廣修無量諸供養。",
+          "source_hash": "sha256:db62d3b1f4ac"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s104",
+          "index": 104,
+          "text": "盡於西方諸國土，所有如來無數量，悉現其前普親近，住於三昧寂不動。",
+          "source_hash": "sha256:0a17ffee8f92"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s105",
+          "index": 105,
+          "text": "而於東方諸世界，一切諸佛如來所，皆現從於三昧起，廣修無量諸供養。",
+          "source_hash": "sha256:fac856f54726"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s106",
+          "index": 106,
+          "text": "如是十方諸世界，菩薩悉入無有餘，或現三昧寂不動，或現恭敬供養佛。",
+          "source_hash": "sha256:a7ad03b05929"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s107",
+          "index": 107,
+          "text": "於眼根中入正定，於色塵中從定出，示現色性不思議，一切天人莫能知。",
+          "source_hash": "sha256:d91566273354"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s108",
+          "index": 108,
+          "text": "於色塵中入正定，於眼起定心不亂，說眼無生無有起，性空寂滅無所作。",
+          "source_hash": "sha256:58128834d208"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s109",
+          "index": 109,
+          "text": "於耳根中入正定，於聲塵中從定出，分別一切語言音，諸天世人莫能知。",
+          "source_hash": "sha256:bcb47dac60df"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s110",
+          "index": 110,
+          "text": "於聲塵中入正定，於耳起定心不亂，說耳無生無有起，性空寂滅無所作。",
+          "source_hash": "sha256:f2c96beb558a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s111",
+          "index": 111,
+          "text": "於鼻根中入正定，於香塵中從定出，普得一切上妙香，諸天世人莫能知。",
+          "source_hash": "sha256:82ca2b019299"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s112",
+          "index": 112,
+          "text": "於香塵中入正定，於鼻起定心不亂，說鼻無生無有起，性空寂滅無所作。",
+          "source_hash": "sha256:8cf81c51c808"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s113",
+          "index": 113,
+          "text": "於舌根中入正定，於味塵中從定出，普得一切諸上味，諸天世人莫能知。",
+          "source_hash": "sha256:aa98034005d5"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s114",
+          "index": 114,
+          "text": "於味塵中入正定，於舌起定心不亂，說舌無生無有起，性空寂滅無所作。",
+          "source_hash": "sha256:0bbe677609ca"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s115",
+          "index": 115,
+          "text": "於身根中入正定，於觸塵中從定出，善能分別一切觸，諸天世人莫能知。",
+          "source_hash": "sha256:c5c96e5f3435"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s116",
+          "index": 116,
+          "text": "於觸塵中入正定，於身起定心不亂，說身無生無有起，性空寂滅無所作。",
+          "source_hash": "sha256:28b1a9a680fe"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s117",
+          "index": 117,
+          "text": "於意根中入正定，於法塵中從定出，分別一切諸法相，諸天世人莫能知。",
+          "source_hash": "sha256:1a98ea2adb64"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s118",
+          "index": 118,
+          "text": "於法塵中入正定，從意起定心不亂，說意無生無有起，性空寂滅無所作。",
+          "source_hash": "sha256:d2b6a3e4f331"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s119",
+          "index": 119,
+          "text": "童子身中入正定，壯年身中從定出，壯年身中入正定，老年身中從定出；",
+          "source_hash": "sha256:d48561882c22"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s120",
+          "index": 120,
+          "text": "老年身中入正定，善女身中從定出；",
+          "source_hash": "sha256:66c0cf7ac99e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s121",
+          "index": 121,
+          "text": "善女身中入正定，善男身中從定出；",
+          "source_hash": "sha256:a6a63f074af4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s122",
+          "index": 122,
+          "text": "善男身中入正定，比丘尼身從定出；",
+          "source_hash": "sha256:2ef64aa194c8"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s123",
+          "index": 123,
+          "text": "比丘尼身入正定，比丘身中從定出；",
+          "source_hash": "sha256:e094f7e37f71"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s124",
+          "index": 124,
+          "text": "比丘身中入正定，學無學身從定出；",
+          "source_hash": "sha256:675a7d6c5b2a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s125",
+          "index": 125,
+          "text": "學無學身入正定，辟支佛身從定出；",
+          "source_hash": "sha256:7e1457fa9e8e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s126",
+          "index": 126,
+          "text": "辟支佛身入正定，現如來身從定出；",
+          "source_hash": "sha256:966a45e63fdd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s127",
+          "index": 127,
+          "text": "於如來身入正定，諸天身中從定出；",
+          "source_hash": "sha256:440ff97c56bb"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s128",
+          "index": 128,
+          "text": "諸天身中入正定，大龍身中從定出；",
+          "source_hash": "sha256:37ee609103f0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s129",
+          "index": 129,
+          "text": "大龍身中入正定，夜叉身中從定出；",
+          "source_hash": "sha256:d6ef814cffd1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s130",
+          "index": 130,
+          "text": "夜叉身中入正定，鬼神身中從定出；",
+          "source_hash": "sha256:2c65f64eccc9"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s131",
+          "index": 131,
+          "text": "鬼神身中入正定，一毛孔中從定出；",
+          "source_hash": "sha256:e156339bff7a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s132",
+          "index": 132,
+          "text": "一毛孔中入正定，一切毛孔從定出；",
+          "source_hash": "sha256:7a5bb924590d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s133",
+          "index": 133,
+          "text": "一切毛孔入正定，一毛端頭從定出；",
+          "source_hash": "sha256:c78abd332f8e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s134",
+          "index": 134,
+          "text": "一毛端頭入正定，一微塵中從定出；",
+          "source_hash": "sha256:88a3fc436917"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s135",
+          "index": 135,
+          "text": "一微塵中入正定，一切塵中從定出；",
+          "source_hash": "sha256:e03f97d8aa33"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s136",
+          "index": 136,
+          "text": "一切塵中入正定，金剛地中從定出；",
+          "source_hash": "sha256:6c3bd708230d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s137",
+          "index": 137,
+          "text": "金剛地中入正定，摩尼樹上從定出；",
+          "source_hash": "sha256:10a4357d79c4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s138",
+          "index": 138,
+          "text": "摩尼樹上入正定，佛光明中從定出；",
+          "source_hash": "sha256:bff3e1c44426"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s139",
+          "index": 139,
+          "text": "佛光明中入正定，於河海中從定出；",
+          "source_hash": "sha256:31ad58251981"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s140",
+          "index": 140,
+          "text": "於河海中入正定，於火大中從定出；",
+          "source_hash": "sha256:a3b0cf2b05e2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s141",
+          "index": 141,
+          "text": "於火大中入正定，於風起定心不亂；",
+          "source_hash": "sha256:486ea6da33b0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s142",
+          "index": 142,
+          "text": "於風大中入正定，於地大中從定出；",
+          "source_hash": "sha256:e90fb3cfd5b6"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s143",
+          "index": 143,
+          "text": "於地大中入正定，於天宮殿從定出；",
+          "source_hash": "sha256:b1b8961c17eb"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s144",
+          "index": 144,
+          "text": "於天宮殿入正定，於空起定心不亂。",
+          "source_hash": "sha256:42ec4a4bc513"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s145",
+          "index": 145,
+          "text": "是名無量功德者，三昧自在難思議，十方一切諸如來，於無量劫說不盡。",
+          "source_hash": "sha256:18406e4e1e3f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s146",
+          "index": 146,
+          "text": "一切如來咸共說，眾生業報難思議，諸龍變化佛自在，菩薩神力亦難思。",
+          "source_hash": "sha256:fafeac464a67"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s147",
+          "index": 147,
+          "text": "欲以譬諭而顯示，終無有諭能諭此，然諸智慧聰達人，因於譬故解其義。",
+          "source_hash": "sha256:fd5f638df686"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s148",
+          "index": 148,
+          "text": "聲聞心住八解脫，所有變現皆自在，能以一身現多身，復以多身為一身。",
+          "source_hash": "sha256:41be5ee5def9"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s149",
+          "index": 149,
+          "text": "於虛空中入火定，行住坐臥悉在空，身上出水身下火，身上出火身下水。",
+          "source_hash": "sha256:424e17007a60"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s150",
+          "index": 150,
+          "text": "如是皆於一念中，種種自在無邊量。",
+          "source_hash": "sha256:9d57578d7cbb"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s151",
+          "index": 151,
+          "text": "彼不具足大慈悲，不為眾生求佛道，尚能現此難思事，況大饒益自在力。",
+          "source_hash": "sha256:a31ffbbc7145"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s152",
+          "index": 152,
+          "text": "譬如日月遊虛空，影像普遍於十方，泉池陂澤器中水，眾寶河海靡不現。",
+          "source_hash": "sha256:aee4916850e8"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s153",
+          "index": 153,
+          "text": "菩薩色像亦復然，十方普現不思議，此皆三昧自在法，唯有如來能證了。",
+          "source_hash": "sha256:e88c82cc43de"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s154",
+          "index": 154,
+          "text": "如淨水中四兵像，各各別異無交雜，劍戟弧矢類甚多，鎧冑車輿非一種。",
+          "source_hash": "sha256:105df862b835"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s155",
+          "index": 155,
+          "text": "隨其所有相差別，莫不皆於水中現，而水本自無分別，菩薩三昧亦如是。",
+          "source_hash": "sha256:8bbfab5ee04c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s156",
+          "index": 156,
+          "text": "海中有神名善音，其音普順海眾生，所有語言皆辯了，令彼一切悉歡悅。",
+          "source_hash": "sha256:c650d345383b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s157",
+          "index": 157,
+          "text": "彼神具有貪恚癡，猶能善解一切音，況復總持自在力，而不能令眾歡喜！",
+          "source_hash": "sha256:b02bcff746d0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s158",
+          "index": 158,
+          "text": "有一婦人名辯才，父母求天而得生，若有離惡樂真實，入彼身中生妙辯。",
+          "source_hash": "sha256:c374e39c1918"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s159",
+          "index": 159,
+          "text": "彼有貪欲瞋恚癡，猶能隨行與辯才，何況菩薩具智慧，而不能與眾生益！",
+          "source_hash": "sha256:5d162bb58688"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s160",
+          "index": 160,
+          "text": "譬如幻師知幻法，能現種種無量事，須臾示作日月歲，城邑豐饒大安樂。",
+          "source_hash": "sha256:84aebf582466"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s161",
+          "index": 161,
+          "text": "幻師具有貪恚癡，猶能幻力悅世間，況復禪定解脫力，而不能令眾歡喜！",
+          "source_hash": "sha256:1e28e41cb093"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s162",
+          "index": 162,
+          "text": "天阿脩羅鬪戰時，脩羅敗衄而退走，兵仗車輿及徒旅，一時竄匿莫得見。",
+          "source_hash": "sha256:2dad7322b2b9"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s163",
+          "index": 163,
+          "text": "彼有貪欲瞋恚癡，尚能變化不思議，況住神通無畏法，云何不能現自在！",
+          "source_hash": "sha256:1cb5df97208b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s164",
+          "index": 164,
+          "text": "釋提桓因有象王，彼知天主欲行時，自化作頭三十三，一一六牙皆具足；",
+          "source_hash": "sha256:5834d6a9c148"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s165",
+          "index": 165,
+          "text": "一一牙上七池水，清淨香潔湛然滿；",
+          "source_hash": "sha256:c0b3850aa9b1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s166",
+          "index": 166,
+          "text": "一一清淨池水中，各七蓮華妙嚴飾；",
+          "source_hash": "sha256:03e0fd95319d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s167",
+          "index": 167,
+          "text": "彼諸嚴飾蓮華上，各各有七天玉女，悉善技藝奏眾樂，而與帝釋相娛樂。",
+          "source_hash": "sha256:9344db56e8d8"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s168",
+          "index": 168,
+          "text": "彼象或復捨本形，自化其身同諸天，威儀進止悉齊等，有此變現神通力。",
+          "source_hash": "sha256:b894eaa83e74"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s169",
+          "index": 169,
+          "text": "彼有貪欲瞋恚癡，尚能現此諸神通，何況具足方便智，而於諸定不自在！",
+          "source_hash": "sha256:9c51ec79b7c2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s170",
+          "index": 170,
+          "text": "如阿脩羅變作身，蹈金剛際海中立，海水至深僅其半，首共須彌正齊等。",
+          "source_hash": "sha256:1e3db16671da"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s171",
+          "index": 171,
+          "text": "彼有貪欲瞋恚癡，尚能現此大神通，況伏魔怨照世燈，而無自在威神力！",
+          "source_hash": "sha256:2b5b8f878c9e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s172",
+          "index": 172,
+          "text": "天阿脩羅共戰時，帝釋神力難思議，隨阿脩羅軍眾數，現身等彼而與敵。",
+          "source_hash": "sha256:949b1dd5396d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s173",
+          "index": 173,
+          "text": "諸阿脩羅發是念：『釋提桓因來向我，必取我身五種縛。』由是彼眾悉憂悴。",
+          "source_hash": "sha256:464333f705f3"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s174",
+          "index": 174,
+          "text": "帝釋現身有千眼，手持金剛出火焰，被甲持杖極威嚴，脩羅望見咸退伏。",
+          "source_hash": "sha256:5d1f028713be"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s175",
+          "index": 175,
+          "text": "彼以微小福德力，猶能摧破大怨敵，何況救度一切者，具足功德不自在！",
+          "source_hash": "sha256:7d9594598a7f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s176",
+          "index": 176,
+          "text": "忉利天中有天鼓，從天業報而生得，知諸天眾放逸時，空中自然出此音。",
+          "source_hash": "sha256:d41db384c2c7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s177",
+          "index": 177,
+          "text": "一切五欲悉無常，如水聚沫性虛偽，諸有如夢如陽焰，亦如浮雲水中月。",
+          "source_hash": "sha256:54f95d92fec7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s178",
+          "index": 178,
+          "text": "放逸為怨為苦惱，非甘露道生死徑，若有作諸放逸行，入於死滅大魚口。",
+          "source_hash": "sha256:beae469cca20"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s179",
+          "index": 179,
+          "text": "世間所有眾苦本，一切聖人皆厭患，五欲功德滅壞性，汝應愛樂真實法。",
+          "source_hash": "sha256:9a3ee604cb47"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s180",
+          "index": 180,
+          "text": "三十三天聞此音，悉共來昇善法堂，帝釋為說微妙法，咸令順寂除貪愛。",
+          "source_hash": "sha256:5cf734cd502b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s181",
+          "index": 181,
+          "text": "彼音無形不可見，猶能利益諸天眾，況隨心樂現色身，而不濟度諸群生！",
+          "source_hash": "sha256:0e0cf9255037"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s182",
+          "index": 182,
+          "text": "天阿脩羅共鬪時，諸天福德殊勝力，天鼓出音告其眾：『汝等宜應勿憂怖！』諸天聞此所告音，悉除憂畏增益力。",
+          "source_hash": "sha256:25d7d9f9aace"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s183",
+          "index": 183,
+          "text": "時阿脩羅心震懼，所將兵眾咸退走。",
+          "source_hash": "sha256:8dbb368ddad4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s184",
+          "index": 184,
+          "text": "甘露妙定如天鼓，恒出降魔寂靜音，大悲哀愍救一切，普使眾生滅煩惱。",
+          "source_hash": "sha256:d72ae7403038"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s185",
+          "index": 185,
+          "text": "帝釋普應諸天女，九十有二那由他，令彼各各心自謂：『天王獨與我娛樂。』如天女中身普應，善法堂內亦如是，能於一念現神通，悉至其前為說法。",
+          "source_hash": "sha256:cc23740b433e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s186",
+          "index": 186,
+          "text": "帝釋具有貪恚癡，能令眷屬悉歡喜，況大方便神通力，而不能令一切悅！",
+          "source_hash": "sha256:0a0883357030"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s187",
+          "index": 187,
+          "text": "他化自在六天王，於欲界中得自在，以業惑苦為罥網，繫縛一切諸凡夫。",
+          "source_hash": "sha256:7a4d8eddea58"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s188",
+          "index": 188,
+          "text": "彼有貪欲瞋恚癡，猶於眾生得自在，況具十種自在力，而不能令眾同行！",
+          "source_hash": "sha256:d839a2805283"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s189",
+          "index": 189,
+          "text": "三千世界大梵王，一切梵天所住處，悉能現身於彼坐，演暢微妙梵音聲。",
+          "source_hash": "sha256:89ab63056c8d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s190",
+          "index": 190,
+          "text": "彼住世間梵道中，禪定神通尚如意，況出世間無有上，於禪解脫不自在！",
+          "source_hash": "sha256:2ab8247477c9"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s191",
+          "index": 191,
+          "text": "摩醯首羅智自在，大海龍王降雨時，悉能分別數其滴，於一念中皆辨了。",
+          "source_hash": "sha256:fae3f5d44511"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s192",
+          "index": 192,
+          "text": "無量億劫勤修學，得是無上菩提智，云何不於一念中，普知一切眾生心！",
+          "source_hash": "sha256:78d823e64aa5"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s193",
+          "index": 193,
+          "text": "眾生業報不思議，以大風力起世間，巨海諸山天宮殿，眾寶光明萬物種。",
+          "source_hash": "sha256:cbc77668f3ca"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s194",
+          "index": 194,
+          "text": "亦能興雲降大雨，亦能散滅諸雲氣，亦能成熟一切穀，亦能安樂諸群生。",
+          "source_hash": "sha256:cffaa318d4c7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s195",
+          "index": 195,
+          "text": "風不能學波羅蜜，亦不學佛諸功德，猶成不可思議事，何況具足諸願者！",
+          "source_hash": "sha256:389ccc05f4d2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s196",
+          "index": 196,
+          "text": "男子女人種種聲，一切鳥獸諸音聲，大海川流雷震聲，皆能稱悅眾生意。",
+          "source_hash": "sha256:cb7a31ed00d0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s197",
+          "index": 197,
+          "text": "況復知聲性如響，逮得無礙妙辯才，普應眾生而說法，而不能令世間喜！",
+          "source_hash": "sha256:f40c3b0c33fd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s198",
+          "index": 198,
+          "text": "海有希奇殊特法，能為一切平等印，眾生寶物及川流，普悉包容無所拒。",
+          "source_hash": "sha256:dcf46eadee9d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s199",
+          "index": 199,
+          "text": "無盡禪定解脫者，為平等印亦如是，福德智慧諸妙行，一切普修無厭足。",
+          "source_hash": "sha256:47fca593204d"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s200",
+          "index": 200,
+          "text": "大海龍王遊戲時，普於諸處得自在，興雲充遍四天下，其雲種種莊嚴色：第六他化自在天，於彼雲色如真金，化樂天上赤珠色；",
+          "source_hash": "sha256:db69db502226"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s201",
+          "index": 201,
+          "text": "兜率陀天霜雪色；",
+          "source_hash": "sha256:5714bf4c4108"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s202",
+          "index": 202,
+          "text": "夜摩天上瑠璃色；",
+          "source_hash": "sha256:4840dfda69d7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s203",
+          "index": 203,
+          "text": "三十三天碼碯色；",
+          "source_hash": "sha256:ca9ff6ef1d99"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s204",
+          "index": 204,
+          "text": "四王天上玻瓈色；",
+          "source_hash": "sha256:54853971c6f6"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s205",
+          "index": 205,
+          "text": "大海水上金剛色；",
+          "source_hash": "sha256:2b05284ee7f0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s206",
+          "index": 206,
+          "text": "緊那羅中妙香色；",
+          "source_hash": "sha256:51cb5c592d54"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s207",
+          "index": 207,
+          "text": "諸龍住處蓮華色；",
+          "source_hash": "sha256:15da78873736"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s208",
+          "index": 208,
+          "text": "夜叉住處白鵝色；",
+          "source_hash": "sha256:e965c9813a67"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s209",
+          "index": 209,
+          "text": "阿脩羅中山石色；",
+          "source_hash": "sha256:48a9e10af579"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s210",
+          "index": 210,
+          "text": "欝單越處金焰色；",
+          "source_hash": "sha256:2fab9523624f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s211",
+          "index": 211,
+          "text": "閻浮提中青寶色；",
+          "source_hash": "sha256:d23fc740f31c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s212",
+          "index": 212,
+          "text": "餘二天下雜莊嚴，隨眾所樂而應之。",
+          "source_hash": "sha256:c4731ba7a911"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s213",
+          "index": 213,
+          "text": "又復他化自在天，雲中電耀如日光；",
+          "source_hash": "sha256:054cab1038c4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s214",
+          "index": 214,
+          "text": "化樂天上如月光；",
+          "source_hash": "sha256:5c7e24aa18ae"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s215",
+          "index": 215,
+          "text": "兜率天上閻浮金；",
+          "source_hash": "sha256:52a12cbd604e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s216",
+          "index": 216,
+          "text": "夜摩天上珂雪色；",
+          "source_hash": "sha256:6c35df7441d4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s217",
+          "index": 217,
+          "text": "三十三天金焰色；",
+          "source_hash": "sha256:cfcea7d9285c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s218",
+          "index": 218,
+          "text": "四王天上眾寶色；",
+          "source_hash": "sha256:e82c2ef24073"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s219",
+          "index": 219,
+          "text": "大海之中赤珠色；",
+          "source_hash": "sha256:b314a61c76cd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s220",
+          "index": 220,
+          "text": "緊那羅界瑠璃色；",
+          "source_hash": "sha256:09865d694b5a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s221",
+          "index": 221,
+          "text": "龍王住處寶藏色；",
+          "source_hash": "sha256:9bed7b54afb9"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s222",
+          "index": 222,
+          "text": "夜叉所住玻瓈色；",
+          "source_hash": "sha256:1883d7199b97"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s223",
+          "index": 223,
+          "text": "阿脩羅中碼碯色；",
+          "source_hash": "sha256:3a6d8dbef6e0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s224",
+          "index": 224,
+          "text": "欝單越境火珠色；",
+          "source_hash": "sha256:76e6bdfd35ce"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s225",
+          "index": 225,
+          "text": "閻浮提中帝青色；",
+          "source_hash": "sha256:ca51bc29c65b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s226",
+          "index": 226,
+          "text": "餘二天下雜莊嚴，如雲色相電亦然。",
+          "source_hash": "sha256:56edd65a36d7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s227",
+          "index": 227,
+          "text": "他化雷震如梵音；",
+          "source_hash": "sha256:c74dff913d84"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s228",
+          "index": 228,
+          "text": "化樂天中大鼓音；",
+          "source_hash": "sha256:33347fd55214"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s229",
+          "index": 229,
+          "text": "兜率天上歌唱音；",
+          "source_hash": "sha256:33bf71449e53"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s230",
+          "index": 230,
+          "text": "夜摩天上天女音；",
+          "source_hash": "sha256:a7e351ca54ae"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s231",
+          "index": 231,
+          "text": "於彼三十三天上，如緊那羅種種音；",
+          "source_hash": "sha256:aa62640347bc"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s232",
+          "index": 232,
+          "text": "護世四王諸天所，如乾闥婆所出音；",
+          "source_hash": "sha256:b5a69aafd8c6"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s233",
+          "index": 233,
+          "text": "海中兩山相擊聲；",
+          "source_hash": "sha256:4085eb10f5f0"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s234",
+          "index": 234,
+          "text": "緊那羅中簫笛聲；",
+          "source_hash": "sha256:869ae4ecc0a1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s235",
+          "index": 235,
+          "text": "諸龍城中頻伽聲；",
+          "source_hash": "sha256:00a49f1c4d9a"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s236",
+          "index": 236,
+          "text": "夜叉住處龍女聲；",
+          "source_hash": "sha256:cc67105e011f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s237",
+          "index": 237,
+          "text": "阿脩羅中天鼓聲；",
+          "source_hash": "sha256:1a40f310cf24"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s238",
+          "index": 238,
+          "text": "於人道中海潮聲。",
+          "source_hash": "sha256:9f6d39622d71"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s239",
+          "index": 239,
+          "text": "他化自在雨妙香，種種雜華為莊嚴；",
+          "source_hash": "sha256:6bbcb1d2796f"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s240",
+          "index": 240,
+          "text": "化樂天雨多羅華，曼陀羅華及澤香；",
+          "source_hash": "sha256:271782baf760"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s241",
+          "index": 241,
+          "text": "兜率天上雨摩尼，具足種種寶莊嚴，髻中寶珠如月光，上妙衣服真金色；",
+          "source_hash": "sha256:0192ef7ccde7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s242",
+          "index": 242,
+          "text": "夜摩中雨幢幡蓋，華鬘塗香妙嚴具，赤真珠色上好衣，及以種種眾妓樂；",
+          "source_hash": "sha256:9b6aac18c4bc"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s243",
+          "index": 243,
+          "text": "三十三天如意珠，堅黑沈水栴檀香，欝金雞羅多摩等，妙華香水相雜雨；",
+          "source_hash": "sha256:7271eede66ee"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s244",
+          "index": 244,
+          "text": "護世城中雨美膳，色香味具增長力，亦雨難思眾妙寶，悉是龍王之所作。",
+          "source_hash": "sha256:9555d03defc5"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s245",
+          "index": 245,
+          "text": "又復於彼大海中，注雨不斷如車軸，復雨無盡大寶藏，亦雨種種莊嚴寶。",
+          "source_hash": "sha256:edbd821f9e15"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s246",
+          "index": 246,
+          "text": "緊那羅界雨瓔珞，眾色蓮華衣及寶，婆利師迦末利香，種種樂音皆具足；",
+          "source_hash": "sha256:20270049d8ed"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s247",
+          "index": 247,
+          "text": "諸龍城中雨赤珠；",
+          "source_hash": "sha256:d5009008cef2"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s248",
+          "index": 248,
+          "text": "夜叉城內光摩尼；",
+          "source_hash": "sha256:91e2ab2d015c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s249",
+          "index": 249,
+          "text": "阿脩羅中雨兵仗，摧伏一切諸怨敵；",
+          "source_hash": "sha256:0752904cd367"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s250",
+          "index": 250,
+          "text": "欝單越中雨瓔珞，亦雨無量上妙華；",
+          "source_hash": "sha256:bae9e0d26a87"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s251",
+          "index": 251,
+          "text": "弗婆瞿耶二天下，悉雨種種莊嚴具；",
+          "source_hash": "sha256:184b6e3c84c7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s252",
+          "index": 252,
+          "text": "閻浮提雨清淨水，微細悅澤常應時，長養眾華及果藥，成熟一切諸苗稼。",
+          "source_hash": "sha256:8d88bec27c0c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s253",
+          "index": 253,
+          "text": "如是無量妙莊嚴，種種雲電及雷雨，龍王自在悉能作，而身不動無分別。",
+          "source_hash": "sha256:c9bb9828e067"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s254",
+          "index": 254,
+          "text": "彼於世界海中住，尚能現此難思力，況入法海具功德，而不能為大神變！",
+          "source_hash": "sha256:6efeea71293b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s255",
+          "index": 255,
+          "text": "彼諸菩薩解脫門，一切譬諭無能顯，我今以此諸譬諭，略說於其自在力。",
+          "source_hash": "sha256:49fe53650e3b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s256",
+          "index": 256,
+          "text": "第一智慧廣大慧，真實智慧無邊慧，勝慧及以殊勝慧，如是法門今已說。",
+          "source_hash": "sha256:e58633e35f1c"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s257",
+          "index": 257,
+          "text": "此法希有甚奇特，若人聞已能忍可，能信能受能讚說，如是所作甚為難。",
+          "source_hash": "sha256:f455dfcfeac4"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s258",
+          "index": 258,
+          "text": "世間一切諸凡夫，信是法者甚難得，若有勤修清淨福，以昔因力乃能信。",
+          "source_hash": "sha256:1637dc59196b"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s259",
+          "index": 259,
+          "text": "一切世界諸群生，少有欲求聲聞乘，求獨覺者轉復少，趣大乘者甚難遇。",
+          "source_hash": "sha256:c4a161f7ccf1"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s260",
+          "index": 260,
+          "text": "趣大乘者猶為易，能信此法倍更難，況復持誦為人說，如法修行真實解！",
+          "source_hash": "sha256:46f1bea996c7"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s261",
+          "index": 261,
+          "text": "有以三千大千界，頂戴一劫身不動，彼之所作未為難，信是法者乃為難。",
+          "source_hash": "sha256:d9257ed816de"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s262",
+          "index": 262,
+          "text": "有以手擎十佛剎，盡於一劫空中住，彼之所作未為難，能信此法乃為難。",
+          "source_hash": "sha256:57b64fd4c19e"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s263",
+          "index": 263,
+          "text": "十剎塵數眾生所，悉施樂具經一劫，彼之福德未為勝，信此法者為最勝。",
+          "source_hash": "sha256:180a20187051"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0004_s264",
+          "index": 264,
+          "text": "十剎塵數如來所，悉皆承事盡一劫，若於此品能誦持，其福最勝過於彼。」",
+          "source_hash": "sha256:fd16699b8450"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_015_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_015_p0005_s001",
+          "index": 1,
+          "text": "時，賢首菩薩說此偈已，十方世界六返震動，魔宮隱蔽，惡道休息。",
+          "source_hash": "sha256:842b20f44576"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0005_s002",
+          "index": 2,
+          "text": "十方諸佛普現其前，各以右手而摩其頂，同聲讚言：「善哉！",
+          "source_hash": "sha256:49c641a4d4dd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0005_s003",
+          "index": 3,
+          "text": "善哉！",
+          "source_hash": "sha256:e3a7c3662cdd"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0005_s004",
+          "index": 4,
+          "text": "快說此法！",
+          "source_hash": "sha256:4bccce671f48"
+        },
+        {
+          "sentence_id": "T10n0279_015_p0005_s005",
+          "index": 5,
+          "text": "我等一切悉皆隨喜。」",
+          "source_hash": "sha256:97210e8138da"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_015_p0006",
+      "index": 6,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_015_p0006_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第十五",
+          "source_hash": "sha256:54282a1d7121"
+        }
+      ]
+    }
+  ]
+}
