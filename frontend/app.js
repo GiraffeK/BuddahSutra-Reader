@@ -309,14 +309,87 @@ const dbHelper = {
 
   async importAll(data) {
     if (!data || typeof data !== "object") throw new Error("無效的備份檔案格式");
+
+    // 同時支援兩種格式：
+    // 1) 個人知識庫備份：{ translations: [{ id, sutra_id, fascicle, sentence_id, entry }] }
+    // 2) 內建種子譯文：{ sutra_id, fascicle, entries: { [sentence_id]: entry } }
+    // 過去只讀 translations 陣列，餵入第 2 種格式時會寫入 0 筆卻仍顯示成功，
+    // 現在改為辨識並轉換；若兩種都辨識不到，直接報錯，不再假成功。
+    const normalizeEntry = (raw) => {
+      if (!raw || typeof raw !== "object") return null;
+      if (Array.isArray(raw.versions) && raw.versions.length) return raw;
+      if (raw.literal_translation || raw.colloquial_translation || raw.dharma_analysis) {
+        return {
+          sentence_id: raw.sentence_id,
+          source_text: raw.source_text || "",
+          active_version_id: "v_import_1",
+          versions: [
+            {
+              version_id: "v_import_1",
+              provider: "import",
+              model: "imported",
+              content: {
+                literal_translation: raw.literal_translation || "",
+                colloquial_translation: raw.colloquial_translation || "",
+                dharma_analysis: raw.dharma_analysis || "",
+                terms: Array.isArray(raw.terms) ? raw.terms : [],
+              },
+            },
+          ],
+        };
+      }
+      return null;
+    };
+
+    const translations = [];
+    let skipped = 0;
+    const pushTranslation = (t) => {
+      if (!t || typeof t !== "object") {
+        skipped++;
+        return;
+      }
+      const entry = normalizeEntry(t.entry || (t.versions ? t : null));
+      const sutraId = t.sutra_id || data.sutra_id;
+      const fascicle = t.fascicle ?? data.fascicle;
+      const sentenceId = t.sentence_id || entry?.sentence_id;
+      if (!entry || !sutraId || fascicle == null || !sentenceId) {
+        skipped++;
+        return;
+      }
+      translations.push({
+        id: t.id || `${sutraId}:${fascicle}:${sentenceId}`,
+        sutra_id: sutraId,
+        fascicle: Number(fascicle),
+        sentence_id: sentenceId,
+        entry,
+        updated_at: t.updated_at || new Date().toISOString(),
+      });
+    };
+
+    if (Array.isArray(data.translations)) data.translations.forEach(pushTranslation);
+    if (data.entries && typeof data.entries === "object") {
+      Object.values(data.entries).forEach((entry) => pushTranslation({ entry }));
+    }
+
+    const rawGuides = Array.isArray(data.commentary_guides) ? data.commentary_guides : [];
+    const commentaryGuides = rawGuides.filter((c) => c && typeof c === "object" && c.id);
+    skipped += rawGuides.length - commentaryGuides.length;
+
+    if (!translations.length && !commentaryGuides.length) {
+      throw new Error(
+        "檔案中沒有可辨識的譯文或導讀資料，沒有寫入任何內容。請確認這是知識庫備份 JSON（translations 陣列）或內建譯文 JSON（entries 物件）。"
+      );
+    }
+
     const db = await this.open();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(["translations", "commentary_guides"], "readwrite");
       const transStore = tx.objectStore("translations");
       const commStore = tx.objectStore("commentary_guides");
-      (data.translations || []).forEach((t) => transStore.put(t));
-      (data.commentary_guides || []).forEach((c) => commStore.put(c));
-      tx.oncomplete = () => resolve();
+      translations.forEach((t) => transStore.put(t));
+      commentaryGuides.forEach((c) => commStore.put(c));
+      tx.oncomplete = () =>
+        resolve({ translations: translations.length, commentary_guides: commentaryGuides.length, skipped });
       tx.onerror = (e) => reject(e.target.error);
     });
   },
@@ -4232,8 +4305,11 @@ function initByokModal() {
     try {
       const text = await file.text();
       const json = JSON.parse(text);
-      await dbHelper.importAll(json);
-      alert("✓ 知識庫備份匯入成功！已合併至本機 IndexedDB。");
+      const result = await dbHelper.importAll(json);
+      alert(
+        `✓ 匯入成功：譯文 ${result.translations} 句、導讀 ${result.commentary_guides} 筆，已合併至本機 IndexedDB。` +
+          (result.skipped ? `\n（略過無法辨識的資料 ${result.skipped} 筆）` : "")
+      );
       await updateKbModalStats();
       if (state.bundle) {
         await loadFascicle(state.currentSutraId, state.currentFascicle);
