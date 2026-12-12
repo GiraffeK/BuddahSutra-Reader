@@ -1,0 +1,2325 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA GitHub xml-p5a (T10n0279.xml)",
+  "sutra_id": "T10n0279",
+  "sutra_title": "大方廣佛華嚴經",
+  "edition": "八十華嚴（唐・實叉難陀譯）",
+  "translator": "唐 實叉難陀譯",
+  "fascicle": 30,
+  "fascicle_count": 80,
+  "fascicle_title": "卷第30・25 十迴向品・之七",
+  "paragraphs": [
+    {
+      "paragraph_id": "T10n0279_030_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0001_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第三十",
+          "source_hash": "sha256:c3ebe2c4f942"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0002",
+      "index": 2,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0002_s001",
+          "index": 1,
+          "text": "于闐國三藏實叉難陀奉制譯",
+          "source_hash": "sha256:21bcf9513e55"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0003",
+      "index": 3,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0003_s001",
+          "index": 1,
+          "text": "十迴向品第二十五之八",
+          "source_hash": "sha256:2b9eff6d86de"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0004",
+      "index": 4,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0004_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0004_s002",
+          "index": 2,
+          "text": "何者是菩薩摩訶薩真如相迴向？",
+          "source_hash": "sha256:44e863339f12"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0005_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s002",
+          "index": 2,
+          "text": "此菩薩摩訶薩正念明了，其心堅住，遠離迷惑；",
+          "source_hash": "sha256:9e7b8fd13072"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s003",
+          "index": 3,
+          "text": "專意修行，深心不動；",
+          "source_hash": "sha256:b723915beda6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s004",
+          "index": 4,
+          "text": "成不壞業，趣一切智，終不退轉；",
+          "source_hash": "sha256:0e7c0d21fa7c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s005",
+          "index": 5,
+          "text": "志求大乘，勇猛無畏；",
+          "source_hash": "sha256:fc2298de5ea3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s006",
+          "index": 6,
+          "text": "植諸德本，普安世間；",
+          "source_hash": "sha256:adbb300134ed"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s007",
+          "index": 7,
+          "text": "生勝善根，修白淨法；",
+          "source_hash": "sha256:1c7f09daa1e1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s008",
+          "index": 8,
+          "text": "大悲增長，心寶成就；",
+          "source_hash": "sha256:2b41ada35400"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s009",
+          "index": 9,
+          "text": "常念諸佛，護持正法；",
+          "source_hash": "sha256:61904bc10fda"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s010",
+          "index": 10,
+          "text": "於菩薩道信樂堅固，成就無量淨妙善根，勤修一切功德智慧；",
+          "source_hash": "sha256:93ecd46b8d9a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s011",
+          "index": 11,
+          "text": "為調御師，生眾善法，以智方便而為迴向。",
+          "source_hash": "sha256:3d04b17b596b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s012",
+          "index": 12,
+          "text": "菩薩爾時，慧眼普觀，所有善根無量無邊。",
+          "source_hash": "sha256:29527485f676"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s013",
+          "index": 13,
+          "text": "其諸善根修集之時，若求緣、若辦具、若治淨、若趣入、若專勵、若起行、若明達、若精審、若開示，如是一切有種種門、種種境、種種相、種種事、種種分、種種行、種種名字、種種分別、種種出生、種種修習，其中所有一切善根，悉是趣向十力乘心之所建立，皆悉迴向一切種智，唯一無二。",
+          "source_hash": "sha256:324b5a7c7387"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s014",
+          "index": 14,
+          "text": "以諸善根如是迴向，所謂：『願得圓滿無礙身業，修菩薩行；",
+          "source_hash": "sha256:2fc2e567089a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s015",
+          "index": 15,
+          "text": "願得清淨無礙口業，修菩薩行；",
+          "source_hash": "sha256:f23c2ef4af5e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s016",
+          "index": 16,
+          "text": "願得成就無礙意業，安住大乘；",
+          "source_hash": "sha256:2931feae3c90"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s017",
+          "index": 17,
+          "text": "願得圓滿無障礙心，淨修一切諸菩薩行；",
+          "source_hash": "sha256:db1a2f65cb0a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s018",
+          "index": 18,
+          "text": "願起無量廣大施心，周給無邊一切眾生；",
+          "source_hash": "sha256:49b910626ea3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s019",
+          "index": 19,
+          "text": "願於諸法心得自在，演大法明，無能障蔽；",
+          "source_hash": "sha256:d151aa39d5c9"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s020",
+          "index": 20,
+          "text": "願得明達一切智處，發菩提心，普照世間；",
+          "source_hash": "sha256:3ef815e96f95"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s021",
+          "index": 21,
+          "text": "願常正念三世諸佛，諦想如來常現在前；",
+          "source_hash": "sha256:f6f4f92a3b95"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s022",
+          "index": 22,
+          "text": "願住圓滿增上志樂，遠離一切諸魔怨敵；",
+          "source_hash": "sha256:b333930e0a23"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s023",
+          "index": 23,
+          "text": "願得安住佛十力智，普攝眾生無有休息；",
+          "source_hash": "sha256:b569e53d6cb1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s024",
+          "index": 24,
+          "text": "願得三昧遊諸世界，而於世間無所染著；",
+          "source_hash": "sha256:ad322f7988d6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s025",
+          "index": 25,
+          "text": "願住諸世界無有疲厭，教化眾生恒不休息；",
+          "source_hash": "sha256:e454ca386feb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s026",
+          "index": 26,
+          "text": "願起無量思慧方便，成就菩薩不思議道；",
+          "source_hash": "sha256:454d36240176"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s027",
+          "index": 27,
+          "text": "願得諸方不迷惑智，悉能分別一切世間；",
+          "source_hash": "sha256:67dc6206a20a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s028",
+          "index": 28,
+          "text": "願得自在神通智力，於一念中悉能嚴淨一切國土；",
+          "source_hash": "sha256:64fb432e7495"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s029",
+          "index": 29,
+          "text": "願得普入諸法自性，見一切世間悉皆清淨；",
+          "source_hash": "sha256:be844e8de953"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s030",
+          "index": 30,
+          "text": "願得生起無差別智，於一剎中入一切剎；",
+          "source_hash": "sha256:243feff65da3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s031",
+          "index": 31,
+          "text": "願以一切剎莊嚴之事顯示一切，教化無量無邊眾生；",
+          "source_hash": "sha256:0de711063116"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s032",
+          "index": 32,
+          "text": "願於一佛剎中示無邊法界，一切佛剎悉亦如是；",
+          "source_hash": "sha256:d6091788ea0f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0005_s033",
+          "index": 33,
+          "text": "願得自在大神通智，普能往詣一切佛土。』",
+          "source_hash": "sha256:eddc795e3af4"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0006",
+      "index": 6,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0006_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以諸善根，願得莊嚴一切佛國，願得周遍一切世界，願得成就智慧觀察。",
+          "source_hash": "sha256:b7c2c407b8e0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s003",
+          "index": 3,
+          "text": "如為己身如是迴向，如是而為一切眾生，所謂：『願一切眾生永離一切地獄、畜生、閻羅王趣；",
+          "source_hash": "sha256:a78eee6b9719"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s004",
+          "index": 4,
+          "text": "願一切眾生除滅一切障礙之業；",
+          "source_hash": "sha256:7e95cf7d44e2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s005",
+          "index": 5,
+          "text": "願一切眾生得周普心平等智慧；",
+          "source_hash": "sha256:76f7d0cc99a6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s006",
+          "index": 6,
+          "text": "願一切眾生於怨於親等心攝受，皆令安樂，智慧清淨；",
+          "source_hash": "sha256:d517d85bef27"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s007",
+          "index": 7,
+          "text": "願一切眾生智慧圓滿，淨光普照；",
+          "source_hash": "sha256:14e817529c12"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s008",
+          "index": 8,
+          "text": "願一切眾生思慧成滿，了真實義；",
+          "source_hash": "sha256:16934b39c2dc"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s009",
+          "index": 9,
+          "text": "願一切眾生以淨志樂，趣求菩提，獲無量智；",
+          "source_hash": "sha256:441f814121f9"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s010",
+          "index": 10,
+          "text": "願一切眾生普能顯示安隱住處。』佛子！",
+          "source_hash": "sha256:43c840d299d6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s011",
+          "index": 11,
+          "text": "菩薩摩訶薩恒以善心如是迴向，為令一切眾生遇清涼雲，霔法雨故；",
+          "source_hash": "sha256:b586c6d271c7"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s012",
+          "index": 12,
+          "text": "為令一切眾生常值福田，勝境界故；",
+          "source_hash": "sha256:2c573ed93550"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s013",
+          "index": 13,
+          "text": "為令一切眾生皆能善入菩提心藏，自護持故；",
+          "source_hash": "sha256:e3ab1e76471e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s014",
+          "index": 14,
+          "text": "為令一切眾生離諸蓋、纏，善安住故；",
+          "source_hash": "sha256:7629167aa435"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s015",
+          "index": 15,
+          "text": "為令一切眾生皆獲無礙神通智故；",
+          "source_hash": "sha256:1324877320c0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s016",
+          "index": 16,
+          "text": "為令一切眾生得自在身，普示現故；",
+          "source_hash": "sha256:731e39090ab1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s017",
+          "index": 17,
+          "text": "為令一切眾生成就最勝一切種智，普興利益無空過故；",
+          "source_hash": "sha256:e14d1bee38aa"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s018",
+          "index": 18,
+          "text": "為令一切眾生普攝群品，令清淨故；",
+          "source_hash": "sha256:9a1574db22fd"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s019",
+          "index": 19,
+          "text": "為令一切眾生皆能究竟一切智故；",
+          "source_hash": "sha256:728aefc82125"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0006_s020",
+          "index": 20,
+          "text": "為令一切眾生心不動搖，無障礙故。",
+          "source_hash": "sha256:f4fd5e3ce4fd"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0007",
+      "index": 7,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0007_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩見可愛樂國土、園林、草木、華果、名香、上服、珍寶、財物、諸莊嚴具，或見可樂村邑、聚落，或見帝王威德自在，或見住處離諸諠雜。",
+          "source_hash": "sha256:3a596eead39f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s003",
+          "index": 3,
+          "text": "見是事已，以方便智精勤修習，出生無量勝妙功德，為諸眾生勤求善法，心無放逸，廣集眾善；",
+          "source_hash": "sha256:44ee6c3bfd0d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s004",
+          "index": 4,
+          "text": "猶如大海，以無盡善普覆一切，為眾善法所依之處，以諸善根方便迴向而無分別；",
+          "source_hash": "sha256:2a497303c5a1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s005",
+          "index": 5,
+          "text": "開示無量種種善根，智常觀察一切眾生，心恒憶念善根境界，以等真如平等善根迴向眾生，無有休息。",
+          "source_hash": "sha256:efe17b7a7532"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s006",
+          "index": 6,
+          "text": "菩薩爾時，以諸善根如是迴向，所謂：『願一切眾生得諸如來可愛樂見，見法真性平等平等，無所取著，圓滿清淨；",
+          "source_hash": "sha256:83d5fb234d33"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s007",
+          "index": 7,
+          "text": "願一切眾生見諸如來甚可愛樂，圓滿供養；",
+          "source_hash": "sha256:8b077554bc63"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s008",
+          "index": 8,
+          "text": "願一切眾生往生一切無諸煩惱、甚可愛樂清淨佛剎；",
+          "source_hash": "sha256:21a1fbc40d6a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s009",
+          "index": 9,
+          "text": "願一切眾生得見諸佛可愛樂法；",
+          "source_hash": "sha256:c0ade968d01a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s010",
+          "index": 10,
+          "text": "願一切眾生常樂護持一切菩薩可愛樂行；",
+          "source_hash": "sha256:bd1806938ceb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s011",
+          "index": 11,
+          "text": "願一切眾生得善知識可愛樂眼，見無所礙；",
+          "source_hash": "sha256:9eea247f55a1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s012",
+          "index": 12,
+          "text": "願一切眾生常見一切可愛樂物，無有違逆；",
+          "source_hash": "sha256:0c89a44e792d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s013",
+          "index": 13,
+          "text": "願一切眾生證得一切可愛樂法而勤護持；",
+          "source_hash": "sha256:34c2eb33b306"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s014",
+          "index": 14,
+          "text": "願一切眾生於一切佛可樂法中得淨光明；",
+          "source_hash": "sha256:d381357fe55d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s015",
+          "index": 15,
+          "text": "願一切眾生修諸菩薩一切能捨可愛樂心；",
+          "source_hash": "sha256:ca2b22b82bca"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s016",
+          "index": 16,
+          "text": "願一切眾生得無所畏能說一切可愛樂法；",
+          "source_hash": "sha256:4f1238fdb020"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s017",
+          "index": 17,
+          "text": "願一切眾生得諸菩薩極可愛樂甚深三昧；",
+          "source_hash": "sha256:94bb04f860b0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s018",
+          "index": 18,
+          "text": "願一切眾生得諸菩薩甚可愛樂陀羅尼門；",
+          "source_hash": "sha256:7f3f7360911e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s019",
+          "index": 19,
+          "text": "願一切眾生得諸菩薩甚可愛樂善觀察智；",
+          "source_hash": "sha256:5d9f590e6fd2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s020",
+          "index": 20,
+          "text": "願一切眾生能現菩薩甚可愛樂自在神通；",
+          "source_hash": "sha256:2b0219b9169a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s021",
+          "index": 21,
+          "text": "願一切眾生能於諸佛大眾會中說可愛樂甚深妙法；",
+          "source_hash": "sha256:42aaca6dec5c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s022",
+          "index": 22,
+          "text": "願一切眾生能以方便開示演說甚可愛樂差別之句；",
+          "source_hash": "sha256:f285a9b4b76b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s023",
+          "index": 23,
+          "text": "願一切眾生常能發起甚可愛樂平等大悲；",
+          "source_hash": "sha256:628a89ee9094"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s024",
+          "index": 24,
+          "text": "願一切眾生念念發起甚可愛樂大菩提心，常令諸根歡喜悅豫；",
+          "source_hash": "sha256:1670467b871f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s025",
+          "index": 25,
+          "text": "願一切眾生能入一切甚可愛樂諸如來家；",
+          "source_hash": "sha256:ca6812d89a6c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s026",
+          "index": 26,
+          "text": "願一切眾生得可愛樂能調伏行，調伏眾生無有休息；",
+          "source_hash": "sha256:d04379ad065a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s027",
+          "index": 27,
+          "text": "願一切眾生得諸菩薩甚可愛樂無盡辯才演說諸法；",
+          "source_hash": "sha256:a4101ac5e17c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s028",
+          "index": 28,
+          "text": "願一切眾生於不可說不可說劫，住於一切可樂世界，教化眾生，心無厭倦；",
+          "source_hash": "sha256:9717e49f024d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s029",
+          "index": 29,
+          "text": "願一切眾生以無量方便，普能悟入甚可愛樂諸佛法門；",
+          "source_hash": "sha256:abe53a2937a6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s030",
+          "index": 30,
+          "text": "願一切眾生得可愛樂無礙方便，知一切法無有根本；",
+          "source_hash": "sha256:9eb4debe1d36"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s031",
+          "index": 31,
+          "text": "願一切眾生得可愛樂離貪欲際，知一切法畢竟無二，斷一切障；",
+          "source_hash": "sha256:7bb0734d294f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s032",
+          "index": 32,
+          "text": "願一切眾生得可愛樂離貪欲際，知一切法平等真實；",
+          "source_hash": "sha256:a7b5e7313427"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s033",
+          "index": 33,
+          "text": "願一切眾生具足成滿一切菩薩甚可愛樂無戲論法；",
+          "source_hash": "sha256:c0e2b0e30f7d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s034",
+          "index": 34,
+          "text": "願一切眾生得金剛藏精進之心，成可愛樂一切智道；",
+          "source_hash": "sha256:2a7901df7505"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s035",
+          "index": 35,
+          "text": "願一切眾生具可愛樂無礙善根，摧伏一切煩惱怨敵；",
+          "source_hash": "sha256:31ec02f3cec8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0007_s036",
+          "index": 36,
+          "text": "願一切眾生得可愛樂一切智門，普於世間現成正覺。』",
+          "source_hash": "sha256:61c80e790f54"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0008",
+      "index": 8,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0008_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0008_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩修習如是諸善根時，得智慧明，為善知識之所攝受，如來慧日明照其心，永滅癡冥；",
+          "source_hash": "sha256:27bb750a41d1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0008_s003",
+          "index": 3,
+          "text": "勤修正法，入諸智業，善學智地，流布善根，充滿法界，以智迴向；",
+          "source_hash": "sha256:54b271ad1e42"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0008_s004",
+          "index": 4,
+          "text": "盡諸菩薩善根源底，以智深入大方便海，成就無量廣大善根。",
+          "source_hash": "sha256:ee768f3bdc8d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0009",
+      "index": 9,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0009_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以此善根如是迴向，所謂：『不著世間，不取眾生；",
+          "source_hash": "sha256:0bf63daff32c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s003",
+          "index": 3,
+          "text": "其心清淨，無所依止；",
+          "source_hash": "sha256:9c29df1eea4f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s004",
+          "index": 4,
+          "text": "正念諸法，離分別見；",
+          "source_hash": "sha256:4b50be915e6c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s005",
+          "index": 5,
+          "text": "不捨一切佛自在慧，不違三世一切諸佛正迴向門；",
+          "source_hash": "sha256:241abd3f1b9d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s006",
+          "index": 6,
+          "text": "隨順一切平等正法，不壞如來真實之相，等觀三世無眾生相；",
+          "source_hash": "sha256:72f9f7f3e307"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s007",
+          "index": 7,
+          "text": "善順佛道，善說於法，深了其義，入最勝地，悟真實法，智慧圓滿，信樂堅固；",
+          "source_hash": "sha256:a5533188db4f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s008",
+          "index": 8,
+          "text": "雖善修正業而知業性空，了一切法皆如幻化，知一切法無有自性；",
+          "source_hash": "sha256:a2df175964b1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s009",
+          "index": 9,
+          "text": "觀一切義及種種行，隨世言說而無所著；",
+          "source_hash": "sha256:0ad691ee37a1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s010",
+          "index": 10,
+          "text": "除滅一切執著因緣，知如實理，觀諸法性皆悉寂滅，了一切法同一實相，知諸法相不相違背；",
+          "source_hash": "sha256:4ee10ce03555"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s011",
+          "index": 11,
+          "text": "與諸菩薩而共同止，修行其道，善攝眾生，入去、來、今一切菩薩迴向之門；",
+          "source_hash": "sha256:a4a5ae007cac"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s012",
+          "index": 12,
+          "text": "於諸佛法心無驚怖，以無量心令諸眾生普得清淨；",
+          "source_hash": "sha256:9c877330a3f5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s013",
+          "index": 13,
+          "text": "於十方世界不起執取我、我所心，於諸世間無所分別；",
+          "source_hash": "sha256:90867c3f7c9e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s014",
+          "index": 14,
+          "text": "於一切境界不生染著，勤修一切出世間法；",
+          "source_hash": "sha256:5177151123f0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s015",
+          "index": 15,
+          "text": "於諸世間無取無依，於深妙道正見牢固，離諸妄見，了真實法。",
+          "source_hash": "sha256:d4439dd9fd01"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s016",
+          "index": 16,
+          "text": "譬如真如，遍一切處，無有邊際；",
+          "source_hash": "sha256:fa3da0a6e978"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s017",
+          "index": 17,
+          "text": "善根迴向亦復如是，遍一切處，無有邊際。",
+          "source_hash": "sha256:9a08f8523836"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s018",
+          "index": 18,
+          "text": "譬如真如，真實為性；",
+          "source_hash": "sha256:e5b5d66424bc"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s019",
+          "index": 19,
+          "text": "善根迴向亦復如是，了一切法真實為性。",
+          "source_hash": "sha256:d852b54ad149"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s020",
+          "index": 20,
+          "text": "譬如真如，恒守本性，無有改變；",
+          "source_hash": "sha256:86bc8348db92"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s021",
+          "index": 21,
+          "text": "善根迴向亦復如是，守其本性，始終不改。",
+          "source_hash": "sha256:d7bb1366762d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s022",
+          "index": 22,
+          "text": "譬如真如，以一切法無性為性；",
+          "source_hash": "sha256:196db5f5f7f3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s023",
+          "index": 23,
+          "text": "善根迴向亦復如是，了一切法無性為性。",
+          "source_hash": "sha256:e677d854dd89"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s024",
+          "index": 24,
+          "text": "譬如真如，無相為相；",
+          "source_hash": "sha256:f2bd5f733d44"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s025",
+          "index": 25,
+          "text": "善根迴向亦復如是，了一切法無相為相。",
+          "source_hash": "sha256:a2ce2913ef79"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s026",
+          "index": 26,
+          "text": "譬如真如，若有得者，終無退轉；",
+          "source_hash": "sha256:061bf52ec2c4"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s027",
+          "index": 27,
+          "text": "善根迴向亦復如是，若有得者，於諸佛法，永不退轉。",
+          "source_hash": "sha256:a6c397ce705f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s028",
+          "index": 28,
+          "text": "譬如真如，一切諸佛之所行處；",
+          "source_hash": "sha256:488ab3b98539"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s029",
+          "index": 29,
+          "text": "善根迴向亦復如是，一切如來所行之處。",
+          "source_hash": "sha256:a6c2b0f0d912"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s030",
+          "index": 30,
+          "text": "譬如真如，離境界相而為境界；",
+          "source_hash": "sha256:82856790750a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s031",
+          "index": 31,
+          "text": "善根迴向亦復如是，離境界相而為三世一切諸佛圓滿境界。",
+          "source_hash": "sha256:86f4bf8b99bf"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s032",
+          "index": 32,
+          "text": "譬如真如，能有安立；",
+          "source_hash": "sha256:f78e45cb0134"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s033",
+          "index": 33,
+          "text": "善根迴向亦復如是，悉能安立一切眾生。",
+          "source_hash": "sha256:13927b799dd2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s034",
+          "index": 34,
+          "text": "譬如真如，性常隨順；",
+          "source_hash": "sha256:01f1a73019a6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s035",
+          "index": 35,
+          "text": "善根迴向亦復如是，盡未來劫，隨順不斷。",
+          "source_hash": "sha256:53f7574bb961"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s036",
+          "index": 36,
+          "text": "譬如真如，無能測量；",
+          "source_hash": "sha256:65e988280f85"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s037",
+          "index": 37,
+          "text": "善根迴向亦復如是，等虛空界，盡眾生心，無能測量。",
+          "source_hash": "sha256:496c7e633b4b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s038",
+          "index": 38,
+          "text": "譬如真如，充滿一切；",
+          "source_hash": "sha256:4e812e847d49"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s039",
+          "index": 39,
+          "text": "善根迴向亦復如是，一剎那中普周法界。",
+          "source_hash": "sha256:010d131bb127"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s040",
+          "index": 40,
+          "text": "譬如真如，常住無盡；",
+          "source_hash": "sha256:797246fe6877"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s041",
+          "index": 41,
+          "text": "善根迴向亦復如是，究竟無盡。",
+          "source_hash": "sha256:2562a53bb34b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s042",
+          "index": 42,
+          "text": "譬如真如，無有比對；",
+          "source_hash": "sha256:ab8f21b0e044"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s043",
+          "index": 43,
+          "text": "善根迴向亦復如是，普能圓滿一切佛法，無有比對。",
+          "source_hash": "sha256:d9e5abbaa7d8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s044",
+          "index": 44,
+          "text": "譬如真如，體性堅固；",
+          "source_hash": "sha256:669ed1720f3f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s045",
+          "index": 45,
+          "text": "善根迴向亦復如是，體性堅固，非諸惑惱之所能沮。",
+          "source_hash": "sha256:308e72b5d062"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s046",
+          "index": 46,
+          "text": "譬如真如，不可破壞；",
+          "source_hash": "sha256:81090ab49e0b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s047",
+          "index": 47,
+          "text": "善根迴向亦復如是，一切眾生不能損壞。",
+          "source_hash": "sha256:f1abf7e46e51"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s048",
+          "index": 48,
+          "text": "譬如真如，照明為體；",
+          "source_hash": "sha256:87b8bec581ce"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s049",
+          "index": 49,
+          "text": "善根迴向亦復如是，以普照明而為其性。",
+          "source_hash": "sha256:de991d3ef0ca"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s050",
+          "index": 50,
+          "text": "譬如真如，無所不在；",
+          "source_hash": "sha256:b730fe6a4e86"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s051",
+          "index": 51,
+          "text": "善根迴向亦復如是，於一切處悉無不在。",
+          "source_hash": "sha256:5110ae434d9c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s052",
+          "index": 52,
+          "text": "譬如真如，遍一切時；",
+          "source_hash": "sha256:a7a492ae82d8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s053",
+          "index": 53,
+          "text": "善根迴向亦復如是，遍一切時。",
+          "source_hash": "sha256:d4f05da1e9ad"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s054",
+          "index": 54,
+          "text": "譬如真如，性常清淨；",
+          "source_hash": "sha256:fe2f88327f95"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s055",
+          "index": 55,
+          "text": "善根迴向亦復如是，住於世間而體清淨。",
+          "source_hash": "sha256:4394a998e615"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s056",
+          "index": 56,
+          "text": "譬如真如，於法無礙；",
+          "source_hash": "sha256:5bdf4b9a9897"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s057",
+          "index": 57,
+          "text": "善根迴向亦復如是，周行一切而無所礙。",
+          "source_hash": "sha256:cf06df4ceac6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s058",
+          "index": 58,
+          "text": "譬如真如，為眾法眼；",
+          "source_hash": "sha256:e0efed6360e5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s059",
+          "index": 59,
+          "text": "善根迴向亦復如是，能為一切眾生作眼。",
+          "source_hash": "sha256:ca317cef8625"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s060",
+          "index": 60,
+          "text": "譬如真如，性無勞倦；",
+          "source_hash": "sha256:8d5066b95978"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s061",
+          "index": 61,
+          "text": "善根迴向亦復如是，修行一切菩薩諸行恒無勞倦。",
+          "source_hash": "sha256:bdcc9cab4d0d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s062",
+          "index": 62,
+          "text": "譬如真如，體性甚深；",
+          "source_hash": "sha256:0a01e0e9f614"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s063",
+          "index": 63,
+          "text": "善根迴向亦復如是，其性甚深。",
+          "source_hash": "sha256:b878cc79457c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s064",
+          "index": 64,
+          "text": "譬如真如，無有一物；",
+          "source_hash": "sha256:1ebcec9ae916"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s065",
+          "index": 65,
+          "text": "善根迴向亦復如是，了知其性無有一物。",
+          "source_hash": "sha256:92cd412bb476"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s066",
+          "index": 66,
+          "text": "譬如真如，性非出現；",
+          "source_hash": "sha256:724b589520f1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s067",
+          "index": 67,
+          "text": "善根迴向亦復如是，其體微妙，難可得見。",
+          "source_hash": "sha256:cb9e676bf914"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s068",
+          "index": 68,
+          "text": "譬如真如，離眾垢翳；",
+          "source_hash": "sha256:d6c7cf835ed9"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s069",
+          "index": 69,
+          "text": "善根迴向亦復如是，慧眼清淨，離諸癡翳。",
+          "source_hash": "sha256:779d05bcc395"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s070",
+          "index": 70,
+          "text": "譬如真如，性無與等；",
+          "source_hash": "sha256:5f35d0d2485c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s071",
+          "index": 71,
+          "text": "善根迴向亦復如是，成就一切諸菩薩行最上無等。",
+          "source_hash": "sha256:c9d265484e76"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s072",
+          "index": 72,
+          "text": "譬如真如，體性寂靜；",
+          "source_hash": "sha256:c9ed9b2cec21"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s073",
+          "index": 73,
+          "text": "善根迴向亦復如是，善能隨順寂靜之法。",
+          "source_hash": "sha256:1c4e2f2b91eb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s074",
+          "index": 74,
+          "text": "譬如真如，無有根本；",
+          "source_hash": "sha256:6755c4d4cad6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s075",
+          "index": 75,
+          "text": "善根迴向亦復如是，能入一切無根本法。",
+          "source_hash": "sha256:8441fbb659af"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s076",
+          "index": 76,
+          "text": "譬如真如，體性無邊；",
+          "source_hash": "sha256:4a718e1839fe"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s077",
+          "index": 77,
+          "text": "善根迴向亦復如是，淨諸眾生，其數無邊。",
+          "source_hash": "sha256:339542aca4a4"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s078",
+          "index": 78,
+          "text": "譬如真如，體性無著；",
+          "source_hash": "sha256:5bb464db1af2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s079",
+          "index": 79,
+          "text": "善根迴向亦復如是，畢竟遠離一切諸著。",
+          "source_hash": "sha256:6660d1d93d9b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s080",
+          "index": 80,
+          "text": "譬如真如，無有障礙；",
+          "source_hash": "sha256:5c7fec9f63db"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s081",
+          "index": 81,
+          "text": "善根迴向亦復如是，除滅一切世間障礙。",
+          "source_hash": "sha256:1c18516dd563"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s082",
+          "index": 82,
+          "text": "譬如真如，非世所行；",
+          "source_hash": "sha256:5c2c365a0985"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s083",
+          "index": 83,
+          "text": "善根迴向亦復如是，非諸世間之所能行。",
+          "source_hash": "sha256:9312e827fda0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s084",
+          "index": 84,
+          "text": "譬如真如，體性無住；",
+          "source_hash": "sha256:f1614e58a974"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s085",
+          "index": 85,
+          "text": "善根迴向亦復如是，一切生死皆非所住。",
+          "source_hash": "sha256:2d9952910063"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s086",
+          "index": 86,
+          "text": "譬如真如，性無所作；",
+          "source_hash": "sha256:20c472b0d777"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s087",
+          "index": 87,
+          "text": "善根迴向亦復如是，一切所作悉皆捨離。",
+          "source_hash": "sha256:e67ec5899769"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s088",
+          "index": 88,
+          "text": "譬如真如，體性安住；",
+          "source_hash": "sha256:7b8f2ffdb9d1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s089",
+          "index": 89,
+          "text": "善根迴向亦復如是，安住真實。",
+          "source_hash": "sha256:040057d10741"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s090",
+          "index": 90,
+          "text": "譬如真如，與一切法而共相應；",
+          "source_hash": "sha256:63df1faf9054"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s091",
+          "index": 91,
+          "text": "善根迴向亦復如是，與諸菩薩聽聞修習而共相應。",
+          "source_hash": "sha256:8375bb410aea"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s092",
+          "index": 92,
+          "text": "譬如真如，一切法中，性常平等；",
+          "source_hash": "sha256:c290fc450941"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s093",
+          "index": 93,
+          "text": "善根迴向亦復如是，於諸世間修平等行。",
+          "source_hash": "sha256:1c7a22252aca"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s094",
+          "index": 94,
+          "text": "譬如真如，不離諸法；",
+          "source_hash": "sha256:235c9715611d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s095",
+          "index": 95,
+          "text": "善根迴向亦復如是，盡未來際不捨世間。",
+          "source_hash": "sha256:e48bcf8540b5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s096",
+          "index": 96,
+          "text": "譬如真如，一切法中，畢竟無盡；",
+          "source_hash": "sha256:f726e38256ba"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s097",
+          "index": 97,
+          "text": "善根迴向亦復如是，於諸眾生迴向無盡。",
+          "source_hash": "sha256:8b2ab2f25388"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s098",
+          "index": 98,
+          "text": "譬如真如，與一切法無有相違；",
+          "source_hash": "sha256:b29e8a3b3fd7"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s099",
+          "index": 99,
+          "text": "善根迴向亦復如是，不違三世一切佛法。",
+          "source_hash": "sha256:3199b94c0135"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s100",
+          "index": 100,
+          "text": "譬如真如，普攝諸法；",
+          "source_hash": "sha256:0c6bccdc720b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s101",
+          "index": 101,
+          "text": "善根迴向亦復如是，盡攝一切眾生善根。",
+          "source_hash": "sha256:578e1d21e918"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s102",
+          "index": 102,
+          "text": "譬如真如，與一切法同其體性；",
+          "source_hash": "sha256:08d31228e451"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s103",
+          "index": 103,
+          "text": "善根迴向亦復如是，與三世佛同一體性。",
+          "source_hash": "sha256:715e3527f616"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s104",
+          "index": 104,
+          "text": "譬如真如，與一切法不相捨離；",
+          "source_hash": "sha256:c1f576045911"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s105",
+          "index": 105,
+          "text": "善根迴向亦復如是，攝持一切世、出世法。",
+          "source_hash": "sha256:4f25c02ae2ea"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s106",
+          "index": 106,
+          "text": "譬如真如，無能映蔽；",
+          "source_hash": "sha256:39e7f757eef1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s107",
+          "index": 107,
+          "text": "善根迴向亦復如是，一切世間無能映蔽。",
+          "source_hash": "sha256:1110487ae7da"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s108",
+          "index": 108,
+          "text": "譬如真如，不可動搖；",
+          "source_hash": "sha256:f2580d24f9df"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s109",
+          "index": 109,
+          "text": "善根迴向亦復如是，一切魔業無能動搖。",
+          "source_hash": "sha256:d6ed31efddae"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s110",
+          "index": 110,
+          "text": "譬如真如，性無垢濁；",
+          "source_hash": "sha256:30e4bb7e0921"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s111",
+          "index": 111,
+          "text": "善根迴向亦復如是，修菩薩行無有垢濁。",
+          "source_hash": "sha256:ee7b2e5edd95"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s112",
+          "index": 112,
+          "text": "譬如真如，無有變易；",
+          "source_hash": "sha256:ae623caea507"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s113",
+          "index": 113,
+          "text": "善根迴向亦復如是，愍念眾生，心無變易。",
+          "source_hash": "sha256:298b8dacfb62"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s114",
+          "index": 114,
+          "text": "譬如真如，不可窮盡；",
+          "source_hash": "sha256:e02ebd05f9a8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s115",
+          "index": 115,
+          "text": "善根迴向亦復如是，非諸世法所能窮盡。",
+          "source_hash": "sha256:c2fae4716b58"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s116",
+          "index": 116,
+          "text": "譬如真如，性常覺悟；",
+          "source_hash": "sha256:939af2150464"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s117",
+          "index": 117,
+          "text": "善根迴向亦復如是，普能覺悟一切諸法。",
+          "source_hash": "sha256:c89d2e7e4be6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s118",
+          "index": 118,
+          "text": "譬如真如，不可失壞；",
+          "source_hash": "sha256:142d43a67a8e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s119",
+          "index": 119,
+          "text": "善根迴向亦復如是，於諸眾生起勝志願，永不失壞。",
+          "source_hash": "sha256:f8d68f953339"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s120",
+          "index": 120,
+          "text": "譬如真如，能大照明；",
+          "source_hash": "sha256:1b7303b5285c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s121",
+          "index": 121,
+          "text": "善根迴向亦復如是，以大智光照諸世間。",
+          "source_hash": "sha256:0e4af2e639c8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s122",
+          "index": 122,
+          "text": "譬如真如，不可言說；",
+          "source_hash": "sha256:25091003b46b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s123",
+          "index": 123,
+          "text": "善根迴向亦復如是，一切言語所不可說。",
+          "source_hash": "sha256:d42836c3b0e2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s124",
+          "index": 124,
+          "text": "譬如真如，持諸世間；",
+          "source_hash": "sha256:0c3d7800e3b3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s125",
+          "index": 125,
+          "text": "善根迴向亦復如是，能持一切菩薩諸行。",
+          "source_hash": "sha256:3f0fd5cef345"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s126",
+          "index": 126,
+          "text": "譬如真如，隨世言說；",
+          "source_hash": "sha256:7246bb67249e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s127",
+          "index": 127,
+          "text": "善根迴向亦復如是，隨順一切智慧言說。",
+          "source_hash": "sha256:d0f3fa97a35c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s128",
+          "index": 128,
+          "text": "譬如真如，遍一切法；",
+          "source_hash": "sha256:9d1d97d8d04a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s129",
+          "index": 129,
+          "text": "善根迴向亦復如是，遍於十方一切佛剎，現大神通，成等正覺。",
+          "source_hash": "sha256:55b4bfd8b238"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s130",
+          "index": 130,
+          "text": "譬如真如，無有分別；",
+          "source_hash": "sha256:14914ba63753"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s131",
+          "index": 131,
+          "text": "善根迴向亦復如是，於諸世間，無所分別。",
+          "source_hash": "sha256:85fbd589fbba"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s132",
+          "index": 132,
+          "text": "譬如真如，遍一切身；",
+          "source_hash": "sha256:7312e990db22"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s133",
+          "index": 133,
+          "text": "善根迴向亦復如是，遍十方剎無量身中。",
+          "source_hash": "sha256:f75173e160d0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s134",
+          "index": 134,
+          "text": "譬如真如，體性無生；",
+          "source_hash": "sha256:2e3bdb0e6e35"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s135",
+          "index": 135,
+          "text": "善根迴向亦復如是，方便示生而無所生。",
+          "source_hash": "sha256:3bf7f9bdc524"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s136",
+          "index": 136,
+          "text": "譬如真如，無所不在；",
+          "source_hash": "sha256:b730fe6a4e86"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s137",
+          "index": 137,
+          "text": "善根迴向亦復如是，十方三世諸佛土中，普現神通而無不在。",
+          "source_hash": "sha256:9d6a16de2cc5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s138",
+          "index": 138,
+          "text": "譬如真如，遍在於夜；",
+          "source_hash": "sha256:7972a22a7046"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s139",
+          "index": 139,
+          "text": "善根迴向亦復如是，於一切夜，放大光明，施作佛事。",
+          "source_hash": "sha256:cbaef0d3aa83"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s140",
+          "index": 140,
+          "text": "譬如真如，遍在於晝；",
+          "source_hash": "sha256:4450f66c0c33"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s141",
+          "index": 141,
+          "text": "善根迴向亦復如是，悉令一切在晝眾生，見佛神變，演不退輪，離垢清淨，無空過者。",
+          "source_hash": "sha256:f7ddf48584da"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s142",
+          "index": 142,
+          "text": "譬如真如，遍在半月及以一月；",
+          "source_hash": "sha256:ba2870af741c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s143",
+          "index": 143,
+          "text": "善根迴向亦復如是，於諸世間次第時節，得善方便，於一念中知一切時。",
+          "source_hash": "sha256:216dd03e7495"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s144",
+          "index": 144,
+          "text": "譬如真如，遍在年歲；",
+          "source_hash": "sha256:7771704e39d3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s145",
+          "index": 145,
+          "text": "善根迴向亦復如是，住無量劫明了成熟，一切諸根皆令圓滿。",
+          "source_hash": "sha256:03e09e5f594e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s146",
+          "index": 146,
+          "text": "譬如真如，遍成壞劫；",
+          "source_hash": "sha256:b4ebbc2f42d4"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s147",
+          "index": 147,
+          "text": "善根迴向亦復如是，住一切劫清淨無染，教化眾生咸令清淨。",
+          "source_hash": "sha256:debd39734db9"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s148",
+          "index": 148,
+          "text": "譬如真如，盡未來際；",
+          "source_hash": "sha256:319b10d78595"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s149",
+          "index": 149,
+          "text": "善根迴向亦復如是，盡未來際，修諸菩薩清淨妙行，成滿大願無有退轉。",
+          "source_hash": "sha256:3ebf879a5ce3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s150",
+          "index": 150,
+          "text": "譬如真如，遍住三世；",
+          "source_hash": "sha256:f4c9f5893610"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s151",
+          "index": 151,
+          "text": "善根迴向亦復如是，令諸眾生於一剎那見三世佛，未曾一念而有捨離。",
+          "source_hash": "sha256:59587e287ec3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s152",
+          "index": 152,
+          "text": "譬如真如，遍一切處；",
+          "source_hash": "sha256:9b50d2caad03"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s153",
+          "index": 153,
+          "text": "善根迴向亦復如是，超出三界，周行一切，悉得自在。",
+          "source_hash": "sha256:10664228234e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s154",
+          "index": 154,
+          "text": "譬如真如，住有無法；",
+          "source_hash": "sha256:5099a879d58e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s155",
+          "index": 155,
+          "text": "善根迴向亦復如是，了達一切有無之法畢竟清淨。",
+          "source_hash": "sha256:0cc8b2e84dd0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s156",
+          "index": 156,
+          "text": "譬如真如，體性清淨；",
+          "source_hash": "sha256:6f0135031ccb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s157",
+          "index": 157,
+          "text": "善根迴向亦復如是，能以方便集助道法，淨治一切諸菩薩行。",
+          "source_hash": "sha256:22cf5d59c27e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s158",
+          "index": 158,
+          "text": "譬如真如，體性明潔；",
+          "source_hash": "sha256:64877fc802bd"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s159",
+          "index": 159,
+          "text": "善根迴向亦復如是，令諸菩薩悉得三昧明潔之心。",
+          "source_hash": "sha256:6b869e0c8b65"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s160",
+          "index": 160,
+          "text": "譬如真如，體性無垢；",
+          "source_hash": "sha256:a23ef6cd4266"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s161",
+          "index": 161,
+          "text": "善根迴向亦復如是，遠離諸垢，滿足一切諸清淨意。",
+          "source_hash": "sha256:983112317bcb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s162",
+          "index": 162,
+          "text": "譬如真如，無我、我所；",
+          "source_hash": "sha256:73e08c123eaf"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s163",
+          "index": 163,
+          "text": "善根迴向亦復如是，以無我、我所清淨之心，充滿十方諸佛國土。",
+          "source_hash": "sha256:9a52f9094814"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s164",
+          "index": 164,
+          "text": "譬如真如，體性平等；",
+          "source_hash": "sha256:98cbad83c85b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s165",
+          "index": 165,
+          "text": "善根迴向亦復如是，獲得平等一切智智，照了諸法，離諸癡翳。",
+          "source_hash": "sha256:48e1a88285a2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s166",
+          "index": 166,
+          "text": "譬如真如，超諸數量；",
+          "source_hash": "sha256:f3ffb1af8707"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s167",
+          "index": 167,
+          "text": "善根迴向亦復如是，與超數量一切智乘大力法藏而同止住，興遍十方一切世界廣大法雲。",
+          "source_hash": "sha256:a713594fc588"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s168",
+          "index": 168,
+          "text": "譬如真如，平等安住；",
+          "source_hash": "sha256:28dece1a2434"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s169",
+          "index": 169,
+          "text": "善根迴向亦復如是，發生一切諸菩薩行，平等住於一切智道。",
+          "source_hash": "sha256:41aaabc4a101"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s170",
+          "index": 170,
+          "text": "譬如真如，遍住一切諸眾生界；",
+          "source_hash": "sha256:a77894992422"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s171",
+          "index": 171,
+          "text": "善根迴向亦復如是，滿足無礙一切種智，於眾生界悉現在前。",
+          "source_hash": "sha256:afc8ff55817e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s172",
+          "index": 172,
+          "text": "譬如真如，無有分別，普住一切音聲智中；",
+          "source_hash": "sha256:708b49f81548"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s173",
+          "index": 173,
+          "text": "善根迴向亦復如是，具足一切諸言音智，能普示現種種言音，開示眾生。",
+          "source_hash": "sha256:44c3e03ae2c8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s174",
+          "index": 174,
+          "text": "譬如真如，永離世間；",
+          "source_hash": "sha256:d224595452d5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s175",
+          "index": 175,
+          "text": "善根迴向亦復如是，普使眾生永出世間。",
+          "source_hash": "sha256:9803fd1bcfc8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s176",
+          "index": 176,
+          "text": "譬如真如，體性廣大；",
+          "source_hash": "sha256:1d53674284cb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s177",
+          "index": 177,
+          "text": "善根迴向亦復如是，悉能受持去、來、今世廣大佛法，恒不忘失，勤修一切菩薩諸行。",
+          "source_hash": "sha256:de8786db377a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s178",
+          "index": 178,
+          "text": "譬如真如，無有間息；",
+          "source_hash": "sha256:d1576aaf029f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s179",
+          "index": 179,
+          "text": "善根迴向亦復如是，為欲安處一切眾生於大智地，於一切劫修菩薩行無有間息。",
+          "source_hash": "sha256:c186024ca3d4"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s180",
+          "index": 180,
+          "text": "譬如真如，體性寬廣，遍一切法；",
+          "source_hash": "sha256:acb98cb544ac"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s181",
+          "index": 181,
+          "text": "善根迴向亦復如是，淨念無礙，普攝一切寬廣法門。",
+          "source_hash": "sha256:2a00699eeeda"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s182",
+          "index": 182,
+          "text": "譬如真如，遍攝群品；",
+          "source_hash": "sha256:871a1d1e1f20"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s183",
+          "index": 183,
+          "text": "善根迴向亦復如是，證得無量品類之智，修諸菩薩真實妙行。",
+          "source_hash": "sha256:e0bf267086ec"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s184",
+          "index": 184,
+          "text": "譬如真如，無所取著；",
+          "source_hash": "sha256:dd90201df16f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s185",
+          "index": 185,
+          "text": "善根迴向亦復如是，於一切法皆無所取，除滅一切世間取著，普令清淨。",
+          "source_hash": "sha256:a7a8f0238673"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s186",
+          "index": 186,
+          "text": "譬如真如，體性不動；",
+          "source_hash": "sha256:53f3f4025a34"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s187",
+          "index": 187,
+          "text": "善根迴向亦復如是，安住普賢圓滿行願，畢竟不動。",
+          "source_hash": "sha256:0b1e7192ffef"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s188",
+          "index": 188,
+          "text": "譬如真如，是佛境界；",
+          "source_hash": "sha256:cc2e28b4b4d2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s189",
+          "index": 189,
+          "text": "善根迴向亦復如是，令諸眾生滿足一切大智境界，滅煩惱境悉令清淨。",
+          "source_hash": "sha256:248d694ecdcf"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s190",
+          "index": 190,
+          "text": "譬如真如，無能制伏；",
+          "source_hash": "sha256:9e111b7b2ed1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s191",
+          "index": 191,
+          "text": "善根迴向亦復如是，不為一切眾魔事業、外道邪論之所制伏。",
+          "source_hash": "sha256:aa453ef9a38e"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s192",
+          "index": 192,
+          "text": "譬如真如，非是可修，非不可修；",
+          "source_hash": "sha256:294c8ed65fd0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s193",
+          "index": 193,
+          "text": "善根迴向亦復如是，捨離一切妄想取著，於修、不修無所分別。",
+          "source_hash": "sha256:6de3ef4cbf01"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s194",
+          "index": 194,
+          "text": "譬如真如，無有退捨；",
+          "source_hash": "sha256:d170003ee8bc"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s195",
+          "index": 195,
+          "text": "善根迴向亦復如是，常見諸佛，發菩提心，大誓莊嚴，永無退捨。",
+          "source_hash": "sha256:da1310c2b053"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s196",
+          "index": 196,
+          "text": "譬如真如，普攝一切世間言音；",
+          "source_hash": "sha256:d2d5bf3184fe"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s197",
+          "index": 197,
+          "text": "善根迴向亦復如是，能得一切差別言音神通智慧，普發一切種種言辭。",
+          "source_hash": "sha256:f246ef87c47b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s198",
+          "index": 198,
+          "text": "譬如真如，於一切法無所希求；",
+          "source_hash": "sha256:0c72cb27ee7c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s199",
+          "index": 199,
+          "text": "善根迴向亦復如是，令諸眾生乘普賢乘而得出離，於一切法無所貪求。",
+          "source_hash": "sha256:c145e1521caf"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s200",
+          "index": 200,
+          "text": "譬如真如，住一切地；",
+          "source_hash": "sha256:066402b8ecb0"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s201",
+          "index": 201,
+          "text": "善根迴向亦復如是，令一切眾生捨世間地，住智慧地，以普賢行而自莊嚴。",
+          "source_hash": "sha256:dd4d157072bf"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s202",
+          "index": 202,
+          "text": "譬如真如，無有斷絕；",
+          "source_hash": "sha256:2c76b005fa88"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s203",
+          "index": 203,
+          "text": "善根迴向亦復如是，於一切法得無所畏，隨其類音，處處演說，無有斷絕。",
+          "source_hash": "sha256:d0597fdaff1d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s204",
+          "index": 204,
+          "text": "譬如真如，捨離諸漏；",
+          "source_hash": "sha256:5e3e94d37dca"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s205",
+          "index": 205,
+          "text": "善根迴向亦復如是，令一切眾生成就法智，了達於法，圓滿菩提無漏功德。",
+          "source_hash": "sha256:e4936f00d2f5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s206",
+          "index": 206,
+          "text": "譬如真如，無有少法而能壞亂，令其少分非是覺悟；",
+          "source_hash": "sha256:2a5eac62496d"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s207",
+          "index": 207,
+          "text": "善根迴向亦復如是，普令開悟一切諸法，其心無量遍周法界。",
+          "source_hash": "sha256:6b13cdb80fc9"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s208",
+          "index": 208,
+          "text": "譬如真如，過去非始，未來非末，現在非異；",
+          "source_hash": "sha256:34761235cfc2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s209",
+          "index": 209,
+          "text": "善根迴向亦復如是，為一切眾生新新恒起菩提心願，普使清淨，永離生死。",
+          "source_hash": "sha256:70232d1965b4"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s210",
+          "index": 210,
+          "text": "譬如真如，於三世中無所分別；",
+          "source_hash": "sha256:586b264c9a3f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s211",
+          "index": 211,
+          "text": "善根迴向亦復如是，現在念念心常覺悟，過去、未來皆悉清淨。",
+          "source_hash": "sha256:9bf66dbfce43"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s212",
+          "index": 212,
+          "text": "譬如真如，成就一切諸佛菩薩；",
+          "source_hash": "sha256:c4d9e4d7bc41"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s213",
+          "index": 213,
+          "text": "善根迴向亦復如是，發起一切大願方便，成就諸佛廣大智慧。",
+          "source_hash": "sha256:8793ab0c0b50"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s214",
+          "index": 214,
+          "text": "譬如真如，究竟清淨，不與一切諸煩惱俱；",
+          "source_hash": "sha256:e385667115f1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0009_s215",
+          "index": 215,
+          "text": "善根迴向亦復如是，能滅一切眾生煩惱，圓滿一切清淨智慧。』",
+          "source_hash": "sha256:0be97af0f794"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0010",
+      "index": 10,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0010_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩如是迴向時，得一切佛剎平等，普嚴淨一切世界故；",
+          "source_hash": "sha256:a7c74934b3af"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s003",
+          "index": 3,
+          "text": "得一切眾生平等，普為轉無礙法輪故；",
+          "source_hash": "sha256:4c1ab989e951"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s004",
+          "index": 4,
+          "text": "得一切菩薩平等，普出生一切智願故；",
+          "source_hash": "sha256:54e191a13dc1"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s005",
+          "index": 5,
+          "text": "得一切諸佛平等，觀察諸佛體無二故；",
+          "source_hash": "sha256:7544add53d88"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s006",
+          "index": 6,
+          "text": "得一切法平等，普知諸法性無易故；",
+          "source_hash": "sha256:5dd8f67d3e9b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s007",
+          "index": 7,
+          "text": "得一切世間平等，以方便智善解一切語言道故；",
+          "source_hash": "sha256:3fda85a393f6"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s008",
+          "index": 8,
+          "text": "得一切菩薩行平等，隨種善根盡迴向故；",
+          "source_hash": "sha256:ed346ece5274"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s009",
+          "index": 9,
+          "text": "得一切時平等，勤修佛事，於一切時無斷絕故；",
+          "source_hash": "sha256:01671374a219"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s010",
+          "index": 10,
+          "text": "得一切業果平等，於世、出世所有善根皆無染著，咸究竟故；",
+          "source_hash": "sha256:aa045e7a25f9"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0010_s011",
+          "index": 11,
+          "text": "得一切佛自在神通平等，隨順世間現佛事故。",
+          "source_hash": "sha256:cfcb226ba9f2"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0011",
+      "index": 11,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0011_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s002",
+          "index": 2,
+          "text": "是為菩薩摩訶薩第八真如相迴向。",
+          "source_hash": "sha256:65f7c8543edd"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s003",
+          "index": 3,
+          "text": "菩薩摩訶薩住此迴向，證得無量清淨法門，能為如來大師子吼，自在無畏；",
+          "source_hash": "sha256:706ef53f1f87"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s004",
+          "index": 4,
+          "text": "以善方便，教化成就無量菩薩，於一切時未曾休息；",
+          "source_hash": "sha256:2096a86d70c7"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s005",
+          "index": 5,
+          "text": "得佛無量圓滿之身，一身充遍一切世界；",
+          "source_hash": "sha256:f97696dcedc2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s006",
+          "index": 6,
+          "text": "得佛無量圓滿音聲，一音開悟一切眾生；",
+          "source_hash": "sha256:12eee911aab7"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s007",
+          "index": 7,
+          "text": "得佛無量圓滿之力，一毛孔中普能容納一切國土；",
+          "source_hash": "sha256:b9a4869e9861"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s008",
+          "index": 8,
+          "text": "得佛無量圓滿神通，置諸眾生於一塵中；",
+          "source_hash": "sha256:3a4b867021fd"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s009",
+          "index": 9,
+          "text": "得佛無量圓滿解脫，於一眾生身示現一切諸佛境界，成等正覺；",
+          "source_hash": "sha256:e9d4d408a7e8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s010",
+          "index": 10,
+          "text": "得佛無量圓滿三昧，一三昧中普能示現一切三昧；",
+          "source_hash": "sha256:96a33a9500fe"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s011",
+          "index": 11,
+          "text": "得佛無量圓滿辯才，說一句法，窮未來際而不可盡，悉除一切眾生疑惑；",
+          "source_hash": "sha256:7e08f44714b3"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s012",
+          "index": 12,
+          "text": "得佛無量圓滿眾生，具佛十力，盡眾生界示成正覺。",
+          "source_hash": "sha256:64f71afe0dfc"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s013",
+          "index": 13,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0011_s014",
+          "index": 14,
+          "text": "是為菩薩摩訶薩以一切善根順真如相迴向。」",
+          "source_hash": "sha256:e1076fff85bb"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0012",
+      "index": 12,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0012_s001",
+          "index": 1,
+          "text": "爾時，金剛幢菩薩承佛威力，普觀十方而說頌言：",
+          "source_hash": "sha256:bf28813894e4"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0013",
+      "index": 13,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0013_s001",
+          "index": 1,
+          "text": "「菩薩志樂常安住，正念堅固離癡惑，其心善軟恒清涼，積集無邊功德行。",
+          "source_hash": "sha256:e6f54b75dc44"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s002",
+          "index": 2,
+          "text": "菩薩謙順無違逆，所有志願悉清淨，已得智慧大光明，善能照了一切業。",
+          "source_hash": "sha256:16159c95f590"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s003",
+          "index": 3,
+          "text": "菩薩思惟業廣大，種種差別甚希有，決意修行無退轉，以此饒益諸群生。",
+          "source_hash": "sha256:ff51f0368d12"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s004",
+          "index": 4,
+          "text": "諸業差別無量種，菩薩一切勤修習，隨順眾生不違意，普令心淨生歡喜。",
+          "source_hash": "sha256:613abcbd5101"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s005",
+          "index": 5,
+          "text": "已昇調御人尊地，離諸熱惱心無礙，於法於義悉善知，為利群生轉勤習。",
+          "source_hash": "sha256:66ff6bf79793"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s006",
+          "index": 6,
+          "text": "菩薩所修眾善行，無量無數種種別，於彼一切分別知，為利群生故迴向。",
+          "source_hash": "sha256:6f277b84fc2c"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s007",
+          "index": 7,
+          "text": "以妙智慧恒觀察，究竟廣大真實理，斷諸有處悉無餘，如彼真如善迴向。",
+          "source_hash": "sha256:2e1e3141586f"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s008",
+          "index": 8,
+          "text": "譬如真如遍一切，如是普攝諸世間，菩薩以此心迴向，悉令眾生無所著。",
+          "source_hash": "sha256:da5f802ff3ff"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s009",
+          "index": 9,
+          "text": "菩薩願力遍一切，譬如真如無不在，若見不見念悉周，悉以功德而迴向。",
+          "source_hash": "sha256:de78b57b5adb"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s010",
+          "index": 10,
+          "text": "夜中隨住晝亦住，半月一月亦隨住，若年若劫悉住中，真如如是行亦然。",
+          "source_hash": "sha256:c3847e2f3b71"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s011",
+          "index": 11,
+          "text": "所有三世及剎土，一切眾生與諸法，悉住其中無所住，以如是行而迴向。",
+          "source_hash": "sha256:9cb962f886e8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s012",
+          "index": 12,
+          "text": "譬如真如本自性，菩薩如是發大心，真如所在無不在，以如是行而迴向。",
+          "source_hash": "sha256:c48a3bbf77c7"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s013",
+          "index": 13,
+          "text": "譬如真如本自性，其中未曾有一法，不得自性是真性，以如是業而迴向。",
+          "source_hash": "sha256:992dda5fecb5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s014",
+          "index": 14,
+          "text": "如真如相業亦爾，如真如性業亦爾，如真如性本真實，業亦如是同真如。",
+          "source_hash": "sha256:cc96565a2c31"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s015",
+          "index": 15,
+          "text": "譬如真如無邊際，業亦如是無有邊，而於其中無縛著，是故此業得清淨。",
+          "source_hash": "sha256:cb2ce9b766d5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s016",
+          "index": 16,
+          "text": "如是聰慧真佛子，志願堅固不動搖，以其智力善通達，入於諸佛方便藏。",
+          "source_hash": "sha256:48e2a5408936"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s017",
+          "index": 17,
+          "text": "覺悟法王真實法，於中無著亦無縛，如是自在心無礙，未曾見有一法起。",
+          "source_hash": "sha256:ac912558d2c5"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s018",
+          "index": 18,
+          "text": "如來法身所作業，一切世間如彼相，說諸法相皆無相，知如是相是知法。",
+          "source_hash": "sha256:9039d905d004"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s019",
+          "index": 19,
+          "text": "菩薩住是不思議，於中思議不可盡，入此不可思議處，思與非思皆寂滅。",
+          "source_hash": "sha256:aa3d79562c86"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s020",
+          "index": 20,
+          "text": "如是思惟諸法性，了達一切業差別，所有我執皆除滅，住於功德無能動。",
+          "source_hash": "sha256:6604d92dfbca"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s021",
+          "index": 21,
+          "text": "菩薩一切業果報，悉為無盡智所印，如是無盡自性盡，是故無盡方便滅。",
+          "source_hash": "sha256:cb37aba7dbe2"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s022",
+          "index": 22,
+          "text": "菩薩觀心不在外，亦復不得在於內，知其心性無所有，我法皆離永寂滅。",
+          "source_hash": "sha256:a27f9ed0a291"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s023",
+          "index": 23,
+          "text": "彼諸佛子如是知，一切法性常空寂，無有一法能造作，同於諸佛悟無我。",
+          "source_hash": "sha256:a19ec6080f08"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s024",
+          "index": 24,
+          "text": "了知一切諸世間，悉與真如性相等，見是不可思議相，是則能知無相法。",
+          "source_hash": "sha256:a6f53643b713"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s025",
+          "index": 25,
+          "text": "若能住是甚深法，常樂修行菩薩行，為欲利益諸群生，大誓莊嚴無退轉。",
+          "source_hash": "sha256:2ba737ae40ab"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s026",
+          "index": 26,
+          "text": "是則超過於世間，不起生死妄分別，了達其心如幻化，勤修眾行度群生。",
+          "source_hash": "sha256:afa790e54620"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s027",
+          "index": 27,
+          "text": "菩薩正念觀世間，一切皆從業緣得，為欲救度修諸行，普攝三界無遺者。",
+          "source_hash": "sha256:60ef10166f0b"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s028",
+          "index": 28,
+          "text": "了知眾生種種異，悉是想行所分別，於此觀察悉明了，而不壞於諸法性。",
+          "source_hash": "sha256:2fcc4b2ce9d8"
+        },
+        {
+          "sentence_id": "T10n0279_030_p0013_s029",
+          "index": 29,
+          "text": "智者了知諸佛法，以如是行而迴向，哀愍一切諸眾生，令於實法正思惟。",
+          "source_hash": "sha256:b727dca821d5"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_030_p0014",
+      "index": 14,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_030_p0014_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第三十",
+          "source_hash": "sha256:c3ebe2c4f942"
+        }
+      ]
+    }
+  ]
+}

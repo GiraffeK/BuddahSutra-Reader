@@ -1,0 +1,2329 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA GitHub xml-p5a (T10n0279.xml)",
+  "sutra_id": "T10n0279",
+  "sutra_title": "大方廣佛華嚴經",
+  "edition": "八十華嚴（唐・實叉難陀譯）",
+  "translator": "唐 實叉難陀譯",
+  "fascicle": 27,
+  "fascicle_count": 80,
+  "fascicle_title": "卷第27・25 十迴向品・之四",
+  "paragraphs": [
+    {
+      "paragraph_id": "T10n0279_027_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0001_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第二十七",
+          "source_hash": "sha256:c852bb257015"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0002",
+      "index": 2,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0002_s001",
+          "index": 1,
+          "text": "于闐國三藏實叉難陀奉制譯",
+          "source_hash": "sha256:21bcf9513e55"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0003",
+      "index": 3,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0003_s001",
+          "index": 1,
+          "text": "十迴向品第二十五之五",
+          "source_hash": "sha256:113f91099bbc"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0004",
+      "index": 4,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0004_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩布施乞者連膚頂髻，如寶髻王菩薩、勝妙身菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:5c99570abef3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s003",
+          "index": 3,
+          "text": "菩薩是時見乞者來，心生歡喜而語之言：『汝今若須連膚頂髻，可就我取。",
+          "source_hash": "sha256:5a4c052a75b1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s004",
+          "index": 4,
+          "text": "我此頂髻，閻浮提中最為第一。』作是語時，心無動亂，不念餘業，捨離世間，志求寂靜，究竟清淨，精勤質直，向一切智；",
+          "source_hash": "sha256:b47ff3a99de9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s005",
+          "index": 5,
+          "text": "便執利刀割其頭上連膚頂髻，右膝著地，合十指掌，一心施與；",
+          "source_hash": "sha256:88131978f166"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s006",
+          "index": 6,
+          "text": "正念三世一切諸佛菩薩所行，發大歡喜，增上志樂；",
+          "source_hash": "sha256:9265aaa57a3b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s007",
+          "index": 7,
+          "text": "於諸法中意善開解，不取於苦，了知苦受無相無生，諸受互起，無有常住：『是故我應同去、來、今一切菩薩修行大捨，發深信樂，求一切智無有退轉，不由他教善知識力。』菩薩摩訶薩作是施時，以諸善根如是迴向，所謂：『願一切眾生得無見頂，成就菩薩如塔之髻；",
+          "source_hash": "sha256:7a82abcb6c45"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s008",
+          "index": 8,
+          "text": "願一切眾生得紺青髮、金剛髮、細軟髮，能滅眾生一切煩惱；",
+          "source_hash": "sha256:bedbffffe994"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s009",
+          "index": 9,
+          "text": "願一切眾生得潤澤髮、密緻髮、不侵鬢額髮；",
+          "source_hash": "sha256:72613ac4279e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s010",
+          "index": 10,
+          "text": "願一切眾生得柔軟髮、盡於鬢額而生髮；",
+          "source_hash": "sha256:95c9dc288256"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s011",
+          "index": 11,
+          "text": "願一切眾生得如卐字髮、螺文右旋髮；",
+          "source_hash": "sha256:5c7bd63dac07"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s012",
+          "index": 12,
+          "text": "願一切眾生得佛相髮，永離一切煩惱結習；",
+          "source_hash": "sha256:6e8e0b0c3ec7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s013",
+          "index": 13,
+          "text": "願一切眾生得光明髮，其光普照十方世界；",
+          "source_hash": "sha256:b04ee023454f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s014",
+          "index": 14,
+          "text": "願一切眾生得無亂髮、如如來髮，淨妙無雜；",
+          "source_hash": "sha256:0a3c1df151ec"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s015",
+          "index": 15,
+          "text": "願一切眾生得成應供頂塔之髮，令其見者如見佛髮；",
+          "source_hash": "sha256:647a806e9127"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s016",
+          "index": 16,
+          "text": "願一切眾生皆得如來無染著髮，永離一切闇翳塵垢。』是為菩薩摩訶薩施連膚髻時善根迴向；",
+          "source_hash": "sha256:d7780b9cf654"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0004_s017",
+          "index": 17,
+          "text": "為令眾生其心寂靜，皆得圓滿諸陀羅尼，究竟如來一切種智、十種力故。",
+          "source_hash": "sha256:2076b226bccd"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0005_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以眼布施諸來乞者，如歡喜行菩薩、月光王菩薩，及餘無量諸菩薩等所行惠施。",
+          "source_hash": "sha256:f94f38f243ca"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s003",
+          "index": 3,
+          "text": "菩薩摩訶薩布施眼時，起清淨施眼心，起清淨智眼心，起依止法光明心，起現觀無上佛道心，發迴向廣大智慧心，發與三世菩薩平等捨施心，發於無礙眼起不壞淨信心，於其乞者起歡喜攝受心；",
+          "source_hash": "sha256:ea1322c437d4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s004",
+          "index": 4,
+          "text": "為究竟一切神通故，為生佛眼故，為增廣大菩提心故，為修習大慈悲故，為制伏六根故，於如是法而生其心。",
+          "source_hash": "sha256:545298ad83e9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s005",
+          "index": 5,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s006",
+          "index": 6,
+          "text": "菩薩摩訶薩布施眼時，於其乞者心生愛樂，為設施會，增長法力；",
+          "source_hash": "sha256:a585b6ac7d0b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s007",
+          "index": 7,
+          "text": "捨離世間愛見放逸，除斷欲縛，修習菩提；",
+          "source_hash": "sha256:b0b306554883"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s008",
+          "index": 8,
+          "text": "隨彼所求，心安不動，不違其意，皆令滿足，而常隨順無二捨行。",
+          "source_hash": "sha256:4ce4034ffcba"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s009",
+          "index": 9,
+          "text": "以此善根如是迴向，所謂：『願一切眾生得最勝眼，示導一切；",
+          "source_hash": "sha256:f5076af709db"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s010",
+          "index": 10,
+          "text": "願一切眾生得無礙眼，開廣智藏；",
+          "source_hash": "sha256:d36fdd7b2df7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s011",
+          "index": 11,
+          "text": "願一切眾生得淨肉眼，光明鑒徹，無能蔽者；",
+          "source_hash": "sha256:5639ccecddb1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s012",
+          "index": 12,
+          "text": "願一切眾生得淨天眼，悉見眾生生死業果；",
+          "source_hash": "sha256:b853bb094d2a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s013",
+          "index": 13,
+          "text": "願一切眾生得淨法眼，能隨順入如來境界；",
+          "source_hash": "sha256:0ffdf537c02c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s014",
+          "index": 14,
+          "text": "願一切眾生得智慧眼，捨離一切分別取著；",
+          "source_hash": "sha256:c296ea428a6d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s015",
+          "index": 15,
+          "text": "願一切眾生具足佛眼，悉能覺悟一切諸法；",
+          "source_hash": "sha256:5566ba3b381f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s016",
+          "index": 16,
+          "text": "願一切眾生成就普眼，盡諸境界無所障礙；",
+          "source_hash": "sha256:aacf4e5a0ce7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s017",
+          "index": 17,
+          "text": "願一切眾生成就清淨離癡瞖眼，了眾生界空無所有；",
+          "source_hash": "sha256:07e0c980f761"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0005_s018",
+          "index": 18,
+          "text": "願一切眾生具足清淨無障礙眼，皆得究竟如來十力。』是為菩薩摩訶薩布施眼時善根迴向，為令眾生得一切智清淨眼故。",
+          "source_hash": "sha256:1c9eacf23e6c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0006",
+      "index": 6,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0006_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩能以耳、鼻施諸乞者，如勝行王菩薩、無怨勝菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:03cb759bfb0d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s003",
+          "index": 3,
+          "text": "布施之時，親附乞者，專心修習諸菩薩行；",
+          "source_hash": "sha256:30ea9b15e96e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s004",
+          "index": 4,
+          "text": "具佛種性，生如來家，念諸菩薩所修施行，常勤發起諸佛菩提，清淨諸根功德智慧；",
+          "source_hash": "sha256:2332b20965f9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s005",
+          "index": 5,
+          "text": "觀察三有，無一堅固；",
+          "source_hash": "sha256:bcf1c9036faf"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s006",
+          "index": 6,
+          "text": "願常得見諸佛菩薩，隨順憶念一切佛法；",
+          "source_hash": "sha256:e15494cff4a4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s007",
+          "index": 7,
+          "text": "知身虛妄空無所有，無所貪惜。",
+          "source_hash": "sha256:99c93e7c3b81"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s008",
+          "index": 8,
+          "text": "菩薩如是施耳、鼻時，心常寂靜，調伏諸根；",
+          "source_hash": "sha256:179370203063"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s009",
+          "index": 9,
+          "text": "免濟眾生險惡諸難，生長一切智慧功德；",
+          "source_hash": "sha256:29fc92719c57"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s010",
+          "index": 10,
+          "text": "入大施海，了達法義，具修諸道；",
+          "source_hash": "sha256:dee921427042"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s011",
+          "index": 11,
+          "text": "依智慧行，得法自在，以不堅身易堅固身。",
+          "source_hash": "sha256:4839ec4bf9c9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s012",
+          "index": 12,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s013",
+          "index": 13,
+          "text": "菩薩摩訶薩布施耳時，以諸善根如是迴向，所謂：『願一切眾生得無礙耳，普聞一切說法之音；",
+          "source_hash": "sha256:4a7cd91631af"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s014",
+          "index": 14,
+          "text": "願一切眾生得無障耳，悉能解了一切音聲；",
+          "source_hash": "sha256:920ad13f3836"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s015",
+          "index": 15,
+          "text": "願一切眾生得如來耳，一切聰達無所壅滯；",
+          "source_hash": "sha256:e4ef35aa213e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s016",
+          "index": 16,
+          "text": "願一切眾生得清淨耳，不因耳處生分別心；",
+          "source_hash": "sha256:3234ce8e3565"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s017",
+          "index": 17,
+          "text": "願一切眾生得無聾聵耳，令蒙昧識畢竟不生；",
+          "source_hash": "sha256:61711db5738c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s018",
+          "index": 18,
+          "text": "願一切眾生得遍法界耳，悉知一切諸佛法音；",
+          "source_hash": "sha256:f9c13a07b53e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s019",
+          "index": 19,
+          "text": "願一切眾生得無礙耳，開悟一切無障礙法；",
+          "source_hash": "sha256:b37d6df81e71"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s020",
+          "index": 20,
+          "text": "願一切眾生得無壞耳，善知諸論，無能壞者；",
+          "source_hash": "sha256:46ed5779261e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s021",
+          "index": 21,
+          "text": "願一切眾生得普聞耳，廣大清淨，為諸耳王；",
+          "source_hash": "sha256:885330df63f5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s022",
+          "index": 22,
+          "text": "願一切眾生具足天耳及以佛耳。』是為菩薩摩訶薩布施耳時善根迴向，為令眾生皆悉獲得清淨耳故。",
+          "source_hash": "sha256:a255dcd2d5ef"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s023",
+          "index": 23,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s024",
+          "index": 24,
+          "text": "菩薩摩訶薩布施鼻時，如是迴向，所謂：『願一切眾生得隆直鼻，得隨好鼻，得善相鼻，得可愛樂鼻，得淨妙鼻，得隨順鼻，得高顯鼻，得伏怨鼻，得善見鼻，得如來鼻；",
+          "source_hash": "sha256:f7d1e5fd6e7e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s025",
+          "index": 25,
+          "text": "願一切眾生得離恚怒面，得一切法面，得無障礙面，得善見面，得隨順面，得清淨面，得離過失面，得如來圓滿面，得遍一切處面，得無量美好面。』是為菩薩摩訶薩布施鼻時善根迴向，為令眾生究竟得入諸佛法故，為令眾生究竟攝受諸佛法故，為令眾生究竟了知諸佛法故，為令眾生究竟住持諸佛法故，為令眾生究竟常見諸如來故，為令眾生皆悉證得佛法門故，為令眾生究竟成就無能壞心故，為令眾生皆能照了諸佛正法故，為令眾生普悉嚴淨諸佛國土故，為令眾生皆得如來大威力身故。",
+          "source_hash": "sha256:5a0bde0c8fcf"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0006_s026",
+          "index": 26,
+          "text": "是為菩薩摩訶薩施耳、鼻時善根迴向。",
+          "source_hash": "sha256:803d3f645c12"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0007",
+      "index": 7,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0007_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩安住堅固自在地中，能以牙齒施諸眾生，猶如往昔華齒王菩薩、六牙象王菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:fb3d5be139ba"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s003",
+          "index": 3,
+          "text": "菩薩摩訶薩施牙齒時，其心清淨，希有難得如優曇華。",
+          "source_hash": "sha256:523a13e78686"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s004",
+          "index": 4,
+          "text": "所謂：無盡心施、大信心施、步步成就無量捨心施、調伏諸根心施、一切悉捨心施、一切智願心施、安樂眾生心施、大施、極施、勝施、最勝施、輟身要用無所嫌恨心施。",
+          "source_hash": "sha256:8a45fe686afb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s005",
+          "index": 5,
+          "text": "菩薩爾時，以諸善根如是迴向，所謂：『願一切眾生得銛白牙齒，成最勝塔，受天人供；",
+          "source_hash": "sha256:d7c2c3314f7a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s006",
+          "index": 6,
+          "text": "願一切眾生得齊平牙齒，如佛相好，無有踈缺；",
+          "source_hash": "sha256:5e31cae1a917"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s007",
+          "index": 7,
+          "text": "願一切眾生得調伏心，善趣菩薩波羅蜜行；",
+          "source_hash": "sha256:b4d30f79e494"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s008",
+          "index": 8,
+          "text": "願一切眾生口善清淨，牙齒鮮白，分明顯現；",
+          "source_hash": "sha256:cf2cbbb63d5f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s009",
+          "index": 9,
+          "text": "願一切眾生得可憶念莊嚴牙齒，其口清淨，無可惡相；",
+          "source_hash": "sha256:de896c4c00a7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s010",
+          "index": 10,
+          "text": "願一切眾生牙齒成就具滿四十，常出種種希有妙香；",
+          "source_hash": "sha256:3dd76183dc04"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s011",
+          "index": 11,
+          "text": "願一切眾生意善調伏，牙齒鮮潔如白蓮華，文理迴旋卐字成就；",
+          "source_hash": "sha256:780cb8dab8d9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s012",
+          "index": 12,
+          "text": "願一切眾生口脣鮮淨，牙齒潔白，放無量光周遍照耀；",
+          "source_hash": "sha256:b11e2493c2d9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s013",
+          "index": 13,
+          "text": "願一切眾生牙齒堅利，食無完粒，無所味著，為上福田；",
+          "source_hash": "sha256:cd15b77ab3a0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s014",
+          "index": 14,
+          "text": "願一切眾生於牙齒間常放光明，授諸菩薩第一記別。』是為菩薩摩訶薩施牙齒時善根迴向；",
+          "source_hash": "sha256:7dc2617b855e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0007_s015",
+          "index": 15,
+          "text": "為令眾生具一切智，於諸法中智慧清淨故。",
+          "source_hash": "sha256:09f8fcd2701d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0008",
+      "index": 8,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0008_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩若有人來從乞舌時，於乞者所，以慈悲心軟語、愛語，猶如往昔端正面王菩薩、不退轉菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:0d8293b6b80c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s004",
+          "index": 4,
+          "text": "菩薩摩訶薩於諸趣中而受生時，有無量百千億那由他眾生而來乞舌。",
+          "source_hash": "sha256:1f72b1e88919"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s005",
+          "index": 5,
+          "text": "菩薩爾時，安置其人在師子座，以無恚心、無害心、無恨心、大威德心、從佛種性所生心、住於菩薩所住心、常不濁亂心、住大勢力心、於身無著心、於語無著心，兩膝著地，開口出舌，以示乞者；",
+          "source_hash": "sha256:2a22f8e385b3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s006",
+          "index": 6,
+          "text": "慈心軟語而告之言：『我今此身，普皆屬汝。",
+          "source_hash": "sha256:2c1d8a8cced2"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s007",
+          "index": 7,
+          "text": "可取我舌，隨意所用；",
+          "source_hash": "sha256:834be899dcaa"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s008",
+          "index": 8,
+          "text": "令汝所願，皆得滿足。』菩薩爾時，以諸善根如是迴向，所謂：『願一切眾生得周普舌，悉能宣示諸語言法；",
+          "source_hash": "sha256:4ccdd26eb715"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s009",
+          "index": 9,
+          "text": "願一切眾生得覆面舌，所言無二，皆悉真實；",
+          "source_hash": "sha256:63fb7d8c4f12"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s010",
+          "index": 10,
+          "text": "願一切眾生得普覆一切佛國土舌，示現諸佛自在神通；",
+          "source_hash": "sha256:e2c5e1ce91e7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s011",
+          "index": 11,
+          "text": "願一切眾生得軟薄舌，恒受美妙清淨上味；",
+          "source_hash": "sha256:868a988498b4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s012",
+          "index": 12,
+          "text": "願一切眾生得辯才舌，能斷一切世間疑網；",
+          "source_hash": "sha256:f72e654f0964"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s013",
+          "index": 13,
+          "text": "願一切眾生得光明舌，能放無數萬億光明；",
+          "source_hash": "sha256:a0f974a6f7db"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s014",
+          "index": 14,
+          "text": "願一切眾生得決定舌，辯說諸法無有窮盡；",
+          "source_hash": "sha256:a629b16862dc"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s015",
+          "index": 15,
+          "text": "願一切眾生得普調伏舌，善能開示一切祕要，所有言說皆令信受；",
+          "source_hash": "sha256:a5d99ce67f48"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s016",
+          "index": 16,
+          "text": "願一切眾生得普通達舌，善入一切語言大海；",
+          "source_hash": "sha256:f8c1883aed93"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0008_s017",
+          "index": 17,
+          "text": "願一切眾生得善說一切諸法門舌，於言語智悉到彼岸。』是為菩薩摩訶薩布施舌時善根迴向，為令眾生皆得圓滿無礙智故。",
+          "source_hash": "sha256:984172607912"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0009",
+      "index": 9,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0009_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以頭布施諸來乞者，如最勝智菩薩，及大丈夫迦尸國王等諸大菩薩所行布施；",
+          "source_hash": "sha256:dbe2302923e9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s003",
+          "index": 3,
+          "text": "為欲成就入一切法最勝智首，為欲成就證大菩提救眾生首，為欲具足見一切法最第一首，為得正見清淨智首，為欲成就無障礙首，為欲證得第一地首，為求世間最勝智首，欲成三界無能見頂淨智慧首，為得示現普到十方智慧王首，為欲滿足一切諸法無能破壞自在之首。",
+          "source_hash": "sha256:eac79357d2cf"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s004",
+          "index": 4,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s005",
+          "index": 5,
+          "text": "菩薩摩訶薩安住是法，精勤修習，則為已入諸佛種性，學佛行施；",
+          "source_hash": "sha256:abf58b98ad99"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s006",
+          "index": 6,
+          "text": "於諸佛所，生清淨信，增長善根；",
+          "source_hash": "sha256:e9edca1e54c2"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s007",
+          "index": 7,
+          "text": "令諸乞者，皆得喜足；",
+          "source_hash": "sha256:da02f66220ef"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s008",
+          "index": 8,
+          "text": "其心清淨，慶悅無量；",
+          "source_hash": "sha256:54c2df2b1953"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s009",
+          "index": 9,
+          "text": "心淨信解，照明佛法；",
+          "source_hash": "sha256:6a2256236166"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s010",
+          "index": 10,
+          "text": "發菩提意，安住捨心；",
+          "source_hash": "sha256:05cd6101018a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s011",
+          "index": 11,
+          "text": "諸根悅豫，功德增長；",
+          "source_hash": "sha256:b0e8e3aa65c2"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s012",
+          "index": 12,
+          "text": "生善樂欲，常好修行廣大施行。",
+          "source_hash": "sha256:e3bc4b020b30"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s013",
+          "index": 13,
+          "text": "菩薩爾時，以諸善根如是迴向，所謂：『願一切眾生得如來頭，得無見頂；",
+          "source_hash": "sha256:8d995f79fd12"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s014",
+          "index": 14,
+          "text": "於一切處無能映蔽，於諸佛剎最為上首；",
+          "source_hash": "sha256:bb6a3cb5ab31"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s015",
+          "index": 15,
+          "text": "其髮右旋，光淨潤澤，卐字嚴飾，世所希有；",
+          "source_hash": "sha256:ef6bff7a9eef"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s016",
+          "index": 16,
+          "text": "具足佛首，成就智首，一切世間最第一首，為具足首，為清淨首，為坐道場圓滿智首。』是為菩薩摩訶薩布施頭時善根迴向；",
+          "source_hash": "sha256:1871a0805c02"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0009_s017",
+          "index": 17,
+          "text": "為令眾生得最勝法，成於無上大智慧故。",
+          "source_hash": "sha256:73368a1617dd"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0010",
+      "index": 10,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0010_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以其手、足施諸眾生，如常精進菩薩、無憂王菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:67b06bdb2854"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s003",
+          "index": 3,
+          "text": "於諸趣中種種生處布施手、足，以信為手，起饒益行；",
+          "source_hash": "sha256:a183b01d16a4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s004",
+          "index": 4,
+          "text": "往返周旋，勤修正法，願得寶手以手為施；",
+          "source_hash": "sha256:8f391ad48546"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s005",
+          "index": 5,
+          "text": "所行不空，具菩薩道，常舒其手擬將廣惠；",
+          "source_hash": "sha256:440212bf43d3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s006",
+          "index": 6,
+          "text": "安步遊行，勇猛無怯，以淨信力具精進行，除滅惡道，成就菩提。",
+          "source_hash": "sha256:81fd534641ad"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s007",
+          "index": 7,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s008",
+          "index": 8,
+          "text": "菩薩摩訶薩如是施時，以無量無邊廣大之心，開淨法門，入諸佛海；",
+          "source_hash": "sha256:932772113e76"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s009",
+          "index": 9,
+          "text": "成就施手，周給十方；",
+          "source_hash": "sha256:8c569db22fd8"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s010",
+          "index": 10,
+          "text": "願力任持一切智道，住於究竟離垢之心；",
+          "source_hash": "sha256:d4b8f4931405"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s011",
+          "index": 11,
+          "text": "法身、智身無斷無壞，一切魔業不能傾動；",
+          "source_hash": "sha256:02156d730151"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s012",
+          "index": 12,
+          "text": "依善知識堅固其心，同諸菩薩修行施度。",
+          "source_hash": "sha256:234229b98c00"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s013",
+          "index": 13,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s014",
+          "index": 14,
+          "text": "菩薩摩訶薩為諸眾生求一切智，施手、足時，以諸善根如是迴向，所謂：『願一切眾生具神通力，皆得寶手；",
+          "source_hash": "sha256:e5c3fcef9e96"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s015",
+          "index": 15,
+          "text": "得寶手已，各相尊敬，生福田想，以種種寶更相供養；",
+          "source_hash": "sha256:7d5c859a69a6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s016",
+          "index": 16,
+          "text": "又以眾寶供養諸佛，興妙寶雲遍諸佛土，令諸眾生互起慈心，不相惱害；",
+          "source_hash": "sha256:6fc3709c1d5c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s017",
+          "index": 17,
+          "text": "遊諸佛剎，安住無畏，自然具足究竟神通。",
+          "source_hash": "sha256:494e1a6101fc"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s018",
+          "index": 18,
+          "text": "又令皆得寶手、華手、香手、衣手、蓋手、華鬘手、末香手、莊嚴具手、無邊手、無量手、普手；",
+          "source_hash": "sha256:108fffe77c3d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0010_s019",
+          "index": 19,
+          "text": "得是手已，以神通力常勤往詣一切佛土，能以一手遍摩一切諸佛世界，以自在手持諸眾生，得妙相手放無量光，能以一手普覆眾生，成於如來手指網縵赤銅爪相。』菩薩爾時，以大願手普覆眾生：『願一切眾生志常樂求無上菩提，出生一切功德大海，見來乞者歡喜無厭，入佛法海同佛善根。』是為菩薩摩訶薩施手、足時善根迴向。",
+          "source_hash": "sha256:5b5c726f657c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0011",
+      "index": 11,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0011_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩壞身出血布施眾生，如法業菩薩、善意王菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:068e9838c2f3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s003",
+          "index": 3,
+          "text": "於諸趣中施身血時，起成就一切智心，起欣仰大菩提心，起樂修菩薩行心，起不取苦受心，起樂見乞者心，起不嫌來乞心，起趣向一切菩薩道心，起守護一切菩薩捨心，起增廣菩薩善施心，起不退轉心、不休息心、無戀己心；",
+          "source_hash": "sha256:17ace3019b6f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s004",
+          "index": 4,
+          "text": "以諸善根如是迴向，所謂：『願一切眾生皆得成就法身、智身；",
+          "source_hash": "sha256:0fd3d761efbe"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s005",
+          "index": 5,
+          "text": "願一切眾生得無勞倦身，猶如金剛；",
+          "source_hash": "sha256:0dea147e9c4f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s006",
+          "index": 6,
+          "text": "願一切眾生得不可壞身，無能傷害；",
+          "source_hash": "sha256:005fb279244c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s007",
+          "index": 7,
+          "text": "願一切眾生得如變化身，普現世間無有盡極；",
+          "source_hash": "sha256:bab0352fbad5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s008",
+          "index": 8,
+          "text": "願一切眾生得可愛樂身，淨妙堅固；",
+          "source_hash": "sha256:6eff143bf3ab"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s009",
+          "index": 9,
+          "text": "願一切眾生得法界生身，同於如來無所依止；",
+          "source_hash": "sha256:3bdd28af7914"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s010",
+          "index": 10,
+          "text": "願一切眾生得如妙寶光明之身，一切世人無能映蔽；",
+          "source_hash": "sha256:4631a7d38197"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s011",
+          "index": 11,
+          "text": "願一切眾生得智藏身，於不死界而得自在；",
+          "source_hash": "sha256:6d99e22ceb39"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s012",
+          "index": 12,
+          "text": "願一切眾生得寶海身，見皆獲益，無空過者；",
+          "source_hash": "sha256:dbd97ca0f69c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0011_s013",
+          "index": 13,
+          "text": "願一切眾生得虛空身，世間惱患無能染著。』是為菩薩摩訶薩施身血時，以大乘心、清淨心、廣大心、欣悅心、慶幸心、歡喜心、增上心、安樂心、無濁心善根迴向。",
+          "source_hash": "sha256:96ebe1736945"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0012",
+      "index": 12,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0012_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩見有乞求其身髓肉，歡喜軟語，謂乞者言：『我身髓肉，隨意取用。』如饒益菩薩、一切施王菩薩，及餘無量諸菩薩等。",
+          "source_hash": "sha256:aeca7f480352"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s003",
+          "index": 3,
+          "text": "於諸趣中種種生處，以其髓肉施乞者時，歡喜廣大，施心增長；",
+          "source_hash": "sha256:5519627b0748"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s004",
+          "index": 4,
+          "text": "同諸菩薩修習善根，離世塵垢，得深志樂；",
+          "source_hash": "sha256:5ec47638d839"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s005",
+          "index": 5,
+          "text": "以身普施，心無有盡；",
+          "source_hash": "sha256:c79d51d83ecb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s006",
+          "index": 6,
+          "text": "具足無量廣大善根，攝受一切妙功德寶，如菩薩法受行無厭；",
+          "source_hash": "sha256:de6d7582bcf3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s007",
+          "index": 7,
+          "text": "心常愛樂布施功德，一切周給，心無有悔；",
+          "source_hash": "sha256:cd2d32da287b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s008",
+          "index": 8,
+          "text": "審觀諸法從緣無體，不貪施業及業果報；",
+          "source_hash": "sha256:37d79bfca849"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s009",
+          "index": 9,
+          "text": "隨所會遇，平等施與。",
+          "source_hash": "sha256:d8f642d433c3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s010",
+          "index": 10,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s011",
+          "index": 11,
+          "text": "菩薩摩訶薩如是施時，一切諸佛皆悉現前，想之如父得護念故；",
+          "source_hash": "sha256:935aa07be49b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s012",
+          "index": 12,
+          "text": "一切眾生皆悉現前，普令安住清淨法故；",
+          "source_hash": "sha256:4b900b85c1d8"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s013",
+          "index": 13,
+          "text": "一切世界皆悉現前，嚴淨一切佛國土故；",
+          "source_hash": "sha256:855cb04a17a2"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s014",
+          "index": 14,
+          "text": "一切眾生皆悉現前，以大悲心普救護故；",
+          "source_hash": "sha256:e4e553fcaaec"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s015",
+          "index": 15,
+          "text": "一切佛道皆悉現前，樂觀如來十種力故；",
+          "source_hash": "sha256:edf00354fca7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s016",
+          "index": 16,
+          "text": "去、來、現在一切菩薩皆悉現前，同共圓滿諸善根故；",
+          "source_hash": "sha256:6311e5a23ae5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s017",
+          "index": 17,
+          "text": "一切無畏皆悉現前，能作最上師子吼故；",
+          "source_hash": "sha256:1e239199daa7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s018",
+          "index": 18,
+          "text": "一切三世皆悉現前，得平等智，普觀察故；",
+          "source_hash": "sha256:1edb41f181d0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s019",
+          "index": 19,
+          "text": "一切世間皆悉現前，發廣大願，盡未來劫修菩提故；",
+          "source_hash": "sha256:554f3163b3b4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s020",
+          "index": 20,
+          "text": "一切菩薩無疲厭行皆悉現前，發無數量廣大心故。",
+          "source_hash": "sha256:b13934ece04f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s021",
+          "index": 21,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s022",
+          "index": 22,
+          "text": "菩薩摩訶薩施髓肉時，以此善根如是迴向，所謂：『願一切眾生得金剛身，不可沮壞；",
+          "source_hash": "sha256:5bbf56df07c0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s023",
+          "index": 23,
+          "text": "願一切眾生得堅密身，恒無缺減；",
+          "source_hash": "sha256:5218c6faf4f4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s024",
+          "index": 24,
+          "text": "願一切眾生得意生身，猶如佛身，莊嚴清淨；",
+          "source_hash": "sha256:43d8cda62085"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s025",
+          "index": 25,
+          "text": "願一切眾生得百福相身，三十二相而自莊嚴；",
+          "source_hash": "sha256:9cb26c14cb79"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s026",
+          "index": 26,
+          "text": "願一切眾生得八十種好妙莊嚴身，具足十力，不可斷壞；",
+          "source_hash": "sha256:7b5d62ea0646"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s027",
+          "index": 27,
+          "text": "願一切眾生得如來身，究竟清淨，不可限量；",
+          "source_hash": "sha256:866d44b96097"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s028",
+          "index": 28,
+          "text": "願一切眾生得堅固身，一切魔怨所不能壞；",
+          "source_hash": "sha256:594e1755662d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s029",
+          "index": 29,
+          "text": "願一切眾生得一相身，與三世佛同一身相；",
+          "source_hash": "sha256:6a21a4c4b861"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s030",
+          "index": 30,
+          "text": "願一切眾生得無礙身，以淨法身遍虛空界；",
+          "source_hash": "sha256:f9676991cdd1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0012_s031",
+          "index": 31,
+          "text": "願一切眾生得菩提藏身，普能容納一切世間。』是為菩薩摩訶薩求一切智施髓肉時善根迴向，為令眾生皆得如來究竟清淨無量身故。",
+          "source_hash": "sha256:09e30cb04112"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0013",
+      "index": 13,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0013_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0013_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以心布施諸來乞者，如無悔厭菩薩、無礙王菩薩，及餘無量諸大菩薩。",
+          "source_hash": "sha256:34a958433743"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0013_s003",
+          "index": 3,
+          "text": "以其自心施乞者時，學自在施心，修一切施心，習行檀波羅蜜心，成就檀波羅蜜心，學一切菩薩布施心、一切悉捨無盡心、一切悉施慣習心、荷負一切菩薩施行心、正念一切諸佛現前心、供養一切諸來乞者無斷絕心。",
+          "source_hash": "sha256:72b23ae142bb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0013_s004",
+          "index": 4,
+          "text": "菩薩摩訶薩如是施時，其心清淨，為度一切諸眾生故，為得十力菩提處故，為依大願而修行故，為欲安住菩薩道故，為欲成就一切智故，為不捨離本誓願故，以諸善根如是迴向，所謂：『願一切眾生得金剛藏心，一切金剛圍山等所不能壞；",
+          "source_hash": "sha256:13ab29581a72"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0013_s005",
+          "index": 5,
+          "text": "願一切眾生得卐相莊嚴金剛界心，得無能動搖心，得不可恐怖心，得利益世間常無盡心，得大勇猛幢智慧藏心，得如那羅延堅固幢心，得如眾生海不可盡心，得那羅延藏無能壞心，得滅諸魔業、魔軍眾心，得無所畏心，得大威德心，得常精進心，得大勇猛心，得不驚懼心，得被金剛甲冑心，得諸菩薩最上心，得成就佛法菩提光明心，得菩提樹下坐安住一切諸佛正法離諸迷惑成一切智心，得成就十力心。』是為菩薩摩訶薩布施心時善根迴向；",
+          "source_hash": "sha256:ec12bfad052e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0013_s006",
+          "index": 6,
+          "text": "為令眾生不染世間，具足如來十力心故。",
+          "source_hash": "sha256:4b103f571daa"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0014",
+      "index": 14,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0014_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩若有乞求腸、腎、肝、肺，悉皆施與，如善施菩薩、降魔自在王菩薩，及餘無量諸大菩薩。",
+          "source_hash": "sha256:e2ff21f14bc8"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s003",
+          "index": 3,
+          "text": "行此施時，見乞者來，其心歡喜，以愛眼觀；",
+          "source_hash": "sha256:9be808cdccb9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s004",
+          "index": 4,
+          "text": "為求菩提，隨其所須，悉皆施與，心不中悔。",
+          "source_hash": "sha256:0ecddb4b37ce"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s005",
+          "index": 5,
+          "text": "觀察此身無有堅固：『我應施彼，取堅固身。』復念此身尋即敗壞，見者生厭，狐、狼、餓狗之所噉食；",
+          "source_hash": "sha256:f8be2f6c999d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s006",
+          "index": 6,
+          "text": "此身無常，會當棄捨，為他所食，無所覺知。",
+          "source_hash": "sha256:ced69e413f9c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s007",
+          "index": 7,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s008",
+          "index": 8,
+          "text": "菩薩摩訶薩作是觀時，知身無常、穢污之極，於法解悟生大歡喜，敬心諦視彼來乞者，如善知識而來護想，隨所乞求無不惠施，以不堅身易堅固身。",
+          "source_hash": "sha256:0396eaf1cd71"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s009",
+          "index": 9,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s010",
+          "index": 10,
+          "text": "菩薩摩訶薩如是施時，所有善根悉以迴向：『願一切眾生得智藏身，內外清淨；",
+          "source_hash": "sha256:e4258febfba5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s011",
+          "index": 11,
+          "text": "願一切眾生得福藏身，能普任持一切智願；",
+          "source_hash": "sha256:ab5bbce8b010"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s012",
+          "index": 12,
+          "text": "願一切眾生得上妙身，內蘊妙香，外發光明；",
+          "source_hash": "sha256:9e5ffdd85ac3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s013",
+          "index": 13,
+          "text": "願一切眾生得腹不現身，上下端直，肢節相稱；",
+          "source_hash": "sha256:99f9eca1cc97"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s014",
+          "index": 14,
+          "text": "願一切眾生得智慧身，以佛法味充悅滋長；",
+          "source_hash": "sha256:55ab5c7191d0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s015",
+          "index": 15,
+          "text": "願一切眾生得無盡身，修習安住甚深法性；",
+          "source_hash": "sha256:93848f95218b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s016",
+          "index": 16,
+          "text": "願一切眾生得陀羅尼清淨藏身，以妙辯才顯示諸法；",
+          "source_hash": "sha256:18e0f267d43e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s017",
+          "index": 17,
+          "text": "願一切眾生得清淨身，若身若心內外俱淨；",
+          "source_hash": "sha256:50d8f6997a00"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s018",
+          "index": 18,
+          "text": "願一切眾生得如來智深觀行身，智慧充滿，雨大法雨；",
+          "source_hash": "sha256:55c022785538"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s019",
+          "index": 19,
+          "text": "願一切眾生得內寂身，外為眾生作智幢王，放大光明普照一切。』是為菩薩摩訶薩施腸、腎、肝、肺善根迴向；",
+          "source_hash": "sha256:cfbb949b7bdf"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0014_s020",
+          "index": 20,
+          "text": "為令眾生內外清淨，皆得安住無礙智故。",
+          "source_hash": "sha256:eac76a63f154"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0015",
+      "index": 15,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0015_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩布施乞者肢節諸骨，如法藏菩薩、光明王菩薩，及餘無量諸大菩薩。",
+          "source_hash": "sha256:7cb6d0114171"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s003",
+          "index": 3,
+          "text": "施其身分肢節骨時，見乞者來，生愛樂心、歡喜心、淨信心、安樂心、勇猛心、慈心、無礙心、清淨心、隨所乞求皆施與心。",
+          "source_hash": "sha256:ca2d57e51da6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s004",
+          "index": 4,
+          "text": "菩薩摩訶薩施身骨時，以諸善根如是迴向，所謂：『願一切眾生得如化身，不復更受骨肉血身；",
+          "source_hash": "sha256:898effb8bf48"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s005",
+          "index": 5,
+          "text": "願一切眾生得金剛身，不可破壞，無能勝者；",
+          "source_hash": "sha256:d15c31e305fe"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s006",
+          "index": 6,
+          "text": "願一切眾生得一切智圓滿法身，於無縛、無著、無繫界生；",
+          "source_hash": "sha256:4592d1ab2411"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s007",
+          "index": 7,
+          "text": "願一切眾生得智力身，諸根圓滿，不斷不壞；",
+          "source_hash": "sha256:fea23576067e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s008",
+          "index": 8,
+          "text": "願一切眾生得法力身，智力自在，到於彼岸；",
+          "source_hash": "sha256:f89842dcf4dd"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s009",
+          "index": 9,
+          "text": "願一切眾生得堅固身，其身貞實，常無散壞；",
+          "source_hash": "sha256:21ad2980510f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s010",
+          "index": 10,
+          "text": "願一切眾生得隨應身，教化調伏一切眾生；",
+          "source_hash": "sha256:c621c597f3c9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s011",
+          "index": 11,
+          "text": "願一切眾生得智熏身，具那羅延肢節大力；",
+          "source_hash": "sha256:486ca07076ef"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s012",
+          "index": 12,
+          "text": "願一切眾生得堅固相續不斷絕身，永離一切疲極勞倦；",
+          "source_hash": "sha256:037c06307c3b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s013",
+          "index": 13,
+          "text": "願一切眾生得大力安住身，悉能具足精進大力；",
+          "source_hash": "sha256:6c5fcbc4e44a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s014",
+          "index": 14,
+          "text": "願一切眾生得遍世間平等法身，住於無量最上智處；",
+          "source_hash": "sha256:27aaa716206c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s015",
+          "index": 15,
+          "text": "願一切眾生得福德力身，見者蒙益，遠離眾惡；",
+          "source_hash": "sha256:2f3bac7f057b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s016",
+          "index": 16,
+          "text": "願一切眾生得無依處身，皆得具足無依著智；",
+          "source_hash": "sha256:952b0156c35f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s017",
+          "index": 17,
+          "text": "願一切眾生得佛攝受身，常為一切諸佛加護；",
+          "source_hash": "sha256:f91ab5b8dc11"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s018",
+          "index": 18,
+          "text": "願一切眾生得普饒益諸眾生身，悉能遍入一切諸道；",
+          "source_hash": "sha256:848449ed07da"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s019",
+          "index": 19,
+          "text": "願一切眾生得普現身，普能照現一切佛法；",
+          "source_hash": "sha256:683bf78a8186"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s020",
+          "index": 20,
+          "text": "願一切眾生得具足精進身，專念勤修大乘智行；",
+          "source_hash": "sha256:a9793a0996a1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s021",
+          "index": 21,
+          "text": "願一切眾生得離我慢貢高清淨身，智常安住，無所動亂；",
+          "source_hash": "sha256:d3032dad9970"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s022",
+          "index": 22,
+          "text": "願一切眾生得堅固行身，成就大乘一切智業；",
+          "source_hash": "sha256:b99586fc4667"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0015_s023",
+          "index": 23,
+          "text": "願一切眾生得佛家身，永離世間一切生死。』是為菩薩摩訶薩施身骨時善根迴向，為令眾生得一切智永清淨故。",
+          "source_hash": "sha256:41081db89e5a"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0016",
+      "index": 16,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0016_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩見有人來，手執利刀，乞其身皮；",
+          "source_hash": "sha256:032a693c2fdd"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s003",
+          "index": 3,
+          "text": "心生歡喜，諸根悅豫，譬如有人惠以重恩，逢迎引納，敷座令坐，曲躬恭敬而作是念：『此來乞者甚為難遇，斯欲滿我一切智願，故來求索饒益於我。』歡喜和顏而語之言：『我今此身一切皆捨，所須皮者，隨意取用。』猶如往昔清淨藏菩薩、金脇鹿王菩薩，及餘無量諸大菩薩，等無有異。",
+          "source_hash": "sha256:7b27374eeb25"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s004",
+          "index": 4,
+          "text": "菩薩爾時，以諸善根如是迴向，所謂：『願一切眾生得微細皮，猶如如來色相清淨，見者無厭；",
+          "source_hash": "sha256:8672f3301a37"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s005",
+          "index": 5,
+          "text": "願一切眾生得不壞皮，猶如金剛，無能壞者；",
+          "source_hash": "sha256:14c863774e30"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s006",
+          "index": 6,
+          "text": "願一切眾生得金色皮，如閻浮檀上妙真金，清淨明潔；",
+          "source_hash": "sha256:1b4fe9eda6d8"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s007",
+          "index": 7,
+          "text": "願一切眾生得無量色皮，隨其心樂，現清淨色；",
+          "source_hash": "sha256:bc41b4cecc4b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s008",
+          "index": 8,
+          "text": "願一切眾生得淨妙色皮，具足沙門善軟清淨如來色相；",
+          "source_hash": "sha256:b43b26b7f749"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s009",
+          "index": 9,
+          "text": "願一切眾生得第一色皮，自性清淨，色相無比；",
+          "source_hash": "sha256:df5abd6073b2"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s010",
+          "index": 10,
+          "text": "願一切眾生成就如來清淨色皮，以諸相好而自莊嚴；",
+          "source_hash": "sha256:5dc83796a9eb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s011",
+          "index": 11,
+          "text": "願一切眾生得妙色皮，放大光明普照一切；",
+          "source_hash": "sha256:d77cab78adc5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s012",
+          "index": 12,
+          "text": "願一切眾生得明網皮，如世高幢，放不可說圓滿光明；",
+          "source_hash": "sha256:139134b9c0f6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s013",
+          "index": 13,
+          "text": "願一切眾生得潤澤色皮，一切色相悉皆清淨。』是為菩薩摩訶薩施身皮時善根迴向；",
+          "source_hash": "sha256:e77862c7bdf0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0016_s014",
+          "index": 14,
+          "text": "為令眾生皆得一切嚴淨佛剎，具足如來大功德故。",
+          "source_hash": "sha256:6f2881d9b9f6"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0017",
+      "index": 17,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0017_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以手足指施諸乞者，如堅精進菩薩、閻浮提自在王菩薩，及餘無量諸大菩薩。",
+          "source_hash": "sha256:b4f62d54b691"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s003",
+          "index": 3,
+          "text": "菩薩爾時，顏貌和悅，其心安善，無有顛倒，乘於大乘，不求美欲，不尚名聞，但發菩薩廣大之意，遠離慳嫉一切諸垢，專向如來無上妙法。",
+          "source_hash": "sha256:f34b43a7c4df"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s004",
+          "index": 4,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s005",
+          "index": 5,
+          "text": "菩薩摩訶薩如是施時，攝諸善根，悉以迴向：『願一切眾生得纖長指，與佛無異；",
+          "source_hash": "sha256:ce48420ce2cd"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s006",
+          "index": 6,
+          "text": "願一切眾生得𦟛圓指，上下相稱；",
+          "source_hash": "sha256:f0a1aa110c57"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s007",
+          "index": 7,
+          "text": "願一切眾生得赤銅甲指，其甲隆起，清淨鑒徹；",
+          "source_hash": "sha256:3de81871b1fe"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s008",
+          "index": 8,
+          "text": "願一切眾生得一切智勝丈夫指，悉能攝持一切諸法；",
+          "source_hash": "sha256:45d93eaae6fa"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s009",
+          "index": 9,
+          "text": "願一切眾生得隨好指，具足十力；",
+          "source_hash": "sha256:be2004a98551"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s010",
+          "index": 10,
+          "text": "願一切眾生得大人指，纖𦟛齊等；",
+          "source_hash": "sha256:380867825609"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s011",
+          "index": 11,
+          "text": "願一切眾生得輪相指，指節圓滿，文相右旋；",
+          "source_hash": "sha256:fe4f1810b222"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s012",
+          "index": 12,
+          "text": "願一切眾生得如蓮華卐字旋指，十力業報相好莊嚴；",
+          "source_hash": "sha256:b2e612050924"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s013",
+          "index": 13,
+          "text": "願一切眾生得光藏指，放大光明照不可說諸佛世界；",
+          "source_hash": "sha256:9f7a5e51fda5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0017_s014",
+          "index": 14,
+          "text": "願一切眾生得善安布指，善巧分布網縵具足。』是為菩薩摩訶薩布施指時善根迴向，為令眾生一切皆得心清淨故。",
+          "source_hash": "sha256:50df193de346"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0018",
+      "index": 18,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0018_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩請求法時，若有人言：『汝能施我連肉爪甲，當與汝法。』菩薩答言：『但與我法。",
+          "source_hash": "sha256:c957ab0073e4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s003",
+          "index": 3,
+          "text": "連肉爪甲，隨意取用。』如求法自在王菩薩、無盡菩薩，及餘無量諸大菩薩，為求法故，欲以正法，開示演說，饒益眾生，一切皆令得滿足故，捨連肉爪甲與諸乞者。",
+          "source_hash": "sha256:84ac1313a3d9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s004",
+          "index": 4,
+          "text": "菩薩爾時，以此善根如是迴向，所謂：『願一切眾生皆得諸佛赤銅相爪；",
+          "source_hash": "sha256:5164383ef013"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s005",
+          "index": 5,
+          "text": "願一切眾生得潤澤爪，隨好莊嚴；",
+          "source_hash": "sha256:632ab9542a9b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s006",
+          "index": 6,
+          "text": "願一切眾生得光淨爪，鑒徹第一；",
+          "source_hash": "sha256:8d2430bdd2ba"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s007",
+          "index": 7,
+          "text": "願一切眾生得一切智爪，具大人相；",
+          "source_hash": "sha256:128cc955d793"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s008",
+          "index": 8,
+          "text": "願一切眾生得無比爪，於諸世間無所染著；",
+          "source_hash": "sha256:30a0d5313f9a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s009",
+          "index": 9,
+          "text": "願一切眾生得妙莊嚴爪，光明普照一切世間；",
+          "source_hash": "sha256:a0bd5e3f8149"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s010",
+          "index": 10,
+          "text": "願一切眾生得不壞爪，清淨無缺；",
+          "source_hash": "sha256:c80d9814c8b5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s011",
+          "index": 11,
+          "text": "願一切眾生得入一切佛法方便相爪，廣大智慧皆悉清淨；",
+          "source_hash": "sha256:7111b66493f0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s012",
+          "index": 12,
+          "text": "願一切眾生得善生爪，菩薩業果無不淨妙；",
+          "source_hash": "sha256:568191b4f89c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0018_s013",
+          "index": 13,
+          "text": "願一切眾生得一切智大導師爪，放無量色妙光明藏。』是為菩薩摩訶薩為求法故施連肉爪甲時善根迴向，為令眾生具足諸佛一切智爪無礙力故。",
+          "source_hash": "sha256:e0352508a033"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0019",
+      "index": 19,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0019_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩求佛法藏，恭敬尊重，生難得想。",
+          "source_hash": "sha256:b3d46583dbc3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s003",
+          "index": 3,
+          "text": "有能說者來語之言：『若能投身七仞火阬，當施汝法。』菩薩聞已，歡喜踊躍，作是思惟：『我為法故，尚應久住阿鼻獄等一切惡趣受無量苦，何況纔入人間火阬即得聞法？",
+          "source_hash": "sha256:685ae2448bcb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s004",
+          "index": 4,
+          "text": "奇哉！",
+          "source_hash": "sha256:a81ee273156a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s005",
+          "index": 5,
+          "text": "正法甚為易得，不受地獄無量楚毒，但入火阬即便得聞。",
+          "source_hash": "sha256:538c441e90e9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s006",
+          "index": 6,
+          "text": "但為我說，我入火阬。』如求善法王菩薩、金剛思惟菩薩，為求法故，入火阬中。",
+          "source_hash": "sha256:1e074d108614"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s007",
+          "index": 7,
+          "text": "菩薩爾時，以此善根如是迴向，所謂：『願一切眾生住佛所住一切智法，永不退轉無上菩提；",
+          "source_hash": "sha256:b18a29508614"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s008",
+          "index": 8,
+          "text": "願一切眾生離諸險難，受佛安樂；",
+          "source_hash": "sha256:719734b3fe05"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s009",
+          "index": 9,
+          "text": "願一切眾生得無畏心，離諸恐怖；",
+          "source_hash": "sha256:d4a06adcb86d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s010",
+          "index": 10,
+          "text": "願一切眾生常樂求法，具足喜樂，眾法莊嚴；",
+          "source_hash": "sha256:bccbbf90d21f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s011",
+          "index": 11,
+          "text": "願一切眾生離諸惡趣，滅除一切三毒熾火；",
+          "source_hash": "sha256:017c85f017d9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s012",
+          "index": 12,
+          "text": "願一切眾生常得安樂，具足如來勝妙樂事；",
+          "source_hash": "sha256:6bb5346d1c4b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s013",
+          "index": 13,
+          "text": "願一切眾生得菩薩心，永離一切貪、恚、癡火；",
+          "source_hash": "sha256:d6d1ef398abf"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s014",
+          "index": 14,
+          "text": "願一切眾生悉得菩薩諸三昧樂，普見諸佛，心大歡喜；",
+          "source_hash": "sha256:d937ba3024a0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s015",
+          "index": 15,
+          "text": "願一切眾生善說正法，於法究竟，常無忘失；",
+          "source_hash": "sha256:cdef76101e8f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s016",
+          "index": 16,
+          "text": "願一切眾生具足菩薩神通妙樂，究竟安住一切種智。』是為菩薩摩訶薩為求正法投火阬時善根迴向；",
+          "source_hash": "sha256:b0ccf338a4a7"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0019_s017",
+          "index": 17,
+          "text": "為令眾生離障礙業，皆得具足智慧火故。",
+          "source_hash": "sha256:30be38261c73"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0020",
+      "index": 20,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0020_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩為求正法，分別演說，開菩薩道，示菩提路，趣無上智，勤修十力，廣一切智心，獲無礙智法，令眾生清淨住菩薩境界。",
+          "source_hash": "sha256:a507080854e1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s003",
+          "index": 3,
+          "text": "勤修大智護佛菩提時，以身具受無量苦惱，如求善法菩薩、勇猛王菩薩，及餘無量諸大菩薩。",
+          "source_hash": "sha256:eefe9a2322eb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s004",
+          "index": 4,
+          "text": "為求法故，受無量苦，乃至攝取誹謗正法、惡業所覆、魔業所持極大惡人；",
+          "source_hash": "sha256:27d57dfb33d2"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s005",
+          "index": 5,
+          "text": "彼所應受一切苦惱，以求法故，悉皆為受。",
+          "source_hash": "sha256:6b77b5b6ab0f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s006",
+          "index": 6,
+          "text": "以此善根如是迴向，所謂：『願一切眾生永離一切苦惱逼迫，成就安樂自在神通；",
+          "source_hash": "sha256:6c576be28a00"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s007",
+          "index": 7,
+          "text": "願一切眾生永離諸苦，得一切樂；",
+          "source_hash": "sha256:344af4a06c98"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s008",
+          "index": 8,
+          "text": "願一切眾生永滅苦蘊，得照現身，恒受安樂；",
+          "source_hash": "sha256:a19ad4b8f57c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s009",
+          "index": 9,
+          "text": "願一切眾生超出苦獄，成就智行；",
+          "source_hash": "sha256:3c9abf907fb0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s010",
+          "index": 10,
+          "text": "願一切眾生見安隱道，離諸惡趣；",
+          "source_hash": "sha256:e19dad9ef756"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s011",
+          "index": 11,
+          "text": "願一切眾生得法喜樂，永斷眾苦；",
+          "source_hash": "sha256:bf9e16e57777"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s012",
+          "index": 12,
+          "text": "願一切眾生永拔眾苦，互相慈愛，無損害心；",
+          "source_hash": "sha256:f21ceea8ed72"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s013",
+          "index": 13,
+          "text": "願一切眾生得諸佛樂，離生死苦；",
+          "source_hash": "sha256:d2db6836ac82"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s014",
+          "index": 14,
+          "text": "願一切眾生成就清淨無比安樂，一切苦惱無能損害；",
+          "source_hash": "sha256:b4144c64e3dc"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s015",
+          "index": 15,
+          "text": "願一切眾生得一切勝樂，究竟具足佛無礙樂。』是為菩薩摩訶薩為求法故受眾苦時善根迴向；",
+          "source_hash": "sha256:c6008b5c2737"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0020_s016",
+          "index": 16,
+          "text": "為欲救護一切眾生，令離險難，住一切智無所障礙解脫處故。",
+          "source_hash": "sha256:c161eb02746c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0021",
+      "index": 21,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0021_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩處於王位求正法時，乃至但為一文、一字、一句、一義生難得想，能悉罄捨海內所有若近若遠國土、城邑、人民、庫藏、園池、屋宅、樹林、華果，乃至一切珍奇妙物、宮殿樓閣、妻子眷屬，及以王位，悉能捨之。",
+          "source_hash": "sha256:c44ce10c7fbb"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s003",
+          "index": 3,
+          "text": "於不堅中求堅固法，為欲利益一切眾生，勤求諸佛無礙解脫究竟清淨一切智道，如大勢德菩薩、勝德王菩薩，及餘無量諸大菩薩。",
+          "source_hash": "sha256:4c8d68ee8c4f"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s004",
+          "index": 4,
+          "text": "勤求正法，乃至極少，為於一字，五體投地；",
+          "source_hash": "sha256:b4a10368ebd9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s005",
+          "index": 5,
+          "text": "正念三世一切佛法，愛樂修習；",
+          "source_hash": "sha256:54fdafdc447b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s006",
+          "index": 6,
+          "text": "永不貪著名聞利養，捨諸世間自在王位，求佛自在法王之位；",
+          "source_hash": "sha256:da40b28d99d1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s007",
+          "index": 7,
+          "text": "於世間樂心無所著，以出世法長養其心；",
+          "source_hash": "sha256:7ff823301ced"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s008",
+          "index": 8,
+          "text": "永離世間一切戲論，住於諸佛無戲論法。",
+          "source_hash": "sha256:3bf00a9a1048"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s009",
+          "index": 9,
+          "text": "菩薩爾時，以諸善根如是迴向，所謂：『願一切眾生常樂惠施，一切悉捨；",
+          "source_hash": "sha256:8aed1450db6a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s010",
+          "index": 10,
+          "text": "願一切眾生能捨所有，心無中悔；",
+          "source_hash": "sha256:86152e322256"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s011",
+          "index": 11,
+          "text": "願一切眾生常求正法，不惜身命、資生之具；",
+          "source_hash": "sha256:f0e506f23063"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s012",
+          "index": 12,
+          "text": "願一切眾生悉得法利，能斷一切眾生疑惑；",
+          "source_hash": "sha256:49b9823a9571"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s013",
+          "index": 13,
+          "text": "願一切眾生得善法欲，心常喜樂諸佛正法；",
+          "source_hash": "sha256:44ecca28eb3d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s014",
+          "index": 14,
+          "text": "願一切眾生為求佛法，能捨身命及以王位，大心修習無上菩提；",
+          "source_hash": "sha256:2f787f0812e1"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s015",
+          "index": 15,
+          "text": "願一切眾生尊重正法，常深愛樂，不惜身命；",
+          "source_hash": "sha256:16d5146d56c0"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s016",
+          "index": 16,
+          "text": "願一切眾生護持諸佛甚難得法，常勤修習；",
+          "source_hash": "sha256:93c67ff15444"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s017",
+          "index": 17,
+          "text": "願一切眾生皆得諸佛菩提光明，成菩提行，不由他悟；",
+          "source_hash": "sha256:ae0da4ff52db"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s018",
+          "index": 18,
+          "text": "願一切眾生常能觀察一切佛法，拔除疑箭，心得安隱。』是為菩薩摩訶薩為求正法捨國城時善根迴向；",
+          "source_hash": "sha256:497754b35fbe"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0021_s019",
+          "index": 19,
+          "text": "為令眾生知見圓滿，常得住於安隱道故。",
+          "source_hash": "sha256:cfc02b630e07"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0022",
+      "index": 22,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0022_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩作大國王，於法自在，普行教命，令除殺業；",
+          "source_hash": "sha256:2c48a0bc0e09"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s003",
+          "index": 3,
+          "text": "閻浮提內城邑聚落一切屠殺，皆令禁斷；",
+          "source_hash": "sha256:7b324c474efe"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s004",
+          "index": 4,
+          "text": "無足、二足、四足、多足，種種生類，普施無畏無欺奪心，廣修一切菩薩諸行，仁慈莅物，不行侵惱，發妙寶心，安隱眾生；",
+          "source_hash": "sha256:aa9839a69ab9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s005",
+          "index": 5,
+          "text": "於諸佛所立深志樂，常自安住三種淨戒，亦令眾生如是安住。",
+          "source_hash": "sha256:9cb51f7c27bf"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s006",
+          "index": 6,
+          "text": "菩薩摩訶薩令諸眾生住於五戒，永斷殺業；",
+          "source_hash": "sha256:ea8e02b506b8"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s007",
+          "index": 7,
+          "text": "以此善根如是迴向，所謂：『願一切眾生發菩薩心，具足智慧，永保壽命，無有終盡；",
+          "source_hash": "sha256:89c3851085e9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s008",
+          "index": 8,
+          "text": "願一切眾生住無量劫，供一切佛，恭敬勤修，更增壽命；",
+          "source_hash": "sha256:e7350218a22e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s009",
+          "index": 9,
+          "text": "願一切眾生具足修行，離老死法，一切災毒不害其命；",
+          "source_hash": "sha256:be97fb6daace"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s010",
+          "index": 10,
+          "text": "願一切眾生具足成就無病惱身，壽命自在，能隨意住；",
+          "source_hash": "sha256:a7681dde123c"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s011",
+          "index": 11,
+          "text": "願一切眾生得無盡命，窮未來劫住菩薩行，教化調伏一切眾生；",
+          "source_hash": "sha256:b066e2452dd3"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s012",
+          "index": 12,
+          "text": "願一切眾生為壽命門，十力善根於中增長；",
+          "source_hash": "sha256:39bef1160e1b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s013",
+          "index": 13,
+          "text": "願一切眾生善根具足，得無盡命，成滿大願；",
+          "source_hash": "sha256:8fca1764d04e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s014",
+          "index": 14,
+          "text": "願一切眾生悉見諸佛供養承事，住無盡壽，修集善根；",
+          "source_hash": "sha256:8ba05e41b1de"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s015",
+          "index": 15,
+          "text": "願一切眾生於如來處善學所學，得聖法喜無盡壽命；",
+          "source_hash": "sha256:8f7c1bf5c131"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0022_s016",
+          "index": 16,
+          "text": "願一切眾生得不老不病，常住命根，勇猛精進，入佛智慧。』是為菩薩摩訶薩住三聚淨戒永斷殺業善根迴向，為令眾生得佛十力圓滿智故。",
+          "source_hash": "sha256:821df179e3a4"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0023",
+      "index": 23,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0023_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩見有眾生心懷殘忍，損諸人畜所有男形，令身缺減，受諸楚毒；",
+          "source_hash": "sha256:ff782ff93ece"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s003",
+          "index": 3,
+          "text": "見是事已，起大慈悲而哀救之，令閻浮提一切人民皆捨此業。",
+          "source_hash": "sha256:bcc38c4cc4b9"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s004",
+          "index": 4,
+          "text": "菩薩爾時，語其人言：『汝何所為作是惡業？",
+          "source_hash": "sha256:6a6bede7fffc"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s005",
+          "index": 5,
+          "text": "我有庫藏百千萬億，一切樂具悉皆充滿，隨汝所須盡當相給。",
+          "source_hash": "sha256:a17c6bb0c708"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s006",
+          "index": 6,
+          "text": "汝之所作，眾罪由生，我今勸汝莫作是事。",
+          "source_hash": "sha256:8cedbc9663e5"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s007",
+          "index": 7,
+          "text": "汝所作業不如道理，設有所獲，於何可用？",
+          "source_hash": "sha256:ade12771bf44"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s008",
+          "index": 8,
+          "text": "損他益己，終無是處。",
+          "source_hash": "sha256:fc03bbb48af6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s009",
+          "index": 9,
+          "text": "如此惡行、諸不善法，一切如來所不稱歎。』作是語已，即以所有一切樂具盡皆施與。",
+          "source_hash": "sha256:3d3e2dcdfba8"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s010",
+          "index": 10,
+          "text": "復以善語為說妙法，令其歡悅。",
+          "source_hash": "sha256:3080c2fe6dc6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s011",
+          "index": 11,
+          "text": "所謂：示寂靜法，令其信受，滅除不善，修行淨業，互起慈心，不相損害。",
+          "source_hash": "sha256:26c52f1bf70e"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s012",
+          "index": 12,
+          "text": "彼人聞已，永捨罪惡。",
+          "source_hash": "sha256:43fa011c0d57"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s013",
+          "index": 13,
+          "text": "菩薩爾時，以此善根如是迴向，所謂：『願一切眾生具丈夫形，成就如來馬陰藏相；",
+          "source_hash": "sha256:ce49363ac9ea"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s014",
+          "index": 14,
+          "text": "願一切眾生具男子形，發勇猛心修諸梵行；",
+          "source_hash": "sha256:f1efef53f574"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s015",
+          "index": 15,
+          "text": "願一切眾生具勇猛力，恒為主導，住無礙智，永不退轉；",
+          "source_hash": "sha256:b6e12c32dc6d"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s016",
+          "index": 16,
+          "text": "願一切眾生皆得具足大丈夫身，永離欲心，無所染著；",
+          "source_hash": "sha256:569130fa16d6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s017",
+          "index": 17,
+          "text": "願一切眾生悉得成就善男子法，智慧增長，諸佛所歎；",
+          "source_hash": "sha256:dbc484d4d508"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s018",
+          "index": 18,
+          "text": "願一切眾生普得具於大人之力，常能修習十力善根；",
+          "source_hash": "sha256:6d5b777fe5f6"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s019",
+          "index": 19,
+          "text": "願一切眾生永不失壞男子之形，常修福智未曾有法；",
+          "source_hash": "sha256:119c4ce8884b"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s020",
+          "index": 20,
+          "text": "願一切眾生於五欲中無著無縛，心得解脫，厭離三有，住菩薩行；",
+          "source_hash": "sha256:768c2b4b2abc"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s021",
+          "index": 21,
+          "text": "願一切眾生成就第一智慧丈夫，一切宗信，伏從其化；",
+          "source_hash": "sha256:46f593a444b4"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s022",
+          "index": 22,
+          "text": "願一切眾生具足菩薩丈夫智慧，不久當成無上大雄。』是為菩薩摩訶薩禁絕一切毀敗男形善根迴向；",
+          "source_hash": "sha256:567d760da6fd"
+        },
+        {
+          "sentence_id": "T10n0279_027_p0023_s023",
+          "index": 23,
+          "text": "為令眾生具丈夫形，皆能守護諸善丈夫，生賢聖家，智慧具足，常勤修習丈夫勝行，有丈夫用，巧能顯示七丈夫道，具足諸佛善丈夫種、丈夫正教、丈夫勇猛、丈夫精進、丈夫智慧、丈夫清淨，普令眾生究竟皆得。",
+          "source_hash": "sha256:7fc7f69c4f80"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_027_p0024",
+      "index": 24,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_027_p0024_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第二十七",
+          "source_hash": "sha256:c852bb257015"
+        }
+      ]
+    }
+  ]
+}

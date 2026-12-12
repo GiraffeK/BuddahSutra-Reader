@@ -1,0 +1,1463 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA GitHub xml-p5a (T10n0279.xml)",
+  "sutra_id": "T10n0279",
+  "sutra_title": "大方廣佛華嚴經",
+  "edition": "八十華嚴（唐・實叉難陀譯）",
+  "translator": "唐 實叉難陀譯",
+  "fascicle": 33,
+  "fascicle_count": 80,
+  "fascicle_title": "卷第33・25 十迴向品・之十",
+  "paragraphs": [
+    {
+      "paragraph_id": "T10n0279_033_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0001_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第三十三",
+          "source_hash": "sha256:1c240c2b4680"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0002",
+      "index": 2,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0002_s001",
+          "index": 1,
+          "text": "于闐國三藏實叉難陀奉制譯",
+          "source_hash": "sha256:21bcf9513e55"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0003",
+      "index": 3,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0003_s001",
+          "index": 1,
+          "text": "十迴向品第二十五之十一",
+          "source_hash": "sha256:95403af2f0da"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0004",
+      "index": 4,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0004_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩復以法施所修善根如是迴向：『願一切佛剎皆悉清淨，以不可說不可說莊嚴具而莊嚴之。",
+          "source_hash": "sha256:0ba1b18c4cc7"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s003",
+          "index": 3,
+          "text": "一一佛剎，其量廣大，同於法界，純善無礙，清淨光明，諸佛於中現成正覺。",
+          "source_hash": "sha256:501e50a1b2f1"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s004",
+          "index": 4,
+          "text": "一佛剎中清淨境界，悉能顯現一切佛剎；",
+          "source_hash": "sha256:6018010f2518"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s005",
+          "index": 5,
+          "text": "如一佛剎，一切佛剎亦復如是。",
+          "source_hash": "sha256:f205d029c29c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s006",
+          "index": 6,
+          "text": "其一一剎，悉以等法界無量無邊清淨妙寶莊嚴之具而為嚴飾。",
+          "source_hash": "sha256:89213c8da0c6"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s007",
+          "index": 7,
+          "text": "所謂：阿僧祇清淨寶座，敷眾寶衣；",
+          "source_hash": "sha256:c61a918cf1b0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s008",
+          "index": 8,
+          "text": "阿僧祇寶帳，寶網垂布；",
+          "source_hash": "sha256:d8b868e87607"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s009",
+          "index": 9,
+          "text": "阿僧祇寶蓋，一切妙寶互相映徹；",
+          "source_hash": "sha256:ddcacbb9d760"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s010",
+          "index": 10,
+          "text": "阿僧祇寶雲，普雨眾寶；",
+          "source_hash": "sha256:36bb009b73dc"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s011",
+          "index": 11,
+          "text": "阿僧祇寶華，周遍清淨；",
+          "source_hash": "sha256:531bb4d7d5d0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s012",
+          "index": 12,
+          "text": "阿僧祇眾寶所成欄、楯、軒、檻，清淨莊嚴；",
+          "source_hash": "sha256:4d9c81627dad"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s013",
+          "index": 13,
+          "text": "阿僧祇寶鈴，常演諸佛微妙音聲，周流法界；",
+          "source_hash": "sha256:075645505554"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s014",
+          "index": 14,
+          "text": "阿僧祇寶蓮華，種種寶色開敷榮耀；",
+          "source_hash": "sha256:3aa1ab4c2696"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s015",
+          "index": 15,
+          "text": "阿僧祇寶樹，周匝行列，無量妙寶以為華果；",
+          "source_hash": "sha256:523cab6b0b66"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s016",
+          "index": 16,
+          "text": "阿僧祇寶宮殿，無量菩薩止住其中，阿僧祇寶樓閣，廣博崇麗，延袤遠近；",
+          "source_hash": "sha256:8272af718a12"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s017",
+          "index": 17,
+          "text": "阿僧祇寶却敵，大寶所成，莊嚴妙好；",
+          "source_hash": "sha256:6692a2cffdbd"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s018",
+          "index": 18,
+          "text": "阿僧祇寶門闥，妙寶瓔珞周匝垂布；",
+          "source_hash": "sha256:943523cdccb5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s019",
+          "index": 19,
+          "text": "阿僧祇寶窓牖，不思議寶清淨莊嚴；",
+          "source_hash": "sha256:d566cabacfc7"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s020",
+          "index": 20,
+          "text": "阿僧祇寶多羅，形如半月，眾寶集成。",
+          "source_hash": "sha256:d2ba33896c93"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s021",
+          "index": 21,
+          "text": "如是一切，悉以眾寶而為嚴飾，離垢清淨，不可思議，無非如來善根所起，具足無數寶藏莊嚴。",
+          "source_hash": "sha256:2883511ca371"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s022",
+          "index": 22,
+          "text": "復有阿僧祇寶河，流出一切清淨善法；",
+          "source_hash": "sha256:eb40b7dfc831"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s023",
+          "index": 23,
+          "text": "阿僧祇寶海，法水盈滿；",
+          "source_hash": "sha256:66129d6eb93a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s024",
+          "index": 24,
+          "text": "阿僧祇寶芬陀利華，常出妙法芬陀利聲；",
+          "source_hash": "sha256:70747c04d622"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s025",
+          "index": 25,
+          "text": "阿僧祇寶須彌山，智慧山王秀出清淨；",
+          "source_hash": "sha256:0ba92b2f1705"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s026",
+          "index": 26,
+          "text": "阿僧祇八楞妙寶，寶線貫穿，嚴淨無比；",
+          "source_hash": "sha256:7b0698fc4353"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s027",
+          "index": 27,
+          "text": "阿僧祇淨光寶，常放無礙大智光明，普照法界；",
+          "source_hash": "sha256:289d1fa80136"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s028",
+          "index": 28,
+          "text": "阿僧祇寶鈴鐸，更相扣擊，出妙音聲；",
+          "source_hash": "sha256:c69c4f8b7c0e"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s029",
+          "index": 29,
+          "text": "阿僧祇清淨寶，諸菩薩寶具足充滿；",
+          "source_hash": "sha256:3410d3021cb2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s030",
+          "index": 30,
+          "text": "阿僧祇寶繒綵，處處垂下，色相光潔；",
+          "source_hash": "sha256:9c7856c2d0cc"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s031",
+          "index": 31,
+          "text": "阿僧祇妙寶幢，以寶半月而為嚴飾；",
+          "source_hash": "sha256:e2c89ffeceff"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s032",
+          "index": 32,
+          "text": "阿僧祇寶幡，悉能普雨無量寶幡；",
+          "source_hash": "sha256:de3dcd9a9b6b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s033",
+          "index": 33,
+          "text": "阿僧祇寶帶，垂布空中，莊嚴殊妙；",
+          "source_hash": "sha256:efb695abd605"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s034",
+          "index": 34,
+          "text": "阿僧祇寶敷具，能生種種微細樂觸；",
+          "source_hash": "sha256:b4674c7c2ada"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s035",
+          "index": 35,
+          "text": "阿僧祇妙寶旋，示現菩薩一切智眼；",
+          "source_hash": "sha256:72ac3cad3236"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s036",
+          "index": 36,
+          "text": "阿僧祇寶瓔珞，一一瓔珞百千菩薩上妙莊嚴；",
+          "source_hash": "sha256:88c31f584462"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s037",
+          "index": 37,
+          "text": "阿僧祇寶宮殿，超過一切妙絕無比；",
+          "source_hash": "sha256:829a1e376400"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s038",
+          "index": 38,
+          "text": "阿僧祇寶莊嚴具，金剛摩尼以為嚴飾；",
+          "source_hash": "sha256:bf679097956a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s039",
+          "index": 39,
+          "text": "阿僧祇種種妙寶莊嚴具，常現一切清淨妙色；",
+          "source_hash": "sha256:a9430e00d851"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s040",
+          "index": 40,
+          "text": "阿僧祇清淨寶，殊形異彩，光鑒映徹；",
+          "source_hash": "sha256:649433a76f83"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s041",
+          "index": 41,
+          "text": "阿僧祇寶山，以為垣牆，周匝圍遶，清淨無礙；",
+          "source_hash": "sha256:5e55c0692194"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s042",
+          "index": 42,
+          "text": "阿僧祇寶香，其香普熏一切世界；",
+          "source_hash": "sha256:167a780b9f6c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s043",
+          "index": 43,
+          "text": "阿僧祇寶化事，一一化事周遍法界；",
+          "source_hash": "sha256:2d211bfc4ad4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s044",
+          "index": 44,
+          "text": "阿僧祇寶光明，一一光明現一切光。",
+          "source_hash": "sha256:8c8be19bcebb"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s045",
+          "index": 45,
+          "text": "復有阿僧祇寶光明，清淨智光照了諸法。",
+          "source_hash": "sha256:30aa5408af6a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s046",
+          "index": 46,
+          "text": "復有阿僧祇無礙寶光明，一一光明周遍法界。",
+          "source_hash": "sha256:3bdcbb9550f4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s047",
+          "index": 47,
+          "text": "有阿僧祇寶處，一切諸寶皆悉具足。",
+          "source_hash": "sha256:d83d14eb534e"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s048",
+          "index": 48,
+          "text": "阿僧祇寶藏，開示一切正法藏寶。",
+          "source_hash": "sha256:349dbdf8b142"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s049",
+          "index": 49,
+          "text": "阿僧祇寶幢，如來幢相迥然高出。",
+          "source_hash": "sha256:7ac456c38b70"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s050",
+          "index": 50,
+          "text": "阿僧祇寶賢，大智賢像，具足清淨。",
+          "source_hash": "sha256:2890613cf216"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s051",
+          "index": 51,
+          "text": "阿僧祇寶園，生諸菩薩三昧快樂。",
+          "source_hash": "sha256:bba10f74da02"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s052",
+          "index": 52,
+          "text": "阿僧祇寶音，如來妙音，普示世間。",
+          "source_hash": "sha256:38b02ec1df4f"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s053",
+          "index": 53,
+          "text": "阿僧祇寶形，其一一形皆放無量妙法光明。",
+          "source_hash": "sha256:9a3723917745"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s054",
+          "index": 54,
+          "text": "阿僧祇寶相，其一一相悉超眾相。",
+          "source_hash": "sha256:4fbf71192474"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s055",
+          "index": 55,
+          "text": "阿僧祇寶威儀，見者皆生菩薩喜樂。",
+          "source_hash": "sha256:bacd3f0926ad"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s056",
+          "index": 56,
+          "text": "阿僧祇寶聚，見者皆生智慧寶聚。",
+          "source_hash": "sha256:f9de570a1098"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s057",
+          "index": 57,
+          "text": "阿僧祇寶安住，見者皆生善住寶心。",
+          "source_hash": "sha256:64bd51a52320"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s058",
+          "index": 58,
+          "text": "阿僧祇寶衣服，其有著者，生諸菩薩無比三昧。",
+          "source_hash": "sha256:67c7db903662"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s059",
+          "index": 59,
+          "text": "阿僧祇寶袈裟，其有著者，纔始發心則得善見陀羅尼門。",
+          "source_hash": "sha256:8f1472265c56"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s060",
+          "index": 60,
+          "text": "阿僧祇寶修習，其有見者，知一切寶皆是業果，決定清淨。",
+          "source_hash": "sha256:902714c6ec4c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s061",
+          "index": 61,
+          "text": "阿僧祇寶無礙知見，其有見者，得了一切清淨法眼。",
+          "source_hash": "sha256:234597777a9f"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s062",
+          "index": 62,
+          "text": "阿僧祇寶光藏，其有見者，則得成就大智慧藏。",
+          "source_hash": "sha256:4a24318946a7"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s063",
+          "index": 63,
+          "text": "阿僧祇寶座，佛坐其上大師子吼。",
+          "source_hash": "sha256:377e2d1ff663"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s064",
+          "index": 64,
+          "text": "阿僧祇寶燈，常放清淨智慧光明。",
+          "source_hash": "sha256:6b31c7dc51a7"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s065",
+          "index": 65,
+          "text": "阿僧祇寶多羅樹，次第行列，繚以寶繩，莊嚴清淨。",
+          "source_hash": "sha256:6ab2467edd50"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s066",
+          "index": 66,
+          "text": "其樹復有阿僧祇寶幹，從身聳擢，端直圓潔；",
+          "source_hash": "sha256:5f32f587d3a8"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s067",
+          "index": 67,
+          "text": "阿僧祇寶枝，種種眾寶莊嚴稠密，不思議鳥翔集其中，常吐妙音宣揚正法；",
+          "source_hash": "sha256:2e3a8ea27289"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s068",
+          "index": 68,
+          "text": "阿僧祇寶葉，放大智光，遍一切處；",
+          "source_hash": "sha256:0e32222c24c0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s069",
+          "index": 69,
+          "text": "阿僧祇寶華，一一華上，無量菩薩結跏趺坐遍遊法界；",
+          "source_hash": "sha256:641c018b61f2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s070",
+          "index": 70,
+          "text": "阿僧祇寶果，見者當得一切智智不退轉果。",
+          "source_hash": "sha256:cbafa57ad189"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s071",
+          "index": 71,
+          "text": "阿僧祇寶聚落，見者捨離世聚落法。",
+          "source_hash": "sha256:e1bb94215169"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s072",
+          "index": 72,
+          "text": "阿僧祇寶都邑，無礙眾生於中盈滿。",
+          "source_hash": "sha256:be6894c364bb"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s073",
+          "index": 73,
+          "text": "阿僧祇寶宮殿，王處其中，具足菩薩那羅延身，勇猛堅固，被法甲冑，心無退轉。",
+          "source_hash": "sha256:13a1ef7da76a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s074",
+          "index": 74,
+          "text": "阿僧祇寶舍，入者能除戀舍宅心。",
+          "source_hash": "sha256:a529e650a33d"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s075",
+          "index": 75,
+          "text": "阿僧祇寶衣，著者能令解了無著。",
+          "source_hash": "sha256:720b15f1c93e"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s076",
+          "index": 76,
+          "text": "阿僧祇寶宮殿，出家菩薩充滿其中。",
+          "source_hash": "sha256:fb992fe02f4e"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s077",
+          "index": 77,
+          "text": "阿僧祇寶珍玩，見者咸生無量歡喜。",
+          "source_hash": "sha256:356794f33892"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s078",
+          "index": 78,
+          "text": "阿僧祇寶輪，放不思議智慧光明轉不退輪。",
+          "source_hash": "sha256:17edcd5666ce"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s079",
+          "index": 79,
+          "text": "阿僧祇寶跋陀樹，因陀羅網莊嚴清淨。",
+          "source_hash": "sha256:9e82b987cc4b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s080",
+          "index": 80,
+          "text": "阿僧祇寶地，不思議寶間錯莊嚴。",
+          "source_hash": "sha256:64bb444ff921"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s081",
+          "index": 81,
+          "text": "阿僧祇寶吹，其音清亮充滿法界。",
+          "source_hash": "sha256:5db453e441ed"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s082",
+          "index": 82,
+          "text": "阿僧祇寶鼓，妙音克諧，窮劫不絕。",
+          "source_hash": "sha256:4a2fda5887cd"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s083",
+          "index": 83,
+          "text": "阿僧祇寶眾生，盡能攝持無上法寶。",
+          "source_hash": "sha256:66660ae277d7"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s084",
+          "index": 84,
+          "text": "阿僧祇寶身，具足無量功德妙寶。",
+          "source_hash": "sha256:c9b10907162a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s085",
+          "index": 85,
+          "text": "阿僧祇寶口，常演一切妙法寶音。",
+          "source_hash": "sha256:72afb35fd676"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s086",
+          "index": 86,
+          "text": "阿僧祇寶心，具清淨意大智願寶。",
+          "source_hash": "sha256:c8ac772945e0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s087",
+          "index": 87,
+          "text": "阿僧祇寶念，斷諸愚惑，究竟堅固一切智寶。",
+          "source_hash": "sha256:90bb77ffde74"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s088",
+          "index": 88,
+          "text": "阿僧祇寶明，誦持一切諸佛法寶。",
+          "source_hash": "sha256:013e9d545f2f"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s089",
+          "index": 89,
+          "text": "阿僧祇寶慧，決了一切諸佛法藏。",
+          "source_hash": "sha256:5c21b633ea90"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s090",
+          "index": 90,
+          "text": "阿僧祇寶智，得大圓滿一切智寶。",
+          "source_hash": "sha256:90782b6d2e99"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s091",
+          "index": 91,
+          "text": "阿僧祇寶眼，鑒十力寶，無所障礙。",
+          "source_hash": "sha256:ef5faa9cd112"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s092",
+          "index": 92,
+          "text": "阿僧祇寶耳，聽聞無量，盡法界聲，清淨無礙。",
+          "source_hash": "sha256:32e9452ba03d"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s093",
+          "index": 93,
+          "text": "阿僧祇寶鼻，常嗅隨順清淨寶香。",
+          "source_hash": "sha256:31e8dc43b810"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s094",
+          "index": 94,
+          "text": "阿僧祇寶舌，能說無量諸語言法。",
+          "source_hash": "sha256:0365e2eb641c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s095",
+          "index": 95,
+          "text": "阿僧祇寶身，遍遊十方而無罣礙。",
+          "source_hash": "sha256:8dabc5c6444c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s096",
+          "index": 96,
+          "text": "阿僧祇寶意，常勤修習普賢行願。",
+          "source_hash": "sha256:58d5d1a6bda4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s097",
+          "index": 97,
+          "text": "阿僧祇寶音，淨妙音聲遍十方界。",
+          "source_hash": "sha256:4df2142c2f10"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s098",
+          "index": 98,
+          "text": "阿僧祇寶身業，一切所作以智為首。",
+          "source_hash": "sha256:0dd6247be221"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s099",
+          "index": 99,
+          "text": "阿僧祇寶語業，常說修行無礙智寶。",
+          "source_hash": "sha256:3ecbe6833eba"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0004_s100",
+          "index": 100,
+          "text": "阿僧祇寶意業，得無障礙廣大智寶，究竟圓滿。』",
+          "source_hash": "sha256:e96948c98b70"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0005_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0005_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩於彼一切諸佛剎中，於一佛剎、一方、一處、一毛端量，有無量無邊不可說數諸大菩薩，皆悉成就清淨智慧，充滿而住。",
+          "source_hash": "sha256:e8d44d52186c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0005_s003",
+          "index": 3,
+          "text": "如一佛剎、一方、一處、一毛端量，如是盡虛空遍法界一一佛剎、一一方、一一處、一一毛端量，悉亦如是。",
+          "source_hash": "sha256:a1b342c20d11"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0005_s004",
+          "index": 4,
+          "text": "是為菩薩摩訶薩以諸善根而為迴向，普願一切諸佛國土悉具種種妙寶莊嚴。",
+          "source_hash": "sha256:76c2a0bd803f"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0005_s005",
+          "index": 5,
+          "text": "如寶莊嚴，如是廣說；",
+          "source_hash": "sha256:45a4086fa03b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0005_s006",
+          "index": 6,
+          "text": "如是香莊嚴、華莊嚴、鬘莊嚴、塗香莊嚴、燒香莊嚴、末香莊嚴、衣莊嚴、蓋莊嚴、幢莊嚴、幡莊嚴、摩尼寶莊嚴，次第乃至過此百倍皆如寶莊嚴，如是廣說。",
+          "source_hash": "sha256:1ec78148b34c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0006",
+      "index": 6,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0006_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以法施等所集善根，為長養一切善根故迴向；",
+          "source_hash": "sha256:f85bfbeb7415"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s003",
+          "index": 3,
+          "text": "為嚴淨一切佛剎故迴向；",
+          "source_hash": "sha256:75291a471cb6"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s004",
+          "index": 4,
+          "text": "為成就一切眾生故迴向；",
+          "source_hash": "sha256:723fe9fdc1ba"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s005",
+          "index": 5,
+          "text": "為令一切眾生皆心淨不動故迴向；",
+          "source_hash": "sha256:e80b54309b47"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s006",
+          "index": 6,
+          "text": "為令一切眾生皆入甚深佛法故迴向；",
+          "source_hash": "sha256:9cefaff59030"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s007",
+          "index": 7,
+          "text": "為令一切眾生皆得無能過清淨功德故迴向；",
+          "source_hash": "sha256:de1734c6161b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s008",
+          "index": 8,
+          "text": "為令一切眾生皆得不可壞清淨福力故迴向；",
+          "source_hash": "sha256:afce93aae0f8"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s009",
+          "index": 9,
+          "text": "為令一切眾生皆得無盡智力，度諸眾生令入佛法故迴向；",
+          "source_hash": "sha256:0b232dbf9521"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s010",
+          "index": 10,
+          "text": "為令一切眾生皆得平等無量清淨言音故迴向；",
+          "source_hash": "sha256:2b61ba4b264b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s011",
+          "index": 11,
+          "text": "為令一切眾生皆得平等無礙眼，成就盡虛空遍法界等智慧故迴向；",
+          "source_hash": "sha256:3564d733cae2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s012",
+          "index": 12,
+          "text": "為令一切眾生皆得清淨念，知前際劫一切世界故迴向；",
+          "source_hash": "sha256:398387f1ffc4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s013",
+          "index": 13,
+          "text": "為令一切眾生皆得無礙大智慧，悉能決了一切法藏故迴向；",
+          "source_hash": "sha256:75ea2a79b4c3"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s014",
+          "index": 14,
+          "text": "為令一切眾生皆得無限量大菩提，周遍法界無所障礙故迴向；",
+          "source_hash": "sha256:7cfabcea8feb"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s015",
+          "index": 15,
+          "text": "為令一切眾生皆得平等無分別同體善根故迴向；",
+          "source_hash": "sha256:10076419cfa0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s016",
+          "index": 16,
+          "text": "為令一切眾生皆得一切功德具足莊嚴清淨身、語、意業故迴向；",
+          "source_hash": "sha256:69098b092f55"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s017",
+          "index": 17,
+          "text": "為令一切眾生皆得同於普賢行故迴向；",
+          "source_hash": "sha256:23f371f14dfd"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s018",
+          "index": 18,
+          "text": "為令一切眾生皆得入一切同體清淨佛剎故迴向；",
+          "source_hash": "sha256:ce6c4f7e8fb0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s019",
+          "index": 19,
+          "text": "為令一切眾生悉觀察一切智，皆趣入圓滿故迴向；",
+          "source_hash": "sha256:10a794cb442d"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s020",
+          "index": 20,
+          "text": "為令一切眾生皆得遠離不平等善根故迴向；",
+          "source_hash": "sha256:6729c5879b38"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s021",
+          "index": 21,
+          "text": "為令一切眾生皆得平等無異相，深心次第圓滿一切智故迴向；",
+          "source_hash": "sha256:5147a069e0e6"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s022",
+          "index": 22,
+          "text": "為令一切眾生皆得安住一切白法故迴向；",
+          "source_hash": "sha256:0b8f82ff8656"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s023",
+          "index": 23,
+          "text": "為令一切眾生皆於一念中證一切智得究竟故迴向；",
+          "source_hash": "sha256:65bbab39160c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0006_s024",
+          "index": 24,
+          "text": "為令一切眾生皆成滿清淨一切智道故迴向。",
+          "source_hash": "sha256:258b076b095b"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0007",
+      "index": 7,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0007_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以諸善根普為一切眾生如是迴向已，復以此善根，欲普圓滿演說一切清淨行法力故迴向；",
+          "source_hash": "sha256:b7122728e8c4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s003",
+          "index": 3,
+          "text": "欲成就清淨行威力，得不可說不可說法海故迴向；",
+          "source_hash": "sha256:2bbdb78cd49a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s004",
+          "index": 4,
+          "text": "欲於一一法海，具足無量等法界清淨智光明故迴向；",
+          "source_hash": "sha256:00b527e47f23"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s005",
+          "index": 5,
+          "text": "欲開示演說一切法差別句義故迴向；",
+          "source_hash": "sha256:8bd37d707d6e"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s006",
+          "index": 6,
+          "text": "欲成就無邊廣大一切法光明三昧故迴向；",
+          "source_hash": "sha256:0fee1f574d6c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s007",
+          "index": 7,
+          "text": "欲隨順三世諸佛辯才故迴向；",
+          "source_hash": "sha256:763f80147afc"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s008",
+          "index": 8,
+          "text": "欲成就去、來、現在一切佛自在身故迴向；",
+          "source_hash": "sha256:9e5f7002780c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s009",
+          "index": 9,
+          "text": "為尊重一切佛可愛樂無障礙法故迴向；",
+          "source_hash": "sha256:3db839bb0cd5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s010",
+          "index": 10,
+          "text": "為滿足大悲心，救護一切眾生常無退轉故迴向；",
+          "source_hash": "sha256:5ebdea180abf"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s011",
+          "index": 11,
+          "text": "欲成就不思議差別法、無障礙智，心無垢染，諸根清淨，普入一切眾會道場故迴向；",
+          "source_hash": "sha256:db65f9da64c6"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s012",
+          "index": 12,
+          "text": "欲於一切若覆若仰、若麁若細、若廣若狹、小大染淨，如是等諸佛國土，常轉平等不退法輪故迴向；",
+          "source_hash": "sha256:51217a76ad83"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s013",
+          "index": 13,
+          "text": "欲於念念中得無所畏、無有窮盡種種辯才妙法光明開示演說故迴向；",
+          "source_hash": "sha256:c75ac22ac4fb"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s014",
+          "index": 14,
+          "text": "為樂求眾善，發心修習，諸根轉勝，獲一切法大神通智，盡能了知一切諸法故迴向；",
+          "source_hash": "sha256:6ac4c9b550d1"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0007_s015",
+          "index": 15,
+          "text": "欲於一切眾會道場親近供養，為一切眾生演一切法咸令歡喜故迴向。",
+          "source_hash": "sha256:2788378b906f"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0008",
+      "index": 8,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0008_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0008_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩又以此善根如是迴向，所謂：『以住法界無量住迴向，以住法界無量身業迴向，以住法界無量語業迴向，以住法界無量意業迴向，以住法界無量色平等迴向，以住法界無量受、想、行、識平等迴向，以住法界無量蘊平等迴向，以住法界無量界平等迴向，以住法界無量處平等迴向，以住法界無量內平等迴向，以住法界無量外平等迴向，以住法界無量發起平等迴向，以住法界無量深心平等迴向，以住法界無量方便平等迴向，以住法界無量信解平等迴向，以住法界無量諸根平等迴向，以住法界無量初、中、後際平等迴向，以住法界無量業報平等迴向，以住法界無量染淨平等迴向，以住法界無量眾生平等迴向，以住法界無量佛剎平等迴向，以住法界無量法平等迴向，以住法界無量世間光明平等迴向，以住法界無量諸佛菩薩平等迴向，以住法界無量菩薩行願平等迴向，以住法界無量菩薩出離平等迴向，以住法界無量菩薩教化調伏平等迴向，以住法界無量法界無二平等迴向，以住法界無量如來眾會道場平等迴向。』",
+          "source_hash": "sha256:b5d5709da910"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0009",
+      "index": 9,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0009_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0009_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩如是迴向時，安住法界無量平等清淨身，安住法界無量平等清淨語，安住法界無量平等清淨心，安住法界無量平等諸菩薩清淨行願，安住法界無量平等清淨眾會道場，安住法界無量平等為一切菩薩廣說諸法清淨智，安住法界無量平等能入盡法界一切世界身，安住法界無量平等一切法光明清淨無畏；",
+          "source_hash": "sha256:b5f2c3091956"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0009_s003",
+          "index": 3,
+          "text": "能以一音盡斷一切眾生疑網，隨其根欲皆令歡喜，住於無上一切種智、力、無所畏、自在神通、廣大功德、出離法中。",
+          "source_hash": "sha256:26a1e9956fda"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0010",
+      "index": 10,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0010_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0010_s002",
+          "index": 2,
+          "text": "是為菩薩摩訶薩第十住等法界無量迴向。",
+          "source_hash": "sha256:85d26e111ee1"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0010_s003",
+          "index": 3,
+          "text": "菩薩摩訶薩以法施等一切善根如是迴向時，成滿普賢無量無邊菩薩行願，悉能嚴淨盡虛空等法界一切佛剎，令一切眾生亦得如是，具足成就無邊智慧，了一切法，於念念中見一切佛出興於世，於念念中見一切佛無量無邊自在力，所謂：廣大自在力、無著自在力、無礙自在力、不思議自在力、淨一切眾生自在力、立一切世界自在力、現不可說語言自在力、隨時應現自在力、住不退轉神通智自在力、演說一切無邊法界𢔌無有餘自在力、出生普賢菩薩無邊際眼自在力、以無礙耳識聞持無量諸佛正法自在力、一身結跏趺坐周遍十方無量法界於諸眾生無所迫隘自在力、以圓滿智普入三世無量法自在力。",
+          "source_hash": "sha256:81cb14e4279b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0010_s004",
+          "index": 4,
+          "text": "又得無量清淨，所謂：一切眾生清淨、一切佛剎清淨、一切法清淨、一切處遍知智清淨、遍虛空界無邊智清淨、得一切差別言音智以種種言音普應眾生清淨、放無量圓滿光普照一切無邊世界清淨、出生一切三世菩薩行智清淨、一念中普入三世一切諸佛眾會道場智清淨、入無邊一切世間令一切眾生皆作所應作清淨。",
+          "source_hash": "sha256:80a8c68305b5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0010_s005",
+          "index": 5,
+          "text": "如是等皆得具足，皆得成就，皆已修治，皆得平等，皆悉現前，皆悉知見，皆悉悟入，皆已觀察，皆得清淨，到於彼岸。」",
+          "source_hash": "sha256:90743459cd6d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0011",
+      "index": 11,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0011_s001",
+          "index": 1,
+          "text": "爾時，佛神力故，十方各百萬佛剎微塵數世界六種震動，所謂：動、遍動、等遍動，起、遍起、等遍起，涌、遍涌、等遍涌，震、遍震、等遍震，吼、遍吼、等遍吼，擊、遍擊、等遍擊。",
+          "source_hash": "sha256:2084cfdaf902"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s002",
+          "index": 2,
+          "text": "佛神力故，法如是故，雨眾天華、天鬘、天末香、天諸雜香、天衣服、天珍寶、天莊嚴具、天摩尼寶、天沈水香、天栴檀香、天上妙蓋、天種種幢、天雜色幡、阿僧祇諸天身；",
+          "source_hash": "sha256:9dbdcea8895c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s003",
+          "index": 3,
+          "text": "無量百千億不可說天妙法音、不可思議天讚佛音、阿僧祇天歡喜音，咸稱善哉；",
+          "source_hash": "sha256:6eb1b0e3879f"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s004",
+          "index": 4,
+          "text": "無量阿僧祇百千那由他諸天恭敬禮拜；",
+          "source_hash": "sha256:36aa4be92671"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s005",
+          "index": 5,
+          "text": "無數天子常念諸佛，希求如來無量功德，心不捨離；",
+          "source_hash": "sha256:7050fe689797"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s006",
+          "index": 6,
+          "text": "無數天子作眾妓樂，歌詠讚歎供養如來；",
+          "source_hash": "sha256:79963150ea9a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s007",
+          "index": 7,
+          "text": "百千阿僧祇諸天放大光明，普照盡虛空遍法界一切佛剎，現無量阿僧祇諸佛境界；",
+          "source_hash": "sha256:3d480582398b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0011_s008",
+          "index": 8,
+          "text": "如來化身出過諸天，如於此世界兜率陀天宮說如是法，周遍十方一切世界兜率天宮悉亦如是。",
+          "source_hash": "sha256:906d0be7b6c3"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0012",
+      "index": 12,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0012_s001",
+          "index": 1,
+          "text": "爾時，復以佛神力故，十方各過百萬佛剎微塵數世界外，各有百萬佛剎微塵數諸菩薩而來集會，周遍十方，咸作是言：",
+          "source_hash": "sha256:f1626654eb4a"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0013",
+      "index": 13,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0013_s001",
+          "index": 1,
+          "text": "「善哉善哉！",
+          "source_hash": "sha256:6bf62901a782"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s002",
+          "index": 2,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s003",
+          "index": 3,
+          "text": "乃能說此諸大迴向。",
+          "source_hash": "sha256:202bc6ae24b2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s004",
+          "index": 4,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s005",
+          "index": 5,
+          "text": "我等皆同一號，名：金剛幢，悉從金剛光世界金剛幢佛所來詣此土。",
+          "source_hash": "sha256:bae9978c64e5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s006",
+          "index": 6,
+          "text": "彼諸世界悉以佛神力故而說是法，眾會眷屬、文辭句義，皆亦如是，不增不減。",
+          "source_hash": "sha256:0cdb90e6ec2b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s007",
+          "index": 7,
+          "text": "我等皆承佛神力，從彼土來為汝作證。",
+          "source_hash": "sha256:35a7b8730ba2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0013_s008",
+          "index": 8,
+          "text": "如我來此眾會為汝作證，十方所有一切世界兜率天宮寶莊嚴殿諸菩薩眾來為作證，亦復如是。」",
+          "source_hash": "sha256:2a4a4f10a39e"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0014",
+      "index": 14,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0014_s001",
+          "index": 1,
+          "text": "爾時，金剛幢菩薩承佛神力，觀察十方一切眾會暨于法界已，善知文義，增廣大心，大悲普覆一切眾生，繫心安住三世佛種，善入一切佛功德法，成就諸佛自在之身，觀諸眾生心之所樂，及其所種一切善根悉分別知，隨順法身，為現清淨妙色之身，即於是時而說頌曰：",
+          "source_hash": "sha256:0221806e66bc"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0015",
+      "index": 15,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0015_s001",
+          "index": 1,
+          "text": "「菩薩成就法智慧，悟解無邊正法門，為法光明調御師，了知無礙真實法。",
+          "source_hash": "sha256:7f831683537a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s002",
+          "index": 2,
+          "text": "菩薩為法大導師，開示甚深難得法，引導十方無量眾，悉令安住正法中。",
+          "source_hash": "sha256:d422b34569ed"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s003",
+          "index": 3,
+          "text": "菩薩已飲佛法海，法雲普雨十方界，法日出現於世間，闡揚妙法利群生。",
+          "source_hash": "sha256:18a7c662f7f8"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s004",
+          "index": 4,
+          "text": "常為難遇法施主，了知入法巧方便，法光清淨照其心，於世說法恒無畏。",
+          "source_hash": "sha256:9f7d10697a25"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s005",
+          "index": 5,
+          "text": "善修於法自在心，悉能悟入諸法門，成就甚深妙法海，普為眾生擊法鼓。",
+          "source_hash": "sha256:f7759fc71e52"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s006",
+          "index": 6,
+          "text": "宣說甚深希有法，以法長養諸功德，具足清淨法喜心，示現世間佛法藏。",
+          "source_hash": "sha256:cb3d44f4c148"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s007",
+          "index": 7,
+          "text": "諸佛法王所灌頂，成就法性智藏身，悉能解了法實相，安住一切眾善法。",
+          "source_hash": "sha256:d3dbc764b12d"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s008",
+          "index": 8,
+          "text": "菩薩修行第一施，一切如來所讚喜，所作皆蒙佛忍可，以此成就人中尊。",
+          "source_hash": "sha256:4ef4a6941734"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s009",
+          "index": 9,
+          "text": "菩薩成就妙法身，親從諸佛法化生，為利眾生作法燈，演說無量最勝法。",
+          "source_hash": "sha256:49ffb80dd633"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s010",
+          "index": 10,
+          "text": "隨所修行妙法施，則亦觀察彼善根，所作眾善為眾生，悉以智慧而迴向。",
+          "source_hash": "sha256:398d681352d5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s011",
+          "index": 11,
+          "text": "所有成佛功德法，悉以迴施諸群生，願令一切皆清淨，到佛莊嚴之彼岸。",
+          "source_hash": "sha256:25887a842ea0"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s012",
+          "index": 12,
+          "text": "十方佛剎無有量，悉具無量大莊嚴，如是莊嚴不可思，盡以莊嚴一國土。",
+          "source_hash": "sha256:0021037ed9f2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s013",
+          "index": 13,
+          "text": "如來所有清淨智，願令眾生皆具足，猶如普賢真佛子，一切功德自莊嚴。",
+          "source_hash": "sha256:a5b34ac5969c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s014",
+          "index": 14,
+          "text": "成就廣大神通力，往詣世界悉周遍，一切眾生無有餘，皆使修行菩薩道。",
+          "source_hash": "sha256:aa8c0481783d"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s015",
+          "index": 15,
+          "text": "諸佛如來所開悟，十方無量諸眾生，一切皆令如普賢，具足修行最上行。",
+          "source_hash": "sha256:e786402fa78a"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s016",
+          "index": 16,
+          "text": "諸佛菩薩所成就，種種差別諸功德，如是功德無有邊，願使眾生悉圓滿。",
+          "source_hash": "sha256:77f4af8a413c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s017",
+          "index": 17,
+          "text": "菩薩具足自在力，所應學處皆往學，示現一切大神通，普詣十方無量土。",
+          "source_hash": "sha256:438def27e137"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s018",
+          "index": 18,
+          "text": "菩薩能於一念頃，覲等眾生無數佛，又復於一毛端中，盡攝諸法皆明見。",
+          "source_hash": "sha256:7535794b35a4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s019",
+          "index": 19,
+          "text": "世間眾生無有量，菩薩悉能分別知，諸佛無量等眾生，大心供養咸令盡。",
+          "source_hash": "sha256:3ad1a67a7717"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s020",
+          "index": 20,
+          "text": "種種名香上妙華，眾寶衣裳及幡蓋，分布法界咸充滿，發心普供十方佛。",
+          "source_hash": "sha256:88af9ec21b7b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s021",
+          "index": 21,
+          "text": "一毛孔中悉明見，不思議數無量佛，一切毛孔皆如是，普禮一切世間燈。",
+          "source_hash": "sha256:265566515411"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s022",
+          "index": 22,
+          "text": "舉身次第恭敬禮，如是無邊諸最勝，亦以言辭普稱讚，窮盡未來一切劫。",
+          "source_hash": "sha256:97a7273c06f3"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s023",
+          "index": 23,
+          "text": "一如來所供養具，其數無量等眾生，如是供養一如來，一切如來亦復然。",
+          "source_hash": "sha256:fe5f29709ca1"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s024",
+          "index": 24,
+          "text": "供養讚歎諸如來，盡彼世間一切劫，世間劫數可終盡，菩薩供養無休懈。",
+          "source_hash": "sha256:c288908cd9e3"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s025",
+          "index": 25,
+          "text": "一切世間種種劫，於爾所劫修諸行，恭敬供養一如來，盡一切劫無厭足。",
+          "source_hash": "sha256:b94834a069c8"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s026",
+          "index": 26,
+          "text": "如無量劫供一佛，供一切佛皆如是，亦不分別是劫數，於所供養生疲厭。",
+          "source_hash": "sha256:941f0380cdc5"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s027",
+          "index": 27,
+          "text": "法界廣大無邊際，菩薩觀察悉明了，以大蓮華遍布中，施等眾生無量佛。",
+          "source_hash": "sha256:babe047fd890"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s028",
+          "index": 28,
+          "text": "寶華香色皆圓滿，清淨莊嚴甚微妙，一切世間無可諭，持以供養人中尊。",
+          "source_hash": "sha256:e0cc92078f67"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s029",
+          "index": 29,
+          "text": "眾生數等無量剎，諸妙寶蓋滿其中，悉以供養一如來，供一切佛皆如是。",
+          "source_hash": "sha256:51b0cb5eae56"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s030",
+          "index": 30,
+          "text": "塗香無比最殊勝，一切世間未曾有，以此供養天人師，窮盡眾生數等劫。",
+          "source_hash": "sha256:4805d5e2f9fa"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s031",
+          "index": 31,
+          "text": "末香燒香上妙華，眾寶衣服莊嚴具，如是供養諸最勝，歡喜奉事無厭足。",
+          "source_hash": "sha256:e97565a80ade"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s032",
+          "index": 32,
+          "text": "等眾生數照世燈，念念成就大菩提，亦以無邊偈稱述，供養人中調御者。",
+          "source_hash": "sha256:8445e0b3355c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s033",
+          "index": 33,
+          "text": "如眾生數佛世尊，皆修無上妙供養，如眾生數無量劫，如是讚歎無窮盡。",
+          "source_hash": "sha256:b2d893263c7c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s034",
+          "index": 34,
+          "text": "如是供養諸佛時，以佛神力皆周遍，悉見十方無量佛，安住普賢菩薩行。",
+          "source_hash": "sha256:293372901d59"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s035",
+          "index": 35,
+          "text": "過去未來及現在，所有一切諸善根，令我常修普賢行，速得安住普賢地。",
+          "source_hash": "sha256:9c05d6d8213b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s036",
+          "index": 36,
+          "text": "一切如來所知見，世間無量諸眾生，悉願具足如普賢，為聰慧者所稱讚。",
+          "source_hash": "sha256:54eebd6a7df4"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s037",
+          "index": 37,
+          "text": "此是十方諸大士，共所修治迴向行，諸佛如來為我說，此迴向行最無上。",
+          "source_hash": "sha256:049fe6a9af9b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s038",
+          "index": 38,
+          "text": "十方世界無有餘，其中一切諸眾生，莫不咸令得開覺，悉使常如普賢行。",
+          "source_hash": "sha256:52b4f675bffd"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s039",
+          "index": 39,
+          "text": "如其迴向行布施，亦復堅持於禁戒，精進長時無退怯，忍辱柔和心不動，禪定持心常一緣，智慧了境同三昧，去來現在皆通達，世間無有得其邊。",
+          "source_hash": "sha256:e02c3149a8e2"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s040",
+          "index": 40,
+          "text": "菩薩身心及語業，如是所作皆清淨，一切修行無有餘，悉與普賢菩薩等。",
+          "source_hash": "sha256:53b9b4aaaf51"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s041",
+          "index": 41,
+          "text": "譬如法界無分別，戲論染著皆永盡，亦如涅槃無障礙，心常如是離諸取。",
+          "source_hash": "sha256:8a5fc2a15e9c"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s042",
+          "index": 42,
+          "text": "智者所有迴向法，諸佛如來已開示，種種善根悉迴向，是故能成菩薩道。",
+          "source_hash": "sha256:280fd71d8a59"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s043",
+          "index": 43,
+          "text": "佛子善學此迴向，無量行願悉成滿，攝取法界盡無餘，是故能成善逝力。",
+          "source_hash": "sha256:a087a8d9773b"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s044",
+          "index": 44,
+          "text": "若欲成就佛所說，菩薩廣大殊勝行，宜應善住此迴向，是諸佛子號普賢。",
+          "source_hash": "sha256:307c2af02767"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s045",
+          "index": 45,
+          "text": "一切眾生猶可數，三世心量亦可知，如是普賢諸佛子，功德邊際無能測。",
+          "source_hash": "sha256:8c5e99d482f8"
+        },
+        {
+          "sentence_id": "T10n0279_033_p0015_s046",
+          "index": 46,
+          "text": "一毛度空可得邊，眾剎為塵可知數，如是大仙諸佛子，所住行願無能量。」",
+          "source_hash": "sha256:7b4747eff00f"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_033_p0016",
+      "index": 16,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_033_p0016_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第三十三",
+          "source_hash": "sha256:1c240c2b4680"
+        }
+      ]
+    }
+  ]
+}
