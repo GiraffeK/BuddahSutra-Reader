@@ -1,0 +1,2602 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA GitHub xml-p5a (T10n0279.xml)",
+  "sutra_id": "T10n0279",
+  "sutra_title": "大方廣佛華嚴經",
+  "edition": "八十華嚴（唐・實叉難陀譯）",
+  "translator": "唐 實叉難陀譯",
+  "fascicle": 44,
+  "fascicle_count": 80,
+  "fascicle_title": "卷第44・28 十通品",
+  "paragraphs": [
+    {
+      "paragraph_id": "T10n0279_044_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0001_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第四十四",
+          "source_hash": "sha256:765f563c859d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0002",
+      "index": 2,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0002_s001",
+          "index": 1,
+          "text": "于闐國三藏實叉難陀奉制譯",
+          "source_hash": "sha256:21bcf9513e55"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0003",
+      "index": 3,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0003_s001",
+          "index": 1,
+          "text": "十通品第二十八",
+          "source_hash": "sha256:cfa49ed5d101"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0004",
+      "index": 4,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0004_s001",
+          "index": 1,
+          "text": "爾時，普賢菩薩摩訶薩告諸菩薩言：",
+          "source_hash": "sha256:d7046a045e2f"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0005_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0005_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩有十種通。",
+          "source_hash": "sha256:8bbf61348b10"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0005_s003",
+          "index": 3,
+          "text": "何者為十？",
+          "source_hash": "sha256:9a806289b4ce"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0006",
+      "index": 6,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0006_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0006_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以他心智通，知一三千大千世界眾生心差別，所謂：善心、不善心、廣心、狹心、大心、小心、順生死心、背生死心、聲聞心、獨覺心、菩薩心、聲聞行心、獨覺行心、菩薩行心、天心、龍心、夜叉心、乾闥婆心、阿脩羅心、迦樓羅心、緊那羅心、摩睺羅伽心、人心、非人心、地獄心、畜生心、閻魔王處心、餓鬼心、諸難處眾生心，如是等無量差別種種眾生心悉分別知。",
+          "source_hash": "sha256:898eca03f5b3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0006_s003",
+          "index": 3,
+          "text": "如一世界，如是百世界、千世界、百千世界、百千億那由他世界，乃至不可說不可說佛剎微塵數世界中所有眾生心悉分別知。",
+          "source_hash": "sha256:0353f752d7df"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0006_s004",
+          "index": 4,
+          "text": "是名：菩薩摩訶薩第一善知他心智神通。",
+          "source_hash": "sha256:3b3a7dedc251"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0007",
+      "index": 7,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0007_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0007_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以無礙清淨天眼智通，見無量不可說不可說佛剎微塵數世界中眾生，死此生彼，善趣、惡趣，福相、罪相，或好或醜，或垢或淨。",
+          "source_hash": "sha256:a6700b97d61c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0007_s003",
+          "index": 3,
+          "text": "如是品類無量眾生，所謂：天眾、龍眾、夜叉眾、乾闥婆眾、阿脩羅眾、迦樓羅眾、緊那羅眾、摩睺羅伽眾、人眾、非人眾、微細身眾生眾、廣大身眾生眾、小眾、大眾，如是種種眾生眾中，以無礙眼悉皆明見；",
+          "source_hash": "sha256:79819c37d0f8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0007_s004",
+          "index": 4,
+          "text": "隨所積集業、隨所受苦樂、隨心、隨分別、隨見、隨言說、隨因、隨業、隨所緣、隨所起，悉皆見之，無有錯謬。",
+          "source_hash": "sha256:8365f9d0f39e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0007_s005",
+          "index": 5,
+          "text": "是名：菩薩摩訶薩第二無礙天眼智神通。",
+          "source_hash": "sha256:724104f0ad0e"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0008",
+      "index": 8,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0008_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0008_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以宿住隨念智通，能知自身及不可說不可說佛剎微塵數世界中一切眾生，過去不可說不可說佛剎微塵數劫宿住之事。",
+          "source_hash": "sha256:942e0c1cc3ef"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0008_s003",
+          "index": 3,
+          "text": "所謂：某處生，如是名，如是姓，如是種族，如是飲食，如是苦樂。",
+          "source_hash": "sha256:9c6d7cb73502"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0008_s004",
+          "index": 4,
+          "text": "從無始來，於諸有中，以因以緣，展轉滋長，次第相續，輪迴不絕，種種品類、種種國土、種種趣生、種種形相、種種業行、種種結使、種種心念、種種因緣、受生差別，如是等事皆悉了知。",
+          "source_hash": "sha256:c2e98f3107ac"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0008_s005",
+          "index": 5,
+          "text": "又憶過去爾所佛剎微塵數劫，爾所佛剎微塵數世界中，有爾所佛剎微塵數諸佛，一一佛如是名號，如是出興，如是眾會，如是父母，如是侍者，如是聲聞，如是最勝二大弟子，於如是城邑，如是出家，復於如是菩提樹下成最正覺，於如是處，坐如是座，演說如是若干經典，如是利益爾所眾生，於爾所時住於壽命，施作如是若干佛事，依無餘依般涅槃界而般涅槃，般涅槃後法住久近，如是一切悉能憶念。",
+          "source_hash": "sha256:46dc25e3fa19"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0008_s006",
+          "index": 6,
+          "text": "又憶念不可說不可說佛剎微塵數諸佛名號，一一名號有不可說不可說佛剎微塵數佛，從初發心，起願修行，供養諸佛，調伏眾生，眾會說法，壽命多少，神通變化，乃至入於無餘涅槃，般涅槃後法住久近，造立塔廟種種莊嚴，令諸眾生種植善根，皆悉能知。",
+          "source_hash": "sha256:94c963b9261b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0008_s007",
+          "index": 7,
+          "text": "是名：菩薩摩訶薩第三知過去際劫宿住智神通。",
+          "source_hash": "sha256:26562d9774e0"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0009",
+      "index": 9,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0009_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0009_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以知盡未來際劫智通，知不可說不可說佛剎微塵數世界中所有劫，一一劫中所有眾生，命終受生，諸有相續，業行果報，若善，若不善，若出離，若不出離，若決定，若不決定，若邪定，若正定，若善根與使俱，若善根不與使俱，若具足善根，若不具足善根，若攝取善根，若不攝取善根，若積集善根，若不積集善根，若積集罪法，若不積集罪法，如是一切皆能了知。",
+          "source_hash": "sha256:ddd084c56f4b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0009_s003",
+          "index": 3,
+          "text": "又知不可說不可說佛剎微塵數世界，盡未來際有不可說不可說佛剎微塵數劫，一一劫有不可說不可說佛剎微塵數諸佛名號，一一名號有不可說不可說佛剎微塵數諸佛如來，一一如來，從初發心，起願立行，供養諸佛，教化眾生，眾會說法，壽命多少，神通變化，乃至入於無餘涅槃，般涅槃後法住久近，造立塔廟種種莊嚴，令諸眾生種植善根，如是等事悉能了知。",
+          "source_hash": "sha256:d4447547e4dd"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0009_s004",
+          "index": 4,
+          "text": "是名：菩薩摩訶薩第四知盡未來際劫智神通。",
+          "source_hash": "sha256:18a698b21b8d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0010",
+      "index": 10,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0010_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩成就無礙清淨天耳，圓滿廣大，聰徹離障，了達無礙，具足成就，於諸一切所有音聲，欲聞、不聞，隨意自在。",
+          "source_hash": "sha256:9ef77bb914b6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s004",
+          "index": 4,
+          "text": "東方有不可說不可說佛剎微塵數佛，是諸佛所說、所示、所開、所演、所安立、所教化、所調伏、所憶念、所分別，甚深廣大、種種差別、無量方便、無量善巧清淨之法，於彼一切皆能受持。",
+          "source_hash": "sha256:7f6a4cff81d8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s005",
+          "index": 5,
+          "text": "又於其中若義、若文、若一人、若眾會，如其音辭，如其智慧，如所了達，如所示現，如所調伏，如其境界，如其所依，如其出道，於彼一切悉能記持，不忘不失，不斷不退，無迷無惑；",
+          "source_hash": "sha256:1d45806d88e2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s006",
+          "index": 6,
+          "text": "為他演說，令得悟解，終不忘失一文一句。",
+          "source_hash": "sha256:ac49a006d659"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s007",
+          "index": 7,
+          "text": "如東方，南、西、北方，四維、上、下，亦復如是。",
+          "source_hash": "sha256:69c3d34b791b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0010_s008",
+          "index": 8,
+          "text": "是名：菩薩摩訶薩第五無礙清淨天耳智神通。",
+          "source_hash": "sha256:e8c9d1729033"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0011",
+      "index": 11,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0011_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩住無體性神通、無作神通、平等神通、廣大神通、無量神通、無依神通、隨念神通、起神通、不起神通、不退神通、不斷神通、不壞神通、增長神通、隨詣神通。",
+          "source_hash": "sha256:f30942b38dce"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s003",
+          "index": 3,
+          "text": "此菩薩聞極遠一切世界中諸佛名，所謂：無數世界、無量世界乃至不可說不可說佛剎微塵數世界中諸佛名；",
+          "source_hash": "sha256:32b28063047b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s004",
+          "index": 4,
+          "text": "聞其名已，即自見身在彼佛所。",
+          "source_hash": "sha256:7d99661d250e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s005",
+          "index": 5,
+          "text": "彼諸世界或仰或覆，各各形狀，各各方所，各各差別，無邊無礙；",
+          "source_hash": "sha256:008cf932577d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s006",
+          "index": 6,
+          "text": "種種國土，種種時劫，無量功德各別莊嚴。",
+          "source_hash": "sha256:deebf9ea587f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s007",
+          "index": 7,
+          "text": "彼彼如來於中出現，示現神變，稱揚名號，無量無數，各各不同。",
+          "source_hash": "sha256:f3141598ee1d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s008",
+          "index": 8,
+          "text": "此菩薩一得聞彼諸如來名，不動本處，而見其身在彼佛所，禮拜尊重，承事供養，問菩薩法，入佛智慧，悉能了達諸佛國土道場眾會及所說法，至於究竟無所取著。",
+          "source_hash": "sha256:4de1d3ceec6a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s009",
+          "index": 9,
+          "text": "如是，經不可說不可說佛剎微塵數劫，普至十方而無所往，然詣佛剎觀佛聽法請道，無有斷絕，無有廢捨，無有休息，無有疲厭；",
+          "source_hash": "sha256:619db809619a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s010",
+          "index": 10,
+          "text": "修菩薩行，成就大願，悉令具足，曾無退轉，為令如來廣大種性不斷絕故。",
+          "source_hash": "sha256:3ffc45e537d5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0011_s011",
+          "index": 11,
+          "text": "是名：菩薩摩訶薩第六住無體性無動作往一切佛剎智神通。",
+          "source_hash": "sha256:ac7d92466c11"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0012",
+      "index": 12,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0012_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0012_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以善分別一切眾生言音智通，知不可說不可說佛剎微塵數世界中眾生種種言辭。",
+          "source_hash": "sha256:d99ed767b4c1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0012_s003",
+          "index": 3,
+          "text": "所謂：聖言辭、非聖言辭、天言辭、龍言辭、夜叉言辭、乾闥婆、阿脩羅、迦樓羅、緊那羅、摩睺羅伽、人及非人乃至不可說不可說眾生所有言辭，各各表示，種種差別，如是一切皆能了知。",
+          "source_hash": "sha256:fd6c15fcd776"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0012_s004",
+          "index": 4,
+          "text": "此菩薩隨所入世界，能知其中一切眾生所有性欲，如其性欲為出言辭，悉令解了無有疑惑。",
+          "source_hash": "sha256:026595791914"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0012_s005",
+          "index": 5,
+          "text": "如日光出現，普照眾色，令有目者悉得明見。",
+          "source_hash": "sha256:4fc5002dd5f8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0012_s006",
+          "index": 6,
+          "text": "菩薩摩訶薩亦復如是，以善分別一切言辭智，深入一切言辭雲，所有言辭令諸世間聰慧之者悉得解了。",
+          "source_hash": "sha256:8b5db1f65d5d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0012_s007",
+          "index": 7,
+          "text": "是名：菩薩摩訶薩第七善分別一切言辭智神通。",
+          "source_hash": "sha256:5e6c1d14cae9"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0013",
+      "index": 13,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0013_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以出生無量阿僧祇色身莊嚴智通，知一切法遠離色相，無差別相，無種種相，無無量相，無分別相，無青、黃、赤、白相。",
+          "source_hash": "sha256:06db2769c947"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s003",
+          "index": 3,
+          "text": "菩薩如是入於法界，能現其身，作種種色。",
+          "source_hash": "sha256:9fe374ed18ab"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s004",
+          "index": 4,
+          "text": "所謂：無邊色、無量色、清淨色、莊嚴色、普遍色、無比色、普照色、增上色、無違逆色、具諸相色、離眾惡色、大威力色、可尊重色、無窮盡色、眾雜妙色、極端嚴色、不可量色、善守護色、能成熟色、隨化者色、無障礙色、甚明徹色、無垢濁色、極澄淨色、大勇健色、不思議方便色、不可壞色、離瑕翳色、無障闇色、善安住色、妙莊嚴色、諸相端嚴色、種種隨好色、大尊貴色、妙境界色、善磨瑩色、清淨深心色、熾然明盛色、最勝廣大色、無間斷色、無所依色、無等比色、充滿不可說佛剎色、增長色、堅固攝受色、最勝功德色、隨諸心樂色、清淨解了色、積集眾妙色、善巧決定色、無有障礙色、虛空明淨色、清淨可樂色、離諸塵垢色、不可稱量色、妙見色、普見色、隨時示現色、寂靜色、離貪色、真實福田色、能作安隱色、離諸怖畏色、離愚癡行色、智慧勇猛色、身相無礙色、遊行普遍色、心無所依色、大慈所起色、大悲所現色、平等出離色、具足福德色、隨心憶念色、無邊妙寶色、寶藏光明色、眾生信樂色、一切智現前色、歡喜眼色、眾寶莊嚴第一色、無有處所色、自在示現色、種種神通色、生如來家色、過諸譬諭色、周遍法界色、眾皆往詣色、種種色、成就色、出離色、隨所化者威儀色、見無厭足色、種種明淨色、能放無數光網色、不可說光明種種差別色、不可思香光明超過三界色、不可量日輪光明照耀色、示現無比月身色、無量可愛樂華雲色、出生種種蓮華鬘雲莊嚴色、超過一切世間香焰普熏色、出生一切如來藏色、不可說音聲開示演暢一切法色、具足一切普賢行色。",
+          "source_hash": "sha256:9119a68865db"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s005",
+          "index": 5,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s006",
+          "index": 6,
+          "text": "菩薩摩訶薩深入如是無色法界，能現此等種種色身，令所化者見，令所化者念，為所化者轉法輪；",
+          "source_hash": "sha256:24348a1bca3e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s007",
+          "index": 7,
+          "text": "隨所化者時，隨所化者相，令所化者親近，令所化者開悟，為所化者起種種神通，為所化者現種種自在，為所化者施種種能事。",
+          "source_hash": "sha256:0b055fb222c6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0013_s008",
+          "index": 8,
+          "text": "是名：菩薩摩訶薩為度一切眾生故勤修成就第八無數色身智神通。",
+          "source_hash": "sha256:46e555fbdbbf"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0014",
+      "index": 14,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0014_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以一切法智通，知一切法無有名字、無有種性，無來、無去，非異、非不異，非種種、非不種種，非二、非不二，無我、無比，不生、不滅，不動、不壞，無實、無虛，一相、無相，非無、非有，非法、非非法，不隨於俗、非不隨俗，非業、非非業，非報、非非報，非有為、非無為，非第一義、非不第一義，非道、非非道，非出離、非不出離，非量、非無量，非世間、非出世間，非從因生、非不從因生，非決定、非不決定，非成就、非不成就，非出、非不出，非分別、非不分別，非如理、非不如理。",
+          "source_hash": "sha256:4c0da67e03d5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s003",
+          "index": 3,
+          "text": "此菩薩不取世俗諦，不住第一義，不分別諸法，不建立文字，隨順寂滅性，不捨一切願，見義知法，興布法雲，降霔法雨。",
+          "source_hash": "sha256:56af39dc0cce"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s004",
+          "index": 4,
+          "text": "雖知實相不可言說，而以方便無盡辯才，隨法、隨義次第開演；",
+          "source_hash": "sha256:ec7ee0bce9eb"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s005",
+          "index": 5,
+          "text": "以於諸法言辭辯說皆得善巧，大慈大悲悉已清淨，能於一切離文字法中出生文字，與法、與義隨順無違，為說諸法悉從緣起，雖有言說而無所著。",
+          "source_hash": "sha256:21d963bb6106"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s006",
+          "index": 6,
+          "text": "演一切法辯才無盡，分別安立，開發示導，令諸法性具足明顯，斷眾疑網悉得清淨。",
+          "source_hash": "sha256:954c463d29a9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s007",
+          "index": 7,
+          "text": "雖攝眾生不捨真實，於不二法而無退轉，常能演說無礙法門，以眾妙音，隨眾生心，普雨法雨而不失時。",
+          "source_hash": "sha256:4c30ce1e81fc"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0014_s008",
+          "index": 8,
+          "text": "是名：菩薩摩訶薩第九一切法智神通。",
+          "source_hash": "sha256:8b54f4574f53"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0015",
+      "index": 15,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0015_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩以一切法滅盡三昧智通，於念念中入一切法滅盡三昧，亦不退菩薩道，不捨菩薩事，不捨大慈大悲心，修習波羅蜜未嘗休息，觀察一切佛國土無有厭倦，不捨度眾生願，不斷轉法輪事，不廢教化眾生業，不捨供養諸佛行，不捨一切法自在門，不捨常見一切佛，不捨常聞一切法；",
+          "source_hash": "sha256:438e08200290"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s003",
+          "index": 3,
+          "text": "知一切法平等無礙，自在成就一切佛法，所有勝願皆得圓滿，了知一切國土差別，入佛種性到於彼岸；",
+          "source_hash": "sha256:4bdedaf44e28"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s004",
+          "index": 4,
+          "text": "能於彼彼諸世界中，學一切法，了法無相，知一切法皆從緣起，無有體性，然隨世俗方便演說；",
+          "source_hash": "sha256:6ab5fe808270"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s005",
+          "index": 5,
+          "text": "雖於諸法心無所住，然順眾生諸根欲樂，方便為說種種諸法。",
+          "source_hash": "sha256:2b4abf78e324"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s006",
+          "index": 6,
+          "text": "此菩薩住三昧時，隨其心樂，或住一劫，或住百劫，或住千劫，或住億劫，或住百億劫，或住千億劫，或住百千億劫，或住那由他億劫，或住百那由他億劫，或住千那由他億劫，或住百千那由他億劫，或住無數劫，或住無量劫，乃至或住不可說不可說劫。",
+          "source_hash": "sha256:881d8b39a750"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s007",
+          "index": 7,
+          "text": "菩薩入此一切法滅盡三昧，雖復經於爾所劫住，而身不離散、不羸瘦、不變異，非見非不見，不滅不壞，不疲不懈，不可盡竭。",
+          "source_hash": "sha256:2a516e3272b9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s008",
+          "index": 8,
+          "text": "雖於有於無悉無所作，而能成辦諸菩薩事。",
+          "source_hash": "sha256:f70e96e5fae0"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s009",
+          "index": 9,
+          "text": "所謂：恒不捨離一切眾生，教化調伏未曾失時，令其增長一切佛法，於菩薩行悉得圓滿；",
+          "source_hash": "sha256:75b5760d92a8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s010",
+          "index": 10,
+          "text": "為欲利益一切眾生，神通變化無有休息，譬如光影普現一切，而於三昧寂然不動。",
+          "source_hash": "sha256:ec8c0c4108e4"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0015_s011",
+          "index": 11,
+          "text": "是為菩薩摩訶薩入一切法滅盡三昧智神通。",
+          "source_hash": "sha256:d680725ceac0"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0016",
+      "index": 16,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0016_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0016_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩住於如是十種神通，一切天人不能思議，一切眾生不能思議；",
+          "source_hash": "sha256:34a757c36e61"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0016_s003",
+          "index": 3,
+          "text": "一切聲聞、一切獨覺，及餘一切諸菩薩眾，如是皆悉不能思議。",
+          "source_hash": "sha256:079100f12619"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0016_s004",
+          "index": 4,
+          "text": "此菩薩，身業不可思議，語業不可思議，意業不可思議，三昧自在不可思議，智慧境界不可思議，唯除諸佛及有得此神通菩薩，餘無能說此人功德稱揚讚歎。",
+          "source_hash": "sha256:503b2dd21d32"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0016_s005",
+          "index": 5,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0016_s006",
+          "index": 6,
+          "text": "是為菩薩摩訶薩十種神通。",
+          "source_hash": "sha256:16f063bd2b69"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0016_s007",
+          "index": 7,
+          "text": "若菩薩摩訶薩住此神通，悉得一切三世無礙智神通。」",
+          "source_hash": "sha256:163f78c36250"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0017",
+      "index": 17,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0017_s001",
+          "index": 1,
+          "text": "十忍品第二十九",
+          "source_hash": "sha256:1261888d8550"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0018",
+      "index": 18,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0018_s001",
+          "index": 1,
+          "text": "爾時，普賢菩薩告諸菩薩言：",
+          "source_hash": "sha256:d71c796a24c7"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0019",
+      "index": 19,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0019_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0019_s002",
+          "index": 2,
+          "text": "菩薩摩訶薩有十種忍，若得此忍，則得到於一切菩薩無礙忍地，一切佛法無礙無盡。",
+          "source_hash": "sha256:c092cce54214"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0019_s003",
+          "index": 3,
+          "text": "何者為十？",
+          "source_hash": "sha256:9a806289b4ce"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0019_s004",
+          "index": 4,
+          "text": "所謂：音聲忍、順忍、無生法忍、如幻忍、如焰忍、如夢忍、如響忍、如影忍、如化忍、如空忍。",
+          "source_hash": "sha256:3e3816b77fda"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0019_s005",
+          "index": 5,
+          "text": "此十種忍，三世諸佛已說、今說、當說。",
+          "source_hash": "sha256:34e4a9aecf0d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0020",
+      "index": 20,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0020_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0020_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩音聲忍？",
+          "source_hash": "sha256:1440a2582aa5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0020_s003",
+          "index": 3,
+          "text": "謂聞諸佛所說之法不驚、不怖、不畏，深信悟解，愛樂趣向，專心憶念，修習安住。",
+          "source_hash": "sha256:1b964cd697b2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0020_s004",
+          "index": 4,
+          "text": "是名：菩薩摩訶薩第一音聲忍。",
+          "source_hash": "sha256:34beafe92cc0"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0021",
+      "index": 21,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0021_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0021_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩順忍？",
+          "source_hash": "sha256:ccdac0bad2b6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0021_s003",
+          "index": 3,
+          "text": "謂於諸法，思惟觀察，平等無違，隨順了知，令心清淨，正住修習，趣入成就。",
+          "source_hash": "sha256:95566584afda"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0021_s004",
+          "index": 4,
+          "text": "是名：菩薩摩訶薩第二順忍。",
+          "source_hash": "sha256:9fa0a9429e41"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0022",
+      "index": 22,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0022_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0022_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩無生法忍？",
+          "source_hash": "sha256:f7e4798e6008"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0022_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0022_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩不見有少法生，亦不見有少法滅。",
+          "source_hash": "sha256:107243264fd9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0022_s005",
+          "index": 5,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0022_s006",
+          "index": 6,
+          "text": "若無生則無滅，若無滅則無盡，若無盡則離垢，若離垢則無差別，若無差別則無處所，若無處所則寂靜，若寂靜則離欲，若離欲則無作，若無作則無願，若無願則無住，若無住則無去無來。",
+          "source_hash": "sha256:dee2582a62c2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0022_s007",
+          "index": 7,
+          "text": "是名：菩薩摩訶薩第三無生法忍。",
+          "source_hash": "sha256:e35d562bcb0b"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0023",
+      "index": 23,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0023_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如幻忍？",
+          "source_hash": "sha256:490cae24678c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩知一切法，皆悉如幻，從因緣起，於一法中解多法，於多法中解一法。",
+          "source_hash": "sha256:2da5b13b7b26"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s005",
+          "index": 5,
+          "text": "此菩薩知諸法如幻已，了達國土，了達眾生，了達法界，了達世間平等，了達佛出現平等，了達三世平等，成就種種神通變化。",
+          "source_hash": "sha256:0caac74bd8e7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s006",
+          "index": 6,
+          "text": "譬如幻，非象、非馬，非車、非步，非男、非女，非童男、非童女，非樹、非葉、非華、非果，非地、非水、非火、非風，非晝、非夜，非日、非月，非半月、非一月，非一年、非百年，非一劫、非多劫，非定、非亂，非純、非雜，非一、非異，非廣、非狹，非多、非少，非量、非無量，非麁、非細，非是一切種種眾物；",
+          "source_hash": "sha256:c0ab631ac870"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s007",
+          "index": 7,
+          "text": "種種非幻，幻非種種，然由幻故，示現種種差別之事。",
+          "source_hash": "sha256:df36f79bff5e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s008",
+          "index": 8,
+          "text": "菩薩摩訶薩亦復如是，觀一切世間如幻，所謂：業世間、煩惱世間、國土世間、法世間、時世間、趣世間、成世間、壞世間、運動世間、造作世間。",
+          "source_hash": "sha256:70fd5fcf247c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s009",
+          "index": 9,
+          "text": "菩薩摩訶薩觀一切世間如幻時，不見眾生生，不見眾生滅；",
+          "source_hash": "sha256:adacaccc742d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s010",
+          "index": 10,
+          "text": "不見國土生，不見國土滅；",
+          "source_hash": "sha256:0d1ef96ae28f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s011",
+          "index": 11,
+          "text": "不見諸法生，不見諸法滅；",
+          "source_hash": "sha256:8939e641c9f9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s012",
+          "index": 12,
+          "text": "不見過去可分別，不見未來有起作，不見現在一念住；",
+          "source_hash": "sha256:80b9eb8e8151"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s013",
+          "index": 13,
+          "text": "不觀察菩提，不分別菩提；",
+          "source_hash": "sha256:283c22bf2c45"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s014",
+          "index": 14,
+          "text": "不見佛出現，不見佛涅槃；",
+          "source_hash": "sha256:2e077f406620"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s015",
+          "index": 15,
+          "text": "不見住大願，不見入正住，不出平等性。",
+          "source_hash": "sha256:e152812d001f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s016",
+          "index": 16,
+          "text": "是菩薩雖成就佛國土，知國土無差別；",
+          "source_hash": "sha256:036422196c9b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s017",
+          "index": 17,
+          "text": "雖成就眾生界，知眾生無差別；",
+          "source_hash": "sha256:70a272196949"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s018",
+          "index": 18,
+          "text": "雖普觀法界，而安住法性寂然不動；",
+          "source_hash": "sha256:2e77f330d4e2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s019",
+          "index": 19,
+          "text": "雖達三世平等，而不違分別三世法；",
+          "source_hash": "sha256:95b615123d38"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s020",
+          "index": 20,
+          "text": "雖成就蘊、處，而永斷所依；",
+          "source_hash": "sha256:12d61ed400f8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s021",
+          "index": 21,
+          "text": "雖度脫眾生，而了知法界平等無種種差別；",
+          "source_hash": "sha256:53b236b25799"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s022",
+          "index": 22,
+          "text": "雖知一切法遠離文字不可言說，而常說法辯才無盡；",
+          "source_hash": "sha256:17ca896d9c83"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s023",
+          "index": 23,
+          "text": "雖不取著化眾生事，而不捨大悲，為度一切轉於法輪；",
+          "source_hash": "sha256:0021548d10d2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s024",
+          "index": 24,
+          "text": "雖為開示過去因緣，而知因緣性無有動轉。",
+          "source_hash": "sha256:c08b4bc420f9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0023_s025",
+          "index": 25,
+          "text": "是名：菩薩摩訶薩第四如幻忍。",
+          "source_hash": "sha256:75e072ef3e8c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0024",
+      "index": 24,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0024_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0024_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如焰忍？",
+          "source_hash": "sha256:80870cc1a709"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0024_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0024_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩知一切世間同於陽焰。",
+          "source_hash": "sha256:1dbfec681fd2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0024_s005",
+          "index": 5,
+          "text": "譬如陽焰，無有方所，非內、非外，非有、非無，非斷、非常，非一色、非種種色亦非無色，但隨世間言說顯示。",
+          "source_hash": "sha256:464136512054"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0024_s006",
+          "index": 6,
+          "text": "菩薩如是如實觀察，了知諸法，現證一切，令得圓滿。",
+          "source_hash": "sha256:75941ab9f0cb"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0024_s007",
+          "index": 7,
+          "text": "是名：菩薩摩訶薩第五如焰忍。",
+          "source_hash": "sha256:1817d2f9895e"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0025",
+      "index": 25,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0025_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0025_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如夢忍？",
+          "source_hash": "sha256:b072adab9092"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0025_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0025_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩知一切世間如夢。",
+          "source_hash": "sha256:0c8a329d0735"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0025_s005",
+          "index": 5,
+          "text": "譬如夢，非世間、非離世間，非欲界、非色界、非無色界，非生、非沒，非染、非淨，而有示現。",
+          "source_hash": "sha256:f10066f0bddc"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0025_s006",
+          "index": 6,
+          "text": "菩薩摩訶薩亦復如是，知一切世間悉同於夢，無有變異故，如夢自性故，如夢執著故，如夢性離故，如夢本性故，如夢所現故，如夢無差別故，如夢想分別故，如夢覺時故。",
+          "source_hash": "sha256:a8c09c167fb2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0025_s007",
+          "index": 7,
+          "text": "是名：菩薩摩訶薩第六如夢忍。",
+          "source_hash": "sha256:1922ae60647c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0026",
+      "index": 26,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0026_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如響忍？",
+          "source_hash": "sha256:ff2092dea32b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩聞佛說法，觀諸法性，修學成就，到於彼岸；",
+          "source_hash": "sha256:b04f355f47cf"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s005",
+          "index": 5,
+          "text": "知一切音聲，悉同於響，無來無去，如是示現。",
+          "source_hash": "sha256:4d8ebac885cb"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s006",
+          "index": 6,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s007",
+          "index": 7,
+          "text": "此菩薩摩訶薩觀如來聲，不從內出，不從外出，亦不從於內外而出；",
+          "source_hash": "sha256:e8358ff236d6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s008",
+          "index": 8,
+          "text": "雖了此聲非內、非外、非內外出，而能示現善巧名句，成就演說。",
+          "source_hash": "sha256:48566f41f992"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s009",
+          "index": 9,
+          "text": "譬如谷響，從緣所起，而與法性無有相違，令諸眾生隨類各解而得修學。",
+          "source_hash": "sha256:f0b12e802b8c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s010",
+          "index": 10,
+          "text": "如帝釋夫人阿脩羅女，名曰：舍支，於一音中出千種音，亦不心念令如是出。",
+          "source_hash": "sha256:bd5fa382a47c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s011",
+          "index": 11,
+          "text": "菩薩摩訶薩亦復如是，入無分別界，成就善巧隨類之音，於無邊世界中恒轉法輪。",
+          "source_hash": "sha256:a2aefa0609e2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s012",
+          "index": 12,
+          "text": "此菩薩善能觀察一切眾生，以廣長舌相而為演說，其聲無礙，遍十方土，令隨所宜，聞法各異；",
+          "source_hash": "sha256:ecde1b5aab86"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s013",
+          "index": 13,
+          "text": "雖知聲無起而普現音聲，雖知無所說而廣說諸法；",
+          "source_hash": "sha256:8cff5b9520f8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s014",
+          "index": 14,
+          "text": "妙音平等，隨類各解，悉以智慧而能了達。",
+          "source_hash": "sha256:3b702858aaa2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0026_s015",
+          "index": 15,
+          "text": "是名：菩薩摩訶薩第七如響忍。",
+          "source_hash": "sha256:861c43979133"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0027",
+      "index": 27,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0027_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如影忍？",
+          "source_hash": "sha256:b8439439803b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩，非於世間生，非於世間沒；",
+          "source_hash": "sha256:080d2ce7f415"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s005",
+          "index": 5,
+          "text": "非在世間內，非在世間外；",
+          "source_hash": "sha256:377ccb8ab664"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s006",
+          "index": 6,
+          "text": "非行於世間，非不行世間；",
+          "source_hash": "sha256:c82a296e58e7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s007",
+          "index": 7,
+          "text": "非同於世間，非異於世間；",
+          "source_hash": "sha256:297b90213275"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s008",
+          "index": 8,
+          "text": "非往於世間，非不往世間；",
+          "source_hash": "sha256:7c74a09f6c3d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s009",
+          "index": 9,
+          "text": "非住於世間，非不住世間；",
+          "source_hash": "sha256:7c03d8cf03e1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s010",
+          "index": 10,
+          "text": "非是世間，非出世間；",
+          "source_hash": "sha256:2625fab2ec2f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s011",
+          "index": 11,
+          "text": "非修菩薩行，非捨於大願；",
+          "source_hash": "sha256:9a19b7ec47b0"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s012",
+          "index": 12,
+          "text": "非實，非不實。",
+          "source_hash": "sha256:d3b9f5527fab"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s013",
+          "index": 13,
+          "text": "雖常行一切佛法，而能辦一切世間事，不隨世間流，亦不住法流。",
+          "source_hash": "sha256:38e8e36f4d2f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s014",
+          "index": 14,
+          "text": "譬如日月、男子、女人、舍宅、山林、河泉等物，於油、於水、於身、於寶、於明鏡等清淨物中而現其影。",
+          "source_hash": "sha256:606e0b3aeaad"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s015",
+          "index": 15,
+          "text": "影與油等，非一、非異，非離、非合，於川流中亦不漂度，於池井內亦不沈沒，雖現其中，無所染著。",
+          "source_hash": "sha256:0ab68ea8d3b7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s016",
+          "index": 16,
+          "text": "然諸眾生，知於此處有是影現，亦知彼處無如是影；",
+          "source_hash": "sha256:81717e168b61"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s017",
+          "index": 17,
+          "text": "遠物、近物雖皆影現，影不隨物而有近遠。",
+          "source_hash": "sha256:b9349daad2d1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s018",
+          "index": 18,
+          "text": "菩薩摩訶薩亦復如是，能知自身及以他身，一切皆是智之境界，不作二解，謂自、他別，而於自國土、於他國土，各各差別，一時普現。",
+          "source_hash": "sha256:9ee7d080220c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s019",
+          "index": 19,
+          "text": "如種子中，無有根芽、莖節、枝葉，而能生起如是等事。",
+          "source_hash": "sha256:032d723a2ff4"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s020",
+          "index": 20,
+          "text": "菩薩摩訶薩亦復如是，於無二法中分別二相，善巧方便，通達無礙。",
+          "source_hash": "sha256:555089f4ed85"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s021",
+          "index": 21,
+          "text": "是名：菩薩摩訶薩第八如影忍。",
+          "source_hash": "sha256:65df593da4b6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s022",
+          "index": 22,
+          "text": "菩薩摩訶薩成就此忍，雖不往詣十方國土，而能普現一切佛剎；",
+          "source_hash": "sha256:38f9a46854d3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s023",
+          "index": 23,
+          "text": "亦不離此，亦不到彼，如影普現，所行無礙；",
+          "source_hash": "sha256:c52b757fb0ed"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s024",
+          "index": 24,
+          "text": "令諸眾生見差別身，同於世間堅實之相，然此差別即非差別，別與不別無所障礙。",
+          "source_hash": "sha256:68d4be11a0d8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0027_s025",
+          "index": 25,
+          "text": "此菩薩從於如來種性而生，身、語及意清淨無礙，故能獲得無邊色相清淨之身。",
+          "source_hash": "sha256:979f8affe537"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0028",
+      "index": 28,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0028_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如化忍？",
+          "source_hash": "sha256:cfe325a54e64"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩知一切世間皆悉如化。",
+          "source_hash": "sha256:123b54658ba6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s005",
+          "index": 5,
+          "text": "所謂：一切眾生意業化，覺想所起故；",
+          "source_hash": "sha256:2368315f468b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s006",
+          "index": 6,
+          "text": "一切世間諸行化，分別所起故；",
+          "source_hash": "sha256:f472d9a3a5e1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s007",
+          "index": 7,
+          "text": "一切苦樂顛倒化，妄取所起故；",
+          "source_hash": "sha256:37ceb782a4a8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s008",
+          "index": 8,
+          "text": "一切世間不實法化，言說所現故；",
+          "source_hash": "sha256:cbc7e92f39d6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s009",
+          "index": 9,
+          "text": "一切煩惱分別化，想念所起故；",
+          "source_hash": "sha256:b8c1941ee4bf"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s010",
+          "index": 10,
+          "text": "復有清淨調伏化，無分別所現故；",
+          "source_hash": "sha256:d271442d7595"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s011",
+          "index": 11,
+          "text": "於三世不轉化，無生平等故；",
+          "source_hash": "sha256:31e6e9aab8b6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s012",
+          "index": 12,
+          "text": "菩薩願力化，廣大修行故；",
+          "source_hash": "sha256:75ac353bf5a6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s013",
+          "index": 13,
+          "text": "如來大悲化，方便示現故；",
+          "source_hash": "sha256:7f53d2375500"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s014",
+          "index": 14,
+          "text": "轉法輪方便化，智慧無畏辯才所說故。",
+          "source_hash": "sha256:7115b2d3aa2e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s015",
+          "index": 15,
+          "text": "菩薩如是了知世間、出世間化，現證知，廣大知，無邊知，如事知，自在知，真實知，非虛妄見所能傾動，隨世所行亦不失壞。",
+          "source_hash": "sha256:57f08c51e85e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s016",
+          "index": 16,
+          "text": "譬如化，不從心起、不從心法起，不從業起、不受果報，非世間生、非世間滅，不可隨逐、不可攬觸，非久住、非須臾住，非行世間、非離世間，不專繫一方，不普屬諸方，非有量、非無量，不厭不息、非不厭息，非凡、非聖，非染、非淨，非生、非死，非智、非愚，非見、非不見，非依世間、非入法界，非黠慧、非遲鈍，非取、非不取，非生死、非涅槃，非有、非無有。",
+          "source_hash": "sha256:cc2bfdb512f0"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s017",
+          "index": 17,
+          "text": "菩薩如是善巧方便，行於世間修菩薩道，了知世法，分身化往；",
+          "source_hash": "sha256:d75c5323fc81"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s018",
+          "index": 18,
+          "text": "不著世間，不取自身，於世、於身無所分別；",
+          "source_hash": "sha256:153b11584214"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s019",
+          "index": 19,
+          "text": "不住世間，不離世間；",
+          "source_hash": "sha256:584ab379316c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s020",
+          "index": 20,
+          "text": "不住於法，不離於法；",
+          "source_hash": "sha256:cfc7e82211c3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s021",
+          "index": 21,
+          "text": "以本願故，不棄捨一眾生界，不調伏少眾生界。",
+          "source_hash": "sha256:36dc35580eb9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s022",
+          "index": 22,
+          "text": "不分別法；",
+          "source_hash": "sha256:bb4cded8e99e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s023",
+          "index": 23,
+          "text": "非不分別，知諸法性無來無去，雖無所有而滿足佛法，了法如化非有非無。",
+          "source_hash": "sha256:fd1c5b803e28"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s024",
+          "index": 24,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s025",
+          "index": 25,
+          "text": "菩薩摩訶薩如是安住如化忍時，悉能滿足一切諸佛菩提之道，利益眾生。",
+          "source_hash": "sha256:5c7520cc7da2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s026",
+          "index": 26,
+          "text": "是名：菩薩摩訶薩第九如化忍。",
+          "source_hash": "sha256:7494bf13fff1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s027",
+          "index": 27,
+          "text": "菩薩摩訶薩成就此忍，凡有所作悉同於化，譬如化士，於一切佛剎無所依住，於一切世間無所取著，於一切佛法不生分別，而趣佛菩提無有懈倦，修菩薩行離諸顛倒，雖無有身而現一切身，雖無所住而住眾國土，雖無有色而普現眾色，雖不著實際而明照法性平等圓滿。",
+          "source_hash": "sha256:e157f5dc4010"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s028",
+          "index": 28,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s029",
+          "index": 29,
+          "text": "此菩薩摩訶薩於一切法無所依止，名：解脫者；",
+          "source_hash": "sha256:b34c427e3741"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s030",
+          "index": 30,
+          "text": "一切過失悉皆捨離，名：調伏者；",
+          "source_hash": "sha256:acc34e74191e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s031",
+          "index": 31,
+          "text": "不動不轉，普入一切如來眾會，名：神通者；",
+          "source_hash": "sha256:c45d9a44f246"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s032",
+          "index": 32,
+          "text": "於無生法已得善巧，名：無退者；",
+          "source_hash": "sha256:9fa8bd40d50c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0028_s033",
+          "index": 33,
+          "text": "具一切力，須彌、鐵圍不能為障，名：無礙者。",
+          "source_hash": "sha256:32d6dbcda9cd"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0029",
+      "index": 29,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0029_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s002",
+          "index": 2,
+          "text": "云何為菩薩摩訶薩如空忍？",
+          "source_hash": "sha256:a12914a95974"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s004",
+          "index": 4,
+          "text": "此菩薩摩訶薩了一切法界猶如虛空，以無相故；",
+          "source_hash": "sha256:52241310a741"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s005",
+          "index": 5,
+          "text": "一切世界猶如虛空，以無起故；",
+          "source_hash": "sha256:74a5269cbf25"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s006",
+          "index": 6,
+          "text": "一切法猶如虛空，以無二故；",
+          "source_hash": "sha256:369afcbf6c65"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s007",
+          "index": 7,
+          "text": "一切眾生行猶如虛空，無所行故；",
+          "source_hash": "sha256:b1c7c700eb47"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s008",
+          "index": 8,
+          "text": "一切佛猶如虛空，無分別故；",
+          "source_hash": "sha256:c50d2384d474"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s009",
+          "index": 9,
+          "text": "一切佛力猶如虛空，無差別故；",
+          "source_hash": "sha256:44b09ad4269e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s010",
+          "index": 10,
+          "text": "一切禪定猶如虛空，三際平等故；",
+          "source_hash": "sha256:6f8efe86a34e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s011",
+          "index": 11,
+          "text": "所說一切法猶如虛空，不可言說故；",
+          "source_hash": "sha256:2c018813a0d8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s012",
+          "index": 12,
+          "text": "一切佛身猶如虛空，無著無礙故。",
+          "source_hash": "sha256:b94b8274e8e6"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s013",
+          "index": 13,
+          "text": "菩薩如是，以如虛空方便，了一切法皆無所有。",
+          "source_hash": "sha256:48b1833b83b8"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s014",
+          "index": 14,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s015",
+          "index": 15,
+          "text": "菩薩摩訶薩以如虛空忍智了一切法時，得如虛空身、身業，得如虛空語、語業，得如虛空意、意業。",
+          "source_hash": "sha256:80d57ed45fe5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s016",
+          "index": 16,
+          "text": "譬如虛空，一切法依不生不歿；",
+          "source_hash": "sha256:e7a2f3349417"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s017",
+          "index": 17,
+          "text": "菩薩摩訶薩亦復如是，一切法身不生不歿。",
+          "source_hash": "sha256:7002cf18f1ca"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s018",
+          "index": 18,
+          "text": "譬如虛空，不可破壞；",
+          "source_hash": "sha256:83b7d5eee783"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s019",
+          "index": 19,
+          "text": "菩薩摩訶薩亦復如是，智慧諸力不可破壞。",
+          "source_hash": "sha256:7306273b58f5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s020",
+          "index": 20,
+          "text": "譬如虛空，一切世間之所依止而無所依；",
+          "source_hash": "sha256:16e1dc0f7494"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s021",
+          "index": 21,
+          "text": "菩薩摩訶薩亦復如是，一切諸法之所依止而無所依。",
+          "source_hash": "sha256:9117b5223575"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s022",
+          "index": 22,
+          "text": "譬如虛空，無生、無滅，能持一切世間生、滅；",
+          "source_hash": "sha256:5d39b5b88685"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s023",
+          "index": 23,
+          "text": "菩薩摩訶薩亦復如是，無向、無得，能示向、得，普使世間修行清淨。",
+          "source_hash": "sha256:256b0ccf5f3e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s024",
+          "index": 24,
+          "text": "譬如虛空，無方、無隅，而能顯現無邊方、隅；",
+          "source_hash": "sha256:559b1fba8dec"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s025",
+          "index": 25,
+          "text": "菩薩摩訶薩亦復如是，無業、無報，而能顯示種種業、報。",
+          "source_hash": "sha256:276a19f737cc"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s026",
+          "index": 26,
+          "text": "譬如虛空，非行、非住，而能示現種種威儀；",
+          "source_hash": "sha256:fd9fa51d9df7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s027",
+          "index": 27,
+          "text": "菩薩摩訶薩亦復如是，非行、非住，而能分別一切諸行。",
+          "source_hash": "sha256:ba5fb0ebc1a2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s028",
+          "index": 28,
+          "text": "譬如虛空，非色、非非色，而能示現種種諸色；",
+          "source_hash": "sha256:238c7a1d1508"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s029",
+          "index": 29,
+          "text": "菩薩摩訶薩亦復如是，非世間色、非出世間色，而能示現一切諸色。",
+          "source_hash": "sha256:724a9e8d6665"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s030",
+          "index": 30,
+          "text": "譬如虛空，非久、非近，而能久住，現一切物；",
+          "source_hash": "sha256:16fbc504150e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s031",
+          "index": 31,
+          "text": "菩薩摩訶薩亦復如是，非久、非近，而能久住，顯示菩薩所行諸行。",
+          "source_hash": "sha256:7843a173a024"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s032",
+          "index": 32,
+          "text": "譬如虛空，非淨、非穢，不離淨、穢；",
+          "source_hash": "sha256:cfddab01998b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s033",
+          "index": 33,
+          "text": "菩薩摩訶薩亦復如是，非障、非無障，不離障、無障。",
+          "source_hash": "sha256:c5b1c2c10221"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s034",
+          "index": 34,
+          "text": "譬如虛空，一切世間皆現其前，非現一切世間之前；",
+          "source_hash": "sha256:5387657ab121"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s035",
+          "index": 35,
+          "text": "菩薩摩訶薩亦復如是，一切諸法皆現其前，非現一切諸法之前。",
+          "source_hash": "sha256:da6912e3c8b4"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s036",
+          "index": 36,
+          "text": "譬如虛空，普入一切，而無邊際；",
+          "source_hash": "sha256:11b13bca3579"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s037",
+          "index": 37,
+          "text": "菩薩摩訶薩亦復如是，普入諸法，而菩薩心無有邊際。",
+          "source_hash": "sha256:2d80203fac97"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s038",
+          "index": 38,
+          "text": "何以故？",
+          "source_hash": "sha256:78567a572ad3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s039",
+          "index": 39,
+          "text": "菩薩所作如虛空故。",
+          "source_hash": "sha256:aa6e41dd501c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s040",
+          "index": 40,
+          "text": "謂所有修習、所有嚴淨、所有成就皆悉平等，一體、一味、一種，分量如虛空，清淨遍一切處。",
+          "source_hash": "sha256:2e9acf47ca12"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s041",
+          "index": 41,
+          "text": "如是證知一切諸法，於一切法無有分別，嚴淨一切諸佛國土，圓滿一切無所依身，了一切方無有迷惑，具一切力不可摧壞，滿足一切無邊功德，已到一切甚深法處，通達一切波羅蜜道，普坐一切金剛之座，普發一切隨類之音，為一切世間轉於法輪未曾失時。",
+          "source_hash": "sha256:394ab5a17dd9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s042",
+          "index": 42,
+          "text": "是名：菩薩摩訶薩第十如空忍。",
+          "source_hash": "sha256:19ee7c2a5d39"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s043",
+          "index": 43,
+          "text": "菩薩摩訶薩成就此忍，得無來身，以無去故；",
+          "source_hash": "sha256:ae7b5bf7389f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s044",
+          "index": 44,
+          "text": "得無生身，以無滅故；",
+          "source_hash": "sha256:d21e9d5ea572"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s045",
+          "index": 45,
+          "text": "得無動身，以無壞故；",
+          "source_hash": "sha256:32c170617626"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s046",
+          "index": 46,
+          "text": "得不實身，離虛妄故；",
+          "source_hash": "sha256:731fe3d69bef"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s047",
+          "index": 47,
+          "text": "得一相身，以無相故；",
+          "source_hash": "sha256:dbc04256573f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s048",
+          "index": 48,
+          "text": "得無量身，佛力無量故；",
+          "source_hash": "sha256:c902176c3900"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s049",
+          "index": 49,
+          "text": "得平等身，同如相故；",
+          "source_hash": "sha256:323001140985"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s050",
+          "index": 50,
+          "text": "得無差別身，等觀三世故；",
+          "source_hash": "sha256:e2ce2d30f102"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s051",
+          "index": 51,
+          "text": "得至一切處身，淨眼等照無障礙故；",
+          "source_hash": "sha256:186303a2339f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s052",
+          "index": 52,
+          "text": "得離欲際身，知一切法無合散故；",
+          "source_hash": "sha256:5c28a4be4f92"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s053",
+          "index": 53,
+          "text": "得虛空無邊際身，福德藏無盡如虛空故；",
+          "source_hash": "sha256:714091f91004"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s054",
+          "index": 54,
+          "text": "得無斷無盡法性平等辯才身，知一切法相唯是一相，無性為性如虛空故；",
+          "source_hash": "sha256:509f239bb5ca"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s055",
+          "index": 55,
+          "text": "得無量無礙音聲身，無所障礙如虛空故；",
+          "source_hash": "sha256:93f381e98c6e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s056",
+          "index": 56,
+          "text": "得具足一切善巧清淨菩薩行身，於一切處皆無障礙如虛空故；",
+          "source_hash": "sha256:ac592fd76f7d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s057",
+          "index": 57,
+          "text": "得一切佛法海次第相續身，不可斷絕如虛空故；",
+          "source_hash": "sha256:d80583be0a84"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s058",
+          "index": 58,
+          "text": "得一切佛剎中現無量佛剎身，離諸貪著如虛空無邊故；",
+          "source_hash": "sha256:1e147d9c1d60"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s059",
+          "index": 59,
+          "text": "得示現一切自在法無休息身，如虛空大海無邊際故；",
+          "source_hash": "sha256:875b86c06cb7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s060",
+          "index": 60,
+          "text": "得一切不可壞堅固勢力身，如虛空任持一切世間故；",
+          "source_hash": "sha256:bd00e33f9fcb"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s061",
+          "index": 61,
+          "text": "得諸根明利如金剛堅固不可壞身，如虛空一切劫火不能燒故；",
+          "source_hash": "sha256:b5ae9f18f6fa"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0029_s062",
+          "index": 62,
+          "text": "得持一切世間力身，智慧力如虛空故。",
+          "source_hash": "sha256:a6059aa20650"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0030",
+      "index": 30,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0030_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0030_s002",
+          "index": 2,
+          "text": "是名菩薩摩訶薩十種忍。」",
+          "source_hash": "sha256:bf44e21da778"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0031",
+      "index": 31,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0031_s001",
+          "index": 1,
+          "text": "爾時，普賢菩薩摩訶薩欲重宣其義而說頌言：",
+          "source_hash": "sha256:a34f95b2c990"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0032",
+      "index": 32,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0032_s001",
+          "index": 1,
+          "text": "「譬如世有人，聞有寶藏處，以其可得故，心生大歡喜。",
+          "source_hash": "sha256:a0ab9beb6233"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s002",
+          "index": 2,
+          "text": "如是大智慧，菩薩真佛子，聽聞諸佛法，甚深寂滅相。",
+          "source_hash": "sha256:1880499e25ab"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s003",
+          "index": 3,
+          "text": "聞此深法時，其心得安隱，不驚亦不怖，亦不生恐畏。",
+          "source_hash": "sha256:8b8a20ab3d21"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s004",
+          "index": 4,
+          "text": "大士求菩提，聞斯廣大音，心淨能堪忍，於此無疑惑。",
+          "source_hash": "sha256:0b0563baa291"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s005",
+          "index": 5,
+          "text": "自念以聞此，甚深微妙法，當成一切智，人天大導師。",
+          "source_hash": "sha256:4dfbc4bb7bcd"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s006",
+          "index": 6,
+          "text": "菩薩聞此音，其心大歡喜，發生堅固意，願求諸佛法。",
+          "source_hash": "sha256:354794e5ebab"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s007",
+          "index": 7,
+          "text": "以樂菩提故，其心漸調伏，令信益增長，於法無違謗。",
+          "source_hash": "sha256:246469a2bb37"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s008",
+          "index": 8,
+          "text": "是故聞此音，其心得堪忍，安住而不動，修行菩薩行。",
+          "source_hash": "sha256:db93fda713ca"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s009",
+          "index": 9,
+          "text": "為求菩提故，專行向彼道，精進無退轉，不捨眾善軛。",
+          "source_hash": "sha256:7b92781340fa"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s010",
+          "index": 10,
+          "text": "以求菩提故，其心無恐畏，聞法增勇猛，供佛令歡喜。",
+          "source_hash": "sha256:c0d54d1fe9f1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s011",
+          "index": 11,
+          "text": "如有大福人，獲得真金藏，隨身所應服，造作莊嚴具。",
+          "source_hash": "sha256:98003671bd1d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s012",
+          "index": 12,
+          "text": "菩薩亦如是，聞此甚深義，思惟增智海，以修隨順法。",
+          "source_hash": "sha256:3b213d0977c7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s013",
+          "index": 13,
+          "text": "法有亦順知，法無亦順知，隨彼法如是，如是知諸法。",
+          "source_hash": "sha256:2acabaee3b96"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s014",
+          "index": 14,
+          "text": "成就清淨心，明徹大歡喜，知法從緣起，勇猛勤修習。",
+          "source_hash": "sha256:340695b639af"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s015",
+          "index": 15,
+          "text": "平等觀諸法，了知其自性，不違佛法藏，普覺一切法。",
+          "source_hash": "sha256:bc526cee8295"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s016",
+          "index": 16,
+          "text": "志樂常堅固，嚴淨佛菩提，不動如須彌，一心求正覺。",
+          "source_hash": "sha256:e67b933800c7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s017",
+          "index": 17,
+          "text": "以發精進意，復修三昧道，無量劫勤行，未曾有退失。",
+          "source_hash": "sha256:f4445b565bf3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s018",
+          "index": 18,
+          "text": "菩薩所入法，是佛所行處，於此能了知，其心無厭怠。",
+          "source_hash": "sha256:8071ea95fbe1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s019",
+          "index": 19,
+          "text": "如無等所說，平等觀諸法，非不平等忍，能成平等智。",
+          "source_hash": "sha256:0984e86277c0"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s020",
+          "index": 20,
+          "text": "隨順佛所說，成就此忍門，如法而了知，亦不分別法。",
+          "source_hash": "sha256:0426f8f80346"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s021",
+          "index": 21,
+          "text": "三十三天中，所有諸天子，共同一器食，所食各不同。",
+          "source_hash": "sha256:a4d54a0f7c90"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s022",
+          "index": 22,
+          "text": "所食種種食，不從十方來，如其所修業，自然咸在器。",
+          "source_hash": "sha256:c3170540a554"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s023",
+          "index": 23,
+          "text": "菩薩亦如是，觀察一切法，悉從因緣起，無生故無滅，無滅故無盡，無盡故無染，於世變異法，了知無變異，無異則無處，無處則寂滅，其心無染著，願度諸群生。",
+          "source_hash": "sha256:30979aceaa37"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s024",
+          "index": 24,
+          "text": "專念於佛法，未嘗有散動，而以悲願心，方便行於世。",
+          "source_hash": "sha256:d6f512be0a6b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s025",
+          "index": 25,
+          "text": "勤求於十力，處世而不住，無去亦無來，方便善說法。",
+          "source_hash": "sha256:94cf0d1ceb1d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s026",
+          "index": 26,
+          "text": "此忍最為上，了法無有盡，入於真法界，實亦無所入。",
+          "source_hash": "sha256:977ffcb5fc6f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s027",
+          "index": 27,
+          "text": "菩薩住此忍，普見諸如來，同時與授記，斯名受佛職。",
+          "source_hash": "sha256:d2f8e8ddb140"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s028",
+          "index": 28,
+          "text": "了達三世法，寂滅清淨相，而能化眾生，置於善道中。",
+          "source_hash": "sha256:74db900ff66b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s029",
+          "index": 29,
+          "text": "世間種種法，一切皆如幻，若能如是知，其心無所動。",
+          "source_hash": "sha256:d2aaa9be9c5d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s030",
+          "index": 30,
+          "text": "諸業從心生，故說心如幻，若離此分別，普滅諸有趣。",
+          "source_hash": "sha256:47c072766d0a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s031",
+          "index": 31,
+          "text": "譬如工幻師，普現諸色像，徒令眾貪樂，畢竟無所得。",
+          "source_hash": "sha256:36746aa9d989"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s032",
+          "index": 32,
+          "text": "世間亦如是，一切皆如幻，無性亦無生，示現有種種。",
+          "source_hash": "sha256:dd83866599f1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s033",
+          "index": 33,
+          "text": "度脫諸眾生，令知法如幻，眾生不異幻，了幻無眾生。",
+          "source_hash": "sha256:90263d0c0933"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s034",
+          "index": 34,
+          "text": "眾生及國土，三世所有法，如是悉無餘，一切皆如幻。",
+          "source_hash": "sha256:e08ed2e30202"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s035",
+          "index": 35,
+          "text": "幻作男女形，及象馬牛羊，屋宅池泉類，園林華果等。",
+          "source_hash": "sha256:829f68595833"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s036",
+          "index": 36,
+          "text": "幻物無知覺，亦無有住處，畢竟寂滅相，但隨分別現。",
+          "source_hash": "sha256:df47fe599a5e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s037",
+          "index": 37,
+          "text": "菩薩能如是，普見諸世間，有無一切法，了達悉如幻。",
+          "source_hash": "sha256:3236cd7b9440"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s038",
+          "index": 38,
+          "text": "眾生及國土，種種業所造，入於如幻際，於彼無依著。",
+          "source_hash": "sha256:a66cae4126b7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s039",
+          "index": 39,
+          "text": "如是得善巧，寂滅無戲論，住於無礙地，普現大威力。",
+          "source_hash": "sha256:1c98228ed82b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s040",
+          "index": 40,
+          "text": "勇猛諸佛子，隨順入妙法，善觀一切想，纏網於世間。",
+          "source_hash": "sha256:28cdf4e9c1c5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s041",
+          "index": 41,
+          "text": "眾想如陽焰，令眾生倒解，菩薩善知想，捨離一切倒。",
+          "source_hash": "sha256:3ca1c6ba69ef"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s042",
+          "index": 42,
+          "text": "眾生各別異，形類非一種，了達皆是想，一切無真實。",
+          "source_hash": "sha256:b16674b1406f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s043",
+          "index": 43,
+          "text": "十方諸眾生，皆為想所覆，若捨顛倒見，則滅世間想。",
+          "source_hash": "sha256:bd98b4b1f3aa"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s044",
+          "index": 44,
+          "text": "世間如陽焰，以想有差別，知世住於想，遠離三顛倒。",
+          "source_hash": "sha256:c6e0cdf9b7c2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s045",
+          "index": 45,
+          "text": "譬如熱時焰，世見謂為水，水實無所有，智者不應求。",
+          "source_hash": "sha256:50e0bcd51cfe"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s046",
+          "index": 46,
+          "text": "眾生亦復然，世趣皆無有，如焰住於想，無礙心境界。",
+          "source_hash": "sha256:20681da181fe"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s047",
+          "index": 47,
+          "text": "若離於諸想，亦離諸戲論，愚癡著想者，悉令得解脫。",
+          "source_hash": "sha256:3fab84fa90bf"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s048",
+          "index": 48,
+          "text": "遠離憍慢心，除滅世間想，住盡無盡處，是菩薩方便。",
+          "source_hash": "sha256:29ed5ddf4c4a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s049",
+          "index": 49,
+          "text": "菩薩了世法，一切皆如夢，非處非無處，體性恒寂滅。",
+          "source_hash": "sha256:524cee6241a5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s050",
+          "index": 50,
+          "text": "諸法無分別，如夢不異心，三世諸世間，一切悉如是。",
+          "source_hash": "sha256:b5602998fcc3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s051",
+          "index": 51,
+          "text": "夢體無生滅，亦無有方所，三界悉如是，見者心解脫。",
+          "source_hash": "sha256:d9e4db58475a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s052",
+          "index": 52,
+          "text": "夢不在世間，不在非世間，此二不分別，得入於忍地。",
+          "source_hash": "sha256:e305b0ec75f7"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s053",
+          "index": 53,
+          "text": "譬如夢中見，種種諸異相，世間亦如是，與夢無差別。",
+          "source_hash": "sha256:dc338ab0c8a2"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s054",
+          "index": 54,
+          "text": "住於夢定者，了世皆如夢，非同非是異，非一非種種。",
+          "source_hash": "sha256:bcd51d6d2fc3"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s055",
+          "index": 55,
+          "text": "眾生諸剎業，雜染及清淨，如是悉了知，與夢皆平等。",
+          "source_hash": "sha256:1ef6b164bb2d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s056",
+          "index": 56,
+          "text": "菩薩所行行，及以諸大願，明了皆如夢，與世亦無別。",
+          "source_hash": "sha256:650c8a19e037"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s057",
+          "index": 57,
+          "text": "了世皆空寂，不壞於世法，譬如夢所見，長短等諸色。",
+          "source_hash": "sha256:81b37b9e3090"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s058",
+          "index": 58,
+          "text": "是名如夢忍，因此了世法，疾成無礙智，廣度諸群生。",
+          "source_hash": "sha256:2fce099c4d20"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s059",
+          "index": 59,
+          "text": "修行如是行，出生廣大解，巧知諸法性，於法心無著。",
+          "source_hash": "sha256:404d3739c334"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s060",
+          "index": 60,
+          "text": "一切諸世間，種種諸音聲，非內亦非外，了之悉如響。",
+          "source_hash": "sha256:4068336a18a9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s061",
+          "index": 61,
+          "text": "如聞種種響，心不生分別；",
+          "source_hash": "sha256:f1519cf6108b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s062",
+          "index": 62,
+          "text": "菩薩聞音聲，其心亦如是。",
+          "source_hash": "sha256:f850d2cf281a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s063",
+          "index": 63,
+          "text": "瞻仰諸如來，及聽說法音，演契經無量，雖聞無所著。",
+          "source_hash": "sha256:69225cca34df"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s064",
+          "index": 64,
+          "text": "如響無來處，所聞聲亦然，而能分別法，與法無乖謬。",
+          "source_hash": "sha256:359711301c9c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s065",
+          "index": 65,
+          "text": "善了諸音聲，於聲不分別，知聲悉空寂，普出清淨音。",
+          "source_hash": "sha256:10a67669f9ae"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s066",
+          "index": 66,
+          "text": "了法不在言，善入無言際，而能示言說，如響遍世間。",
+          "source_hash": "sha256:0b8fdb698998"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s067",
+          "index": 67,
+          "text": "了知言語道，具足音聲分，知聲性空寂，以世言音說。",
+          "source_hash": "sha256:434f77b8f18c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s068",
+          "index": 68,
+          "text": "如世所有音，示同分別法，其音悉周遍，開悟諸群生。",
+          "source_hash": "sha256:a7beb3aff3eb"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s069",
+          "index": 69,
+          "text": "菩薩獲此忍，淨音化世間，善巧說三世，於世無所著。",
+          "source_hash": "sha256:23f66489aa9d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s070",
+          "index": 70,
+          "text": "為欲利世間，專意求菩提，而常入法性，於彼無分別。",
+          "source_hash": "sha256:ae25277ea331"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s071",
+          "index": 71,
+          "text": "普觀諸世間，寂滅無體性，而恒為饒益，修行意不動。",
+          "source_hash": "sha256:eda72116e1e0"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s072",
+          "index": 72,
+          "text": "不住於世間，不離於世間，於世無所依，依處不可得。",
+          "source_hash": "sha256:b0b3fb96c19b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s073",
+          "index": 73,
+          "text": "了知世間性，於性無染著，雖不依世間，化世令超度。",
+          "source_hash": "sha256:1d50a1bfdd5c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s074",
+          "index": 74,
+          "text": "世間所有法，悉知其自性，了法無有二，無二亦無著。",
+          "source_hash": "sha256:830a4ec20bcb"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s075",
+          "index": 75,
+          "text": "心不離世間，亦不住世間，非於世間外，修行一切智。",
+          "source_hash": "sha256:76dd5cde8f93"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s076",
+          "index": 76,
+          "text": "譬如水中影，非內亦非外，菩薩求菩提，了世非世間。",
+          "source_hash": "sha256:49b4756ed08b"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s077",
+          "index": 77,
+          "text": "不於世住出，以世不可說，亦不在內外，如影現世間。",
+          "source_hash": "sha256:847aefe55b59"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s078",
+          "index": 78,
+          "text": "入此甚深義，離垢悉明徹，不捨本誓心，普照智慧燈。",
+          "source_hash": "sha256:455fe1701271"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s079",
+          "index": 79,
+          "text": "世間無邊際，智入悉齊等，普化諸群生，令其捨眾著。",
+          "source_hash": "sha256:11d5cdab675f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s080",
+          "index": 80,
+          "text": "觀察甚深法，利益群生眾，從此入於智，修行一切道。",
+          "source_hash": "sha256:9448492780ab"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s081",
+          "index": 81,
+          "text": "菩薩觀諸法，諦了悉如化，而行如化行，畢竟永不捨。",
+          "source_hash": "sha256:528ce6ff1a4f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s082",
+          "index": 82,
+          "text": "隨順化自性，修習菩提道，一切法如化，菩薩行亦然。",
+          "source_hash": "sha256:9848506b7aef"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s083",
+          "index": 83,
+          "text": "一切諸世間，及以無量業，平等悉如化，畢竟住寂滅。",
+          "source_hash": "sha256:89e30d7ce84a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s084",
+          "index": 84,
+          "text": "三世所有佛，一切亦如化，本願修諸行，變化成如來。",
+          "source_hash": "sha256:b3e4d2d5ae2a"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s085",
+          "index": 85,
+          "text": "佛以大慈悲，度脫化眾生，度脫亦如化，化力為說法。",
+          "source_hash": "sha256:0089ca5ad2d9"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s086",
+          "index": 86,
+          "text": "知世皆如化，不分別世間，化事種種殊，皆由業差別。",
+          "source_hash": "sha256:126d6f7c9ff1"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s087",
+          "index": 87,
+          "text": "修習菩提行，莊嚴於化藏，無量善莊嚴，如業作世間。",
+          "source_hash": "sha256:a1c0b9d2ef6f"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s088",
+          "index": 88,
+          "text": "化法離分別，亦不分別法，此二俱寂滅，菩薩行如是。",
+          "source_hash": "sha256:e35491c9f24c"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s089",
+          "index": 89,
+          "text": "化海了於智，化性印世間，化非生滅法，智慧亦如是。",
+          "source_hash": "sha256:e8b3fa011338"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s090",
+          "index": 90,
+          "text": "第十忍明觀，眾生及諸法，體性皆寂滅，如空無處所。",
+          "source_hash": "sha256:6735c9c2f580"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s091",
+          "index": 91,
+          "text": "獲此如空智，永離諸取著，如空無種種，於世無所礙。",
+          "source_hash": "sha256:5afd40b18e00"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s092",
+          "index": 92,
+          "text": "成就空忍力，如空無有盡，境界如虛空，不作空分別。",
+          "source_hash": "sha256:fbf439997b46"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s093",
+          "index": 93,
+          "text": "虛空無體性，亦復非斷滅，亦無種種別，智力亦如是。",
+          "source_hash": "sha256:f27372aefb7d"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s094",
+          "index": 94,
+          "text": "虛空無初際，亦復無中後，其量不可得，菩薩智亦然。",
+          "source_hash": "sha256:18aa830c7536"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s095",
+          "index": 95,
+          "text": "如是觀法性，一切如虛空，無生亦無滅，菩薩之所得。",
+          "source_hash": "sha256:083bcd068b40"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s096",
+          "index": 96,
+          "text": "自住如空法，復為眾生說，降伏一切魔，皆斯忍方便。",
+          "source_hash": "sha256:163ca58608f5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s097",
+          "index": 97,
+          "text": "世間相差別，皆空無有相，入於無相處，諸相悉平等。",
+          "source_hash": "sha256:832977e794e0"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s098",
+          "index": 98,
+          "text": "唯以一方便，普入眾世間，謂知三世法，悉等虛空性。",
+          "source_hash": "sha256:065696617163"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s099",
+          "index": 99,
+          "text": "智慧與音聲，及以菩薩身，其性如虛空，一切皆寂滅。",
+          "source_hash": "sha256:8e6ecac39226"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s100",
+          "index": 100,
+          "text": "如是十種忍，佛子所修行，其心善安住，廣為眾生說。",
+          "source_hash": "sha256:716a0fbd90d5"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s101",
+          "index": 101,
+          "text": "於此善修學，成就廣大力，法力及智力，為菩提方便。",
+          "source_hash": "sha256:66abf863fd48"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s102",
+          "index": 102,
+          "text": "通達此忍門，成就無礙智，超過一切眾，轉於無上輪。",
+          "source_hash": "sha256:3911a360298e"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s103",
+          "index": 103,
+          "text": "所修廣大行，其量不可得，調御師智海，乃能分別知。",
+          "source_hash": "sha256:7c9d57603a87"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s104",
+          "index": 104,
+          "text": "捨我而修行，入於深法性，心常住淨法，以是施群生。",
+          "source_hash": "sha256:d7970efb1736"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s105",
+          "index": 105,
+          "text": "眾生及剎塵，尚可知其數，菩薩諸功德，無能度其限。",
+          "source_hash": "sha256:fce2955b2cdf"
+        },
+        {
+          "sentence_id": "T10n0279_044_p0032_s106",
+          "index": 106,
+          "text": "菩薩能成就，如是十種忍，智慧及所行，眾生莫能測。」",
+          "source_hash": "sha256:dcd37ff9ac3f"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_044_p0033",
+      "index": 33,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_044_p0033_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第四十四",
+          "source_hash": "sha256:765f563c859d"
+        }
+      ]
+    }
+  ]
+}
