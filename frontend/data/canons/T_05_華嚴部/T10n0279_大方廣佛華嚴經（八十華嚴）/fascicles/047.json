@@ -1,0 +1,2306 @@
+{
+  "schema_version": "1.0",
+  "source": "CBETA GitHub xml-p5a (T10n0279.xml)",
+  "sutra_id": "T10n0279",
+  "sutra_title": "大方廣佛華嚴經",
+  "edition": "八十華嚴（唐・實叉難陀譯）",
+  "translator": "唐 實叉難陀譯",
+  "fascicle": 47,
+  "fascicle_count": 80,
+  "fascicle_title": "卷第47・33 佛不思議法品・之二",
+  "paragraphs": [
+    {
+      "paragraph_id": "T10n0279_047_p0001",
+      "index": 1,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0001_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第四十七",
+          "source_hash": "sha256:30b22e12cecc"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0002",
+      "index": 2,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0002_s001",
+          "index": 1,
+          "text": "于闐國三藏實叉難陀奉制譯",
+          "source_hash": "sha256:21bcf9513e55"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0003",
+      "index": 3,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0003_s001",
+          "index": 1,
+          "text": "佛不思議法品第三十三之二",
+          "source_hash": "sha256:a4e132244134"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0004",
+      "index": 4,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0004_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0004_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種廣大佛事，無量無邊，不可思議，一切世間諸天及人皆不能知，去、來、現在所有一切聲聞、獨覺亦不能知，唯除如來威神之力。",
+          "source_hash": "sha256:894bbf1e480e"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0004_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0004_s004",
+          "index": 4,
+          "text": "所謂：",
+          "source_hash": "sha256:37d7829cf87a"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0005",
+      "index": 5,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0005_s001",
+          "index": 1,
+          "text": "「一切諸佛於盡虛空遍法界一切世界兜率陀天，皆現受生，修菩薩行，作大佛事，無量色相，無量威德，無量光明，無量音聲，無量言辭，無量三昧，無量智慧所行境界，攝取一切人、天、魔、梵、沙門、婆羅門、阿脩羅等，大慈無礙，大悲究竟，平等饒益一切眾生，或令生天，或令生人，或淨其根，或調其心，或時為說差別三乘，或時為說圓滿一乘，普皆濟度，令出生死，是為第一廣大佛事。",
+          "source_hash": "sha256:4c75567be17f"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0006",
+      "index": 6,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0006_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0006_s002",
+          "index": 2,
+          "text": "一切諸佛從兜率天降神母胎，以究竟三昧觀受生法如幻、如化、如影、如空、如熱時焰，隨樂而受，無量無礙，入無諍法，起無著智，離欲清淨，成就廣大妙莊嚴藏，受最後身，住大寶莊嚴樓閣而作佛事，或以神力而作佛事，或以正念而作佛事，或現神通而作佛事，或現智日而作佛事，或現諸佛廣大境界而作佛事，或現諸佛無量光明而作佛事，或入無數廣大三昧而作佛事，或現從彼諸三昧起而作佛事。",
+          "source_hash": "sha256:40a6558c1ed5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0006_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0006_s004",
+          "index": 4,
+          "text": "如來爾時在母胎中，為欲利益一切世間種種示現而作佛事。",
+          "source_hash": "sha256:be5a711b6964"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0006_s005",
+          "index": 5,
+          "text": "所謂：或現初生，或現童子，或現在宮，或現出家，或復示現成等正覺，或復示現轉妙法輪，或示現於入般涅槃，如是皆以種種方便，於一切方、一切網、一切族、一切種、一切世界中而作佛事。",
+          "source_hash": "sha256:fd1e14c10c34"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0006_s006",
+          "index": 6,
+          "text": "是為第二廣大佛事。",
+          "source_hash": "sha256:e8acb4d241b4"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0007",
+      "index": 7,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0007_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s002",
+          "index": 2,
+          "text": "一切諸佛一切善業皆已清淨，一切生智皆已明潔，而以生法誘導群迷，令其開悟，具行眾善。",
+          "source_hash": "sha256:4a2dba74ca1c"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s003",
+          "index": 3,
+          "text": "為眾生故，示誕王宮，一切諸佛於諸色欲宮殿妓樂皆已捨離，無所貪染，常觀諸有空無體性，一切樂具悉不真實，持佛淨戒究竟圓滿；",
+          "source_hash": "sha256:3c228d7e199a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s004",
+          "index": 4,
+          "text": "觀諸內宮妻妾、侍從生大悲愍，觀諸眾生虛妄不實起大慈心，觀諸世間無一可樂而生大喜，於一切法心得自在而起大捨；",
+          "source_hash": "sha256:e044a3ab63fc"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s005",
+          "index": 5,
+          "text": "具佛功德，現生法界，身相圓滿，眷屬清淨，而於一切皆無所著；",
+          "source_hash": "sha256:ae252a333960"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s006",
+          "index": 6,
+          "text": "以隨類音為眾演說，令於世法深生厭離，如其所行示所得果，復以方便隨應教化；",
+          "source_hash": "sha256:d150c4ee17a5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s007",
+          "index": 7,
+          "text": "未成熟者令其成熟，已成熟者令得解脫，為作佛事令不退轉；",
+          "source_hash": "sha256:df597f460cff"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s008",
+          "index": 8,
+          "text": "復以廣大慈悲之心，恒為眾生說種種法，又為示現三種自在，令其開悟，心得清淨。",
+          "source_hash": "sha256:7d6bf7b2cb08"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s009",
+          "index": 9,
+          "text": "雖處內宮，眾所咸覩，而於一切諸世界中施作佛事；",
+          "source_hash": "sha256:f811f5d53b00"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s010",
+          "index": 10,
+          "text": "以大智慧，以大精進，示現種種諸佛神通，無礙無盡。",
+          "source_hash": "sha256:ff25daaad113"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s011",
+          "index": 11,
+          "text": "恒住三種巧方便業，所謂：身業究竟清淨、語業常隨智慧而行、意業甚深無有障礙，以是方便利益眾生。",
+          "source_hash": "sha256:a0634e38f7de"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0007_s012",
+          "index": 12,
+          "text": "是為第三廣大佛事。",
+          "source_hash": "sha256:e652412bffd8"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0008",
+      "index": 8,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0008_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0008_s002",
+          "index": 2,
+          "text": "一切諸佛示處種種莊嚴宮殿，觀察厭離，捨而出家，欲使眾生了知世法皆是妄想、無常、敗壞，深起厭離，不生染著，永斷世間貪愛煩惱，修清淨行，利益眾生。",
+          "source_hash": "sha256:f9ea0248b6c6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0008_s003",
+          "index": 3,
+          "text": "當出家時，捨俗威儀，住無諍法，滿足本願無量功德，以大智光滅世癡闇，為諸世間無上福田，常為眾生讚佛功德，令於佛所植諸善本，以智慧眼見真實義；",
+          "source_hash": "sha256:2772fbe21b64"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0008_s004",
+          "index": 4,
+          "text": "復為眾生讚說出家，清淨無過，永得出離，長為世間智慧高幢。",
+          "source_hash": "sha256:05d159501ec3"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0008_s005",
+          "index": 5,
+          "text": "是為第四廣大佛事。",
+          "source_hash": "sha256:239923c1f914"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0009",
+      "index": 9,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0009_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0009_s002",
+          "index": 2,
+          "text": "一切諸佛具一切智，於無量法悉已知見，菩提樹下成最正覺，降伏眾魔，威德特尊。",
+          "source_hash": "sha256:6eb390abed51"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0009_s003",
+          "index": 3,
+          "text": "其身充滿一切世界，神力所作無邊無盡，於一切智所行之義皆得自在，修諸功德悉已圓滿。",
+          "source_hash": "sha256:8303a30c881f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0009_s004",
+          "index": 4,
+          "text": "其菩提座具足莊嚴，周遍十方一切世界，佛處其上轉妙法輪，說諸菩薩所有行願，開示無量諸佛境界，令諸菩薩皆得悟入，修行種種清淨妙行。",
+          "source_hash": "sha256:271563618cc4"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0009_s005",
+          "index": 5,
+          "text": "復能示導一切眾生令種善根，生於如來平等地中，住諸菩薩無邊妙行，成就一切功德勝法，一切世界、一切眾生、一切佛剎、一切諸法、一切菩薩、一切教化、一切三世、一切調伏、一切神變、一切眾生心之樂欲，悉善了知而作佛事。",
+          "source_hash": "sha256:2b88ff62d2c6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0009_s006",
+          "index": 6,
+          "text": "是為第五廣大佛事。",
+          "source_hash": "sha256:23c1d565e297"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0010",
+      "index": 10,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0010_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s002",
+          "index": 2,
+          "text": "一切諸佛轉不退法輪，令諸菩薩不退轉故；",
+          "source_hash": "sha256:170f17300aeb"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s003",
+          "index": 3,
+          "text": "轉無量法輪，令一切世間咸了知故；",
+          "source_hash": "sha256:cc571c01edea"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s004",
+          "index": 4,
+          "text": "轉開悟一切法輪，能大無畏師子吼故；",
+          "source_hash": "sha256:98a62c64c635"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s005",
+          "index": 5,
+          "text": "轉一切法智藏法輪，開法藏門，除闇障故；",
+          "source_hash": "sha256:089b5cf3c5e8"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s006",
+          "index": 6,
+          "text": "轉無礙法輪，等虛空故；",
+          "source_hash": "sha256:e233899975e6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s007",
+          "index": 7,
+          "text": "轉無著法輪，觀一切法非有無故；",
+          "source_hash": "sha256:7419d8d91cf3"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s008",
+          "index": 8,
+          "text": "轉照世法輪，令一切眾生淨法眼故；",
+          "source_hash": "sha256:13d549a11062"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s009",
+          "index": 9,
+          "text": "轉開示一切智法輪，悉遍一切三世法故；",
+          "source_hash": "sha256:c0c3f1209343"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s010",
+          "index": 10,
+          "text": "轉一切佛同一法輪，一切佛法不相違故。",
+          "source_hash": "sha256:993060d02ba1"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s011",
+          "index": 11,
+          "text": "一切諸佛以如是等無量無數百千億那由他法輪，隨諸眾生心行差別而作佛事不可思議。",
+          "source_hash": "sha256:4117486afc8a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0010_s012",
+          "index": 12,
+          "text": "是為第六廣大佛事。",
+          "source_hash": "sha256:150f957b5d95"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0011",
+      "index": 11,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0011_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s002",
+          "index": 2,
+          "text": "一切諸佛入於一切王都城邑，為諸眾生而作佛事，所謂；",
+          "source_hash": "sha256:72e60d050e9a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s003",
+          "index": 3,
+          "text": "人王都邑、天王都邑，龍王、夜叉王、乾闥婆王、阿脩羅王、迦樓羅王、緊那羅王、摩睺羅伽王、羅剎王、毘舍闍王，如是等王一切都邑。",
+          "source_hash": "sha256:09b0f231a7ad"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s004",
+          "index": 4,
+          "text": "入城門時，大地震動，光明普照，盲者得眼，聾者得耳，狂者得心，裸者得衣，諸憂苦者悉得安樂；",
+          "source_hash": "sha256:d8716cbb3f6b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s005",
+          "index": 5,
+          "text": "一切樂器不鼓自鳴，諸莊嚴具若著、不著咸出妙音，眾生聞者無不欣樂。",
+          "source_hash": "sha256:0bba9157bf0f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s006",
+          "index": 6,
+          "text": "一切諸佛色身清淨，相好具足，見者無厭，能為眾生作於佛事。",
+          "source_hash": "sha256:348195d9774b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s007",
+          "index": 7,
+          "text": "所謂：若顧視，若觀察，若動轉，若屈伸，若行，若住，若坐，若臥，若默，若語，若現神通，若為說法，若有教敕，如是一切皆為眾生而作佛事。",
+          "source_hash": "sha256:33f37c96579a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s008",
+          "index": 8,
+          "text": "一切諸佛普於一切無數世界種種眾生心樂海中，勸令念佛，常勤觀察，種諸善根，修菩薩行；",
+          "source_hash": "sha256:b91ba09aa526"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s009",
+          "index": 9,
+          "text": "歎佛色相微妙第一，一切眾生難可值遇，若有得見而興信心，則生一切無量善法，集佛功德普皆清淨。",
+          "source_hash": "sha256:78b3d8e49b7c"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s010",
+          "index": 10,
+          "text": "如是稱讚佛功德已，分身普往十方世界，令諸眾生，悉得瞻奉，思惟觀察，承事供養，種諸善根，得佛歡喜，增長佛種，悉當成佛。",
+          "source_hash": "sha256:33392e99c262"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s011",
+          "index": 11,
+          "text": "以如是行而作佛事，或為眾生示現色身，或出妙音，或但微笑，令其信樂，頭頂禮敬，曲躬合掌，稱揚讚歎，問訊起居而作佛事。",
+          "source_hash": "sha256:7d8023a5725c"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s012",
+          "index": 12,
+          "text": "一切諸佛以如是等無量無數不可言說不可思議種種佛事，於一切世界中，隨諸眾生心之所樂，以本願力、大慈悲力、一切智力，方便教化，悉令調伏。",
+          "source_hash": "sha256:f789b3bd1dd0"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0011_s013",
+          "index": 13,
+          "text": "是為第七廣大佛事。",
+          "source_hash": "sha256:5941c42f7917"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0012",
+      "index": 12,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0012_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s002",
+          "index": 2,
+          "text": "一切諸佛或住阿蘭若處而作佛事；",
+          "source_hash": "sha256:a2d5e9eebbd2"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s003",
+          "index": 3,
+          "text": "或住寂靜處而作佛事；",
+          "source_hash": "sha256:0ddac063f0a7"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s004",
+          "index": 4,
+          "text": "或住空閑處而作佛事；",
+          "source_hash": "sha256:72e3c32d4493"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s005",
+          "index": 5,
+          "text": "或住佛住處而作佛事；",
+          "source_hash": "sha256:86632e6da933"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s006",
+          "index": 6,
+          "text": "或住三昧而作佛事；",
+          "source_hash": "sha256:3c01bf9f8b78"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s007",
+          "index": 7,
+          "text": "或獨處園林而作佛事；",
+          "source_hash": "sha256:d14c521860c6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s008",
+          "index": 8,
+          "text": "或隱身不現而作佛事；",
+          "source_hash": "sha256:259917fcd88a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s009",
+          "index": 9,
+          "text": "或住甚深智而作佛事；",
+          "source_hash": "sha256:f10c5194744b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s010",
+          "index": 10,
+          "text": "或住諸佛無比境界而作佛事；",
+          "source_hash": "sha256:b5d9acb54f1b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s011",
+          "index": 11,
+          "text": "或住不可見種種身行，隨諸眾生心樂欲解，方便教化無有休息，而作佛事；",
+          "source_hash": "sha256:3bc86b8df6f6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s012",
+          "index": 12,
+          "text": "或以天身求一切智而作佛事；",
+          "source_hash": "sha256:319547a1679b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s013",
+          "index": 13,
+          "text": "或以龍身、夜叉身、乾闥婆身、阿脩羅身、迦樓羅身、緊那羅身、摩睺羅伽、人、非人等身，求一切智而作佛事；",
+          "source_hash": "sha256:64d5eb6466ad"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s014",
+          "index": 14,
+          "text": "或以聲聞身、獨覺身、菩薩身，求一切智而作佛事；",
+          "source_hash": "sha256:200eff59f379"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s015",
+          "index": 15,
+          "text": "或時說法，或時寂默，而作佛事；",
+          "source_hash": "sha256:8cb3c7713991"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s016",
+          "index": 16,
+          "text": "或說一佛，或說多佛，而作佛事；",
+          "source_hash": "sha256:a2de5662f24d"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s017",
+          "index": 17,
+          "text": "或說諸菩薩一切行、一切願，為一行願而作佛事；",
+          "source_hash": "sha256:67e33d5fde4b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s018",
+          "index": 18,
+          "text": "或說諸菩薩一行、一願，為無量行願而作佛事；",
+          "source_hash": "sha256:b72e82dfc4ea"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s019",
+          "index": 19,
+          "text": "或說佛境界即世間境界而作佛事；",
+          "source_hash": "sha256:d724ef2d3ff3"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s020",
+          "index": 20,
+          "text": "或說世間境界即佛境界而作佛事；",
+          "source_hash": "sha256:7e18bf116926"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s021",
+          "index": 21,
+          "text": "或說佛境界即非境界而作佛事；",
+          "source_hash": "sha256:fe7b003bc9f0"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s022",
+          "index": 22,
+          "text": "或住一日，或住一夜，或住半月，或住一月，或住一年，乃至住不可說劫，為諸眾生而作佛事。",
+          "source_hash": "sha256:d43a49dc55de"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0012_s023",
+          "index": 23,
+          "text": "是為第八廣大佛事。",
+          "source_hash": "sha256:fdd5de39433b"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0013",
+      "index": 13,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0013_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s002",
+          "index": 2,
+          "text": "一切諸佛是生清淨善根之藏，令諸眾生於佛法中生淨信解，諸根調伏，永離世間；",
+          "source_hash": "sha256:a5b29a104140"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s003",
+          "index": 3,
+          "text": "令諸菩薩於菩提道，具智慧明，不由他悟。",
+          "source_hash": "sha256:b3ef7f750ffb"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s004",
+          "index": 4,
+          "text": "或現涅槃而作佛事；",
+          "source_hash": "sha256:67df78137c06"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s005",
+          "index": 5,
+          "text": "或現世間皆悉無常而作佛事；",
+          "source_hash": "sha256:395f93e6b979"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s006",
+          "index": 6,
+          "text": "或說佛身而作佛事；",
+          "source_hash": "sha256:9bfe86c1799a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s007",
+          "index": 7,
+          "text": "或說所作皆悉已辦而作佛事；",
+          "source_hash": "sha256:9c7f144155a1"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s008",
+          "index": 8,
+          "text": "或說功德圓滿無缺而作佛事；",
+          "source_hash": "sha256:92f20528e6e2"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s009",
+          "index": 9,
+          "text": "或說永斷諸有根本而作佛事；",
+          "source_hash": "sha256:c33b639d790f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s010",
+          "index": 10,
+          "text": "或令眾生，厭離世間，隨順佛心，而作佛事；",
+          "source_hash": "sha256:57b2e76debf1"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s011",
+          "index": 11,
+          "text": "或說壽命終歸於盡而作佛事；",
+          "source_hash": "sha256:d076a5b9b792"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s012",
+          "index": 12,
+          "text": "或說世間無一可樂而作佛事；",
+          "source_hash": "sha256:7b80d49403b7"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s013",
+          "index": 13,
+          "text": "或為宣說盡未來際供養諸佛而作佛事；",
+          "source_hash": "sha256:e0e4cb9ac137"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s014",
+          "index": 14,
+          "text": "或說諸佛轉淨法輪，令其得聞生大歡喜，而作佛事；",
+          "source_hash": "sha256:00836ffbfdf0"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s015",
+          "index": 15,
+          "text": "或為宣說諸佛境界，令其發心而修諸行，而作佛事；",
+          "source_hash": "sha256:d889d30ca184"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s016",
+          "index": 16,
+          "text": "或為宣說念佛三昧，令其發心常樂見佛，而作佛事；",
+          "source_hash": "sha256:f8c935ddafc5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s017",
+          "index": 17,
+          "text": "或為宣說諸根清淨，勤求佛道，心無懈退，而作佛事；",
+          "source_hash": "sha256:44ee350d8a38"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s018",
+          "index": 18,
+          "text": "或詣一切諸佛國土，觀諸境界種種因緣而作佛事；",
+          "source_hash": "sha256:641c7b2dbc11"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s019",
+          "index": 19,
+          "text": "或攝一切諸眾生身皆為佛身，令諸懈怠放逸眾生悉住如來清淨禁戒，而作佛事。",
+          "source_hash": "sha256:400170ca1f44"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0013_s020",
+          "index": 20,
+          "text": "是為第九廣大佛事。",
+          "source_hash": "sha256:10bd45a02a7c"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0014",
+      "index": 14,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0014_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s002",
+          "index": 2,
+          "text": "一切諸佛入涅槃時，無量眾生悲號涕泣，生大憂惱，遞相瞻顧而作是言：『如來世尊有大慈悲，哀愍饒益一切世間，與諸眾生為救為歸。",
+          "source_hash": "sha256:15ee246583fb"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s003",
+          "index": 3,
+          "text": "如來出現難可值遇，無上福田於今永滅。』即以如是，令諸眾生悲號戀慕，而作佛事。",
+          "source_hash": "sha256:31d919205a70"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s004",
+          "index": 4,
+          "text": "復為化度一切天人、龍神、夜叉、乾闥婆、阿脩羅、迦樓羅、緊那羅、摩睺羅伽、人、非人等故，隨其樂欲，自碎其身以為舍利，無量無數不可思議，令諸眾生起淨信心，恭敬尊重，歡喜供養，修諸功德，具足圓滿。",
+          "source_hash": "sha256:74d0231b49ba"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s005",
+          "index": 5,
+          "text": "復起於塔，種種嚴飾，於諸天宮、龍宮、夜叉宮，乾闥婆、阿脩羅、迦樓羅、緊那羅、摩睺羅伽、人、非人等諸宮殿中，以為供養。",
+          "source_hash": "sha256:e26606f56d76"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s006",
+          "index": 6,
+          "text": "牙齒、爪髮咸以起塔，令其見者皆悉念佛、念法、念僧，信樂不回，誠敬尊重，在在處處布施供養、修諸功德；",
+          "source_hash": "sha256:610133188a48"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s007",
+          "index": 7,
+          "text": "以是福故，或生天上，或處人間，種族尊榮，財產備足，所有眷屬悉皆清淨，不入惡趣，常生善道，恒得見佛，具眾白法，於三有中速得出離，各隨所願獲自乘果，於如來所知恩報恩，永與世間作所歸依。",
+          "source_hash": "sha256:d76c4781fddf"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s008",
+          "index": 8,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s009",
+          "index": 9,
+          "text": "諸佛世尊雖般涅槃，仍與眾生作不思議清淨福田、無盡功德最上福田，令諸眾生善根具足、福德圓滿。",
+          "source_hash": "sha256:657ffcffbc1b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0014_s010",
+          "index": 10,
+          "text": "是為第十廣大佛事。",
+          "source_hash": "sha256:fb3c51ec909e"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0015",
+      "index": 15,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0015_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0015_s002",
+          "index": 2,
+          "text": "此諸佛事無量廣大、不可思議，一切世間諸天及人及去來今聲聞、獨覺皆不能知，唯除如來威神所加。",
+          "source_hash": "sha256:2a6e33af2aa2"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0016",
+      "index": 16,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0016_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種無二行自在法。",
+          "source_hash": "sha256:31e69453dac8"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛悉能善說，授記言辭，決定無二；",
+          "source_hash": "sha256:f56734c6e7b5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s005",
+          "index": 5,
+          "text": "一切諸佛悉能隨順眾生心念，令其意滿，決定無二；",
+          "source_hash": "sha256:f335678cc800"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s006",
+          "index": 6,
+          "text": "一切諸佛悉能現覺一切諸法，演說其義，決定無二；",
+          "source_hash": "sha256:5dd6ae38eef8"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s007",
+          "index": 7,
+          "text": "一切諸佛悉能具足去、來、今世諸佛智慧，決定無二；",
+          "source_hash": "sha256:d3826b220648"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s008",
+          "index": 8,
+          "text": "一切諸佛悉知三世一切剎那即一剎那，決定無二；",
+          "source_hash": "sha256:a6e0329aac09"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s009",
+          "index": 9,
+          "text": "一切諸佛悉知三世一切佛剎入一佛剎，決定無二；",
+          "source_hash": "sha256:e7d85e7cbd9b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s010",
+          "index": 10,
+          "text": "一切諸佛悉知三世一切佛語即一佛語，決定無二；",
+          "source_hash": "sha256:27dbf6d10081"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s011",
+          "index": 11,
+          "text": "一切諸佛悉知三世一切諸佛，與其所化一切眾生，體性平等，決定無二；",
+          "source_hash": "sha256:34f48837166a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s012",
+          "index": 12,
+          "text": "一切諸佛悉知世法及諸佛法性無差別，決定無二；",
+          "source_hash": "sha256:17684427c85f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s013",
+          "index": 13,
+          "text": "一切諸佛悉知三世一切諸佛所有善根同一善根，決定無二。",
+          "source_hash": "sha256:cdd0ae171911"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0016_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0017",
+      "index": 17,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0017_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種住，住一切法。",
+          "source_hash": "sha256:04d6640d2067"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛住覺悟一切法界；",
+          "source_hash": "sha256:037a4a46dd71"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s005",
+          "index": 5,
+          "text": "一切諸佛住大悲語；",
+          "source_hash": "sha256:93cb3cbbf62f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s006",
+          "index": 6,
+          "text": "一切諸佛住本大願；",
+          "source_hash": "sha256:64df652a0a44"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s007",
+          "index": 7,
+          "text": "一切諸佛住不捨調伏眾生；",
+          "source_hash": "sha256:b19b24023d22"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s008",
+          "index": 8,
+          "text": "一切諸佛住無自性法；",
+          "source_hash": "sha256:2889231e7a67"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s009",
+          "index": 9,
+          "text": "一切諸佛住平等利益；",
+          "source_hash": "sha256:94bafacb3910"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s010",
+          "index": 10,
+          "text": "一切諸佛住無忘失法；",
+          "source_hash": "sha256:5dd672a44517"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s011",
+          "index": 11,
+          "text": "一切諸佛住無障礙心；",
+          "source_hash": "sha256:ca0aa6f58612"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s012",
+          "index": 12,
+          "text": "一切諸佛住恒正定心；",
+          "source_hash": "sha256:a6137e62eac9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s013",
+          "index": 13,
+          "text": "一切諸佛住等入一切法，不違實際相。",
+          "source_hash": "sha256:d5a4a2f0a2ba"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0017_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0018",
+      "index": 18,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0018_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種知一切法盡無有餘。",
+          "source_hash": "sha256:939546b06422"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s004",
+          "index": 4,
+          "text": "所謂：知過去一切法盡無有餘；",
+          "source_hash": "sha256:4451d94b825a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s005",
+          "index": 5,
+          "text": "知未來一切法盡無有餘；",
+          "source_hash": "sha256:ee2d4e576696"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s006",
+          "index": 6,
+          "text": "知現在一切法盡無有餘；",
+          "source_hash": "sha256:95277ee51c47"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s007",
+          "index": 7,
+          "text": "知一切言語法盡無有餘；",
+          "source_hash": "sha256:ff8e58e3c1e9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s008",
+          "index": 8,
+          "text": "知一切世間道盡無有餘；",
+          "source_hash": "sha256:5b1a11a949c7"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s009",
+          "index": 9,
+          "text": "知一切眾生心盡無有餘；",
+          "source_hash": "sha256:65aee530e612"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s010",
+          "index": 10,
+          "text": "知一切菩薩善根上、中、下種種分位盡無有餘；",
+          "source_hash": "sha256:6b87f5d64499"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s011",
+          "index": 11,
+          "text": "知一切佛圓滿智及諸善根不增不減盡無有餘；",
+          "source_hash": "sha256:47e9a30558d6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s012",
+          "index": 12,
+          "text": "知一切法皆從緣起盡無有餘；",
+          "source_hash": "sha256:4fca96c35165"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s013",
+          "index": 13,
+          "text": "知一切世界種盡無有餘；",
+          "source_hash": "sha256:b2396747484c"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s014",
+          "index": 14,
+          "text": "知一切法界中如因陀羅網諸差別事盡無有餘。",
+          "source_hash": "sha256:230c123f828d"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0018_s015",
+          "index": 15,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0019",
+      "index": 19,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0019_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0019_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種力。",
+          "source_hash": "sha256:530e6be13d6d"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0019_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0019_s004",
+          "index": 4,
+          "text": "所謂：廣大力、最上力、無量力、大威德力、難獲力、不退力、堅固力、不可壞力、一切世間不思議力、一切眾生無能動力。",
+          "source_hash": "sha256:445ddd54d734"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0019_s005",
+          "index": 5,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0020",
+      "index": 20,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0020_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0020_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種大那羅延幢勇健法。",
+          "source_hash": "sha256:0c9ae2fbfa51"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0020_s003",
+          "index": 3,
+          "text": "何者為十？",
+          "source_hash": "sha256:9a806289b4ce"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0020_s004",
+          "index": 4,
+          "text": "所謂：",
+          "source_hash": "sha256:37d7829cf87a"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0021",
+      "index": 21,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0021_s001",
+          "index": 1,
+          "text": "「一切諸佛，身不可壞，命不可斷，世間毒藥所不能中，一切世界水、火、風災皆於佛身不能為害。",
+          "source_hash": "sha256:1d2b11bafa49"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s002",
+          "index": 2,
+          "text": "一切諸魔、天、龍、夜叉、乾闥婆、阿脩羅、迦樓羅、緊那羅、摩睺羅伽、人、非人、毘舍闍、羅剎等，盡其勢力，雨大金剛如須彌山及鐵圍山，遍於三千大千世界，一時俱下，不能令佛心有驚怖，乃至一毛亦不搖動，行、住、坐、臥初無變易。",
+          "source_hash": "sha256:70633f2cca30"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s003",
+          "index": 3,
+          "text": "佛所住處四方遠近，不令其下則不能雨；",
+          "source_hash": "sha256:91a7bcb37a86"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s004",
+          "index": 4,
+          "text": "假使不制而從雨之，終不為損。",
+          "source_hash": "sha256:15de1888a756"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s005",
+          "index": 5,
+          "text": "若有眾生為佛所持及佛所使，尚不可害，況如來身！",
+          "source_hash": "sha256:66c8b47abbcf"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s006",
+          "index": 6,
+          "text": "是為諸佛第一大那羅延幢勇健法。",
+          "source_hash": "sha256:474f77764ca3"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s007",
+          "index": 7,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s008",
+          "index": 8,
+          "text": "一切諸佛以一切法界諸世界中須彌山王，及鐵圍山、大鐵圍山、大海、山林、宮殿、屋宅，置一毛孔，盡未來劫，而諸眾生不覺不知，唯除如來神力所被。",
+          "source_hash": "sha256:5041d2319142"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s009",
+          "index": 9,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s010",
+          "index": 10,
+          "text": "爾時，諸佛於一毛孔持於爾所一切世界，盡未來劫，或行、或住、或坐、或臥，不生一念勞倦之心。",
+          "source_hash": "sha256:2e793eebb033"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s011",
+          "index": 11,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s012",
+          "index": 12,
+          "text": "譬如虛空普持一切遍法界中所有世界而無勞倦，一切諸佛於一毛孔持諸世界亦復如是。",
+          "source_hash": "sha256:26043a86b6f9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0021_s013",
+          "index": 13,
+          "text": "是為諸佛第二大那羅延幢勇健法。",
+          "source_hash": "sha256:bfe4bd964f62"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0022",
+      "index": 22,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0022_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0022_s002",
+          "index": 2,
+          "text": "一切諸佛能於一念起不可說不可說世界微塵數步，一一步過不可說不可說佛剎微塵數國土，如是而行，經一切世界微塵數劫。",
+          "source_hash": "sha256:789e1e4c3473"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0022_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0022_s004",
+          "index": 4,
+          "text": "假使有一大金剛山，與上所經一切佛剎其量正等。",
+          "source_hash": "sha256:8291e84ef3bd"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0022_s005",
+          "index": 5,
+          "text": "如是量等大金剛山，有不可說不可說佛剎微塵數，諸佛能以如是諸山置一毛孔。",
+          "source_hash": "sha256:f07247182c3f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0022_s006",
+          "index": 6,
+          "text": "佛身毛孔與法界中一切眾生毛孔數等，一一毛孔悉置爾許大金剛山，持爾許山遊行十方，入盡虛空一切世界，從於前際盡未來際，一切諸劫無有休息，佛身無損亦不勞倦，心常在定無有散亂。",
+          "source_hash": "sha256:e9537356800b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0022_s007",
+          "index": 7,
+          "text": "是為諸佛第三大那羅延幢勇健法。",
+          "source_hash": "sha256:e12a06248c28"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0023",
+      "index": 23,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0023_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s002",
+          "index": 2,
+          "text": "一切諸佛一坐食已，結跏趺坐，經前後際不可說劫，入佛所受不思議樂，其身安住，寂然不動，亦不廢捨化眾生事。",
+          "source_hash": "sha256:d11083da23b2"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s003",
+          "index": 3,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s004",
+          "index": 4,
+          "text": "假使有人於遍虛空一一世界悉以毛端次第度量，諸佛能於一毛端處結跏趺坐，盡未來劫；",
+          "source_hash": "sha256:2cb07d2328f1"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s005",
+          "index": 5,
+          "text": "如一毛端處，一切毛端處悉亦如是。",
+          "source_hash": "sha256:5cf5faee79ef"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s006",
+          "index": 6,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s007",
+          "index": 7,
+          "text": "假使十方一切世界所有眾生，一一眾生其身大小悉與不可說佛剎微塵數世界量等，輕重亦爾，諸佛能以爾所眾生置一指端，盡於後際所有諸劫；",
+          "source_hash": "sha256:dd64634daf6e"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s008",
+          "index": 8,
+          "text": "一切指端皆亦如是，盡持爾許一切眾生入遍虛空一一世界，盡於法界悉使無餘，而佛身心曾無勞倦。",
+          "source_hash": "sha256:a79757756ae4"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0023_s009",
+          "index": 9,
+          "text": "是為諸佛第四大那羅延幢勇健法。",
+          "source_hash": "sha256:7f177aeab122"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0024",
+      "index": 24,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0024_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s002",
+          "index": 2,
+          "text": "一切諸佛能於一身化現不可說不可說佛剎微塵數頭，一一頭化現不可說不可說佛剎微塵數舌，一一舌化出不可說不可說佛剎微塵數差別音聲——法界眾生靡不皆聞，一一音聲演不可說不可說佛剎微塵數修多羅藏，一一修多羅藏演不可說不可說佛剎微塵數法，一一法有不可說不可說佛剎微塵數文字句義；",
+          "source_hash": "sha256:6d258231da30"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s003",
+          "index": 3,
+          "text": "如是演說，盡不可說不可說佛剎微塵數劫；",
+          "source_hash": "sha256:a3dd098a7f83"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s004",
+          "index": 4,
+          "text": "盡是劫已，復更演說，盡不可說不可說佛剎微塵數劫；",
+          "source_hash": "sha256:7c5a0e552245"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s005",
+          "index": 5,
+          "text": "如是次第，乃至盡於一切世界微塵數，盡一切眾生心念數。",
+          "source_hash": "sha256:91fb8b249a3f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s006",
+          "index": 6,
+          "text": "未來際劫猶可窮盡，如來化身所轉法輪無有窮盡。",
+          "source_hash": "sha256:cfeb488b6d4d"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s007",
+          "index": 7,
+          "text": "所謂：智慧演說法輪、斷諸疑惑法輪、照一切法法輪、開無礙藏法輪、令無量眾生歡喜調伏法輪、開示一切諸菩薩行法輪、高昇圓滿大智慧日法輪、普然照世智慧明燈法輪、辯才無畏種種莊嚴法輪。",
+          "source_hash": "sha256:75d0e6ad94ca"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s008",
+          "index": 8,
+          "text": "如一佛身以神通力轉如是等差別法輪，一切世法無能為諭。",
+          "source_hash": "sha256:3ec3de7f0b1e"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s009",
+          "index": 9,
+          "text": "如是，盡虛空界一一毛端分量之處，有不可說不可說佛剎微塵數世界，一一世界中念念現不可說不可說佛剎微塵數化身，一一化身皆亦如是，所說音聲文字句義，一一充滿一切法界，其中眾生皆得解了，而佛言音無變、無斷、無有窮盡。",
+          "source_hash": "sha256:ed6f9657d168"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0024_s010",
+          "index": 10,
+          "text": "是為諸佛第五大那羅延幢勇健法。",
+          "source_hash": "sha256:6367f06a93d9"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0025",
+      "index": 25,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0025_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0025_s002",
+          "index": 2,
+          "text": "一切諸佛皆以德相莊嚴胸臆，猶若金剛不可損壞，菩提樹下結跏趺坐。",
+          "source_hash": "sha256:30ddad5b6534"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0025_s003",
+          "index": 3,
+          "text": "魔王軍眾其數無邊，種種異形甚可怖畏，眾生見者靡不驚懾，悉發狂亂或時致死。",
+          "source_hash": "sha256:68a5d9ff6fba"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0025_s004",
+          "index": 4,
+          "text": "如是魔眾遍滿虛空。",
+          "source_hash": "sha256:047bda9ddc97"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0025_s005",
+          "index": 5,
+          "text": "如來見之，心無恐怖，容色不變，一毛不豎，不動不亂，無所分別，離諸喜怒，寂然清淨，住佛所住，具慈悲力，諸根調伏，心無所畏，非諸魔眾所能傾動，而能摧伏一切魔軍皆使迴心、稽首歸依，然後復以三輪教化，令其悉發阿耨多羅三藐三菩提意永不退轉。",
+          "source_hash": "sha256:7f70af11a2db"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0025_s006",
+          "index": 6,
+          "text": "是為諸佛第六大那羅延幢勇健法。",
+          "source_hash": "sha256:ac180d5a3f02"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0026",
+      "index": 26,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0026_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0026_s002",
+          "index": 2,
+          "text": "一切諸佛有無礙音，其音普遍十方世界，眾生聞者自然調伏。",
+          "source_hash": "sha256:93ec6b58bf1d"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0026_s003",
+          "index": 3,
+          "text": "彼諸如來所出音聲，須彌盧等一切諸山不能為障，天宮、龍宮、夜叉宮，乾闥婆、阿脩羅、迦樓羅、緊那羅、摩睺羅伽、人、非人等一切諸宮所不能障，一切世界高大音聲亦不能障。",
+          "source_hash": "sha256:f4756ceb3161"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0026_s004",
+          "index": 4,
+          "text": "隨所應化，一切眾生靡不皆聞，文字句義悉得解了。",
+          "source_hash": "sha256:115681a730cd"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0026_s005",
+          "index": 5,
+          "text": "是為諸佛第七大那羅延幢勇健法。",
+          "source_hash": "sha256:21699921cf9d"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0027",
+      "index": 27,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0027_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s002",
+          "index": 2,
+          "text": "一切諸佛心無障礙，於百千億那由他不可說不可說劫，恒善清淨。",
+          "source_hash": "sha256:399533fc4ed7"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s003",
+          "index": 3,
+          "text": "去、來、現在一切諸佛同一體性，無濁、無翳，無我、無我所，非內、非外，了境空寂，不生妄想；",
+          "source_hash": "sha256:861e39f82e83"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s004",
+          "index": 4,
+          "text": "無所依，無所作，不住諸相，永斷分別；",
+          "source_hash": "sha256:172d986e66c1"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s005",
+          "index": 5,
+          "text": "本性清淨，捨離一切攀緣憶念，於一切法常無違諍；",
+          "source_hash": "sha256:13971eea3070"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s006",
+          "index": 6,
+          "text": "住於實際，離欲清淨，入真法界，演說無盡；",
+          "source_hash": "sha256:6a17cd3941c9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s007",
+          "index": 7,
+          "text": "離量、非量所有妄想，絕為、無為一切言說，於不可說無邊境界悉已通達；",
+          "source_hash": "sha256:45c4eba43159"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s008",
+          "index": 8,
+          "text": "無礙無盡智慧方便，成就十力一切功德莊嚴清淨，演說種種無量諸法，皆與實相不相違背；",
+          "source_hash": "sha256:b903dd66a970"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s009",
+          "index": 9,
+          "text": "於諸法界三世諸法，悉等無異，究竟自在；",
+          "source_hash": "sha256:3ceaef53b941"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s010",
+          "index": 10,
+          "text": "入一切法最勝之藏，一切法門正念不惑，安住十方一切佛剎而無動轉；",
+          "source_hash": "sha256:24785c588b3a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s011",
+          "index": 11,
+          "text": "得不斷智，知一切法究竟無餘，盡諸有漏，心善解脫，慧善解脫，住於實際，通達無礙，心常正定；",
+          "source_hash": "sha256:d9b567688686"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s012",
+          "index": 12,
+          "text": "於三世法及以一切眾生心行，一念了達，皆無障礙。",
+          "source_hash": "sha256:8a9f214f2828"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0027_s013",
+          "index": 13,
+          "text": "是為諸佛第八大那羅延幢勇健法。",
+          "source_hash": "sha256:2e871d9f4520"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0028",
+      "index": 28,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0028_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0028_s002",
+          "index": 2,
+          "text": "一切諸佛同一法身、境界無量身、功德無邊身、世間無盡身、三界不染身、隨念示現身、非實非虛平等清淨身、無來無去無為不壞身、一相無相法自性身、無處無方遍一切身、神變自在無邊色相身、種種示現普入一切身、妙法方便身、智藏普照身、示法平等身、普遍法界身、無動無分別非有非無常清淨身、非方便非不方便非滅非不滅隨所應化一切眾生種種信解而示現身、從一切功德寶所生身、具一切諸佛法真如身、本性寂靜無障礙身、成就一切無礙法身、遍住一切清淨法界身、分形普遍一切世間身、無攀緣無退轉永解脫具一切智普了達身，是為諸佛第九大那羅延幢勇健法。",
+          "source_hash": "sha256:33bf6fac08c0"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0029",
+      "index": 29,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0029_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s002",
+          "index": 2,
+          "text": "一切諸佛等悟一切諸如來法，等修一切諸菩薩行；",
+          "source_hash": "sha256:0c4bd59e0377"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s003",
+          "index": 3,
+          "text": "若願若智，清淨平等，猶如大海，悉得滿足；",
+          "source_hash": "sha256:2023553dec0b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s004",
+          "index": 4,
+          "text": "行力尊勝，未曾退怯，住諸三昧無量境界，示一切道，勸善誡惡；",
+          "source_hash": "sha256:ecbb6cce2273"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s005",
+          "index": 5,
+          "text": "智力第一演法無畏，隨有所問悉能善答，智慧說法平等清淨，身、語、意行悉皆無雜，住佛所住諸佛種性，以佛智慧而作佛事；",
+          "source_hash": "sha256:af8b66e38c1e"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s006",
+          "index": 6,
+          "text": "住一切智，演無量法，無有根本，無有邊際，神通智慧不可思議，一切世間無能解了；",
+          "source_hash": "sha256:d9ebb98dfe6e"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s007",
+          "index": 7,
+          "text": "智慧深入，見一切法微妙廣大無量無邊，三世法門咸善通達，一切世界悉能開曉；",
+          "source_hash": "sha256:a3715f6d39fc"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s008",
+          "index": 8,
+          "text": "以出世智，於諸世間作不可說種種佛事，成不退智，入諸佛數；",
+          "source_hash": "sha256:fb42782f0568"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s009",
+          "index": 9,
+          "text": "雖已證得不可言說離文字法，而能開示種種言辭；",
+          "source_hash": "sha256:8fde694a756f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s010",
+          "index": 10,
+          "text": "以普賢智集諸善行，成就一念相應妙慧，於一切法悉能覺了，如先所念一切眾生，皆依自乘而施其法；",
+          "source_hash": "sha256:c03e0e227b81"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s011",
+          "index": 11,
+          "text": "一切諸法、一切世界、一切眾生、一切三世，於法界內，如是境界其量無邊，以無礙智悉能知見。",
+          "source_hash": "sha256:30f9657549f8"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s012",
+          "index": 12,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s013",
+          "index": 13,
+          "text": "一切諸佛於一念頃，隨所應化出興於世，住清淨土，成等正覺，現神通力，開悟三世一切眾生心、意及識不失於時。",
+          "source_hash": "sha256:799f6c1eeebb"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s014",
+          "index": 14,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s015",
+          "index": 15,
+          "text": "眾生無邊，世界無邊，法界無邊，三世無邊，諸佛最勝亦無有邊，悉現於中成等正覺，以佛智慧方便開悟無有休息。",
+          "source_hash": "sha256:7f530a618fcc"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s016",
+          "index": 16,
+          "text": "佛子！",
+          "source_hash": "sha256:5d445e388af5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s017",
+          "index": 17,
+          "text": "一切諸佛以神通力，現最妙身，住無邊處，大悲方便，心無障礙，於一切時常為眾生演說妙法。",
+          "source_hash": "sha256:23aa34e54251"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0029_s018",
+          "index": 18,
+          "text": "是為諸佛第十大那羅延幢勇健法。",
+          "source_hash": "sha256:c07c0980cb24"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0030",
+      "index": 30,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0030_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0030_s002",
+          "index": 2,
+          "text": "此一切諸佛大那羅延幢勇健法無量無邊、不可思議，去、來、現在一切眾生及以二乘不能解了，唯除如來神力所加。",
+          "source_hash": "sha256:2012d9f2e58a"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0031",
+      "index": 31,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0031_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種決定法。",
+          "source_hash": "sha256:258dff78f690"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛定從兜率壽盡下生；",
+          "source_hash": "sha256:e60b50479323"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s005",
+          "index": 5,
+          "text": "一切諸佛定示受生，處胎十月；",
+          "source_hash": "sha256:978c940f3aa2"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s006",
+          "index": 6,
+          "text": "一切諸佛定厭世俗，樂求出家；",
+          "source_hash": "sha256:4e59498ae7e9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s007",
+          "index": 7,
+          "text": "一切諸佛決定坐於菩提樹下成等正覺，悟諸佛法；",
+          "source_hash": "sha256:2076ba614f84"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s008",
+          "index": 8,
+          "text": "一切諸佛定於一念悟一切法，一切世界示現神力；",
+          "source_hash": "sha256:ead4689945fe"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s009",
+          "index": 9,
+          "text": "一切諸佛定能應時轉妙法輪；",
+          "source_hash": "sha256:82107d8a4f59"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s010",
+          "index": 10,
+          "text": "一切諸佛定能隨彼所種善根，應時說法而為授記；",
+          "source_hash": "sha256:1fb49a96b986"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s011",
+          "index": 11,
+          "text": "一切諸佛定能應時為作佛事；",
+          "source_hash": "sha256:f6950e82f052"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s012",
+          "index": 12,
+          "text": "一切諸佛定能為諸成就菩薩而授記別；",
+          "source_hash": "sha256:b1c409a717b6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s013",
+          "index": 13,
+          "text": "一切諸佛定能一念普答一切眾生所問。",
+          "source_hash": "sha256:3e04b1eb96fe"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0031_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0032",
+      "index": 32,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0032_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種速疾法。",
+          "source_hash": "sha256:17d720f93f66"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛若有見者，速得遠離一切惡趣；",
+          "source_hash": "sha256:dff07d410a8a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s005",
+          "index": 5,
+          "text": "一切諸佛若有見者，速得圓滿殊勝功德；",
+          "source_hash": "sha256:01292e225c83"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s006",
+          "index": 6,
+          "text": "一切諸佛若有見者，速能成就廣大善根；",
+          "source_hash": "sha256:fa159bfef526"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s007",
+          "index": 7,
+          "text": "一切諸佛若有見者，速得往生淨妙天上；",
+          "source_hash": "sha256:14420f6d66b8"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s008",
+          "index": 8,
+          "text": "一切諸佛若有見者，速能除斷一切疑惑；",
+          "source_hash": "sha256:7c0a75086776"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s009",
+          "index": 9,
+          "text": "一切諸佛若已發菩提心而得見者，速得成就廣大信解永不退轉，能隨所應教化眾生，若未發心即能速發阿耨多羅三藐三菩提心；",
+          "source_hash": "sha256:3ea6aeeef056"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s010",
+          "index": 10,
+          "text": "一切諸佛若未入正位而得見者，速入正位；",
+          "source_hash": "sha256:48b5138bf7d9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s011",
+          "index": 11,
+          "text": "一切諸佛若有見者，速能清淨世、出世間一切諸根；",
+          "source_hash": "sha256:1dbe3e834477"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s012",
+          "index": 12,
+          "text": "一切諸佛若有見者，速得除滅一切障礙；",
+          "source_hash": "sha256:5fff6140d607"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s013",
+          "index": 13,
+          "text": "一切諸佛若有見者，速能獲得無畏辯才。",
+          "source_hash": "sha256:ba9b0025415b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0032_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0033",
+      "index": 33,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0033_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種應常憶念清淨法。",
+          "source_hash": "sha256:a859f05e4373"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛過去因緣，一切菩薩應常憶念；",
+          "source_hash": "sha256:aeb87ff215d6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s005",
+          "index": 5,
+          "text": "一切諸佛清淨勝行，一切菩薩應常憶念；",
+          "source_hash": "sha256:504aaf2e46b6"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s006",
+          "index": 6,
+          "text": "一切諸佛滿足諸度，一切菩薩應常憶念；",
+          "source_hash": "sha256:0b3c8278e09e"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s007",
+          "index": 7,
+          "text": "一切諸佛成就大願，一切菩薩應常憶念；",
+          "source_hash": "sha256:724ccee13bbc"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s008",
+          "index": 8,
+          "text": "一切諸佛積集善根，一切菩薩應常憶念；",
+          "source_hash": "sha256:cb2066b25ddc"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s009",
+          "index": 9,
+          "text": "一切諸佛已具梵行，一切菩薩應常憶念；",
+          "source_hash": "sha256:a15c63468c17"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s010",
+          "index": 10,
+          "text": "一切諸佛現成正覺，一切菩薩應常憶念；",
+          "source_hash": "sha256:a975b3898b24"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s011",
+          "index": 11,
+          "text": "一切諸佛色身無量，一切菩薩應常憶念；",
+          "source_hash": "sha256:879ef98c8d61"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s012",
+          "index": 12,
+          "text": "一切諸佛神通無量，一切菩薩應常憶念；",
+          "source_hash": "sha256:64fbb01be1e0"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s013",
+          "index": 13,
+          "text": "一切諸佛十力無畏，一切菩薩應常憶念。",
+          "source_hash": "sha256:1bcdd5996974"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0033_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0034",
+      "index": 34,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0034_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種一切智住。",
+          "source_hash": "sha256:2ae7be4a57fb"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛於一念中，悉知三世一切眾生心、心所行；",
+          "source_hash": "sha256:8b088117293d"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s005",
+          "index": 5,
+          "text": "一切諸佛於一念中，悉知三世一切眾生所集諸業及業果報；",
+          "source_hash": "sha256:ed22cdeb32f1"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s006",
+          "index": 6,
+          "text": "一切諸佛於一念中，悉知一切眾生所宜，以三種輪教化調伏；",
+          "source_hash": "sha256:0858efd90829"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s007",
+          "index": 7,
+          "text": "一切諸佛於一念中，盡知法界一切眾生所有心相，於一切處普現佛興，令其得見，方便攝受；",
+          "source_hash": "sha256:156563740230"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s008",
+          "index": 8,
+          "text": "一切諸佛於一念中，普隨法界一切眾生心樂欲解，示現說法，令其調伏；",
+          "source_hash": "sha256:c3ebb0b896e7"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s009",
+          "index": 9,
+          "text": "一切諸佛於一念中，悉知法界一切眾生心之所樂，為現神力；",
+          "source_hash": "sha256:28de8dea8d02"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s010",
+          "index": 10,
+          "text": "一切諸佛於一念中，遍一切處，隨所應化一切眾生示現出興，為說佛身不可取著；",
+          "source_hash": "sha256:9dc53286c3af"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s011",
+          "index": 11,
+          "text": "一切諸佛於一念中，普至法界一切處一切眾生彼彼諸道；",
+          "source_hash": "sha256:2786219195c5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s012",
+          "index": 12,
+          "text": "一切諸佛於一念中，隨諸眾生有憶念者，在在處處無不往應；",
+          "source_hash": "sha256:56f2f23a1ba8"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s013",
+          "index": 13,
+          "text": "一切諸佛於一念中，悉知一切眾生解欲，為其示現無量色相。",
+          "source_hash": "sha256:0c3b9f34e908"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0034_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0035",
+      "index": 35,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0035_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種無量不可思議佛三昧。",
+          "source_hash": "sha256:d9640bbe7748"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛恒在正定，於一念中遍一切處，普為眾生廣說妙法；",
+          "source_hash": "sha256:20d7cacfcaf5"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s005",
+          "index": 5,
+          "text": "一切諸佛恒在正定，於一念中遍一切處，普為眾生說無我際；",
+          "source_hash": "sha256:aaeb8aac3408"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s006",
+          "index": 6,
+          "text": "一切諸佛恒住正定，於一念中遍一切處，普入三世；",
+          "source_hash": "sha256:87478490550b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s007",
+          "index": 7,
+          "text": "一切諸佛恒在正定，於一念中遍一切處，普入十方廣大佛剎；",
+          "source_hash": "sha256:b127342c8679"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s008",
+          "index": 8,
+          "text": "一切諸佛恒在正定，於一念中遍一切處，普現無量種種佛身；",
+          "source_hash": "sha256:677b2ffea652"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s009",
+          "index": 9,
+          "text": "一切諸佛恒在正定，於一念中遍一切處，隨諸眾生種種心解現身、語、意；",
+          "source_hash": "sha256:48b09750d004"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s010",
+          "index": 10,
+          "text": "一切諸佛恒在正定，於一念中遍一切處，說一切法離欲真際；",
+          "source_hash": "sha256:13b6a1e4ee1f"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s011",
+          "index": 11,
+          "text": "一切諸佛恒住正定，於一念中遍一切處，演說一切緣起自性；",
+          "source_hash": "sha256:330132c97f19"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s012",
+          "index": 12,
+          "text": "一切諸佛恒住正定，於一念中遍一切處，示現無量世、出世間廣大莊嚴，令諸眾生常得見佛；",
+          "source_hash": "sha256:d2ba9dbb7763"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s013",
+          "index": 13,
+          "text": "一切諸佛恒住正定，於一念中遍一切處，令諸眾生悉得通達一切佛法、無量解脫，究竟到於無上彼岸。",
+          "source_hash": "sha256:d9c9fb54c097"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0035_s014",
+          "index": 14,
+          "text": "是為十。",
+          "source_hash": "sha256:01d6dd1b6866"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0036",
+      "index": 36,
+      "type": "prose",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0036_s001",
+          "index": 1,
+          "text": "「佛子！",
+          "source_hash": "sha256:730f4440069a"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s002",
+          "index": 2,
+          "text": "諸佛世尊有十種無礙解脫。",
+          "source_hash": "sha256:d8992adcb873"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s003",
+          "index": 3,
+          "text": "何等為十？",
+          "source_hash": "sha256:bd0af9c30b82"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s004",
+          "index": 4,
+          "text": "所謂：一切諸佛能於一塵現不可說不可說諸佛出興於世；",
+          "source_hash": "sha256:0cc7163cd2bd"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s005",
+          "index": 5,
+          "text": "一切諸佛能於一塵現不可說不可說諸佛轉淨法輪；",
+          "source_hash": "sha256:116db7357dcf"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s006",
+          "index": 6,
+          "text": "一切諸佛能於一塵現不可說不可說眾生受化調伏；",
+          "source_hash": "sha256:19c2edf04aec"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s007",
+          "index": 7,
+          "text": "一切諸佛能於一塵現不可說不可說諸佛國土；",
+          "source_hash": "sha256:6c487712f680"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s008",
+          "index": 8,
+          "text": "一切諸佛能於一塵現不可說不可說菩薩授記；",
+          "source_hash": "sha256:4f2f5a58c2f9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s009",
+          "index": 9,
+          "text": "一切諸佛能於一塵現去、來、今一切諸佛；",
+          "source_hash": "sha256:c37d2c27457b"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s010",
+          "index": 10,
+          "text": "一切諸佛能於一塵現去、來、今諸世界種；",
+          "source_hash": "sha256:e845eacb13b9"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s011",
+          "index": 11,
+          "text": "一切諸佛能於一塵現去、來、今一切神通；",
+          "source_hash": "sha256:2e2d5bffeafa"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s012",
+          "index": 12,
+          "text": "一切諸佛能於一塵現去、來、今一切眾生；",
+          "source_hash": "sha256:5eafc6db16cc"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s013",
+          "index": 13,
+          "text": "一切諸佛能於一塵現去、來、今一切佛事。",
+          "source_hash": "sha256:1a27c0013495"
+        },
+        {
+          "sentence_id": "T10n0279_047_p0036_s014",
+          "index": 14,
+          "text": "是為十。」",
+          "source_hash": "sha256:d272110db801"
+        }
+      ]
+    },
+    {
+      "paragraph_id": "T10n0279_047_p0037",
+      "index": 37,
+      "type": "heading",
+      "sentences": [
+        {
+          "sentence_id": "T10n0279_047_p0037_s001",
+          "index": 1,
+          "text": "大方廣佛華嚴經卷第四十七",
+          "source_hash": "sha256:30b22e12cecc"
+        }
+      ]
+    }
+  ]
+}
