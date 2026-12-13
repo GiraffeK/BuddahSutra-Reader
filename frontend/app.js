@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.31";
+const APP_VERSION = "Ver1.32";
 
 const state = {
   isBackendAvailable: false,
@@ -5159,7 +5159,24 @@ function splitSentencesZhClient(text) {
     .replace(/\s+/g, "")
     .trim();
   if (!cleaned) return [];
-  const parts = cleaned.split(/(?<=[。；？！][」』）]?)(?![」』）])/);
+  // 不用 lookbehind（Safari <16.4 會 SyntaxError 導致整支程式無法執行）：
+  // 手動掃描，在句末標點（可帶一個收尾括號）之後切分。
+  const parts = [];
+  let cur = "";
+  for (let i = 0; i < cleaned.length; i++) {
+    const ch = cleaned[i];
+    cur += ch;
+    if ("。；？！".includes(ch)) {
+      const next = cleaned[i + 1];
+      if (next && "」』）".includes(next)) {
+        cur += next;
+        i++;
+      }
+      parts.push(cur);
+      cur = "";
+    }
+  }
+  if (cur) parts.push(cur);
   const result = [];
   for (const raw of parts) {
     const p = raw.trim();
