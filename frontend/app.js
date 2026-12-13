@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.38";
+const APP_VERSION = "Ver1.39";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
 // 若發生在腳本載入期（下方 state 等物件初始化）會讓整支程式停擺，故一律經此函式。
@@ -150,6 +150,8 @@ const els = {
   mobileSentencePreview: document.getElementById("mobileSentencePreview"),
   mobileSentenceCloseBtn: document.getElementById("mobileSentenceCloseBtn"),
   mobileGoAiBtn: document.getElementById("mobileGoAiBtn"),
+  mobileReadFromBtn: document.getElementById("mobileReadFromBtn"),
+  readFromSentenceBtn: document.getElementById("readFromSentenceBtn"),
   mobileBatchTranslateBtn: document.getElementById("mobileBatchTranslateBtn"),
   desktopBatchTranslateBtn: document.getElementById("desktopBatchTranslateBtn"),
   mobileGoCommBtn: document.getElementById("mobileGoCommBtn"),
@@ -3170,6 +3172,24 @@ function findMainSutraStartSentenceId(paragraphs) {
   return firstProseId;
 }
 
+// 依句號找朗讀佇列位置：標題等非 prose 句不在佇列中時，取其後第一句正文，避免退回卷首
+function findQueueIdxForSentence(queue, sentenceId) {
+  const exact = queue.findIndex((q) => q.sentence_id === sentenceId);
+  if (exact !== -1) return exact;
+  const paras = state.bundle?.sutra?.paragraphs || [];
+  let seen = false;
+  for (const p of paras) {
+    for (const s of p.sentences || []) {
+      if (s.sentence_id === sentenceId) { seen = true; continue; }
+      if (seen) {
+        const idx = queue.findIndex((q) => q.sentence_id === s.sentence_id);
+        if (idx !== -1) return idx;
+      }
+    }
+  }
+  return -1;
+}
+
 function startSutraTts(options = {}) {
   if (!state.bundle?.sutra?.paragraphs?.length) return;
   const queue = [];
@@ -3190,8 +3210,8 @@ function startSutraTts(options = {}) {
   const defaultStartId = findMainSutraStartSentenceId(state.bundle.sutra.paragraphs);
   const anchorId = options.fromBeginning
     ? defaultStartId
-    : (state.lockedSentenceId || state.activeSentenceId || defaultStartId);
-  const foundIdx = anchorId ? queue.findIndex((q) => q.sentence_id === anchorId) : -1;
+    : (options.fromSentenceId || state.lockedSentenceId || state.activeSentenceId || defaultStartId);
+  const foundIdx = anchorId ? findQueueIdxForSentence(queue, anchorId) : -1;
   const startIdx = foundIdx >= 0 ? foundIdx : 0;
   const useCloud = Boolean(getSelectedCloudVoiceId() && getActiveTtsMp3Endpoint());
 
@@ -3966,6 +3986,26 @@ function bindEvents() {
     syncSentenceHighlight();
     renderAnalysisPanel();
   });
+
+  const readFromSelectedSentence = () => {
+    const sid = state.lockedSentenceId || state.activeSentenceId;
+    if (!sid) return;
+    if (ttsState.playing && ttsState.queue.length) {
+      const targetIdx = findQueueIdxForSentence(ttsState.queue, sid);
+      if (targetIdx !== -1) {
+        ttsState.paused = false;
+        ttsState.pageOriginQIdx = targetIdx;
+        ttsState.runId += 1;
+        acquireScreenWakeLock();
+        updateTtsButtons();
+        speakQueueIndex(targetIdx, ttsState.runId, true);
+        return;
+      }
+    }
+    startSutraTts({ fromSentenceId: sid });
+  };
+  els.readFromSentenceBtn?.addEventListener("click", readFromSelectedSentence);
+  els.mobileReadFromBtn?.addEventListener("click", readFromSelectedSentence);
 
   els.jumpParaBtn.addEventListener("click", () => {
     const idx = parseInt(els.jumpParaInput.value, 10);
@@ -6346,7 +6386,7 @@ function handleSentenceClick(sentenceId) {
 
   // 若正在朗讀（或暫停朗讀中），點擊其他經句即立刻跳轉至該句並從頭續讀
   if (ttsState.playing && ttsState.queue.length) {
-    const targetIdx = ttsState.queue.findIndex((q) => q.sentence_id === sentenceId);
+    const targetIdx = findQueueIdxForSentence(ttsState.queue, sentenceId);
     if (targetIdx !== -1) {
       ttsState.paused = false;
       ttsState.pageOriginQIdx = targetIdx;
@@ -7928,6 +7968,7 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
 function syncLockHeaderBadge() {
   if (!els.unlockBtn) return;
   els.unlockBtn.style.display = state.lockedSentenceId ? "inline-flex" : "none";
+  if (els.readFromSentenceBtn) els.readFromSentenceBtn.style.display = state.lockedSentenceId ? "inline-flex" : "none";
 }
 
 function setAiHeaderStatus(text, cls = "badge-ai", title = "") {
