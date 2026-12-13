@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.40";
+const APP_VERSION = "Ver1.41";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
 // 若發生在腳本載入期（下方 state 等物件初始化）會讓整支程式停擺，故一律經此函式。
@@ -5391,6 +5391,27 @@ async function findDynamicCommentariesForSutra(sutraId, sutraTitle) {
   });
 }
 
+const PRELOADED_CANON_TRANSLATION_DIRS = {
+  T10n0279: "T_05_華嚴部/T10n0279_大方廣佛華嚴經（八十華嚴）",
+  T19n0945: "T_10_密教部/T19n0945_楞嚴經",
+  T08n0235: "T_03_般若部/T08n0235_金剛般若波羅蜜經",
+  T08n0251: "T_03_般若部/T08n0251_般若波羅蜜多心經",
+};
+
+async function fetchPreloadedCanonTranslations(sutraId, fascicle) {
+  const dir = PRELOADED_CANON_TRANSLATION_DIRS[sutraId];
+  if (!dir) return {};
+  const pad3 = String(fascicle).padStart(3, "0");
+  try {
+    const res = await fetch(`./data/canons/${dir}/translations/${pad3}.json`);
+    if (!res.ok) return {};
+    const data = await res.json();
+    return data?.translations && typeof data.translations === "object" ? data.translations : {};
+  } catch {
+    return {};
+  }
+}
+
 async function buildClientBundleFromSutra(sutraId, fascicle, sutraObj, fetchedFromCbeta) {
   const meta = findCatalogSutraMeta(sutraId);
   const registry = await getMastersRegistryClient();
@@ -5400,12 +5421,13 @@ async function buildClientBundleFromSutra(sutraId, fascicle, sutraObj, fetchedFr
   const customNums = await dbHelper.listCustomFascicles(sutraId).catch(() => []);
   const existingLocal = meta?.local_fascicles || [];
   const mergedLocal = Array.from(new Set([...existingLocal, ...customNums, fascicle])).sort((a, b) => a - b);
+  const preloadedTranslations = await fetchPreloadedCanonTranslations(sutraId, fascicle);
 
   return {
     sutra: sutraObj,
     masters,
     commentaries: {},
-    translations: {},
+    translations: preloadedTranslations,
     fascicle_count: Number(sutraObj.fascicle_count || meta?.fascicle_count || fascicle),
     local_fascicles: mergedLocal,
     fetched_from_cbeta: fetchedFromCbeta,
