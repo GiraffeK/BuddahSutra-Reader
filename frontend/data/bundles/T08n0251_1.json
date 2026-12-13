@@ -1,0 +1,934 @@
+{
+  "sutra": {
+    "schema_version": "1.0",
+    "source": "CBETA Online Data API (cbdata.dila.edu.tw)",
+    "sutra_id": "T08n0251",
+    "sutra_title": "般若波羅蜜多心經",
+    "edition": "唐・玄奘譯",
+    "translator": "唐三藏法師玄奘譯",
+    "fascicle": 1,
+    "fascicle_count": 1,
+    "fascicle_title": "卷第1",
+    "paragraphs": [
+      {
+        "paragraph_id": "T08n0251_001_p0001",
+        "index": 1,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0001_s001",
+            "index": 1,
+            "text": "觀自在菩薩行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。",
+            "source_hash": "sha256:8a6888d4f5ce"
+          }
+        ]
+      },
+      {
+        "paragraph_id": "T08n0251_001_p0002",
+        "index": 2,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0002_s001",
+            "index": 1,
+            "text": "「舍利子！",
+            "source_hash": "sha256:962b1fb67f4a"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0002_s002",
+            "index": 2,
+            "text": "色不異空，空不異色，色即是空，空即是色；",
+            "source_hash": "sha256:87a259356a01"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0002_s003",
+            "index": 3,
+            "text": "受、想、行、識，亦復如是。",
+            "source_hash": "sha256:486f2a4e78d3"
+          }
+        ]
+      },
+      {
+        "paragraph_id": "T08n0251_001_p0003",
+        "index": 3,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0003_s001",
+            "index": 1,
+            "text": "「舍利子！",
+            "source_hash": "sha256:962b1fb67f4a"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s002",
+            "index": 2,
+            "text": "是諸法空相，不生不滅，不垢不淨，不增不減。",
+            "source_hash": "sha256:7bd074254d8a"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s003",
+            "index": 3,
+            "text": "是故，空中無色，無受、想、行、識；",
+            "source_hash": "sha256:fa637a7e5be6"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s004",
+            "index": 4,
+            "text": "無眼、耳、鼻、舌、身、意；",
+            "source_hash": "sha256:f0818a925392"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s005",
+            "index": 5,
+            "text": "無色、聲、香、味、觸、法；",
+            "source_hash": "sha256:a005ce673ccd"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s006",
+            "index": 6,
+            "text": "無眼界，乃至無意識界；",
+            "source_hash": "sha256:3936bd4c3c65"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s007",
+            "index": 7,
+            "text": "無無明亦無無明盡，乃至無老死亦無老死盡；",
+            "source_hash": "sha256:79f2d54665c4"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s008",
+            "index": 8,
+            "text": "無苦、集、滅、道；",
+            "source_hash": "sha256:95b5eaadf6f1"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0003_s009",
+            "index": 9,
+            "text": "無智，亦無得。",
+            "source_hash": "sha256:44e2d557c97b"
+          }
+        ]
+      },
+      {
+        "paragraph_id": "T08n0251_001_p0004",
+        "index": 4,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0004_s001",
+            "index": 1,
+            "text": "「以無所得故，菩提薩埵依般若波羅蜜多故，心無罣礙；",
+            "source_hash": "sha256:1108fcd2a4e9"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0004_s002",
+            "index": 2,
+            "text": "無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。",
+            "source_hash": "sha256:8054b3816fd3"
+          },
+          {
+            "sentence_id": "T08n0251_001_p0004_s003",
+            "index": 3,
+            "text": "三世諸佛依般若波羅蜜多故，得阿耨多羅三藐三菩提。",
+            "source_hash": "sha256:e8c4145b264d"
+          }
+        ]
+      },
+      {
+        "paragraph_id": "T08n0251_001_p0005",
+        "index": 5,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0005_s001",
+            "index": 1,
+            "text": "「故知般若波羅蜜多是大神咒、是大明咒、是無上咒、是無等等咒，能除一切苦，真實不虛，故說般若波羅蜜多咒。」",
+            "source_hash": "sha256:e51390420151"
+          }
+        ]
+      },
+      {
+        "paragraph_id": "T08n0251_001_p0006",
+        "index": 6,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0006_s001",
+            "index": 1,
+            "text": "即說咒曰：",
+            "source_hash": "sha256:164ea087fe5a"
+          }
+        ]
+      },
+      {
+        "paragraph_id": "T08n0251_001_p0007",
+        "index": 7,
+        "type": "prose",
+        "sentences": [
+          {
+            "sentence_id": "T08n0251_001_p0007_s001",
+            "index": 1,
+            "text": "「揭帝揭帝般羅揭帝般羅僧揭帝菩提莎婆訶」",
+            "source_hash": "sha256:c3f30de5e8a9"
+          }
+        ]
+      }
+    ]
+  },
+  "masters": [
+    {
+      "master_id": "fazang_lueshu",
+      "name": "法藏大師",
+      "work_title": "般若波羅蜜多心經略疏",
+      "cbeta_id": "T33n1712",
+      "primary_work": "T1712",
+      "total_juans": 1,
+      "default_selected": true,
+      "dynasty": "唐",
+      "sutra_family": "prajna",
+      "target_edition": "T08n0251",
+      "target_edition_label": "玄奘譯本",
+      "description": "華嚴宗三祖法藏著，五門分別釋經，色空四義與三對六不之釋為歷代心經註疏之樞紐。"
+    },
+    {
+      "master_id": "hanshan_zhishuo",
+      "name": "憨山德清大師",
+      "work_title": "般若波羅蜜多心經直說",
+      "cbeta_id": "X26n0542",
+      "primary_work": "X0542",
+      "total_juans": 1,
+      "default_selected": false,
+      "dynasty": "明",
+      "sutra_family": "prajna",
+      "target_edition": "T08n0251",
+      "target_edition_label": "玄奘譯本",
+      "description": "憨山以禪門實證直說心經：色不異空破常見、空不異色破斷滅，心無罣礙之釋直指當人一念。"
+    }
+  ],
+  "commentaries": {
+    "fazang_lueshu": [
+      {
+        "commentary_id": "fazang_lueshu_c01",
+        "target_sentence_ids": [
+          "T08n0251_001_p0001_s001"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "解文・略標綱要",
+        "original_commentary": "就前文中亦二，初、略標綱要分，二、從「舍利子！色不異空」下，明廣陳實義分。以義非頓顯，故先略標，非略能具，故次廣釋。又前是據行略標，後即就解廣陳。前中有四，一、能觀人，二、所行行，三、觀行境，四、明能觀利益。且初、能觀人，「觀自在菩薩」者，是能觀人也，謂於理事無閡之境，觀達自在，故立此名。又觀機往救，自在無閡，故以為名焉。前釋就智，後釋就悲。菩謂菩提，此謂之覺；薩者薩埵，此曰眾生。謂此人以智上求菩"
+      },
+      {
+        "commentary_id": "fazang_lueshu_c02",
+        "target_sentence_ids": [
+          "T08n0251_001_p0002_s002"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "廣陳實義・拂外疑",
+        "original_commentary": "二兼釋菩薩疑者，依《寶性論》云，空亂意菩薩有三種疑。一、疑空異色，取色外空。今明色不異空，以斷彼疑。二、疑空滅色，取斷滅空。今明色即是空，非色滅空，以斷彼疑。三、疑空是物，取空為有。今明空即色，不可以空取空，以斷彼疑。三疑既盡，真空自顯也。三便顯正義者，但色空相望，有其三義。一、相違義。下文云，「空中無色」等，以空害色故，準此應云「色中無空」，以色違空故，若以互存，必互亡故。二、不相閡義，謂以色是幻色，必不閡空，以空是真空，必不妨幻色。"
+      },
+      {
+        "commentary_id": "fazang_lueshu_c03",
+        "target_sentence_ids": [
+          "T08n0251_001_p0003_s002"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "顯法體・三對六不",
+        "original_commentary": "然有三釋，一、就位釋，二、就法釋，三、就觀行釋。初就位釋者，一、不生不滅，在道前凡位。謂諸凡夫死此生彼，流轉長劫，是生滅位；真空離此，故云不生不滅也。二、不垢不淨者，在道中菩薩等位。謂諸菩薩障染未盡，淨行已修，名垢淨位；真空離此，故名不垢不淨。三、不增不減者，在道後佛果位中。生死惑障昔未盡而今盡，是減也，修生萬德昔未圜而今圜，是增也；真空離此，故云不增不減。又《佛性論》中立三種佛性，一、道前名自性"
+      },
+      {
+        "commentary_id": "fazang_lueshu_c04",
+        "target_sentence_ids": [
+          "T08n0251_001_p0003_s007"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "明所離・緣起逆順門",
+        "original_commentary": "二、明緣起逆順門。「無無明」者，順觀無明流轉門，以其性空，故云無無明也。「亦無無明盡」，逆觀無明還滅門，以真空故無可盡也。此舉初支，中間十支，皆應準此，故云「乃至」，末後一支謂老死，亦流轉、還滅皆空也。「無苦、集、滅、道」，三、染淨因果門。「苦」、「集」是世間因果，謂苦是生死報，先舉令生厭；集是彼因，謂是煩惱、業，厭苦"
+      },
+      {
+        "commentary_id": "fazang_lueshu_c05",
+        "target_sentence_ids": [
+          "T08n0251_001_p0004_s001",
+          "T08n0251_001_p0004_s002"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "明所得・心無罣礙",
+        "original_commentary": "言「心無罣閡」者，行成也，謂惑不閡心故，境不閡智故。「無罣閡故，無有恐怖，遠離顛倒、夢想」，二、斷障也。言「無罣閡故」，牒前起後也。「無有恐怖」者，外無魔冤之怖，即惡緣息也。「遠離顛倒、夢想」者，內無惑障之倒，即惡因盡也。「究竟涅槃」，三、得果也。「涅槃」，此云圜寂，謂德無不備稱圜，障無不盡稱寂。簡異小乘化城權立，今則一得永常，故云「究竟」。又釋智能究竟盡涅"
+      },
+      {
+        "commentary_id": "fazang_lueshu_c06",
+        "target_sentence_ids": [
+          "T08n0251_001_p0005_s001"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "結歎勝能・四咒三釋",
+        "original_commentary": "略歎四德，然有三釋。一、就法釋。一、除障不虛名為神呪，二、智鑒無昧名為明呪，三、更無加過名無上呪，四、獨絕無倫名無等等呪。二、約功能釋。一、能破煩惱，二、能破無明，三、令因行滿，四、令果德圜。三、就位釋。一、過凡，二、越小，三、超因，四、齊果。謂無等之位互相濟等，故云「無等等」。《十地論》云，無等者，謂佛比餘眾生，彼非等故；重言等者，此彼法身等故。何故不但說無等耶？示現等正覺故。「能除一切苦，真實"
+      }
+    ],
+    "hanshan_zhishuo": [
+      {
+        "commentary_id": "hanshan_zhishuo_c01",
+        "target_sentence_ids": [
+          "T08n0251_001_p0001_s001"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "直說・照見五蘊皆空",
+        "original_commentary": "菩薩即能修之人，甚深般若即所修之法，照見五蘊皆空則修之之方，度一切苦厄則修之實效也。以此菩薩從佛聞此甚深般若，即思而修之，以智慧觀，返照五蘊內外一空，身心世界洞然無物，忽然超越世出世間，永離諸苦，得大自在。由是觀之，菩薩既能以此得度，足知人人皆可依之而修矣。是故世尊特告尊者，以示觀音之妙行，欲曉諸人人也。吾人苟能作如是觀，若一念頓悟自心本有智慧光明，如此廣大靈通，徹照五蘊元空，四大非有，有何苦而不"
+      },
+      {
+        "commentary_id": "hanshan_zhishuo_c02",
+        "target_sentence_ids": [
+          "T08n0251_001_p0002_s002"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "直說・色空二破",
+        "original_commentary": "而言色不異空者，此句破凡夫之常見也。良由凡夫但認色身，執為真實，將謂是常，而作千秋百歲之計。殊不知此身虗假不實，為生老病死四相所遷，念念不停，以至老死畢竟無常，終歸於空。此猶屬生滅之空，尚未盡理，良以四大幻色元不異於真空耳。凡夫不知，故曉之曰色不異空，謂色身本不異於真空也。空不異色者，此句破外道二乘斷滅之見也。因外道修行，不知身從業生，業從心生，三世循環，輪轉不息。由不達三世因果報應之理，乃謂人死"
+      },
+      {
+        "commentary_id": "hanshan_zhishuo_c03",
+        "target_sentence_ids": [
+          "T08n0251_001_p0004_s001",
+          "T08n0251_001_p0004_s002"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "直說・心無罣礙",
+        "original_commentary": "若依情想分別而觀，則心境纏緜，不能解脫，處處貪著，皆是罣礙。若依般若真智而觀，則心境皆空，觸處洞然，無非解脫。故云依此般若故，心無罣礙。由心無罣礙，則無生死可怖，故云無有恐怖。既無生死可怖，則亦無佛果可求。以怖生死、求涅槃，皆夢想顛倒之事耳。《圓覺》云：「生死涅槃，猶如昨夢。」然非般若圓觀，決不能離此顛倒夢想之相。既不能離顛倒夢想，決不能究竟涅槃。然涅槃亦梵語，此云寂滅，又云圓寂。謂圓除五住，寂滅"
+      },
+      {
+        "commentary_id": "hanshan_zhishuo_c04",
+        "target_sentence_ids": [
+          "T08n0251_001_p0005_s001"
+        ],
+        "alignment_type": "exact",
+        "section_heading": "直說・四咒",
+        "original_commentary": "能驅生死煩惱之魔，故云是大神呪；能破生死長夜癡暗，故云是大明呪；世出世間無有一法過般若者，故云是無上呪；般若為諸佛母，出生一切無量功德，故世出世間無物與等，惟此能等一切，故云是無等等呪。所言呪者，非別有呪，即此般若便是。然既曰般若，而又名呪者，何也？極言神效之速耳。如軍中之密令，能默然奉行者，無不決勝；般若能破生死魔軍，決勝如此。又如甘露，飲之者能不死；而般"
+      }
+    ]
+  },
+  "translations": {
+    "T08n0251_001_p0001_s001": {
+      "sentence_id": "T08n0251_001_p0001_s001",
+      "source_text": "觀自在菩薩行深般若波羅蜜多時，照見五蘊皆空，度一切苦厄。",
+      "source_hash": "sha256:8a6888d4f5ce",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "觀自在菩薩修行深般若波羅蜜多時，照見五蘊皆空，度脫一切苦厄。",
+            "colloquial_translation": "觀世音菩薩修行深般若時，照見色、受、想、行、識五蘊本來皆空，一切痛苦災厄都度過去了。",
+            "dharma_analysis": "法藏《略疏》把這一句判為全經綱要：能觀人（觀自在）、所行行（深般若）、觀行境（五蘊皆空）、利益（度一切苦厄）四事具足。法藏說「深」是簡別二乘的人空般若——二乘只空人我，菩薩連法也空；「照見」是觀照般若證實相般若。憨山《直說》更切身：菩薩能修、人人能修，若一念頓悟自心本有智慧光明，徹照五蘊元空，有何苦而不度？全經修行次第由這一句總標，下文逐層展開。",
+            "terms": [
+              {
+                "term": "五蘊",
+                "explanation": "色、受、想、行、識五種積聚，構成身心世界的五類現象。與「五大」（地水火風空，物質元素）不同：五蘊兼攝物質與心理，是「我」的全部材料。"
+              },
+              {
+                "term": "般若波羅蜜多",
+                "explanation": "到彼岸的智慧。法藏分三種般若：實相般若（所觀真性）、觀照般若（能觀妙慧）、文字般若（詮教之文）。與世間聰明不同：般若照見空性，聰明只在相上分別。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0002_s001": {
+      "sentence_id": "T08n0251_001_p0002_s001",
+      "source_text": "「舍利子！",
+      "source_hash": "sha256:962b1fb67f4a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "舍利子！",
+            "colloquial_translation": "舍利弗啊！",
+            "dharma_analysis": "法藏說：舉舍利子是舉疑人——他智慧第一，是二乘上首，正代表小乘的疑問：我見蘊無人也說空，與大乘何別？下文即破此疑。憨山說：般若法門最為甚深，非大智慧者不能領悟，故特告之，「可與智者道」。此呼喚把全經的破疑對象點明：破的是執空執有之疑。",
+            "terms": [
+              {
+                "term": "舍利子",
+                "explanation": "舍利弗，佛弟子中智慧第一。舍利是鶖鳥名，其母目明如鶖眼，故以母名子。與「舍利」指佛骨的舍利不同，此處是人名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0002_s002": {
+      "sentence_id": "T08n0251_001_p0002_s002",
+      "source_text": "色不異空，空不異色，色即是空，空即是色；",
+      "source_hash": "sha256:87a259356a01",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "色不異空，空不異色，色即是空，空即是色；",
+            "colloquial_translation": "物質現象不離空性，空性不離物質現象；物質即是空，空即是物質。",
+            "dharma_analysis": "法藏《略疏》以四句破三疑：疑空異色者，以「色不異空」破之；疑空滅色（斷滅空）者，以「色即是空」破之；疑空是物（取空為有）者，以「空即是色」破之。法藏又立色空四義：相違、不相礙、相作、俱存俱泯——幻色不礙真空，真空不妨幻色，舉體相即。憨山說得更直截：「色不異空」破凡夫常見（執身為實），「空不異色」破外道二乘斷滅見（離色取空，如鏡中像不離鏡），和會二邊而色空平等一如。這是全經破執的樞紐：空不是色滅之後的空，是色當體即空。",
+            "terms": [
+              {
+                "term": "色",
+                "explanation": "物質現象，尤指色身。與「色塵」指眼根所對的顏色形相不同，此處色泛指一切物質存在。"
+              },
+              {
+                "term": "空",
+                "explanation": "自性空：法無自性、緣起而有。與「虛空」指空間不同，也與「斷滅空」不同：空不滅色，色即是空。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0002_s003": {
+      "sentence_id": "T08n0251_001_p0002_s003",
+      "source_text": "受、想、行、識，亦復如是。",
+      "source_hash": "sha256:486f2a4e78d3",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "受、想、行、識，亦復如是。",
+            "colloquial_translation": "感受、想念、意志造作、了別心識，也都同樣如此。",
+            "dharma_analysis": "法藏說：五蘊中色是物質、後四蘊是心法，色空之理既明，心法例同——受想行識亦不異空、即是空。憨山說：先舉色蘊因身相是我執根本、最難破；色蘊破，則四蘊可漸次深觀，如一根返源、六根解脫。修行次第上，這一句把破執從身推及心：苦受、妄想、造作、分別，無一不是當體即空。",
+            "terms": [
+              {
+                "term": "受想行識",
+                "explanation": "五蘊後四蘊：受是感受領納，想是取相分別，行是意志造作，識是了別認識。與色蘊不同：色是物質，四者是心理活動。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s001": {
+      "sentence_id": "T08n0251_001_p0003_s001",
+      "source_text": "「舍利子！",
+      "source_hash": "sha256:962b1fb67f4a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "舍利子！",
+            "colloquial_translation": "舍利弗啊！",
+            "dharma_analysis": "法藏判下文為「顯法體」：前文破疑，此處正面顯真空之相。再呼舍利子，是轉入正顯的標誌。憨山說：此又恐世人以生滅心錯認真空，故再召尊者曉之。",
+            "terms": [
+              {
+                "term": "舍利子",
+                "explanation": "同前：智慧第一的舍利弗，此處再呼是轉入顯法體的段落標誌。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s002": {
+      "sentence_id": "T08n0251_001_p0003_s002",
+      "source_text": "是諸法空相，不生不滅，不垢不淨，不增不減。",
+      "source_hash": "sha256:7bd074254d8a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "是諸法空相，不生不滅，不垢不淨，不增不減。",
+            "colloquial_translation": "一切法的空相：不生不滅，不垢不淨，不增不減。",
+            "dharma_analysis": "法藏《略疏》以三對六不顯空相，並作三釋。就位釋：不生不滅離道前凡夫流轉位，不垢不淨離道中菩薩垢淨位，不增不減離道後佛果增減位；就法釋：色從緣起而真空不生，色從緣謝而真空不滅；就觀行釋：於三性作三無性觀。憨山說：生滅垢淨增減是眾生情見之法，真空實相湛然清淨、出情之法，故以「不」字一一不之。此句把空相從否定式定義：空不是生滅法上的一個狀態，而是離一切對待相的實相本身。",
+            "terms": [
+              {
+                "term": "空相",
+                "explanation": "諸法空的相狀，即實相。法藏引《中邊論》：無能取所取二，又有此無，是名空相。與「空」作遮詮不同：空相是就實相正面說。"
+              },
+              {
+                "term": "不生不滅",
+                "explanation": "真空離生滅：法從緣起真空不生，法從緣謝真空不滅。與「不生」指永恆不變的實體不同：此處是緣起無自性故無生滅可得。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s003": {
+      "sentence_id": "T08n0251_001_p0003_s003",
+      "source_text": "是故，空中無色，無受、想、行、識；",
+      "source_hash": "sha256:fa637a7e5be6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "是故，空中無色，無受、想、行、識；",
+            "colloquial_translation": "所以，空性之中沒有色，也沒有受、想、行、識；",
+            "dharma_analysis": "法藏判此下為「明所離」四門之第一門「法相開合門」：真空中無五蘊，就相違門說無，理實不壞色等——自性空不待壞故。憨山說：般若真空清淨無物，故無五蘊之跡，此是離凡夫法。須注意與前文「色即是空」不矛盾：法藏釋前就相作門、此就相害門，一法二義，隨說無違。",
+            "terms": [
+              {
+                "term": "空中無色",
+                "explanation": "真空之中無色蘊可得，是就相違門說。與「色滅方空」不同：色自性空，不待滅壞，空不壞色而色無自性。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s004": {
+      "sentence_id": "T08n0251_001_p0003_s004",
+      "source_text": "無眼、耳、鼻、舌、身、意；",
+      "source_hash": "sha256:f0818a925392",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無眼、耳、鼻、舌、身、意；",
+            "colloquial_translation": "沒有眼、耳、鼻、舌、身、意六根；",
+            "dharma_analysis": "法藏說：此是空無十二處中的六根門——十二處合心為一、開色為十。憨山說：不但無五蘊，亦無六根，根塵識界皆凡夫法，般若真空總皆離之。修行上，根是執取的門戶，空觀先遣所取之蘊，再遣能取之根，遣除漸深。",
+            "terms": [
+              {
+                "term": "六根",
+                "explanation": "眼耳鼻舌身意六種認識器官與意根。與「六塵」指所對境不同：根是能取，塵是所取。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s005": {
+      "sentence_id": "T08n0251_001_p0003_s005",
+      "source_text": "無色、聲、香、味、觸、法；",
+      "source_hash": "sha256:a005ce673ccd",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無色、聲、香、味、觸、法；",
+            "colloquial_translation": "沒有色、聲、香、味、觸、法六塵；",
+            "dharma_analysis": "法藏說：十二處中六境亦空。憨山說：不但無六根，亦無六塵。根塵相對而生識，根塵既空，能所雙遣——這是從五蘊、十二處一路遣到認識論的根源。",
+            "terms": [
+              {
+                "term": "六塵",
+                "explanation": "色聲香味觸法六種認識對境。與「六根」不同：塵是所取之境，根是能取之門。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s006": {
+      "sentence_id": "T08n0251_001_p0003_s006",
+      "source_text": "無眼界，乃至無意識界；",
+      "source_hash": "sha256:3936bd4c3c65",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無眼界，乃至無意識界；",
+            "colloquial_translation": "沒有眼界，一直到沒有意識界；",
+            "dharma_analysis": "法藏說：此是空無十八界——六根、六塵、六識合十八界，色心俱開。憨山說：根塵識界皆凡夫法，般若真空總皆離之。至此凡夫的全部認識世界（蘊、處、界三科）遣盡，下文再遣聖人的修行法門。",
+            "terms": [
+              {
+                "term": "十八界",
+                "explanation": "六根、六塵、六識共十八種界別，攝盡一切認識現象。與「三科」中的蘊、處不同：界是按根塵識三方細分的攝法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s007": {
+      "sentence_id": "T08n0251_001_p0003_s007",
+      "source_text": "無無明亦無無明盡，乃至無老死亦無老死盡；",
+      "source_hash": "sha256:79f2d54665c4",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無無明亦無無明盡，乃至無老死亦無老死盡；",
+            "colloquial_translation": "沒有無明，也沒有無明的滅盡；一直到沒有老死，也沒有老死的滅盡；",
+            "dharma_analysis": "法藏判為「緣起逆順門」：無無明是順觀流轉門性空，無無明盡是逆觀還滅門無可盡；舉初支與末支，中間十支例同。憨山說：十二因緣流轉即苦集、還滅即滅道，是緣覺所觀法，般若體中本皆無之。遣除至此越過凡夫法，開始遣二乘聖法：連還滅的修行之路本身也不可得。",
+            "terms": [
+              {
+                "term": "無明",
+                "explanation": "十二因緣第一支：不了真理的根本愚癡。與「煩惱」泛稱不同：無明是生死流轉的源頭支。"
+              },
+              {
+                "term": "無明盡",
+                "explanation": "無明滅盡，十二因緣還滅門。與「無無明」不同：無無明遣流轉，無明盡遣還滅，順逆雙遣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s008": {
+      "sentence_id": "T08n0251_001_p0003_s008",
+      "source_text": "無苦、集、滅、道；",
+      "source_hash": "sha256:95b5eaadf6f1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無苦、集、滅、道；",
+            "colloquial_translation": "沒有苦、集、滅、道四諦；",
+            "dharma_analysis": "法藏判為「染淨因果門」：苦集是世間因果（先果後因，令生厭），滅道是出世間因果（先果後因，令欣求），皆空無有。憨山說：四諦是聲聞法，般若中不但無凡夫法，亦無聖人法。遣除再深一層：聲聞的修行綱領本身亦不可得——不是否定修行，是修行法亦空、不住法相。",
+            "terms": [
+              {
+                "term": "四諦",
+                "explanation": "苦（生死報）、集（煩惱業因）、滅（涅槃果）、道（八正道因）。與十二因緣不同：四諦是聲聞總綱，十二因緣是緣覺觀法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0003_s009": {
+      "sentence_id": "T08n0251_001_p0003_s009",
+      "source_text": "無智，亦無得。",
+      "source_hash": "sha256:44e2d557c97b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無智，亦無得。",
+            "colloquial_translation": "沒有能證的智慧，也沒有所得的果。",
+            "dharma_analysis": "法藏判為「境智能所門」：知空之智亦不可得（無智），所知空理亦不可得（無得）——能所雙遣到底。憨山說：智是菩薩上求之心，得是所求佛果；佛境如空無所依，以有所得心求之皆非真，「無得乃真得，方得為究竟」。此句是全經遣除的頂點：連般若智與涅槃果也遣，方顯無所得而得的下文。",
+            "terms": [
+              {
+                "term": "無智無得",
+                "explanation": "能證之智與所得之果俱不可得。與「無所得」不同：無所得是總說，此處分就智能所兩邊各遣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0004_s001": {
+      "sentence_id": "T08n0251_001_p0004_s001",
+      "source_text": "「以無所得故，菩提薩埵依般若波羅蜜多故，心無罣礙；",
+      "source_hash": "sha256:1108fcd2a4e9",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "以無所得故，菩提薩埵依般若波羅蜜多故，心無罣礙；",
+            "colloquial_translation": "因為無所得，菩薩依靠般若波羅蜜多，心中沒有罣礙；",
+            "dharma_analysis": "法藏判此下為「明所得」：由前無所得為因，令後有所得——《大品》云「無所得故而得」。心無罣礙是行成：惑不礙心、境不礙智。憨山說：依情想分別而觀則心境纏緜、處處貪著皆是罣礙；依般若真智而觀則心境皆空、觸處洞然。遣除到頂點後轉出證得：無所得不是空無所有，正是心無罣礙的因。",
+            "terms": [
+              {
+                "term": "菩提薩埵",
+                "explanation": "菩薩的具稱：菩提是覺，薩埵是眾生，以智上求菩提、以悲下救眾生。與「菩薩」略稱不同，只是全譯與簡譯之別。"
+              },
+              {
+                "term": "罣礙",
+                "explanation": "心被境牽掛障礙。憨山說依情想分別則處處貪著皆是罣礙。與「煩惱」不同：罣礙就心境纏緜的狀態說。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0004_s002": {
+      "sentence_id": "T08n0251_001_p0004_s002",
+      "source_text": "無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。",
+      "source_hash": "sha256:8054b3816fd3",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "無罣礙故，無有恐怖，遠離顛倒夢想，究竟涅槃。",
+            "colloquial_translation": "因為沒有罣礙，所以沒有恐怖，遠離顛倒夢想，究竟涅槃。",
+            "dharma_analysis": "法藏分三：無有恐怖是斷障——外無魔冤之怖、惡緣息；遠離顛倒夢想是內無惑障之倒、惡因盡；究竟涅槃是得果——德無不備稱圓、障無不盡稱寂，一得永常，簡異小乘化城。憨山說：由心無罣礙則無生死可怖，亦無佛果可求，怖生死求涅槃皆夢想顛倒；引《圓覺》「生死涅槃，猶如昨夢」。修行次第至此：遣除→無礙→無怖→離倒→究竟，一氣呵成。",
+            "terms": [
+              {
+                "term": "顛倒夢想",
+                "explanation": "把無常計常、無我計我等顛倒想，如夢中事。與「妄想」不同：顛倒特指四倒（常樂我淨四顛倒）。"
+              },
+              {
+                "term": "究竟涅槃",
+                "explanation": "圓寂：德備障盡、一得永常的涅槃。與二乘化城涅槃不同：化城是權立中途，此是究竟之果。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0004_s003": {
+      "sentence_id": "T08n0251_001_p0004_s003",
+      "source_text": "三世諸佛依般若波羅蜜多故，得阿耨多羅三藐三菩提。",
+      "source_hash": "sha256:e8c4145b264d",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "三世諸佛依般若波羅蜜多故，得阿耨多羅三藐三菩提。",
+            "colloquial_translation": "過去、現在、未來三世諸佛依靠般若波羅蜜多，證得無上正等正覺。",
+            "dharma_analysis": "法藏判為得菩提智果：三世諸佛更無異路，唯此一門。阿耨多羅是無上，三藐是正，三是等，菩提是覺——正覺是如理智、正觀真諦，等覺是如量智、遍觀俗諦。憨山說：不但菩薩依此修，三世諸佛莫不皆依此得成無上正等正覺。菩薩得涅槃斷果、諸佛得菩提智果，因果同依一般若，全經的修行保證在此落地。",
+            "terms": [
+              {
+                "term": "阿耨多羅三藐三菩提",
+                "explanation": "無上正等正覺，佛果的極稱。與「菩提」單指覺悟不同：此是圓滿佛果之名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0005_s001": {
+      "sentence_id": "T08n0251_001_p0005_s001",
+      "source_text": "「故知般若波羅蜜多是大神咒、是大明咒、是無上咒、是無等等咒，能除一切苦，真實不虛，故說般若波羅蜜多咒。」",
+      "source_hash": "sha256:e51390420151",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "故知般若波羅蜜多是大神咒、是大明咒、是無上咒、是無等等咒，能除一切苦，真實不虛，故說般若波羅蜜多咒。",
+            "colloquial_translation": "所以知道般若波羅蜜多是大神咒、是大明咒、是無上咒、是無等等咒，能除一切苦，真實不虛，因此說般若波羅蜜多咒。",
+            "dharma_analysis": "法藏判為「結歎勝能」，四咒作三釋：就法釋——除障不虛名神咒、智鑒無昧名明咒、更無加過名無上咒、獨絕無倫名無等等咒；約功能釋——破煩惱、破無明、因行滿、果德圓；就位釋——過凡、越小、超因、齊果。憨山說：咒非別有咒，即此般若便是——能驅生死煩惱之魔故神咒，破長夜癡暗故明咒；稱咒是極言神效之速，如軍中密令、如甘露不死。能除一切苦是三苦八苦、分段變易一切苦；真實不虛是示佛語不妄、令人諦信。",
+            "terms": [
+              {
+                "term": "無等等咒",
+                "explanation": "無與等者、又能等一切的咒。法藏引《十地論》：佛比餘眾生非等，故無等；法身與諸佛等，故重言等。與「無上」不同：無上就更無加過說，無等等就獨絕無倫而又等齊法身說。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0006_s001": {
+      "sentence_id": "T08n0251_001_p0006_s001",
+      "source_text": "即說咒曰：",
+      "source_hash": "sha256:164ea087fe5a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "即說咒曰：",
+            "colloquial_translation": "於是說咒道：",
+            "dharma_analysis": "法藏判自此下為祕密般若：前文明說令生慧解、滅煩惱障；咒祕密言令誦生福、滅罪業障——為滅二障、成二嚴故說此二分。憨山說：般若實有除苦得樂之功，所以即說密咒，使人默持以取速效。顯說轉入密持，全經由解門歸入行門。",
+            "terms": [
+              {
+                "term": "咒",
+                "explanation": "祕密語，持誦生福滅罪。與前文明說般若不同：顯說生慧解，密咒滅業障，二者成福慧二嚴。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T08n0251_001_p0007_s001": {
+      "sentence_id": "T08n0251_001_p0007_s001",
+      "source_text": "「揭帝揭帝般羅揭帝般羅僧揭帝菩提莎婆訶」",
+      "source_hash": "sha256:c3f30de5e8a9",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "fazang_lueshu",
+            "hanshan_zhishuo"
+          ],
+          "created_at": "2026-12-13T20:05:00+08:00",
+          "content": {
+            "literal_translation": "揭帝揭帝般羅揭帝般羅僧揭帝菩提莎婆訶",
+            "colloquial_translation": "揭帝，揭帝，般羅揭帝，般羅僧揭帝，菩提，莎婆訶。（去吧，去吧，到彼岸去吧，大家一起到彼岸去吧，成就菩提，速疾成就。）",
+            "dharma_analysis": "法藏說咒有二義：不可釋——諸佛祕語非因位所解，但當誦持除障增福，不須強釋；若強釋：揭諦是去、度，重言是自度度他，般羅是彼岸，僧是總、溥（自他溥度總到彼岸），菩提是所至彼岸，薩婆訶是速疾成就。憨山說：前文顯說般若，此咒密說般若，不容意解，但直默誦，其收功之速正在忘情絕解；般若是人人本有心光，千年暗室一燈能破。譯文保留音譯，括注依二家強釋供參，持誦時以音為主。",
+            "terms": [
+              {
+                "term": "揭帝",
+                "explanation": "梵語 gate 的音譯：去、度。與意譯不同：咒語以音持誦，義解只是強釋供參。"
+              },
+              {
+                "term": "莎婆訶",
+                "explanation": "梵語 svāhā 的音譯：速疾成就、圓滿成就之意。與「菩提」指覺悟果不同：莎婆訶是令所作速疾成就的咒尾。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "fascicle_count": 1,
+  "local_fascicles": [
+    1
+  ],
+  "fetched_from_cbeta": false,
+  "storage_paths": {
+    "translation_file": "translation_kb/canons/T_03_般若部/T08n0251_般若波羅蜜多心經/001.json",
+    "bundle_file": "frontend/data/bundles/T08n0251_1.json"
+  }
+}

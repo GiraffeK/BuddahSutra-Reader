@@ -852,6 +852,34 @@
       "target_edition_label": "鳩摩羅什譯本",
       "description": "以禪門實證決斷經中疑難，直指離相無住之心要，簡練明暢。",
       "default_selected": false
+    },
+    {
+      "master_id": "fazang_lueshu",
+      "name": "法藏大師",
+      "work_title": "般若波羅蜜多心經略疏",
+      "cbeta_id": "T33n1712",
+      "primary_work": "T1712",
+      "total_juans": 1,
+      "default_selected": true,
+      "dynasty": "唐",
+      "sutra_family": "prajna",
+      "target_edition": "T08n0251",
+      "target_edition_label": "玄奘譯本",
+      "description": "華嚴宗三祖法藏著，五門分別釋經，色空四義與三對六不之釋為歷代心經註疏之樞紐。"
+    },
+    {
+      "master_id": "hanshan_zhishuo",
+      "name": "憨山德清大師",
+      "work_title": "般若波羅蜜多心經直說",
+      "cbeta_id": "X26n0542",
+      "primary_work": "X0542",
+      "total_juans": 1,
+      "default_selected": false,
+      "dynasty": "明",
+      "sutra_family": "prajna",
+      "target_edition": "T08n0251",
+      "target_edition_label": "玄奘譯本",
+      "description": "憨山以禪門實證直說心經：色不異空破常見、空不異色破斷滅，心無罣礙之釋直指當人一念。"
     }
   ]
 }

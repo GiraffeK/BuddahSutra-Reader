@@ -2365,9 +2365,17 @@
           "title": "般若波羅蜜多心經",
           "translator": "唐・玄奘譯",
           "fascicle_count": 1,
-          "status": "planned",
-          "available_fascicles": [],
-          "local_fascicles": []
+          "status": "available",
+          "featured": true,
+          "available_fascicles": [
+            {
+              "fascicle": 1,
+              "title": "卷第一・般若波羅蜜多心經"
+            }
+          ],
+          "local_fascicles": [
+            1
+          ]
         },
         {
           "sutra_id": "T08n0252",
