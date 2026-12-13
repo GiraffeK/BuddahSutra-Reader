@@ -1,21 +1,31 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.35";
+const APP_VERSION = "Ver1.36";
+
+// 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
+// 若發生在腳本載入期（下方 state 等物件初始化）會讓整支程式停擺，故一律經此函式。
+function safeLocalGet(key) {
+  try {
+    return localStorage.getItem(key) || "";
+  } catch {
+    return "";
+  }
+}
 
 const state = {
   isBackendAvailable: false,
-  userApiKey: localStorage.getItem("buddhasutra_gemini_api_key") || "",
-  userModel: localStorage.getItem("buddhasutra_gemini_model") || "gemini-3.5-flash-lite",
+  userApiKey: safeLocalGet("buddhasutra_gemini_api_key"),
+  userModel: safeLocalGet("buddhasutra_gemini_model") || "gemini-3.5-flash-lite",
   lastUsedModel: "",
   modelProbeResults: {}, // model -> { ok, status, http_status, latency_ms, message }
   modelProbeRunning: false,
   modelProbeRunId: 0,
-  nvidiaApiKey: localStorage.getItem("buddhasutra_nvidia_api_key") || "",
+  nvidiaApiKey: safeLocalGet("buddhasutra_nvidia_api_key"),
   nvidiaProxyUrl: (
-    localStorage.getItem("buddhasutra_nvidia_proxy_url") ||
+    safeLocalGet("buddhasutra_nvidia_proxy_url") ||
     "https://nvidia-nim-proxy.seantang-mal.workers.dev"
   ).replace(/\/+$/, ""),
-  nvidiaModel: localStorage.getItem("buddhasutra_nvidia_model") || "nvidia/nemotron-3-ultra-550b-a55b",
+  nvidiaModel: safeLocalGet("buddhasutra_nvidia_model") || "nvidia/nemotron-3-ultra-550b-a55b",
   lastUsedNvidiaModel: "",
   nvidiaProbeResults: {},
   nvidiaProbeRunning: false,
@@ -1960,7 +1970,7 @@ const ttsState = {
   idx: 0,
   runId: 0,
   speakingSentenceId: null,
-  gender: localStorage.getItem("buddhasutra_tts_gender") || "female",
+  gender: safeLocalGet("buddhasutra_tts_gender") || "female",
   voices: [],
   mode: "speech", // "speech" | "cloud_mp3"
   prefetchMap: new Map(), // idx -> Promise<blobUrl>
@@ -3615,7 +3625,7 @@ function initMobileUi() {
 // ==================== 經文注音顯示（三段切換：關 / 難字與破音 / 全字） ====================
 const BOPOMOFO_MODE_KEY = "buddhasutra_bopomofo_mode";
 const bopomofoState = {
-  mode: localStorage.getItem(BOPOMOFO_MODE_KEY) || "off", // "off" | "rare" | "all"
+  mode: safeLocalGet(BOPOMOFO_MODE_KEY) || "off", // "off" | "rare" | "all"
   dict: null, // { chars, phrases, rareSet, sortedPhrases }
   loadingPromise: null,
 };
@@ -3894,12 +3904,21 @@ async function init() {
   safe(loadBuiltinPronunciationDict);
   safe(initBopomofoUi);
   safe(initMobileUi);
-  await checkBackendAvailability();
-  await Promise.all([loadLlmStatus(), loadCatalog()]);
+  // 非同步步驟各自防護：任一步驟在舊瀏覽器失敗時顯示該區塊的錯誤即可，
+  // 不讓 init 整體 reject 而誤報「載入逾時」。
+  await checkBackendAvailability().catch((e) => console.warn("backend check failed:", e));
+  await Promise.allSettled([loadLlmStatus(), loadCatalog()]);
   // 背景逐一確認已設定金鑰之 Gemini / NVIDIA 模型連線狀態（不阻塞經文載入）
-  probeAllGeminiModelsInBackground();
-  probeAllNvidiaModelsInBackground();
-  await loadFascicle(state.currentSutraId, state.currentFascicle);
+  probeAllGeminiModelsInBackground().catch(() => {});
+  probeAllNvidiaModelsInBackground().catch(() => {});
+  try {
+    await loadFascicle(state.currentSutraId, state.currentFascicle);
+  } catch (e) {
+    console.warn("initial fascicle load failed:", e);
+    if (els.sutraContent) {
+      els.sutraContent.innerHTML = `<div class="error-box">⚠️ 載入經文失敗：${escapeHtml(e?.message || String(e))}</div>`;
+    }
+  }
 }
 
 async function checkBackendAvailability() {
@@ -3927,7 +3946,7 @@ function bindEvents() {
     localStorage.setItem("buddhasutra_llm_provider", els.providerSelect.value);
     updateLlmBadge();
     if (els.providerSelect.value === "nvidia" && Object.keys(state.nvidiaProbeResults).length === 0) {
-      probeAllNvidiaModelsInBackground();
+      probeAllNvidiaModelsInBackground().catch(() => {});
     }
   });
 
@@ -3988,19 +4007,19 @@ function bindEvents() {
   els.commJuanSelect.addEventListener("change", () => {
     const j = parseInt(els.commJuanSelect.value, 10);
     if (j && state.selectedMasterId) {
-      loadCommentaryFulltext(state.selectedMasterId, j);
+      loadCommentaryFulltext(state.selectedMasterId, j).catch(() => {});
     }
   });
 
   els.prevCommJuanBtn.addEventListener("click", () => {
     if (state.commFull && state.commFull.juan > 1) {
-      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan - 1);
+      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan - 1).catch(() => {});
     }
   });
 
   els.nextCommJuanBtn.addEventListener("click", () => {
     if (state.commFull && state.commFull.juan < state.commFull.total_juans) {
-      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan + 1);
+      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan + 1).catch(() => {});
     }
   });
 
@@ -4136,12 +4155,12 @@ function initByokModal() {
 
   els.reprobeModelsBtn?.addEventListener("click", () => {
     const typedKey = els.byokApiKeyInput?.value.trim() || "";
-    probeAllGeminiModelsInBackground({ force: true, apiKeyOverride: typedKey });
+    probeAllGeminiModelsInBackground({ force: true, apiKeyOverride: typedKey }).catch(() => {});
   });
 
   els.reprobeNvidiaModelsBtn?.addEventListener("click", () => {
     const typedKey = els.nvidiaApiKeyInput?.value.trim() || "";
-    probeAllNvidiaModelsInBackground({ force: true, apiKeyOverride: typedKey });
+    probeAllNvidiaModelsInBackground({ force: true, apiKeyOverride: typedKey }).catch(() => {});
   });
 
   els.nvidiaModelSelect?.addEventListener("change", () => {
@@ -4177,7 +4196,7 @@ function initByokModal() {
     localStorage.setItem("buddhasutra_nvidia_model", model);
     showNvidiaStatus(`✓ NVIDIA 金鑰與設定 (${model}) 已獨立儲存至本機瀏覽器！`, "ok");
     updateLlmBadge();
-    probeAllNvidiaModelsInBackground({ force: true });
+    probeAllNvidiaModelsInBackground({ force: true }).catch(() => {});
   });
 
   els.clearNvidiaKeyBtn?.addEventListener("click", () => {
@@ -4187,7 +4206,7 @@ function initByokModal() {
     els.nvidiaApiKeyInput.value = "";
     showNvidiaStatus("已清除本機 NVIDIA 金鑰。", "err");
     updateLlmBadge();
-    probeAllNvidiaModelsInBackground({ force: true });
+    probeAllNvidiaModelsInBackground({ force: true }).catch(() => {});
   });
 
   els.testNvidiaKeyBtn?.addEventListener("click", async () => {
@@ -4249,7 +4268,7 @@ function initByokModal() {
     localStorage.setItem("buddhasutra_gemini_model", model);
     showByokStatus(`✓ 金鑰與模型 (${model}) 已儲存至本機瀏覽器 LocalStorage！`, "ok");
     updateLlmBadge();
-    probeAllGeminiModelsInBackground({ force: true });
+    probeAllGeminiModelsInBackground({ force: true }).catch(() => {});
   });
 
   els.clearByokKeyBtn?.addEventListener("click", () => {
@@ -4259,7 +4278,7 @@ function initByokModal() {
     els.byokApiKeyInput.value = "";
     showByokStatus("已清除本機金鑰。", "err");
     updateLlmBadge();
-    probeAllGeminiModelsInBackground({ force: true });
+    probeAllGeminiModelsInBackground({ force: true }).catch(() => {});
   });
 
   els.testByokKeyBtn?.addEventListener("click", async () => {
@@ -4568,7 +4587,7 @@ function closeMasterPopup() {
 }
 
 async function loadLlmStatus() {
-  const savedProvider = localStorage.getItem("buddhasutra_llm_provider");
+  const savedProvider = safeLocalGet("buddhasutra_llm_provider");
   if (state.isBackendAvailable) {
     try {
       state.llmStatus = await apiJson("/api/llm/status");
@@ -5525,14 +5544,21 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
   }
 
   // 非同步載入此卷之 g2pW 離線靜態上下文破音表（僅約 3～10 KB，不阻斷閱讀）
-  ensureG2pwForFascicle(sutraId, fascicle);
+  ensureG2pwForFascicle(sutraId, fascicle).catch(() => {});
 
   // 同步載入所選古大德的對應整卷註疏全文；若為自動連播下一卷則背景載入不阻塞朗讀啟動
   if (state.selectedMasterId) {
     if (options.keepAudioAliveForAutoNext) {
       loadCommentaryFulltext(state.selectedMasterId, null).catch(() => {});
     } else {
-      await loadCommentaryFulltext(state.selectedMasterId, null);
+      // 註疏載入失敗不拖垮經文閱讀：經文此時已渲染，僅在註疏區顯示錯誤
+      await loadCommentaryFulltext(state.selectedMasterId, null).catch((e) => {
+        console.warn("commentary load failed:", e);
+        if (els.commAlignBadge) els.commAlignBadge.textContent = "註疏載入失敗";
+        if (els.commFullBody) {
+          els.commFullBody.innerHTML = `<div class="error-box">⚠️ 載入註疏失敗：${escapeHtml(e?.message || String(e))}</div>`;
+        }
+      });
     }
   } else {
     state.commFull = null;
@@ -5595,7 +5621,7 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
         }
         state.selectedMasterId = dynMaster.master_id;
         renderMastersChips();
-        loadCommentaryFulltext(dynMaster.master_id, null);
+        loadCommentaryFulltext(dynMaster.master_id, null).catch(() => {});
       });
       listEl.appendChild(itemBtn);
     });
@@ -5677,7 +5703,7 @@ function renderMastersChips() {
       state.commAlignedIdx = null;
       state.commMatchedPhrase = null;
       renderMastersChips();
-      loadCommentaryFulltext(m.master_id, null);
+      loadCommentaryFulltext(m.master_id, null).catch(() => {});
     });
     els.mastersChips.appendChild(item);
   });
@@ -8118,4 +8144,13 @@ function scrollBackToSentence(sentenceId) {
   }
 }
 
-init().then(() => { window.__appBooted = true; });
+function markAppBooted() {
+  window.__appBooted = true;
+  // 若紅色框只是「8 秒逾時」提示且期間沒有攔截到真正的錯誤，啟動完成後自動收起，
+  // 避免舊裝置慢速載入（超過 8 秒才完成）時誤留警告。
+  const box = document.getElementById("bootErrorBox");
+  if (box && box.dataset.timeoutOnly === "1" && !(window.__bootErrors && window.__bootErrors.length)) {
+    box.style.display = "none";
+  }
+}
+init().then(markAppBooted).catch((e) => { console.warn("init failed:", e); markAppBooted(); });
