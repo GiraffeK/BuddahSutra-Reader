@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.32";
+const APP_VERSION = "Ver1.33";
 
 const state = {
   isBackendAvailable: false,
@@ -3663,7 +3663,7 @@ function rebuildBopomofoPhraseIndex() {
 async function ensureBopomofoDictLoaded() {
   if (bopomofoState.dict) return bopomofoState.dict;
   if (!bopomofoState.loadingPromise) {
-    bopomofoState.loadingPromise = fetch("./data/bopomofo_dict.json?v=20261207a", { cache: "no-cache" })
+    bopomofoState.loadingPromise = fetch(`./data/bopomofo_dict.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" })
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -4461,7 +4461,7 @@ let _builtinStatsCache = null;
 async function getBuiltinStats() {
   if (_builtinStatsCache) return _builtinStatsCache;
   try {
-    const res = await fetch("./data/builtin_stats.json", { cache: "no-cache" });
+    const res = await fetch(`./data/builtin_stats.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     if (res.ok) {
       _builtinStatsCache = await res.json();
       return _builtinStatsCache;
@@ -4714,7 +4714,7 @@ async function loadCatalog() {
 
   // 純前端模式：讀取 ./data/catalog.json（帶版本號避免命中舊版 1 小時 CDN/瀏覽器快取）
   try {
-    const res = await fetch("./data/catalog.json?v=20261128m8", { cache: "no-cache" });
+    const res = await fetch(`./data/catalog.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     state.catalog = await res.json();
     // 套用使用者已手動退回雲端之預載經典
     const hiddenSet = getHiddenPreloadedSet();
@@ -5136,7 +5136,7 @@ let _mastersRegistryCache = null;
 async function getMastersRegistryClient() {
   if (_mastersRegistryCache) return _mastersRegistryCache;
   try {
-    const res = await fetch("./data/masters_registry.json?v=20261128m6", { cache: "no-cache" });
+    const res = await fetch(`./data/masters_registry.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     if (res.ok) {
       _mastersRegistryCache = await res.json();
       return _mastersRegistryCache;
@@ -5250,7 +5250,7 @@ let _cbetaCommIndexCache = null;
 async function getCbetaCommentariesIndex() {
   if (_cbetaCommIndexCache) return _cbetaCommIndexCache;
   try {
-    const res = await fetch("./data/cbeta_commentaries_index.json?v=20261128m7", { cache: "no-cache" });
+    const res = await fetch(`./data/cbeta_commentaries_index.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     if (res.ok) {
       _cbetaCommIndexCache = await res.json();
       return _cbetaCommIndexCache;
@@ -5403,7 +5403,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     // Tier 1：優先讀取已預載的靜態 Bundle（若使用者已手動刪除退回雲端則略過預載檔）
     if (!getHiddenPreloadedSet().has(sutraId)) {
       try {
-        const res = await fetch(`./data/bundles/${sutraId}_${fascicle}.json`);
+        const res = await fetch(`./data/bundles/${sutraId}_${fascicle}.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
         if (res.ok) {
           bundle = await res.json();
           const customNums = await dbHelper.listCustomFascicles(sutraId).catch(() => []);
@@ -5708,7 +5708,7 @@ function normalizeGaijiClient(text) {
 async function getCommIndex() {
   if (_commIndexCache) return _commIndexCache;
   try {
-    const res = await fetch("./data/commentaries_index.json");
+    const res = await fetch(`./data/commentaries_index.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
     if (res.ok) {
       _commIndexCache = await res.json();
       return _commIndexCache;
@@ -5900,7 +5900,7 @@ async function loadCommentaryFulltext(masterId, explicitJuan = null) {
 
       // Tier 1：優先讀取已打包在 Firebase Hosting 的靜態註疏 JSON
       try {
-        const res = await fetch(`./data/commentaries/${masterId}/${juanStr}.json`);
+        const res = await fetch(`./data/commentaries/${masterId}/${juanStr}.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
         if (res.ok) {
           data = await res.json();
           data.master = data.master || masterMeta;

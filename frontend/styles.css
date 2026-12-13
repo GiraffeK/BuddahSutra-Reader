@@ -1555,6 +1555,7 @@ mark.comm-hit {
   right: 0;
   bottom: 0;
   background: rgba(30, 20, 10, 0.55);
+  -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   z-index: 1000;
   display: flex;
@@ -2078,6 +2079,7 @@ mark.comm-hit {
 @media (max-width: 900px) {
   html,
   body {
+    height: 100vh;
     height: 100dvh;
     overflow: hidden;
   }
@@ -2316,6 +2318,7 @@ mark.comm-hit {
     bottom: 0;
     width: 84vw;
     max-width: 320px;
+    height: 100vh !important;
     height: 100dvh !important;
     max-height: none !important;
     z-index: 90;
