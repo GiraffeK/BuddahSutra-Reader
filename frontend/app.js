@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.30";
+const APP_VERSION = "Ver1.31";
 
 const state = {
   isBackendAvailable: false,
@@ -4997,7 +4997,10 @@ function searchClientKb(query) {
   // 1. 當前卷已譯句子
   if (state.bundle?.translations) {
     for (const [sid, entry] of Object.entries(state.bundle.translations)) {
-      const activeVer = entry.versions?.[0] || {};
+      const activeVer =
+        entry.versions?.find((v) => v.version_id === entry.active_version_id) ||
+        entry.versions?.[(entry.versions?.length || 1) - 1] ||
+        {};
       const c = activeVer.content || {};
       const fullText = (entry.source_text || "") + (c.colloquial_translation || "") + (c.literal_translation || "");
       if (fullText.toLowerCase().includes(q)) {
