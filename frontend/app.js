@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.42";
+const APP_VERSION = "Ver1.43";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
 // 若發生在腳本載入期（下方 state 等物件初始化）會讓整支程式停擺，故一律經此函式。
@@ -4793,10 +4793,15 @@ async function loadCatalog() {
         }
       }
     }
-    // 疊加本機 IndexedDB 已下載入庫的自載經卷，確保重新整理後側邊欄仍顯示「已入庫」
+    // 疊加本機 IndexedDB 已下載入庫的自載經卷，與預載卷次合併（不可覆蓋預載第 1 卷）
     const savedMap = await dbHelper.listAllCustomFascicles().catch(() => ({}));
     for (const [sid, nums] of Object.entries(savedMap)) {
-      syncCatalogLocalFascicles(sid, nums);
+      const meta = findCatalogSutraMeta(sid);
+      const baseLocal = hiddenSet.has(sid) ? [] : (meta?.local_fascicles || []);
+      const merged = Array.from(new Set([...baseLocal, ...(nums || [])]))
+        .filter((n) => Number.isInteger(n) && n > 0)
+        .sort((a, b) => a - b);
+      syncCatalogLocalFascicles(sid, merged);
     }
     renderCatalogTree("");
   } catch (err) {
@@ -5398,16 +5403,240 @@ const PRELOADED_CANON_TRANSLATION_DIRS = {
   T08n0251: "T_03_般若部/T08n0251_般若波羅蜜多心經",
 };
 
+function computeClientLocalFascicles(sutraId, customNums = [], extraFascicles = []) {
+  const hasPreloadedVol1 =
+    Boolean(PRELOADED_CANON_TRANSLATION_DIRS[sutraId]) && !getHiddenPreloadedSet().has(sutraId);
+  const base = hasPreloadedVol1 ? [1] : [];
+  return Array.from(new Set([...base, ...(customNums || []), ...extraFascicles]))
+    .filter((n) => Number.isInteger(n) && n > 0)
+    .sort((a, b) => a - b);
+}
+
+function extractTranslationEntriesMap(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return {};
+  if (data.entries && typeof data.entries === "object" && !Array.isArray(data.entries)) {
+    return data.entries;
+  }
+  if (data.translations && typeof data.translations === "object" && !Array.isArray(data.translations)) {
+    return data.translations;
+  }
+  const out = {};
+  for (const [k, v] of Object.entries(data)) {
+    if (
+      v &&
+      typeof v === "object" &&
+      !Array.isArray(v) &&
+      (Array.isArray(v.versions) || v.content || v.colloquial_translation || v.literal_translation)
+    ) {
+      out[k] = v;
+    }
+  }
+  return out;
+}
+
+function normalizeSutraMatchText(text) {
+  const raw = String(text || "")
+    .replace(/\[\*\]|\[＊\]/g, "")
+    .replace(/\[[^\]]+\]/g, "")
+    .replace(/\s+/g, "");
+  const stripped = raw.replace(/[，、。；？！：「」『』（）()《》〈〉【】〔〕—…·\-"'`~\d]/g, "");
+  return stripped || raw;
+}
+
+function getActiveTranslationContent(entry) {
+  if (!entry || typeof entry !== "object") return {};
+  if (Array.isArray(entry.versions) && entry.versions.length) {
+    const active =
+      entry.versions.find((v) => v.version_id === entry.active_version_id) ||
+      entry.versions[entry.versions.length - 1];
+    return active?.content || {};
+  }
+  return entry.content || entry;
+}
+
+function mergeTwoTranslationEntries(e1, e2, targetSentenceId, targetText) {
+  const c1 = getActiveTranslationContent(e1);
+  const c2 = getActiveTranslationContent(e2);
+  const baseVer =
+    (Array.isArray(e1?.versions) && e1.versions[e1.versions.length - 1]) ||
+    (Array.isArray(e2?.versions) && e2.versions[e2.versions.length - 1]) ||
+    {};
+  const seenTerms = new Set();
+  const terms = [];
+  for (const t of [...(c1.terms || []), ...(c2.terms || [])]) {
+    const key = String(t?.term || "").trim();
+    if (key && !seenTerms.has(key)) {
+      seenTerms.add(key);
+      terms.push(t);
+    }
+  }
+  const joinPart = (a, b, sep = "") => [String(a || "").trim(), String(b || "").trim()].filter(Boolean).join(sep);
+  return {
+    sentence_id: targetSentenceId,
+    source_text: targetText,
+    active_version_id: "v_merged_1",
+    versions: [
+      {
+        version_id: "v_merged_1",
+        provider: baseVer.provider || "muse",
+        model: baseVer.model || "muse-spark",
+        created_at: baseVer.created_at || new Date().toISOString(),
+        content: {
+          literal_translation: joinPart(c1.literal_translation, c2.literal_translation, ""),
+          colloquial_translation: joinPart(c1.colloquial_translation, c2.colloquial_translation, ""),
+          dharma_analysis: joinPart(c1.dharma_analysis, c2.dharma_analysis, " "),
+          terms,
+        },
+      },
+    ],
+  };
+}
+
+function hammingDistanceAtMostOne(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) {
+      diff += 1;
+      if (diff > 1) return false;
+    }
+  }
+  return diff <= 1;
+}
+
+function alignTranslationsToSutra(sutraObj, rawTranslations) {
+  if (!rawTranslations || typeof rawTranslations !== "object") return {};
+  const rawKeys = Object.keys(rawTranslations);
+  if (!rawKeys.length) return {};
+
+  const allSents = [];
+  for (const p of sutraObj?.paragraphs || []) {
+    for (const s of p.sentences || []) {
+      if (!s?.sentence_id) continue;
+      allSents.push({
+        sentence_id: s.sentence_id,
+        text: s.text || "",
+        norm: normalizeSutraMatchText(s.text || ""),
+      });
+    }
+  }
+  if (!allSents.length) return rawTranslations;
+
+  const aligned = {};
+  const consumedRawKeys = new Set();
+
+  // Pass 1：精確 sentence_id + 原文正規化驗證（防止段落序號偏移導致錯配）
+  for (const s of allSents) {
+    const entry = rawTranslations[s.sentence_id];
+    if (!entry) continue;
+    const entryNorm = entry.source_text ? normalizeSutraMatchText(entry.source_text) : "";
+    if (!entryNorm || entryNorm === s.norm) {
+      aligned[s.sentence_id] = entry;
+      consumedRawKeys.add(s.sentence_id);
+    }
+  }
+
+  // Pass 2：依順序以正規化原文比對剩餘未消耗譯文（修正 [＊] 標記或 XML/HTML 段落編號偏移）
+  const unconsumedList = [];
+  const byNorm = new Map();
+  for (const rk of rawKeys) {
+    if (consumedRawKeys.has(rk)) continue;
+    const entry = rawTranslations[rk];
+    if (!entry || typeof entry !== "object") continue;
+    const norm = normalizeSutraMatchText(entry.source_text || "");
+    const rec = { key: rk, entry, norm, used: false };
+    unconsumedList.push(rec);
+    if (norm) {
+      if (!byNorm.has(norm)) byNorm.set(norm, []);
+      byNorm.get(norm).push(rec);
+    }
+  }
+
+  for (const s of allSents) {
+    if (aligned[s.sentence_id] || !s.norm) continue;
+    const queue = byNorm.get(s.norm);
+    while (queue && queue.length) {
+      const rec = queue.shift();
+      if (rec.used) continue;
+      rec.used = true;
+      aligned[s.sentence_id] = { ...rec.entry, sentence_id: s.sentence_id };
+      break;
+    }
+  }
+
+  // Pass 3：容錯比對（處理 2 句併 1 句、1 句拆 2 句、單字缺字組字差異與長句包含）
+  const remainingEntries = unconsumedList.filter((r) => !r.used && r.norm);
+  if (remainingEntries.length) {
+    for (let i = 0; i < allSents.length; i++) {
+      const s = allSents[i];
+      if (aligned[s.sentence_id] || s.norm.length < 4) continue;
+
+      // 3a: 兩個連續未配對客戶端句併成一條預置譯文
+      const nextS = i + 1 < allSents.length ? allSents[i + 1] : null;
+      if (nextS && !aligned[nextS.sentence_id] && nextS.norm) {
+        const pairNorm = s.norm + nextS.norm;
+        const hit = remainingEntries.find((r) => !r.used && r.norm === pairNorm);
+        if (hit) {
+          hit.used = true;
+          aligned[s.sentence_id] = { ...hit.entry, sentence_id: s.sentence_id };
+          aligned[nextS.sentence_id] = { ...hit.entry, sentence_id: nextS.sentence_id };
+          continue;
+        }
+      }
+
+      // 3b: 一條客戶端句等於兩條連續預置譯文合併
+      let mergedHit = false;
+      for (let j = 0; j + 1 < remainingEntries.length; j++) {
+        const r1 = remainingEntries[j];
+        const r2 = remainingEntries[j + 1];
+        if (r1.used || r2.used) continue;
+        if (r1.norm + r2.norm === s.norm) {
+          r1.used = true;
+          r2.used = true;
+          aligned[s.sentence_id] = mergeTwoTranslationEntries(r1.entry, r2.entry, s.sentence_id, s.text);
+          mergedHit = true;
+          break;
+        }
+      }
+      if (mergedHit) continue;
+
+      // 3c: 單字缺字（<g> / 異體字）容錯（長度 >= 6 且 Hamming 距離 <= 1）
+      if (s.norm.length >= 6) {
+        const near = remainingEntries.find((r) => !r.used && hammingDistanceAtMostOne(r.norm, s.norm));
+        if (near) {
+          near.used = true;
+          aligned[s.sentence_id] = { ...near.entry, sentence_id: s.sentence_id };
+          continue;
+        }
+      }
+
+      // 3d: 長句包含容錯（長度 >= 10）
+      if (s.norm.length >= 10) {
+        const sub = remainingEntries.find(
+          (r) => !r.used && r.norm.length >= 10 && (r.norm.includes(s.norm) || s.norm.includes(r.norm))
+        );
+        if (sub) {
+          sub.used = true;
+          aligned[s.sentence_id] = { ...sub.entry, sentence_id: s.sentence_id };
+        }
+      }
+    }
+  }
+
+  return aligned;
+}
+
 async function fetchPreloadedCanonTranslations(sutraId, fascicle) {
   const dir = PRELOADED_CANON_TRANSLATION_DIRS[sutraId];
   if (!dir) return {};
   const pad3 = String(fascicle).padStart(3, "0");
   try {
-    const res = await fetch(`./data/canons/${dir}/translations/${pad3}.json`);
+    const res = await fetch(`./data/canons/${dir}/translations/${pad3}.json?v=${encodeURIComponent(APP_VERSION)}`, {
+      cache: "no-cache",
+    });
     if (!res.ok) return {};
     const data = await res.json();
-    const map = data?.entries || data?.translations;
-    return map && typeof map === "object" ? map : {};
+    return extractTranslationEntriesMap(data);
   } catch {
     return {};
   }
@@ -5420,15 +5649,15 @@ async function buildClientBundleFromSutra(sutraId, fascicle, sutraObj, fetchedFr
     (m) => m.sutra_id === sutraId || (Array.isArray(m.applicable_sutras) && m.applicable_sutras.includes(sutraId))
   );
   const customNums = await dbHelper.listCustomFascicles(sutraId).catch(() => []);
-  const existingLocal = meta?.local_fascicles || [];
-  const mergedLocal = Array.from(new Set([...existingLocal, ...customNums, fascicle])).sort((a, b) => a - b);
-  const preloadedTranslations = await fetchPreloadedCanonTranslations(sutraId, fascicle);
+  const mergedLocal = computeClientLocalFascicles(sutraId, customNums, [fascicle]);
+  const rawPreloaded = await fetchPreloadedCanonTranslations(sutraId, fascicle);
+  const alignedTranslations = alignTranslationsToSutra(sutraObj, rawPreloaded);
 
   return {
     sutra: sutraObj,
     masters,
     commentaries: {},
-    translations: preloadedTranslations,
+    translations: alignedTranslations,
     fascicle_count: Number(sutraObj.fascicle_count || meta?.fascicle_count || fascicle),
     local_fascicles: mergedLocal,
     fetched_from_cbeta: fetchedFromCbeta,
@@ -5496,11 +5725,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
         if (res.ok) {
           bundle = await res.json();
           const customNums = await dbHelper.listCustomFascicles(sutraId).catch(() => []);
-          if (customNums.length) {
-            bundle.local_fascicles = Array.from(
-              new Set([...(bundle.local_fascicles || []), ...customNums])
-            ).sort((a, b) => a - b);
-          }
+          bundle.local_fascicles = computeClientLocalFascicles(sutraId, customNums, [fascicle]);
         }
       } catch {}
     }

@@ -2201,3 +2201,24 @@
 - **根因**：`frontend/data/canons/.../translations/{NNN}.json` 內部譯文物件欄位名稱為 `entries` 而非 `translations`，導致第 2 卷起從 CBETA 抓取時未讀入預置 AI 翻譯。
 - **修復**：於 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 將 `fetchPreloadedCanonTranslations()` 改為讀取 `data?.entries || data?.translations`，並升級版號至 `Ver1.42`（同步更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)）。
 - 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub 並部署 Firebase Hosting。
+
+
+
+## Session 157 — 2026-12-13 徹底修復第 2 卷起誤顯「已入庫」與預置 AI 譯文未對上問題（`Ver1.43`）
+- **User Prompt**：附截圖（`T19n0945_003`《楞嚴經》卷 3）回報兩項問題：(1) 側邊欄仍顯示 `卷第 2 (已入庫)` 至 `卷第 9 (已入庫)`；(2) 第 2/3 卷從 CBETA 載入後，預置 AI 譯文仍未對上（無金色底線、右側顯示「尚無譯文」）。
+- **根因分析**：
+  1. **誤顯「已入庫」**：`frontend/data/bundles/T19n0945_1.json` 與 `T10n0279_1.json` 內部仍殘留舊版 `"local_fascicles": [1..10]` 與 `[1..80]`，載入第 1 卷時透過 `syncCatalogLocalFascicles()` 直接把目錄覆寫回全部已入庫；且 `loadCatalog()` 疊加 IndexedDB 卷次時未與預載 `[1]` 合併；`frontend/data/builtin_stats.json` 亦仍為 92 卷舊統計。
+  2. **譯文未對上（4 項疊加根因）**：
+     - `frontend/index.html` 的 `styles.css?v=Ver1.39` 與 `app.js?v=Ver1.39` 未隨升版更新，瀏覽器可能快取舊版 JS。
+     - `T19n0945/translations/003.json` 等檔案為扁平根物件 `{ sentence_id: entry }`（無 `entries`/`translations` 包裝鍵），導致 `Ver1.42` 讀取為 `undefined`。
+     -先前刪除 88 個非第 1 卷 bundle 時，`frontend/data/canons/` 僅存 13 個譯文檔，缺少《八十華嚴》卷 3～80 與《楞嚴經》卷 7 等 77 個分卷譯文檔。
+     - 瀏覽器端解析 CBETA GitHub `xml-p5a` 與後端 `cbdata` 解析結果偶有 `[＊]` 標記或段落序號偏移。
+- **修復項目**：
+  1. 自歷史提交 `8f3a946` 完整還原 77 個缺失分卷譯文檔並統一既有 13 檔為標準 `{ schema_version, sutra_id, fascicle, entries }` 格式，保留全數 **31,701 句**預置 AI 譯文（`frontend/` 總計 74.32 MB）。
+  2. 將 4 個 `frontend/data/bundles/*_1.json` 的 `local_fascicles` 修正為 `[1]`，並重算更新 `frontend/data/builtin_stats.json`（`sutra_count: 4`, `fascicle_count: 4`, `translation_count: 31701`）。
+  3. 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`Ver1.43`）：新增 `computeClientLocalFascicles()`（杜絕舊 bundle 污染目錄）、修正 `loadCatalog()` IndexedDB 合併邏輯、新增 `extractTranslationEntriesMap()`（相容 `entries`/`translations`/扁平根物件）與三階段原文對齊 `alignTranslationsToSutra()`（ID＋原文校驗 → 正規化原文循序配對 → 併拆句／單字缺字／包含容錯），並為譯文請求加上 `?v=Ver1.43`。
+  4. 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)：同步更新 `styles.css?v=Ver1.43`、`app.js?v=Ver1.43` 及設定頁版號 `Ver1.43`。
+- **驗證結果**（透過 `test_safe_command.py`）：
+  - `node --check frontend/app.js` 通過；4 個第 1 卷 bundle 與 `catalog.json` 皆為 `local_fascicles == [1]`；31,701 句預置譯文完整。
+  - 以真實 CBETA GitHub `xml-p5a` 經文實測 JS `alignTranslationsToSutra`：《楞嚴經》卷 2（482/482, 100%）、卷 3（489/489, 100%，截圖 4 句全中）、卷 7（219/219, 100%）、卷 10（284/285, 99.65%）；《八十華嚴》卷 2（276/276, 100%）、卷 10（381/381, 100%）、卷 80（302/302, 100%）。
+  - 隨後提交並推送至 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
