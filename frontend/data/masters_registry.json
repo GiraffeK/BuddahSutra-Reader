@@ -822,6 +822,36 @@
       "target_edition_label": "六祖壇經（宗寶本）",
       "description": "言簡意賅解說《壇經》宗趣與各品要義，篇幅精練易於通讀。",
       "default_selected": false
+    },
+    {
+      "master_id": "jiang_weinong_jiangyi",
+      "sutra_id": "T08n0235",
+      "sutra_family": "prajna",
+      "dynasty": "民國",
+      "name": "江味農居士",
+      "work_title": "《金剛般若波羅蜜經講義》",
+      "cbeta_id": "B07n0023",
+      "primary_work": "B0023",
+      "total_juans": 5,
+      "target_edition": "T08n0235",
+      "target_edition_label": "鳩摩羅什譯本",
+      "description": "融會無著、世親、僧肇、智者諸家，逐句消文釋義、科判綿密，為近代最完備的金剛經註解。",
+      "default_selected": true
+    },
+    {
+      "master_id": "hanshan_jueyi",
+      "sutra_id": "T08n0235",
+      "sutra_family": "prajna",
+      "dynasty": "明",
+      "name": "憨山德清大師",
+      "work_title": "《金剛經決疑》",
+      "cbeta_id": "X25n0474",
+      "primary_work": "X0474",
+      "total_juans": 1,
+      "target_edition": "T08n0235",
+      "target_edition_label": "鳩摩羅什譯本",
+      "description": "以禪門實證決斷經中疑難，直指離相無住之心要，簡練明暢。",
+      "default_selected": false
     }
   ]
 }

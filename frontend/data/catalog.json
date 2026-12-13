@@ -2204,9 +2204,17 @@
           "title": "金剛般若波羅蜜經",
           "translator": "姚秦・鳩摩羅什譯",
           "fascicle_count": 1,
-          "status": "planned",
-          "available_fascicles": [],
-          "local_fascicles": []
+          "status": "available",
+          "available_fascicles": [
+            {
+              "fascicle": 1,
+              "title": "卷第一・金剛般若波羅蜜經"
+            }
+          ],
+          "local_fascicles": [
+            1
+          ],
+          "featured": true
         },
         {
           "sutra_id": "T08n0236a",
