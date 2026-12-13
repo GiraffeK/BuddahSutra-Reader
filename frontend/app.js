@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.34";
+const APP_VERSION = "Ver1.35";
 
 const state = {
   isBackendAvailable: false,
@@ -2072,7 +2072,12 @@ function initSutraTts() {
 
   populateTtsVoices();
   if ("speechSynthesis" in window) {
-    window.speechSynthesis.addEventListener("voiceschanged", populateTtsVoices);
+    // 舊版 Safari 的 speechSynthesis 沒有 addEventListener，改用 onvoiceschanged
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", populateTtsVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = populateTtsVoices;
+    }
   }
 
   els.ttsPlayBtn?.addEventListener("click", toggleSutraTts);
@@ -3880,13 +3885,15 @@ function initBopomofoUi() {
 
 // ---------- 初始化 ----------
 async function init() {
-  bindEvents();
-  initByokModal();
-  initSutraTts();
-  initTtsDictUi();
-  loadBuiltinPronunciationDict();
-  initBopomofoUi();
-  initMobileUi();
+  // 每個初始化步驟獨立防護：單一功能在舊瀏覽器出錯時，不拖垮整個網站
+  const safe = (fn) => { try { fn(); } catch (e) { console.warn("init step failed:", e); } };
+  safe(bindEvents);
+  safe(initByokModal);
+  safe(initSutraTts);
+  safe(initTtsDictUi);
+  safe(loadBuiltinPronunciationDict);
+  safe(initBopomofoUi);
+  safe(initMobileUi);
   await checkBackendAvailability();
   await Promise.all([loadLlmStatus(), loadCatalog()]);
   // 背景逐一確認已設定金鑰之 Gemini / NVIDIA 模型連線狀態（不阻塞經文載入）
