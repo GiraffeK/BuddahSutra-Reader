@@ -2144,3 +2144,46 @@
 - **User Prompt**：附截圖表示找不到思考過程區塊。
 - **原因**：截圖中句子標頭為「知識庫 · nemotron…」，譯文讀自知識庫；思考內容依使用者選擇不存檔，故無可顯示內容。本機伺服器（`reload=True`）已載入新版程式。
 - **修改**：[frontend/app.js](frontend/app.js) 於無思考內容時改顯示灰色提示：讀自知識庫 → 說明只有本次新譯／重譯才顯示；本次新譯卻無內容 → 說明模型未回傳。新增 `.ai-reasoning-hint` 樣式，更新 `app.js?v=20261212m2`、`styles.css?v=20261212m2`。
+
+## Session 172 — 2026-12-12 提交並推送 Ver1.25～Ver1.27
+- **User Prompt**：`git push please`
+- 透過 [test_safe_command.py](test_safe_command.py) 執行：`746f978`（程式：逾時預算、重送去重、取消按鈕、思考過程顯示、Ver1.25 localhost 修正、新測試、開發日誌）與 `00f235b`（translation_kb：法華經、壇經、楞嚴經等譯文與註疏資料），`pull` 無新提交後 `push origin main`（`854d9c6..00f235b`）。
+- 未提交：`.vscode/settings.json`（個人編輯器設定）；本條日誌將隨下次提交。
+
+## Session 173 — 2026-12-12 確認 local／remote 版本一致
+- **User Prompt**：`local and remote 版本確認一下`
+- `git fetch` 後本地 `HEAD` 與 `origin/main` 同為 `00f235b`（領先／落後 0／0），兩邊皆 `Ver1.27`、`app.js?v=20261212m2`、`styles.css?v=20261212m2`；GitHub Pages 亦已上線 `Ver1.27`。
+- 推送後新增之未提交變更：楞嚴經卷 1 譯文／名相／憨山通議（連續譯經持續寫入）、本日誌、`.vscode/`。
+
+## Session 174 — 2026-12-12 評估轉為 iOS App 之路線
+- **User Prompt**：`這個程式若要轉成ios app，要怎麼做？`
+- **盤點**：前端為純 HTML/JS（`frontend/`，含 `manifest.json`、無 Service Worker、`data/` 約 7.2 MB），純前端模式直連 CBETA GitHub raw、Gemini、NVIDIA（經 Cloudflare Worker）、HF TTS Space；Python 後端無法於 iOS 執行。
+- **建議**：以 Capacitor 包裝現有前端（純前端 BYOK 模式），改用原生 HTTP 免 Worker、Keychain 存金鑰、原生檔案／SQLite 取代易被清除的 IndexedDB、背景音訊；需 Mac（或雲端 macOS 建置）、Apple Developer Program 年費；注意 App Store 4.2 最低功能性審查。待使用者決定是否進行。
+
+## Session 175 — 2026-12-12 說明 App Store 上架費用
+- **User Prompt**：`上架到app store要每年USD99?`
+- **AI 說明**：是，Apple Developer Program 年費 US$99（以 Apple 當地定價為準），停繳則 App 下架、無法更新；免費 App 不抽成；非營利／教育／政府機構可申請減免；免付費替代方案為現有網頁版（PWA）或免費 Apple ID 自行安裝（7 天需重裝）。
+
+## Session 176 — 2026-12-12 評估上架 App Store 之效益與獲利可能
+- **User Prompt**：`這樣系把這程式放在apple store有什麼用？能賺錢嗎？`
+- **AI 說明**：上架效益在於曝光、信任、安裝便利與資料保存；獲利面需注意 CBETA 經文授權（CC BY-NC-SA，非商業條款，需向 CBETA 確認）、佛經「法布施」使用者預期、BYOK 對付費用戶的門檻、以及代付 AI 費用之成本；建議以免費結緣為主，若要收入可考慮 App 內「隨喜」或含 AI 額度之訂閱，並先確認授權。
+
+## Session 177 — 2026-12-12 決定：維持免費網頁版，不上架 App Store
+- **User Prompt**：`維持免費的網頁版`
+- **決定**：不做 iOS App／Capacitor 包裝、不上架 App Store、不收費；持續以免費 PWA（GitHub Pages）發布。
+- 確認網頁版已具備「📥 匯出／📤 匯入個人知識庫備份 (JSON)」（[frontend/index.html](frontend/index.html) 知識庫分頁與說明書），可彌補 iOS 刪除主畫面圖示清除 IndexedDB 之風險，本次無需修改程式。
+
+## Session 178 — 2026-12-12 詢問能否連線 Muse
+- **User Prompt**：`你能連線muse嗎？`
+- **AI 回覆**：目前工作環境沒有名為 Muse 的連接器或 MCP 工具，專案程式碼中也無相關整合；已請使用者說明所指的 Muse，再評估連線方式。
+
+## Session 179 — 2026-12-12 調查 Meta Muse 是否可接入
+- **User Prompt**：`meta muse https://ai.meta.com/muse/`
+- **查證結果**（讀取 ai.meta.com/muse 與 dev.meta.ai 開發者文件）：Muse 本體為 Meta 的消費者 AI 代理 App；另有開發者 **Meta Model API**（`https://api.meta.ai/v1`，Bearer 金鑰 `LLM_...`，相容 OpenAI SDK，提供 `/v1/chat/completions`），模型含 Muse Spark 1.3、Muse Wonder 1.0、Muse Ember 1.1 等；Ember 1.1 免費至 2026-12-15（PT）；Contributor 模式較便宜但內容可被用於訓練；文件建議金鑰不要放在瀏覽器端、CORS 未載明；台灣可用性與繁體中文品質未載明。
+- **評估**：可比照 NVIDIA 新增為第 4 個翻譯引擎（後端直接呼叫；純前端可能需 Cloudflare Worker 代理），待使用者取得金鑰並決定是否實作。
+
+
+
+## Session 154 — 2026-12-13 於設定頁「幫助」說明書補充「4 部內建預載經典無法刪除」之說明
+- 修改 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)（`#settingsPaneHelp`）：明確說明《大方廣佛華嚴經（八十華嚴）》《楞嚴經》《金剛般若波羅蜜經》《般若波羅蜜多心經》為系統內建預載經典，開啟即秒讀且使用者無法真正刪除（僅可於本機隱藏）；其餘經典則於點選後從 CBETA 下載存於本機 IndexedDB，可隨時清除。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub（自動部署 GitHub Pages）與部署 Firebase Hosting。
