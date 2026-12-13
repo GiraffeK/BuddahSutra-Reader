@@ -2222,3 +2222,25 @@
   - `node --check frontend/app.js` 通過；4 個第 1 卷 bundle 與 `catalog.json` 皆為 `local_fascicles == [1]`；31,701 句預置譯文完整。
   - 以真實 CBETA GitHub `xml-p5a` 經文實測 JS `alignTranslationsToSutra`：《楞嚴經》卷 2（482/482, 100%）、卷 3（489/489, 100%，截圖 4 句全中）、卷 7（219/219, 100%）、卷 10（284/285, 99.65%）；《八十華嚴》卷 2（276/276, 100%）、卷 10（381/381, 100%）、卷 80（302/302, 100%）。
   - 隨後提交並推送至 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 158 — 2026-12-13 查詢《八十華嚴》全經 80 卷中「優婆塞」出現之卷次與段落
+- **User Prompt**：`優婆塞 在華嚴經的哪一卷哪一段有出現過？`
+- **執行與結果**：透過 `test_safe_command.py` 掃描《大方廣佛華嚴經（八十華嚴）》（`T10n0279`）全經 80 卷，共於 **2 卷、2 個段落（2 句）**出現「優婆塞」：
+  1. **卷第 48**〈如來十身相海品〉**第 22 段**（`T10n0279_048_p0022_s004`）：`譬如明鏡世界月智如來，常有無量諸世界中比丘、比丘尼、優婆塞、優婆夷等化現其身而來聽法，廣為演說本生之事，未曾一念而有間斷。`
+  2. **卷第 62**〈入法界品・之三〉**第 6 段**（`T10n0279_062_p0006_s002`）：`時，有優婆塞，名曰：大智，與五百優婆塞眷屬俱……`（此句連續出現 13 次「優婆塞」）。
+
+
+
+## Session 159 — 2026-12-13 確認 `佛經高頻破音詞典-設定.lst` 修改未生效之原因
+- **User Prompt**：`我在.lst中有改了：優婆塞 = 優婆色, 為何讀錯？是因為沒commit此檔嗎？`
+- **查證結果**：透過 `test_safe_command.py` 執行 `git diff -- frontend/data/佛經高頻破音詞典-設定.lst`，確認該檔第 64 行之修改（`優婆塞 = 優婆賽` → `優婆塞 = 優婆色`）目前仍為本機未提交狀態，尚未推送至 GitHub Pages 與 Firebase Hosting；前端載入 `.lst` 已內建 `?v=${Date.now()}` 與 `cache: "no-store"`，推送部署後重整即生效（並提醒檢查瀏覽器「正音」自訂規則是否覆寫）。待使用者確認是否立即 commit 並推送部署。
+
+
+
+## Session 160 — 2026-12-13 提交並部署 `佛經高頻破音詞典-設定.lst` 正音修正（`優婆塞 = 優婆色`，`Ver1.44`）
+- **User Prompt**：確認「需要」提交並推送部署 `frontend/data/佛經高頻破音詞典-設定.lst`。
+- **執行動作**：
+  - 升版至 **`Ver1.44`**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)），方便於設定頁確認線上版已更新。
+  - 驗證 `node --check frontend/app.js` 通過後，僅暫存提交 `frontend/data/佛經高頻破音詞典-設定.lst`、`frontend/app.js`、`frontend/index.html`、`development-log.md`，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
