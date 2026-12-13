@@ -2194,3 +2194,10 @@
 - 修改 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)（`Ver1.41`）：新增 `fetchPreloadedCanonTranslations()` 並接入 `buildClientBundleFromSutra()`，當使用者從 CBETA 雲端下載第 2 卷以後經文存於本機 IndexedDB 時，自動載入 `frontend/data/canons/.../translations/{NNN}.json` 預置 AI 翻譯。
 - 精簡 `frontend/data/bundles/`：移除第 2 卷以後共 88 個預載 bundle 檔，僅保留《八十華嚴》《楞嚴經》《金剛經》《心經》之第 1 卷，並同步更新 `frontend/data/catalog.json` 之預設 `local_fascicles` 為 `[1]`，網站佈署體積大幅瘦身。
 - 更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html) 說明書與版本號（`Ver1.41`），驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub 並部署 Firebase Hosting。
+
+
+
+## Session 156 — 2026-12-13 修復 `fetchPreloadedCanonTranslations()` 讀取 `canons/.../translations/*.json` 之 `entries` 欄位（`Ver1.42`）
+- **根因**：`frontend/data/canons/.../translations/{NNN}.json` 內部譯文物件欄位名稱為 `entries` 而非 `translations`，導致第 2 卷起從 CBETA 抓取時未讀入預置 AI 翻譯。
+- **修復**：於 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 將 `fetchPreloadedCanonTranslations()` 改為讀取 `data?.entries || data?.translations`，並升級版號至 `Ver1.42`（同步更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)）。
+- 驗證 `node --check frontend/app.js` 通過後，同步推送 GitHub 並部署 Firebase Hosting。
