@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "sutra_id": "T19n0945",
   "fascicle": 1,
-  "updated_at": "2026-12-12T00:31:19+08:00",
+  "updated_at": "2026-12-12T00:33:06+08:00",
   "entries": {
     "T19n0945_001_p0018_s001": {
       "sentence_id": "T19n0945_001_p0018_s001",
@@ -1979,6 +1979,206 @@
               {
                 "term": "返觀/回光返照",
                 "explanation": "將向外馳求的妄心轉向內觀，尋覓能緣之心體。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0022_s001": {
+      "sentence_id": "T19n0945_001_p0022_s001",
+      "source_text": "阿難白佛言：「世尊！",
+      "source_hash": "sha256:37fa7385f907",
+      "active_version_id": "v_20261212_003248_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003248_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:32:48+08:00",
+          "content": {
+            "literal_translation": "阿難白佛言：「世尊！」",
+            "colloquial_translation": "阿難向佛稟白說道：「世尊！」",
+            "dharma_analysis": "此為阿難領受佛旨、準備陳述自見的起手式。憨山大師《通議》指出，佛前已三詰妄元、四審妄處，直指「心目為咎」，令阿難直心直說。阿難此處應聲稱「世尊」，表順教奉行、直心詶問之態，為後文陳述「識心在內」之凡夫執見鋪排。",
+            "terms": [
+              {
+                "term": "阿難",
+                "explanation": "佛十大弟子之一，首陀羅（多聞第一），結集經藏關鍵人物。此處代表未開悟之二乘行者，代一切眾生發問、陳述妄執。"
+              },
+              {
+                "term": "白佛言",
+                "explanation": "對佛陳述、稟白、請問之敬語。經文中標準對話格式，顯示弟子承佛威神、如實啟白之儀軌。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0022_s002": {
+      "sentence_id": "T19n0945_001_p0022_s002",
+      "source_text": "一切世間十種異生，同將識心居在身內；",
+      "source_hash": "sha256:df507f7e4764",
+      "active_version_id": "v_20261212_003248_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003248_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:32:48+08:00",
+          "content": {
+            "literal_translation": "一切世間十種異生，同將識心居在身內；",
+            "colloquial_translation": "一切世間十類凡夫異生，都同樣認為識心住在身體裡面；",
+            "dharma_analysis": "阿難引世間共許之「十種異生」（十法界中除佛外九法界，或指欲界十類生類）為證，確立「識心在內」之遍計所執自性。憨山大師《通議》釋此為「立量」之初句，顯凡夫以六塵緣影為心，執著色身為心舍，不知真心本無在處，此乃生死根本——「不知常住真心，用諸妄想」之最初一著。",
+            "terms": [
+              {
+                "term": "十種異生",
+                "explanation": "指十法界中除佛果外之九法界（四聖六凡）或欲界十類眾生總稱。「異生」即凡夫，未得聖道，生死異類流轉。此處泛指一切未悟真心之有情。"
+              },
+              {
+                "term": "識心",
+                "explanation": "即第六意識及前五識所依之分別妄心，緣塵起滅、有相有在。非「真心」（常住真心性淨明體）。凡夫錯以此妄識為真我，執著其在身內。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0022_s003": {
+      "sentence_id": "T19n0945_001_p0022_s003",
+      "source_text": "縱觀如來青蓮花眼，亦在佛面。",
+      "source_hash": "sha256:4f4dd986d344",
+      "active_version_id": "v_20261212_003248_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003248_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:32:48+08:00",
+          "content": {
+            "literal_translation": "即使觀看如來青蓮花眼，也在佛臉上。",
+            "colloquial_translation": "縱使觀看如來青蓮花般的眼睛，也長在佛的臉上啊。",
+            "dharma_analysis": "阿難以「現量」比量：眼根色相顯然在面部（如來青蓮花眼亦在佛面），推論能見之心識必在眼根內、身內。憨山大師《通議》引《起信論》「推求五陰色之與心……畢竟無念，以心無形相，十方求之終不可得」破此執。此句顯阿難仍墮「色身為心依」之邊見，未悟見性非根塵所繫。",
+            "terms": [
+              {
+                "term": "青蓮花眼",
+                "explanation": "佛三十二相中「目紺青相」，形容佛眼清淨廣長如青蓮花瓣。表如來淨色身相，非凡夫肉眼可比。阿難執此相為實有方所，作為心在身內之佐證。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0022_s004": {
+      "sentence_id": "T19n0945_001_p0022_s004",
+      "source_text": "我今觀此浮根四塵，秖在我面；",
+      "source_hash": "sha256:abdd5b56a9bc",
+      "active_version_id": "v_20261212_003248_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003248_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:32:48+08:00",
+          "content": {
+            "literal_translation": "我現在觀察這浮根四塵，只在我面前；",
+            "colloquial_translation": "我現在觀察這浮動的六根對著四塵境界，只在我面前而已；",
+            "dharma_analysis": "「浮根」指眼耳鼻舌身五色根（依大種所造，虛浮不實）；「四塵」即色聲香味（或攝觸法為六塵，此略舉四）。阿難以根塵相對、境現在前，證成「我面」有境、「身內」有心之對待關係。憨山大師《通議》同引此句，顯阿難執「根塵對待」為實，不知根塵同是妄識變現，進而錯認能緣之識心定居身內。此為後佛問「汝今堂中先何所見」破其「見在目前」之伏筆。",
+            "terms": [
+              {
+                "term": "浮根",
+                "explanation": "五色根（眼耳鼻舌身）依四大假合，虛浮無實，生滅遷流，故名「浮根」。非真見聞覺知之性。"
+              },
+              {
+                "term": "四塵",
+                "explanation": "色、聲、香、味四種境界（塵）。六塵（色聲香味觸法）中略舉前四，表根塵相對之妄緣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0022_s005": {
+      "sentence_id": "T19n0945_001_p0022_s005",
+      "source_text": "如是識心，實居身內。」",
+      "source_hash": "sha256:164722b9ae75",
+      "active_version_id": "v_20261212_003248_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003248_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:32:48+08:00",
+          "content": {
+            "literal_translation": "像這樣的識心，確實住在身體裡面。」",
+            "colloquial_translation": "這樣的識心，確實是住在身體裡面的。」",
+            "dharma_analysis": "阿難總結判詞：綜合「十種異生同許」、「如來眼在佛面」、「浮根四塵在我面」三比量，斷定識心實居身內。此乃經文「四審妄處」中阿難所執「第二妄處」（心在身內）。憨山大師《通議》指此為「妄認四大為自身，六塵緣影為心相」之核心錯謬。佛隨即以「講堂在園、林在堂外」及「戶牖開豁」之方便，破其「身內見外」之邏輯矛盾，引發後續七處徵心、八還辨見。",
+            "terms": [
+              {
+                "term": "識心實居身內",
+                "explanation": "凡夫二乘共執之「內有心識、外有世界」二元論。經證此為「妄想心」，非「真心」。真心無在無不在，不內不外不中間；妄識緣塵妄立方所，實則無實體可得。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T19n0945_001_p0023_s001": {
+      "sentence_id": "T19n0945_001_p0023_s001",
+      "source_text": "佛告阿難：「汝今現坐如來講堂，觀祇陀林今何所在？」",
+      "source_hash": "sha256:6715978b6772",
+      "active_version_id": "v_20261212_003306_nvidia",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v_20261212_003306_nvidia",
+          "provider": "nvidia",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "prompt_version": "v1.0",
+          "referenced_masters": [
+            "hanshan_tongyi"
+          ],
+          "created_at": "2026-12-12T00:33:06+08:00",
+          "content": {
+            "literal_translation": "佛告訴阿難：「你現在正坐在如來的講堂裡，看祇陀林現在在什麼地方？」",
+            "colloquial_translation": "佛陀對阿難說：「你現在正坐在如來講堂裡，請你看看祇陀林到底在哪裡？」",
+            "dharma_analysis": "此乃如來初破「識心在內」執著之起手式，以方所對待之理，令阿難自覺「見」非在內。憨山大師判此屬「初審發心」破色受二蘊之始，佛不直接辯駁，反詰其所見境界方所，欲使當機者回光返照，發現能見之性本無定處，從而契入真心離緣之實相。",
+            "terms": [
+              {
+                "term": "祇陀林",
+                "explanation": "又稱祇樹給孤獨園，位於舍衛城外，為給孤獨長者買下祇陀太子園林，蓋精舍供佛及僧眾居住之道場，此處為佛陀說法最多之處。"
+              },
+              {
+                "term": "如來講堂",
+                "explanation": "指祇陀園內之重閣講堂（大重閣），乃佛陀與大眾集會說法之具體建築空間，經文以此為「內」境起問。"
+              },
+              {
+                "term": "方所對待",
+                "explanation": "佛法邏輯中以空間方位（內外、遠近、堂中堂外）作為觀察對象，藉由對待關係揭示妄識隨緣變滅、真見無處不在之義。"
               }
             ]
           }
