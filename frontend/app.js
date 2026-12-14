@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.49";
+const APP_VERSION = "Ver1.50";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -4988,7 +4988,7 @@ function buildFeaturedSection(q) {
   root.className = "division-item featured-division" + (q || featuredOpenKeys.has(rootKey) ? " open" : "");
   const rootBtn = document.createElement("button");
   rootBtn.className = "division-btn";
-  rootBtn.innerHTML = `<span>📿 常用經典 <small style="opacity:0.75;font-weight:500;">(${groupEls.length} 類)</small></span><span class="division-vol">點選才下載</span>`;
+  rootBtn.innerHTML = `<span>▸ 📿 常用經典 <small style="opacity:0.75;font-weight:500;">(${groupEls.length} 類)</small></span><span class="division-vol">點選才下載</span>`;
   rootBtn.addEventListener("click", () => {
     root.classList.toggle("open");
     if (root.classList.contains("open")) featuredOpenKeys.add(rootKey);
