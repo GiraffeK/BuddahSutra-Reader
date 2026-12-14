@@ -13,6 +13,33 @@
     },
     "chengguan_yanyichao": {
       "1": 5
+    },
+    "shandao_guanjing_sitie": {
+      "1": 1
+    },
+    "zhili_guanjing_miaozong": {
+      "1": 1
+    },
+    "yuanzhao_guanjing_yishu": {
+      "1": 1
+    },
+    "taixian_yaoshi_guji": {
+      "1": 1
+    },
+    "kuiji_shangsheng_zan": {
+      "1": 1
+    },
+    "shouqian_shangsheng_ruiying": {
+      "1": 1
+    },
+    "tanluan_wangsheng_lunzhu": {
+      "1": 1
+    },
+    "lingcheng_dizang_kezhu": {
+      "1": 1
+    },
+    "chengguan_zongmi_xingyuan_shuchao": {
+      "40": 1
     }
   }
 }

@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.48";
+const APP_VERSION = "Ver1.49";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -4842,6 +4842,166 @@ function updateLlmBadge() {
 }
 
 // ---------- 目錄樹 ----------
+// ---------- 📿 常用經典（目錄捷徑：不預載經文，點選時才從 CBETA 下載入庫） ----------
+// 章節捷徑：以「卷次＋章節開頭文字」定位（句 ID 可能因重新解析而變動，文字比對較穩定）
+const CHAPTER_SHORTCUTS = {
+  T09n0262: [{ label: "觀世音菩薩普門品", fascicle: 7, anchor: "觀世音菩薩普門品第二十五", source: "法華經第 7 卷" }],
+  T19n0945: [
+    { label: "大勢至菩薩念佛圓通章", fascicle: 5, anchor: "大勢至法王子與其同倫", source: "楞嚴經第 5 卷" },
+    { label: "觀世音菩薩耳根圓通章", fascicle: 6, anchor: "觀世音菩薩即從座起頂禮佛足", source: "楞嚴經第 6 卷" },
+  ],
+  T10n0293: [{ label: "普賢行願品", fascicle: 40, anchor: "普賢菩薩摩訶薩稱歎如來勝功德已", source: "四十華嚴第 40 卷" }],
+};
+
+function chapterShortcut(sutraId, label) {
+  return { chapter: (CHAPTER_SHORTCUTS[sutraId] || []).find((c) => c.label === label), sutra: sutraId };
+}
+
+const FEATURED_SUTRA_GROUPS = [
+  {
+    key: "pureland",
+    name: "淨土",
+    items: [
+      { sutra: "T12n0360" },
+      { sutra: "T12n0365" },
+      { sutra: "T12n0366" },
+      chapterShortcut("T10n0293", "普賢行願品"),
+      chapterShortcut("T19n0945", "大勢至菩薩念佛圓通章"),
+      { sutra: "T26n1524", title: "往生論（無量壽經優波提舍願生偈）" },
+    ],
+  },
+  { key: "bhaisajya", name: "藥師", items: [{ sutra: "T14n0450" }] },
+  {
+    key: "avalokitesvara",
+    name: "觀音",
+    items: [
+      { sutra: "T20n1060", title: "千手千眼觀世音菩薩大悲心陀羅尼經（大悲咒）" },
+      { sutra: "T08n0251" },
+      chapterShortcut("T09n0262", "觀世音菩薩普門品"),
+      chapterShortcut("T19n0945", "觀世音菩薩耳根圓通章"),
+    ],
+  },
+  { key: "maitreya", name: "彌勒", items: [{ sutra: "T14n0452" }, { sutra: "T14n0454" }] },
+  { key: "ksitigarbha", name: "地藏", items: [{ sutra: "T13n0412" }, { sutra: "T17n0839" }, { sutra: "T13n0411" }] },
+  {
+    key: "mahayana",
+    name: "大乘要典",
+    items: [
+      { sutra: "T10n0279" },
+      { sutra: "T09n0262" },
+      { sutra: "T19n0945", title: "楞嚴經（大佛頂首楞嚴經）" },
+      { sutra: "T17n0842", title: "圓覺經（大方廣圓覺修多羅了義經）" },
+      { sutra: "T14n0475" },
+      { sutra: "T16n0670", title: "楞伽經（楞伽阿跋多羅寶經）" },
+      { sutra: "T08n0235" },
+      { sutra: "T48n2008", title: "六祖大師法寶壇經（祖師語錄）" },
+    ],
+  },
+];
+
+// 常用經典各層展開狀態（目錄常因載入經卷而重繪，需保留使用者已展開的層級）
+const featuredOpenKeys = new Set();
+
+function normalizeAnchorText(text) {
+  return String(text || "").replace(/[\s，。、：；！？「」『』（）()〔〕【】．・,.:;!?'"“”‘’—…]/g, "");
+}
+
+function findSentenceIdByAnchor(sutraData, anchor) {
+  const target = normalizeAnchorText(anchor);
+  if (!target) return null;
+  const flat = getAllFascicleSentencesFlat(sutraData);
+  // 章節開頭可能被斷句切開：逐句與「本句＋下一句」各比對一次
+  for (let i = 0; i < flat.length; i++) {
+    const here = normalizeAnchorText(flat[i].text);
+    if (here.includes(target)) return flat[i].sentence_id;
+    const next = normalizeAnchorText(flat[i + 1]?.text || "");
+    if ((here + next).includes(target) && !next.includes(target)) return flat[i].sentence_id;
+  }
+  return null;
+}
+
+function openChapterShortcut(sutraId, chapter) {
+  state.expandedFascicleSutraId = sutraId;
+  loadFascicle(sutraId, chapter.fascicle, null, { targetText: chapter.anchor, chapterLabel: chapter.label });
+}
+
+function createChapterShortcutEl(sutraId, chapter, { showSource = true } = {}) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chapter-shortcut-btn";
+  if (state.currentSutraId === sutraId && state.currentFascicle === chapter.fascicle) btn.classList.add("active");
+  btn.innerHTML = `<span>↳ ${escapeHtml(chapter.label)}${
+    showSource ? ` <span class="sidebar-cbeta-code">${escapeHtml(chapter.source)}</span>` : ""
+  }</span><span class="badge-chapter">章節</span>`;
+  btn.title = `載入${chapter.source}並跳到〈${chapter.label}〉開頭`;
+  btn.addEventListener("click", () => openChapterShortcut(sutraId, chapter));
+  return btn;
+}
+
+function buildFeaturedSection(q) {
+  const sutraIndex = new Map();
+  for (const div of state.catalog?.divisions || []) {
+    for (const s of div.sutras || []) sutraIndex.set(s.sutra_id, s);
+  }
+  const matches = (text) => !q || String(text || "").toLowerCase().includes(q);
+
+  const groupEls = [];
+  for (const group of FEATURED_SUTRA_GROUPS) {
+    const itemEls = [];
+    for (const item of group.items) {
+      const meta = sutraIndex.get(item.sutra);
+      if (!meta) continue;
+      if (item.chapter) {
+        if (!matches(item.chapter.label) && !matches(meta.title) && !matches(item.sutra)) continue;
+        itemEls.push(createChapterShortcutEl(item.sutra, item.chapter));
+      } else {
+        const title = item.title || meta.title;
+        if (!matches(title) && !matches(meta.title) && !matches(item.sutra)) continue;
+        // 以淺拷貝套用較易辨識的常用名稱，狀態仍取自目錄（每次重繪重新產生）
+        itemEls.push(createSutraNodeEl(item.title ? { ...meta, title } : meta));
+      }
+    }
+    if (!itemEls.length) continue;
+
+    const key = `group:${group.key}`;
+    const groupEl = document.createElement("div");
+    groupEl.className = "division-item featured-group" + (q || featuredOpenKeys.has(key) ? " open" : "");
+    const gBtn = document.createElement("button");
+    gBtn.className = "division-btn";
+    gBtn.innerHTML = `<span>▸ ${escapeHtml(group.name)} <small style="opacity:0.7;font-weight:500;">(${itemEls.length})</small></span>`;
+    gBtn.addEventListener("click", () => {
+      groupEl.classList.toggle("open");
+      if (groupEl.classList.contains("open")) featuredOpenKeys.add(key);
+      else featuredOpenKeys.delete(key);
+    });
+    const list = document.createElement("div");
+    list.className = "sutra-list";
+    itemEls.forEach((el) => list.appendChild(el));
+    groupEl.appendChild(gBtn);
+    groupEl.appendChild(list);
+    groupEls.push(groupEl);
+  }
+  if (!groupEls.length) return null;
+
+  const rootKey = "root";
+  const root = document.createElement("div");
+  root.className = "division-item featured-division" + (q || featuredOpenKeys.has(rootKey) ? " open" : "");
+  const rootBtn = document.createElement("button");
+  rootBtn.className = "division-btn";
+  rootBtn.innerHTML = `<span>📿 常用經典 <small style="opacity:0.75;font-weight:500;">(${groupEls.length} 類)</small></span><span class="division-vol">點選才下載</span>`;
+  rootBtn.addEventListener("click", () => {
+    root.classList.toggle("open");
+    if (root.classList.contains("open")) featuredOpenKeys.add(rootKey);
+    else featuredOpenKeys.delete(rootKey);
+  });
+  const rootList = document.createElement("div");
+  rootList.className = "sutra-list featured-group-list";
+  groupEls.forEach((el) => rootList.appendChild(el));
+  root.appendChild(rootBtn);
+  root.appendChild(rootList);
+  return root;
+}
+
 async function loadCatalog() {
   if (state.isBackendAvailable) {
     try {
@@ -4954,8 +5114,9 @@ function createSutraNodeEl(sutra) {
 
   const isActiveSutra = sutra.sutra_id === state.currentSutraId;
   const isExpanded = inStock && state.expandedFascicleSutraId === sutra.sutra_id;
-  const cbetaLabel = isActiveSutra
-    ? `${sutra.sutra_id}_${String(state.currentFascicle).padStart(3, "0")}`
+  // 目前開啟之經另標示卷次（原「T48n2008_001」易被誤認為編號有誤）
+  const cbetaLabel = isActiveSutra && sutra.fascicle_count > 1
+    ? `${sutra.sutra_id}・卷${state.currentFascicle}`
     : sutra.sutra_id;
   const caretHtml = inStock ? `<span style="opacity:0.65;margin-right:3px;">${isExpanded ? "▾" : "▸"}</span>` : "";
   sBtn.innerHTML = `<span>${caretHtml}${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
@@ -5007,6 +5168,10 @@ function createSutraNodeEl(sutra) {
       fBtn.addEventListener("click", () => loadFascicle(sutra.sutra_id, fNum));
       fList.appendChild(fBtn);
     });
+    // 章節捷徑（普門品、圓通章、行願品等）：已入庫佛經展開時一併列出
+    for (const chapter of CHAPTER_SHORTCUTS[sutra.sutra_id] || []) {
+      fList.appendChild(createChapterShortcutEl(sutra.sutra_id, chapter, { showSource: false }));
+    }
     node.appendChild(fList);
   }
 
@@ -5052,6 +5217,10 @@ function renderCatalogTree(query) {
     stockDiv.appendChild(stockList);
     frag.appendChild(stockDiv);
   }
+
+  // 「📿 常用經典」：置於阿含部之前，兩層收合（分類 → 經典／章節捷徑）
+  const featuredEl = buildFeaturedSection(q);
+  if (featuredEl) frag.appendChild(featuredEl);
 
   state.catalog.divisions.forEach((div) => {
     const matchingSutras = div.sutras.filter(
@@ -5885,6 +6054,16 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
   renderMastersChips();
   renderSutraContent();
 
+  // 章節捷徑：依章節開頭文字找出起始句
+  let anchoredByText = false;
+  if (!targetSentenceId && options.targetText) {
+    targetSentenceId = findSentenceIdByAnchor(bundle.sutra, options.targetText);
+    anchoredByText = Boolean(targetSentenceId);
+    if (!targetSentenceId) {
+      showCbetaToast(`⚠️ 已載入第 ${fascicle} 卷，但找不到〈${options.chapterLabel || "章節"}〉開頭，請手動捲動查找。`, 5);
+    }
+  }
+
   if (targetSentenceId) {
     state.activeSentenceId = targetSentenceId;
     state.lockedSentenceId = targetSentenceId;
@@ -5911,6 +6090,12 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     toggleMobileDrawer(false);
     mobileUiState.sentenceBarDismissedId = null;
     setMobileTab("sutra");
+  }
+  if (anchoredByText) {
+    // 等抽屜收起、版面穩定後再捲到章節開頭並閃爍提示
+    const anchorId = targetSentenceId;
+    setTimeout(() => scrollBackToSentence(anchorId), 150);
+    showCbetaToast(`📍 已跳到〈${options.chapterLabel || "章節"}〉開頭。`, 3);
   }
 
   // 非同步載入此卷之 g2pW 離線靜態上下文破音表（僅約 3～10 KB，不阻斷閱讀）

@@ -3276,3 +3276,43 @@ mark.comm-hit {
   text-align: left;
   line-height: 1.4;
 }
+
+/* 📿 常用經典：分類與章節捷徑 */
+.featured-division > .division-btn {
+  font-weight: 700;
+}
+.featured-group-list {
+  padding-left: 8px;
+}
+.featured-group > .division-btn {
+  font-size: 13.5px;
+}
+.chapter-shortcut-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin: 2px 0;
+  padding: 6px 8px;
+  border: 1px dashed #d5be92;
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: #6b4a22;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.chapter-shortcut-btn:hover,
+.chapter-shortcut-btn.active {
+  background: #f4ebd6;
+  border-style: solid;
+}
+.badge-chapter {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #efe3c8;
+  color: #8c5a2b;
+}
