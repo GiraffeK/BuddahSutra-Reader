@@ -2299,3 +2299,16 @@
 ## Session 166 (2026-12-14) — 回滾前端版本至 `Ver1.45` (`714972d`)
 - **User Prompt**：`git rollback to v1.45 GitHub：714972d`
 - **執行動作**：採安全非破壞性回滾（不動用 `reset --hard` 與 `push --force`，完整保留本機未提交之 `translation_kb/` 檔案與開發日誌），以 `git checkout 714972d -- frontend/app.js frontend/index.html frontend/styles.css` 將 `frontend/` 還原至與 `714972d`（`Ver1.45`）完全一致（`git diff 714972d -- frontend/` 為 0），驗證 `node --check frontend/app.js` 通過後建立回滾提交、推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 167 (2026-12-14) — 修復 Edge 語音 `synthesis-failed` 並精簡單行無框譯文來源列（保留 `(muse-spark)` 與 `參考：`，`Ver1.48`）
+- **User Prompt**：重新附圖確認 6 點需求與提問：(1) 箭頭 1 出現 `synthesis-failed` 是出了什麼事？(2) 移除綠底框緊鄰原文；(3) 移除「共 2 版」；(4) 保留「參考：」並說明為何很多譯文沒有此字樣；(5) 保留 `(muse-spark)`，將 Gemini／NVIDIA 長模型名精簡為 `(gemini)`、`(nemotron)`；(6) 單行顯示完畢。
+- **修改項目**（升版至 **`Ver1.48`**，避免與回滾前之 `Ver1.46`/`Ver1.47` 快取衝突）：
+  - [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：修復 Edge 雲端語音 `synthesis-failed`（桌機與 `localService === false` 改逐句排入、`cancel()` 退讓 110ms、瞬斷自動重試 1 次、開讀自動 `hideCbetaToast()`、依裝置顯示錯誤且 6 秒自動收合）；新增 `compactModelFamilyTag()`（保留 `(muse-spark)`，精簡為 `(gemini)`、`(nemotron)` 等）與精簡 `buildTranslationSourceBarHtml()`（保留 `參考：`、移除「共 N 版」）；並補強純前端 BYOK 單句與批次翻譯將命中的古大德註疏寫入 `referenced_masters`。
+  - [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)：`.source-quote` 下距縮為 `3px`，`.ai-source-bar` 去框去背景並鎖定單行 `flex-wrap: nowrap`。
+  - [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)：同步更新 `Ver1.48` 版本號與快取參數。
+- **驗證與統計**（透過 `test_safe_command.py`）：
+  - `node --check`、HTML/CSS 檢查與 4 組來源列單元測試全數通過。
+  - 全庫 `referenced_masters` 統計：合計 **27,310 / 31,701（86.1%）**（金剛經 100%、心經 100%、楞嚴經 98.6%、八十華嚴 84.2%）。
+  - 隨後提交、推送至 GitHub 並部署 Firebase Hosting。

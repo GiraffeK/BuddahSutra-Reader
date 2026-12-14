@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.45";
+const APP_VERSION = "Ver1.48";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -3224,6 +3224,7 @@ function startSutraTts(options = {}) {
   ttsState.mode = useCloud ? "cloud_mp3" : "speech";
   ttsState.runId += 1;
   ttsState.consecutiveErrors = 0;
+  hideCbetaToast();
   ttsState.activeUtters = ttsState.activeUtters || new Set();
   ttsState.activeUtters.clear();
   clearCloudTtsPrefetch();
@@ -3267,6 +3268,12 @@ function syncUiForSpeakingIndex(qIdx, options = {}) {
   }
 }
 
+function getEffectiveTtsLookahead(voice) {
+  const isTouch = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  // 僅手機本機離線語音需要預排 3 句；桌機與 Edge Online Natural 雲端串流語音逐句排入，避免並發 WebSocket 觸發 synthesis-failed
+  return isTouch && voice?.localService !== false ? TTS_LOOKAHEAD : 1;
+}
+
 function enqueueTtsLookahead(runId, targetMaxIdx) {
   if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
   const synth = window.speechSynthesis;
@@ -3274,6 +3281,7 @@ function enqueueTtsLookahead(runId, targetMaxIdx) {
   const rate = parseFloat(els.ttsRateSelect?.value || "1.0") || 1.0;
   const selectedName = els.ttsVoiceSelect?.value || "";
   const voice = ttsState.voices.find((v) => v.name === selectedName) || ttsState.voices[0] || null;
+  const lookahead = getEffectiveTtsLookahead(voice);
   if (!ttsState.activeUtters) ttsState.activeUtters = new Set();
 
   while (ttsState.queuedUpTo < maxIdx) {
@@ -3298,8 +3306,12 @@ function enqueueTtsLookahead(runId, targetMaxIdx) {
     utter.onstart = () => {
       if (runId !== ttsState.runId || !ttsState.playing) return;
       ttsState.consecutiveErrors = 0;
+      item._retriedOnce = false;
+      hideCbetaToast();
       syncUiForSpeakingIndex(qIdx);
-      enqueueTtsLookahead(runId, qIdx + TTS_LOOKAHEAD - 1);
+      if (lookahead > 1) {
+        enqueueTtsLookahead(runId, qIdx + lookahead - 1);
+      }
     };
     utter.onend = () => {
       ttsState.activeUtters?.delete(utter);
@@ -3307,27 +3319,43 @@ function enqueueTtsLookahead(runId, targetMaxIdx) {
       if (qIdx >= ttsState.queue.length - 1) {
         handleTtsFascicleComplete(runId);
       } else {
-        enqueueTtsLookahead(runId, qIdx + TTS_LOOKAHEAD);
+        enqueueTtsLookahead(runId, qIdx + lookahead);
       }
     };
     utter.onerror = (ev) => {
       ttsState.activeUtters?.delete(utter);
       if (ev?.error === "interrupted" || ev?.error === "canceled") return;
       if (runId !== ttsState.runId || !ttsState.playing) return;
+      const reason = ev?.error || "unknown";
+      // Edge Online Natural 等雲端語音偶發 synthesis-failed / network：靜默退讓 250ms 自動重試該句一次
+      if ((reason === "synthesis-failed" || reason === "network") && !item._retriedOnce) {
+        item._retriedOnce = true;
+        ttsState.queuedUpTo = qIdx - 1;
+        setTimeout(() => {
+          if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
+          try {
+            synth.cancel();
+          } catch {}
+          setTimeout(() => {
+            if (runId !== ttsState.runId || !ttsState.playing || ttsState.paused) return;
+            enqueueTtsLookahead(runId, qIdx + lookahead - 1);
+          }, 110);
+        }, 250);
+        return;
+      }
       ttsState.consecutiveErrors = (ttsState.consecutiveErrors || 0) + 1;
       if (ttsState.consecutiveErrors >= 2) {
         stopSutraTts();
-        const reason = ev?.error || "unknown";
-        showCbetaToast(
-          `⚠️ 手機語音朗讀失敗（${reason}）。請確認手機未開靜音，且系統已安裝中文語音引擎（Android：設定→文字轉語音；iOS：輔助使用→語音內容）。`,
-          false
-        );
+        const errMsg = isMobileViewport()
+          ? `⚠️ 手機語音朗讀失敗（${reason}）。請確認手機未開靜音，且系統已安裝中文語音引擎（Android：設定→文字轉語音；iOS：輔助使用→語音內容）。`
+          : `⚠️ 瀏覽器語音合成暫時中斷（${reason}），請再按一次「朗讀」或於「聲紋」改選其他語音。`;
+        showCbetaToast(errMsg, 6);
         return;
       }
       if (qIdx >= ttsState.queue.length - 1) {
         handleTtsFascicleComplete(runId);
       } else {
-        enqueueTtsLookahead(runId, qIdx + TTS_LOOKAHEAD);
+        enqueueTtsLookahead(runId, qIdx + lookahead);
       }
     };
 
@@ -3368,17 +3396,21 @@ function speakQueueIndex(index, runId, shouldCancelFirst = true) {
   syncUiForSpeakingIndex(index);
 
   const synth = window.speechSynthesis;
+  const selectedName = els.ttsVoiceSelect?.value || "";
+  const voice = ttsState.voices.find((v) => v.name === selectedName) || ttsState.voices[0] || null;
+  const lookahead = getEffectiveTtsLookahead(voice);
+  const cancelSettleMs = voice?.localService === false ? 110 : 60;
   const doSpeak = () => {
     if (runId !== ttsState.runId || !ttsState.playing) return;
     if (!ttsState.activeUtters) ttsState.activeUtters = new Set();
     ttsState.activeUtters.clear();
     ttsState.queuedUpTo = index - 1;
-    enqueueTtsLookahead(runId, index + TTS_LOOKAHEAD - 1);
+    enqueueTtsLookahead(runId, index + lookahead - 1);
   };
 
   if (shouldCancelFirst && (synth.speaking || synth.pending)) {
     synth.cancel();
-    setTimeout(doSpeak, 60);
+    setTimeout(doSpeak, cancelSettleMs);
   } else {
     doSpeak();
   }
@@ -7805,11 +7837,15 @@ async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, cho
     state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle
       ? state.bundle?.translations?.[sentenceId]
       : null;
+  const refMasters = (commRef.commentaries || [])
+    .map((c) => `${String(c.master_name || "").split("（")[0].trim()}${String(c.work_title || "").trim()}`)
+    .filter(Boolean);
   const newVerId = `v_byok_${Date.now()}`;
   const newVer = {
     version_id: newVerId,
     provider: isNv ? "nvidia-byok" : "gemini-byok",
     model: actualModel,
+    referenced_masters: refMasters,
     created_at: new Date().toISOString(),
     content: parsed,
     _origin: "idb",
@@ -8082,11 +8118,16 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle
               ? state.bundle?.translations?.[it.sentence_id]
               : null;
+          const sentComms = commRef.commentariesBySentence?.[it.sentence_id] || [];
+          const refMasters = sentComms
+            .map((c) => `${String(c.master_name || "").split("（")[0].trim()}${String(c.work_title || "").trim()}`)
+            .filter(Boolean);
           const newVerId = `v_byok_${Date.now()}_${translatedCount}`;
           const newVer = {
             version_id: newVerId,
             provider: isNv ? "nvidia-byok" : "gemini-byok",
             model: actualModel,
+            referenced_masters: refMasters,
             created_at: new Date().toISOString(),
             content,
             _origin: "idb",
@@ -8385,35 +8426,42 @@ function formatVerDateYmd(isoStr) {
   return m ? m[1] : "";
 }
 
+function compactModelFamilyTag(ver) {
+  const raw = String(ver?.model || ver?.provider || "").toLowerCase();
+  if (!raw || raw.includes("seed_kb") || raw === "imported") return "";
+  if (raw.includes("muse")) return "(muse-spark)";
+  if (raw.includes("nemotron")) return "(nemotron)";
+  if (raw.includes("gemini")) return "(gemini)";
+  if (raw.includes("kimi")) return "(kimi)";
+  if (raw.includes("glm")) return "(glm)";
+  if (raw.includes("step")) return "(step)";
+  if (raw.includes("ollama")) return "(ollama)";
+  const slug = raw.split("/").pop().split("-")[0].trim();
+  return slug ? `(${slug})` : "";
+}
+
 function buildTranslationSourceBarHtml(entry, activeVer) {
   const versions = Array.isArray(entry?.versions) ? entry.versions : [];
-  const verCount = versions.length || 1;
-  const shortModel = String(activeVer?.model || activeVer?.provider || "AI").split("/").pop();
+  const modelTag = compactModelFamilyTag(activeVer);
   const isFresh = Boolean(activeVer?._justCreated);
   const isBuiltin = !isFresh && isBuiltinVersion(activeVer);
+  const refs = Array.isArray(activeVer?.referenced_masters)
+    ? activeVer.referenced_masters.map((x) => String(x || "").trim()).filter(Boolean)
+    : [];
+  const refPart = refs.length ? ` · 參考：${refs.join("、")}` : "";
 
   let metaText = "";
-  let barCls = "ai-source-bar";
   if (isFresh) {
-    barCls += " is-fresh";
-    metaText = `✨ 剛剛新譯 · ${shortModel}`;
-    if (verCount > 1) metaText += ` · 共 ${verCount} 版`;
+    metaText = `✨ 剛剛新譯${modelTag || "(AI)"}${refPart}`;
   } else if (isBuiltin) {
-    barCls += " is-builtin";
     const pv = String(activeVer?.prompt_version || "").toLowerCase();
     const vid = String(activeVer?.version_id || "").toLowerCase();
     const vTag = pv.startsWith("v2") || vid.startsWith("v2") ? "V2" : "V1";
-    const refs = Array.isArray(activeVer?.referenced_masters)
-      ? activeVer.referenced_masters.map((x) => String(x || "").trim()).filter(Boolean)
-      : [];
-    const refPart = refs.length ? ` · 參考：${refs.join("、")}` : "";
-    metaText = `📘 內建預譯 · ${vTag}（${shortModel}）${refPart} · 共 ${verCount} 版`;
+    metaText = `📘 內建預譯 · ${vTag}${modelTag}${refPart}`;
   } else {
-    barCls += " is-user";
     const ymd = formatVerDateYmd(activeVer?.created_at);
     const datePart = ymd ? ` · ${ymd}` : "";
-    const countPart = verCount > 1 ? ` · 共 ${verCount} 版` : "";
-    metaText = `🧑 我的 AI 譯文 · ${shortModel}${datePart}${countPart}`;
+    metaText = `🧑 我的 AI 譯文${modelTag}${refPart}${datePart}`;
   }
 
   let switcherHtml = "";
@@ -8429,7 +8477,7 @@ function buildTranslationSourceBarHtml(entry, activeVer) {
     switcherHtml = `<div class="ai-ver-switcher" role="group" aria-label="切換譯文版本">${btns}</div>`;
   }
 
-  return `<div class="${barCls}"><span class="ai-source-meta">${escapeHtml(metaText)}</span>${switcherHtml}</div>`;
+  return `<div class="ai-source-bar"><span class="ai-source-meta" title="${escapeHtml(metaText)}">${escapeHtml(metaText)}</span>${switcherHtml}</div>`;
 }
 
 function getEntryStoragePathLabel(activeVer) {
