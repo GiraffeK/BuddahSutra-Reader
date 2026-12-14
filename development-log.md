@@ -2293,3 +2293,9 @@
 - **User Prompt**：`內建預譯 · V2, 加回(muse-spark)`
 - **修改**：於 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 的 `compactModelFamilyTag()` 恢復回傳 `(muse-spark)`（呈現為 `內建預譯 · V2(muse-spark) · Ref: ...`），其餘長模型維持 `(gemini)`、`(nemotron)` 等精簡格式；升版至 **`Ver1.47`**（同步更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)）。
 - **驗證與部署**：透過 `test_safe_command.py` 執行 `node --check` 與單元測試通過後，提交推送至 GitHub 並部署 Firebase Hosting。
+
+
+
+## Session 166 (2026-12-14) — 回滾前端版本至 `Ver1.45` (`714972d`)
+- **User Prompt**：`git rollback to v1.45 GitHub：714972d`
+- **執行動作**：採安全非破壞性回滾（不動用 `reset --hard` 與 `push --force`，完整保留本機未提交之 `translation_kb/` 檔案與開發日誌），以 `git checkout 714972d -- frontend/app.js frontend/index.html frontend/styles.css` 將 `frontend/` 還原至與 `714972d`（`Ver1.45`）完全一致（`git diff 714972d -- frontend/` 為 0），驗證 `node --check frontend/app.js` 通過後建立回滾提交、推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
