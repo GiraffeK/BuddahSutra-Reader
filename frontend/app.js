@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.46";
+const APP_VERSION = "Ver1.47";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -8419,7 +8419,8 @@ function formatVerDateYmd(isoStr) {
 
 function compactModelFamilyTag(ver) {
   const raw = String(ver?.model || ver?.provider || "").toLowerCase();
-  if (!raw || raw.includes("muse") || raw.includes("seed_kb") || raw === "imported") return "";
+  if (!raw || raw.includes("seed_kb") || raw === "imported") return "";
+  if (raw.includes("muse")) return "(muse-spark)";
   if (raw.includes("nemotron")) return "(nemotron)";
   if (raw.includes("gemini")) return "(gemini)";
   if (raw.includes("kimi")) return "(kimi)";

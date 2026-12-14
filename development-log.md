@@ -2286,3 +2286,10 @@
   1. **Edge TTS `synthesis-failed`**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：桌機 Edge 的 `Online (Natural)` 神經語音屬雲端 WebSocket 語音（`localService: false`），原本一次預排 3 句（`TTS_LOOKAHEAD = 3`）並在 `cancel()` 後 60ms 並發送出容易觸發 `synthesis-failed`，且舊警告條無自動消失、開讀也不會清除。修正為：新增 `getEffectiveTtsLookahead()`（僅手機本機離線語音用 3 句預排，桌機與雲端串流語音改逐句排入）、`cancel()` 退讓改為 110ms、遇瞬斷自動靜默重試 1 次、`startSutraTts()`／`onstart` 自動呼叫 `hideCbetaToast()`，並將錯誤提示改為依裝置顯示且 6 秒自動收合。
   2. **單行無框緊貼譯文來源列**（[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)、[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)）：縮減 `.source-quote` 下距為 `3px`，移除 `.ai-source-bar` 背景色與外框改為 `flex-wrap: nowrap` 單行省略＋`title` 提示；新增 `compactModelFamilyTag()`（略過 `muse-spark`，精簡為 `(gemini)`、`(nemotron)`、`(kimi)`、`(glm)`、`(step)` 等），格式精簡為 `內建預譯 · V2 · Ref: 澄觀《華嚴經疏》`；升版至 **`Ver1.46`**。
 - **驗證與部署**：透過 `test_safe_command.py` 執行 `node --check`、HTML/CSS 檢查與 4 組來源列單元測試全數通過；隨後提交、推送至 GitHub 並部署 Firebase Hosting。
+
+
+
+## Session 165 (2026-12-14) — 內建預譯來源列加回 `(muse-spark)`（`Ver1.47`）
+- **User Prompt**：`內建預譯 · V2, 加回(muse-spark)`
+- **修改**：於 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) 的 `compactModelFamilyTag()` 恢復回傳 `(muse-spark)`（呈現為 `內建預譯 · V2(muse-spark) · Ref: ...`），其餘長模型維持 `(gemini)`、`(nemotron)` 等精簡格式；升版至 **`Ver1.47`**（同步更新 [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)）。
+- **驗證與部署**：透過 `test_safe_command.py` 執行 `node --check` 與單元測試通過後，提交推送至 GitHub 並部署 Firebase Hosting。
