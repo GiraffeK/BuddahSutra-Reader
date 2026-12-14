@@ -2277,3 +2277,12 @@
     - 新增 `tagEntryVersionsOrigin()`、`mergePreloadedAndLocalEntry()`（重譯與載入時完整保留內建 V1／V2 與自譯版本）、`buildTranslationSourceBarHtml()`（含 `V1｜V2｜自譯` 切換器）、`getRetranslateEngineLabel()` 與 `getEntryStoragePathLabel()`。
     - 僅於存在實際 `<think>` 思考內容時才渲染思考過程折疊區。
 - **驗證與部署**：透過 `test_safe_command.py` 執行 `node --check frontend/app.js`、HTML/CSS 結構檢查與 5 項 Node 單元測試全數通過；隨後提交並推送至 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。
+
+
+
+## Session 164 — 2026-12-14 修復 Edge 語音 `synthesis-failed` 誤報與單行精簡譯文來源列（`Ver1.46`）
+- **User Prompt**：附截圖回報 6 點：(1) 頂部出現 `⚠️ 手機語音朗讀失敗（synthesis-failed）` 是出了什麼事？(2) 移除綠底外框，讓內建預譯說明緊鄰經文原文；(3) 移除「共 2 版」；(4)「參考：」改為 `Ref:`；(5) 移除 `(muse-spark)` 並將 Gemini／NVIDIA 長模型名精簡為 `(gemini)`、`(nemotron)`；(6) 盡量單行顯示完畢。
+- **根因與修正**：
+  1. **Edge TTS `synthesis-failed`**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)）：桌機 Edge 的 `Online (Natural)` 神經語音屬雲端 WebSocket 語音（`localService: false`），原本一次預排 3 句（`TTS_LOOKAHEAD = 3`）並在 `cancel()` 後 60ms 並發送出容易觸發 `synthesis-failed`，且舊警告條無自動消失、開讀也不會清除。修正為：新增 `getEffectiveTtsLookahead()`（僅手機本機離線語音用 3 句預排，桌機與雲端串流語音改逐句排入）、`cancel()` 退讓改為 110ms、遇瞬斷自動靜默重試 1 次、`startSutraTts()`／`onstart` 自動呼叫 `hideCbetaToast()`，並將錯誤提示改為依裝置顯示且 6 秒自動收合。
+  2. **單行無框緊貼譯文來源列**（[frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)、[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)）：縮減 `.source-quote` 下距為 `3px`，移除 `.ai-source-bar` 背景色與外框改為 `flex-wrap: nowrap` 單行省略＋`title` 提示；新增 `compactModelFamilyTag()`（略過 `muse-spark`，精簡為 `(gemini)`、`(nemotron)`、`(kimi)`、`(glm)`、`(step)` 等），格式精簡為 `內建預譯 · V2 · Ref: 澄觀《華嚴經疏》`；升版至 **`Ver1.46`**。
+- **驗證與部署**：透過 `test_safe_command.py` 執行 `node --check`、HTML/CSS 檢查與 4 組來源列單元測試全數通過；隨後提交、推送至 GitHub 並部署 Firebase Hosting。
