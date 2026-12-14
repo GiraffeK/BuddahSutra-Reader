@@ -2244,3 +2244,36 @@
 - **執行動作**：
   - 升版至 **`Ver1.44`**（[frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)、[frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)），方便於設定頁確認線上版已更新。
   - 驗證 `node --check frontend/app.js` 通過後，僅暫存提交 `frontend/data/佛經高頻破音詞典-設定.lst`、`frontend/app.js`、`frontend/index.html`、`development-log.md`，推送至 GitHub（自動更新 GitHub Pages）並同步部署 Firebase Hosting。
+
+
+
+## Session 161 — 2026-12-14 版本比對與檢查
+- **User Prompt**：`version diff & check`
+- **比對結果**（透過 `test_safe_command.py` 執行 `git fetch origin` 與線上站點探測）：
+  - 本機 `HEAD` 與 `origin/main` 均為 **`83b21fb`**（領先 0／落後 0，無需 `git pull`）。
+  - 本機、`origin/main`、GitHub Pages（`https://giraffek.github.io/BuddahSutra-Reader/`）與 Firebase Hosting（`https://buddahsutra-reader.web.app/`）四處版本完全一致：皆為 **`Ver1.44`**（`app.js?v=Ver1.44`、`styles.css?v=Ver1.44`）。
+  - 本機未提交檔案僅為使用者本機資料與工具檔（`translation_kb/canons/T_10_密教部/T19n0945_楞嚴經/` 下 3 檔、`test_safe_command.py`、`.vscode/`），未執行提交。
+
+
+
+## Session 162 — 2026-12-14 盤點預置譯文 V1／V2 版本分布與目前採用版本
+- **User Prompt**：`譯文V1 V2都有哪些？目前用的是v1 or v2?`
+- **統計結果**（透過 `test_safe_command.py` 掃描全部 31,701 句預置譯文）：
+  - **總計 31,701 句**：目前採用 **V2** 共 **29,771 句（93.91%）**、目前採用 **V1** 共 **1,930 句（6.09%）**。
+  - **《八十華嚴》**（27,495 句）：卷 1–74、79–80 共 25,565 句同時有 V1＋V2 且目前全數採用 **V2**；僅**卷 75–78** 共 1,930 句（498＋433＋469＋530）目前僅有 V1 並採用 **V1**。
+  - **《楞嚴經》**（3,727 句，卷 1–10）：全卷皆有 V1＋V2，目前 100% 採用 **V2**。
+  - **《金剛經》**（460 句，卷 1）與 **《心經》**（19 句，卷 1）：均僅有 V2，目前 100% 採用 **V2**。
+  - 前端依 [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js) `renderAnalysisPanel()` 顯示 `active_version_id`（預設皆指向 V2；使用者於本機 IndexedDB 自譯或重譯之 `v_byok_1` 會覆蓋該句預置譯文）。未修改程式碼亦未提交。
+
+
+
+## Session 163 — 2026-12-14 優化譯文來源列、V1／V2 版本切換、重譯按鈕標示與「隨讀看翻譯」連動（`Ver1.45`）
+- **User Prompt**：核准改版方案並新增需求：(1) 標題改為「AI 白話翻譯」、完全拿掉標題列綠標籤；(2) 譯文最上方新增「譯文來源」列並支援 `V1／V2`（及自譯）版本切換；(3) 重譯按鈕直接寫出目前引擎並移除冗餘「目前模型」與「已存版本數」；(4) 修正存放位置（內建預譯顯示「網站內建資料」、自譯顯示「本機 IndexedDB」）；(5) 移除知識庫譯文下方的灰色「AI 思考過程」占位文字；(6) 將「📌 已鎖定點擊之經文」改為可勾選的「隨讀看翻譯」，朗讀到哪句就即時顯示該句翻譯，回經文點選別句即以該句起讀並看翻譯。
+- **修改項目**：
+  - [frontend/index.html](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/index.html)：標題精簡為「AI 白話翻譯」，以 `#followTtsTransChk`（`隨讀看翻譯`）取代 `#unlockBtn` 並移除 `#aiHeaderStatusBadge`；升版至 **`Ver1.45`**（`styles.css?v=Ver1.45`、`app.js?v=Ver1.45`、設定頁版號）。
+  - [frontend/styles.css](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/styles.css)：新增 `.follow-tts-toggle`、`.ai-source-bar`（內建／自譯／新譯三色系）、`.ai-ver-switcher`、`.ai-ver-btn` 與 `#retranslateBtn` 手機換行樣式。
+  - [frontend/app.js](file:///c:/Users/AdminSean/Coding/Personal/BuddahSutra-Reader/frontend/app.js)：
+    - 新增 `state.followTtsTranslation`（預設勾選、記憶於 `localStorage`），於 `syncUiForSpeakingIndex()` 依勾選狀態自動同步朗讀句譯文與註疏並重置面板捲軸，朗讀中勾選即刻對齊當前句。
+    - 新增 `tagEntryVersionsOrigin()`、`mergePreloadedAndLocalEntry()`（重譯與載入時完整保留內建 V1／V2 與自譯版本）、`buildTranslationSourceBarHtml()`（含 `V1｜V2｜自譯` 切換器）、`getRetranslateEngineLabel()` 與 `getEntryStoragePathLabel()`。
+    - 僅於存在實際 `<think>` 思考內容時才渲染思考過程折疊區。
+- **驗證與部署**：透過 `test_safe_command.py` 執行 `node --check frontend/app.js`、HTML/CSS 結構檢查與 5 項 Node 單元測試全數通過；隨後提交並推送至 GitHub（自動更新 GitHub Pages）與部署 Firebase Hosting。

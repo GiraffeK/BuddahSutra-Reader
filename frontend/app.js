@@ -1,6 +1,7 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.44";
+const APP_VERSION = "Ver1.45";
+const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
 // 若發生在腳本載入期（下方 state 等物件初始化）會讓整支程式停擺，故一律經此函式。
@@ -44,6 +45,7 @@ const state = {
   commAlignMode: "", // "forward" | "global" | "hold" | ""
   activeSentenceId: null,
   lockedSentenceId: null,
+  followTtsTranslation: safeLocalGet(FOLLOW_TTS_TRANS_KEY) !== "0",
   translatingSet: new Set(),
   commentaryGuides: {}, // para_id -> record
   hoverTimer: null,
@@ -65,8 +67,7 @@ const els = {
   sutraContent: document.getElementById("sutraContent"),
   aiPanelWrap: document.getElementById("aiPanelWrap"),
   toggleAiCollapseBtn: document.getElementById("toggleAiCollapseBtn"),
-  unlockBtn: document.getElementById("unlockBtn"),
-  aiHeaderStatusBadge: document.getElementById("aiHeaderStatusBadge"),
+  followTtsTransChk: document.getElementById("followTtsTransChk"),
   analysisPanel: document.getElementById("analysisPanel"),
   commMasterTitle: document.getElementById("commMasterTitle"),
   commAlignBadge: document.getElementById("commAlignBadge"),
@@ -3250,12 +3251,19 @@ function syncUiForSpeakingIndex(qIdx, options = {}) {
   if (!options.skipMediaSession) {
     updateTtsMediaSession("playing");
   }
-  // 方案 A：尊重「📌 已鎖定點擊之經文」——僅在未鎖定時，右側 AI 譯文與古大德註疏才跟著朗讀句同步跳動
-  if (!state.lockedSentenceId) {
+  // 勾選「隨讀看翻譯」時，朗讀到哪一句即同步顯示該句 AI 翻譯與古大德註疏
+  if (state.followTtsTranslation) {
+    const changed = state.activeSentenceId !== item.sentence_id;
     state.activeSentenceId = item.sentence_id;
+    if (state.lockedSentenceId) {
+      state.lockedSentenceId = item.sentence_id;
+    }
     syncSentenceHighlight();
     renderAnalysisPanel();
     alignCommentaryToSentence(item.sentence_id);
+    if (changed && els.analysisPanel) {
+      els.analysisPanel.scrollTop = 0;
+    }
   }
 }
 
@@ -3981,11 +3989,25 @@ function bindEvents() {
   });
   initAiCommSplitter();
 
-  els.unlockBtn?.addEventListener("click", () => {
-    state.lockedSentenceId = null;
-    syncSentenceHighlight();
-    renderAnalysisPanel();
-  });
+  if (els.followTtsTransChk) {
+    els.followTtsTransChk.checked = Boolean(state.followTtsTranslation);
+    els.followTtsTransChk.addEventListener("change", () => {
+      state.followTtsTranslation = Boolean(els.followTtsTransChk.checked);
+      try {
+        localStorage.setItem(FOLLOW_TTS_TRANS_KEY, state.followTtsTranslation ? "1" : "0");
+      } catch {}
+      // 若朗讀進行中剛勾選「隨讀看翻譯」，立刻對齊目前正在朗讀的那一句
+      if (state.followTtsTranslation && ttsState.playing && ttsState.speakingSentenceId) {
+        const sid = ttsState.speakingSentenceId;
+        state.activeSentenceId = sid;
+        if (state.lockedSentenceId) state.lockedSentenceId = sid;
+        syncSentenceHighlight();
+        renderAnalysisPanel();
+        alignCommentaryToSentence(sid);
+        if (els.analysisPanel) els.analysisPanel.scrollTop = 0;
+      }
+    });
+  }
 
   const readFromSelectedSentence = () => {
     const sid = state.lockedSentenceId || state.activeSentenceId;
@@ -4674,10 +4696,31 @@ function getConfiguredAiModelLabel() {
   return state.userModel || state.llmStatus?.gemini?.model || "gemini-3.5-flash-lite";
 }
 
+function shortenModelForBtn(modelName) {
+  const raw = String(modelName || "").split("/").pop().trim();
+  if (!raw) return "AI";
+  return raw.replace(/-550b-a55b$/i, "");
+}
+
+function getRetranslateEngineLabel() {
+  const p = els.providerSelect?.value || "gemini";
+  if (p === "nvidia") {
+    const m = state.nvidiaModel || state.llmStatus?.nvidia?.model || "nvidia/nemotron-3-ultra-550b-a55b";
+    return `NVIDIA（${shortenModelForBtn(m)}）`;
+  }
+  if (p === "ollama") {
+    const m = state.llmStatus?.ollama?.available_models?.[0] || state.llmStatus?.ollama?.default_model || "本機模型";
+    return `Ollama（${shortenModelForBtn(m)}）`;
+  }
+  const m = state.userModel || state.llmStatus?.gemini?.model || "gemini-3.5-flash-lite";
+  return `Gemini（${shortenModelForBtn(m)}）`;
+}
+
 function syncConfiguredModelInfo() {
-  const el = document.getElementById("aiConfiguredModelInfo");
-  if (!el) return;
-  el.innerHTML = `目前模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code>`;
+  const btn = document.getElementById("retranslateBtn");
+  if (btn) {
+    btn.textContent = `🔄 改用 ${getRetranslateEngineLabel()} 重譯此句`;
+  }
 }
 
 function updateLlmBadge() {
@@ -5758,10 +5801,17 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
       }
     }
 
-    // 疊加本機 IndexedDB 中使用者個人的翻譯
+    // 標記內建預載譯文版本來源，並無損合併本機 IndexedDB 個人譯文（保留 V1／V2 供切換）
+    for (const entry of Object.values(bundle.translations || {})) {
+      tagEntryVersionsOrigin(entry, "builtin");
+    }
     try {
       const localTrans = await dbHelper.getTranslationsForFascicle(sutraId, fascicle);
-      bundle.translations = { ...(bundle.translations || {}), ...localTrans };
+      const mergedMap = { ...(bundle.translations || {}) };
+      for (const [sid, localEntry] of Object.entries(localTrans || {})) {
+        mergedMap[sid] = mergePreloadedAndLocalEntry(mergedMap[sid], localEntry);
+      }
+      bundle.translations = mergedMap;
     } catch {
       // IndexedDB 若失敗不阻塞基本經文閱讀
     }
@@ -7751,22 +7801,37 @@ async function _translateSingleByokCore(sentenceId, reqSutraId, reqFascicle, cho
   const actualModel = isNv
     ? state.lastUsedNvidiaModel || state.nvidiaModel
     : state.lastUsedModel || state.userModel;
+  const prevEntry =
+    state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle
+      ? state.bundle?.translations?.[sentenceId]
+      : null;
+  const newVerId = `v_byok_${Date.now()}`;
+  const newVer = {
+    version_id: newVerId,
+    provider: isNv ? "nvidia-byok" : "gemini-byok",
+    model: actualModel,
+    created_at: new Date().toISOString(),
+    content: parsed,
+    _origin: "idb",
+    _justCreated: true,
+  };
+  const prevVersions = Array.isArray(prevEntry?.versions) ? prevEntry.versions.map((v) => ({ ...v, _justCreated: false })) : [];
   const entry = {
     sentence_id: sentenceId,
     source_text: targetText,
-    active_version_id: "v_byok_1",
-    versions: [
-      {
-        version_id: "v_byok_1",
-        provider: isNv ? "nvidia-byok" : "gemini-byok",
-        model: actualModel,
-        created_at: new Date().toISOString(),
-        content: parsed,
-      },
-    ],
+    active_version_id: newVerId,
+    versions: [...prevVersions, newVer],
+  };
+  // 存入 IndexedDB 時僅保存使用者自譯版本（不重複複製內建 V1／V2 膨脹本機空間）
+  const idbOnlyVersions = entry.versions.filter((v) => !isBuiltinVersion(v)).map(({ _justCreated, ...rest }) => rest);
+  const idbEntry = {
+    sentence_id: sentenceId,
+    source_text: targetText,
+    active_version_id: newVerId,
+    versions: idbOnlyVersions.length ? idbOnlyVersions : [{ ...newVer, _justCreated: undefined }],
   };
 
-  await dbHelper.saveTranslation(reqSutraId, reqFascicle, sentenceId, entry);
+  await dbHelper.saveTranslation(reqSutraId, reqFascicle, sentenceId, idbEntry);
   setSentenceReasoning(reqSutraId, reqFascicle, sentenceId, reasoning, 1);
   if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
     state.bundle.translations[sentenceId] = entry;
@@ -7880,6 +7945,12 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
         });
         if (!res.from_kb) setSentenceReasoning(reqSutraId, reqFascicle, sid, res.reasoning, 1);
         if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
+          if (!res.from_kb && Array.isArray(res.entry?.versions) && res.entry.versions.length) {
+            const act =
+              res.entry.versions.find((v) => v.version_id === res.entry.active_version_id) ||
+              res.entry.versions[res.entry.versions.length - 1];
+            if (act) act._justCreated = true;
+          }
           state.bundle.translations[sid] = res.entry;
           state.bundle.translations[sid]._lastFromKb = res.from_kb;
         }
@@ -7909,6 +7980,12 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
         const kbSet = new Set(res.from_kb_ids || []);
         for (const [sid, entry] of Object.entries(entries)) {
           if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
+            if (!kbSet.has(sid) && Array.isArray(entry?.versions) && entry.versions.length) {
+              const act =
+                entry.versions.find((v) => v.version_id === entry.active_version_id) ||
+                entry.versions[entry.versions.length - 1];
+              if (act) act._justCreated = true;
+            }
             state.bundle.translations[sid] = entry;
             state.bundle.translations[sid]._lastFromKb = kbSet.has(sid);
           }
@@ -8001,21 +8078,37 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
             missingIds.push(it.sentence_id);
             continue;
           }
+          const prevEntry =
+            state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle
+              ? state.bundle?.translations?.[it.sentence_id]
+              : null;
+          const newVerId = `v_byok_${Date.now()}_${translatedCount}`;
+          const newVer = {
+            version_id: newVerId,
+            provider: isNv ? "nvidia-byok" : "gemini-byok",
+            model: actualModel,
+            created_at: new Date().toISOString(),
+            content,
+            _origin: "idb",
+            _justCreated: true,
+          };
+          const prevVersions = Array.isArray(prevEntry?.versions)
+            ? prevEntry.versions.map((v) => ({ ...v, _justCreated: false }))
+            : [];
           const entry = {
             sentence_id: it.sentence_id,
             source_text: it.text,
-            active_version_id: "v_byok_1",
-            versions: [
-              {
-                version_id: "v_byok_1",
-                provider: isNv ? "nvidia-byok" : "gemini-byok",
-                model: actualModel,
-                created_at: new Date().toISOString(),
-                content,
-              },
-            ],
+            active_version_id: newVerId,
+            versions: [...prevVersions, newVer],
           };
-          await dbHelper.saveTranslation(reqSutraId, reqFascicle, it.sentence_id, entry);
+          const idbOnlyVersions = entry.versions.filter((v) => !isBuiltinVersion(v)).map(({ _justCreated, ...rest }) => rest);
+          const idbEntry = {
+            sentence_id: it.sentence_id,
+            source_text: it.text,
+            active_version_id: newVerId,
+            versions: idbOnlyVersions.length ? idbOnlyVersions : [{ ...newVer, _justCreated: undefined }],
+          };
+          await dbHelper.saveTranslation(reqSutraId, reqFascicle, it.sentence_id, idbEntry);
           setSentenceReasoning(reqSutraId, reqFascicle, it.sentence_id, batchReasoning, targetItems.length);
           if (state.currentSutraId === reqSutraId && state.currentFascicle === reqFascicle && state.bundle) {
             state.bundle.translations[it.sentence_id] = entry;
@@ -8214,22 +8307,141 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
 }
 
 function syncLockHeaderBadge() {
-  if (!els.unlockBtn) return;
-  els.unlockBtn.style.display = state.lockedSentenceId ? "inline-flex" : "none";
-  if (els.readFromSentenceBtn) els.readFromSentenceBtn.style.display = state.lockedSentenceId ? "inline-flex" : "none";
+  if (els.followTtsTransChk) {
+    els.followTtsTransChk.checked = Boolean(state.followTtsTranslation);
+  }
+  if (els.readFromSentenceBtn) {
+    els.readFromSentenceBtn.style.display = state.activeSentenceId ? "inline-flex" : "none";
+  }
 }
 
-function setAiHeaderStatus(text, cls = "badge-ai", title = "") {
-  if (!els.aiHeaderStatusBadge) return;
-  if (!text) {
-    els.aiHeaderStatusBadge.style.display = "none";
-    els.aiHeaderStatusBadge.textContent = "";
-    return;
+function tagEntryVersionsOrigin(entry, origin) {
+  if (!entry || !Array.isArray(entry.versions)) return entry;
+  for (const v of entry.versions) {
+    if (v && typeof v === "object" && !v._origin) {
+      v._origin = origin;
+    }
   }
-  els.aiHeaderStatusBadge.textContent = text;
-  els.aiHeaderStatusBadge.className = `${cls} ai-header-status`;
-  els.aiHeaderStatusBadge.title = title || text;
-  els.aiHeaderStatusBadge.style.display = "inline-block";
+  return entry;
+}
+
+function isBuiltinVersion(ver) {
+  if (!ver || typeof ver !== "object") return false;
+  if (ver._origin === "builtin") return true;
+  if (ver._origin === "idb") return false;
+  const prov = String(ver.provider || "").toLowerCase();
+  if (prov.endsWith("-byok") || prov === "import") return false;
+  if (prov === "muse" || prov === "seed_kb") return true;
+  const vid = String(ver.version_id || "").toLowerCase();
+  return vid.startsWith("v_muse_") || vid.startsWith("v2_muse_");
+}
+
+function mergePreloadedAndLocalEntry(preEntry, localEntry) {
+  if (!preEntry) {
+    tagEntryVersionsOrigin(localEntry, "idb");
+    return localEntry;
+  }
+  if (!localEntry) {
+    tagEntryVersionsOrigin(preEntry, "builtin");
+    return preEntry;
+  }
+  const preVers = (Array.isArray(preEntry.versions) ? preEntry.versions : []).map((v) => ({
+    ...v,
+    _origin: v._origin || "builtin",
+  }));
+  const seenIds = new Set(preVers.map((v) => v.version_id));
+  const mergedVers = [...preVers];
+  for (const lv of Array.isArray(localEntry.versions) ? localEntry.versions : []) {
+    if (!lv || typeof lv !== "object") continue;
+    if (seenIds.has(lv.version_id)) continue;
+    seenIds.add(lv.version_id);
+    mergedVers.push({ ...lv, _origin: lv._origin || (isBuiltinVersion(lv) ? "builtin" : "idb") });
+  }
+  return {
+    ...preEntry,
+    ...localEntry,
+    active_version_id: localEntry.active_version_id || preEntry.active_version_id,
+    versions: mergedVers,
+  };
+}
+
+function getVersionShortTag(ver, idx, allVersions) {
+  if (!ver || typeof ver !== "object") return `版${idx + 1}`;
+  if (isBuiltinVersion(ver)) {
+    const pv = String(ver.prompt_version || "").toLowerCase();
+    const vid = String(ver.version_id || "").toLowerCase();
+    if (pv.startsWith("v2") || vid.startsWith("v2")) return "V2";
+    if (pv.startsWith("v1") || vid.startsWith("v_muse_") || vid.startsWith("v1")) return "V1";
+    return `內建${idx + 1}`;
+  }
+  const userVers = (allVersions || []).filter((v) => !isBuiltinVersion(v));
+  const uIdx = userVers.indexOf(ver);
+  return userVers.length > 1 ? `自譯${uIdx + 1}` : "自譯";
+}
+
+function formatVerDateYmd(isoStr) {
+  const s = String(isoStr || "").trim();
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : "";
+}
+
+function buildTranslationSourceBarHtml(entry, activeVer) {
+  const versions = Array.isArray(entry?.versions) ? entry.versions : [];
+  const verCount = versions.length || 1;
+  const shortModel = String(activeVer?.model || activeVer?.provider || "AI").split("/").pop();
+  const isFresh = Boolean(activeVer?._justCreated);
+  const isBuiltin = !isFresh && isBuiltinVersion(activeVer);
+
+  let metaText = "";
+  let barCls = "ai-source-bar";
+  if (isFresh) {
+    barCls += " is-fresh";
+    metaText = `✨ 剛剛新譯 · ${shortModel}`;
+    if (verCount > 1) metaText += ` · 共 ${verCount} 版`;
+  } else if (isBuiltin) {
+    barCls += " is-builtin";
+    const pv = String(activeVer?.prompt_version || "").toLowerCase();
+    const vid = String(activeVer?.version_id || "").toLowerCase();
+    const vTag = pv.startsWith("v2") || vid.startsWith("v2") ? "V2" : "V1";
+    const refs = Array.isArray(activeVer?.referenced_masters)
+      ? activeVer.referenced_masters.map((x) => String(x || "").trim()).filter(Boolean)
+      : [];
+    const refPart = refs.length ? ` · 參考：${refs.join("、")}` : "";
+    metaText = `📘 內建預譯 · ${vTag}（${shortModel}）${refPart} · 共 ${verCount} 版`;
+  } else {
+    barCls += " is-user";
+    const ymd = formatVerDateYmd(activeVer?.created_at);
+    const datePart = ymd ? ` · ${ymd}` : "";
+    const countPart = verCount > 1 ? ` · 共 ${verCount} 版` : "";
+    metaText = `🧑 我的 AI 譯文 · ${shortModel}${datePart}${countPart}`;
+  }
+
+  let switcherHtml = "";
+  if (versions.length > 1) {
+    const btns = versions
+      .map((v, idx) => {
+        const label = getVersionShortTag(v, idx, versions);
+        const isActive = v.version_id === activeVer?.version_id;
+        const tip = `${label}（${v.model || v.provider || "AI"}）`;
+        return `<button type="button" class="ai-ver-btn${isActive ? " active" : ""}" data-switch-ver-id="${escapeHtml(v.version_id)}" title="${escapeHtml(tip)}">${escapeHtml(label)}</button>`;
+      })
+      .join("");
+    switcherHtml = `<div class="ai-ver-switcher" role="group" aria-label="切換譯文版本">${btns}</div>`;
+  }
+
+  return `<div class="${barCls}"><span class="ai-source-meta">${escapeHtml(metaText)}</span>${switcherHtml}</div>`;
+}
+
+function getEntryStoragePathLabel(activeVer) {
+  const builtin = isBuiltinVersion(activeVer);
+  if (!state.isBackendAvailable) {
+    if (builtin) {
+      return `網站內建資料（${state.currentSutraId} 卷${state.currentFascicle}，不佔本機空間）`;
+    }
+    return `本機 IndexedDB（個人儲存 / ${state.currentSutraId} 卷${state.currentFascicle}）`;
+  }
+  const fp = state.bundle?.storage_paths?.translation_file || `${state.currentSutraId} 卷${state.currentFascicle}`;
+  return builtin ? `本地內建知識庫（${fp}）` : `本機知識庫（${fp}）`;
 }
 
 // ---------- 渲染上方 AI 翻譯面板 ----------
@@ -8237,11 +8449,10 @@ function renderAnalysisPanel(errorMsg = null) {
   syncLockHeaderBadge();
   const sid = state.activeSentenceId;
   if (!sid || !state.bundle) {
-    setAiHeaderStatus("");
     els.analysisPanel.innerHTML = `
       <div class="empty-state" style="padding:18px;">
         <p class="empty-title" style="font-size:14px;">請將游標移至左側漢文經句</p>
-        <p class="empty-desc" style="font-size:12.5px;margin:0;">帶金色底線為本地知識庫已存譯文；點擊可鎖定並呼叫 AI 翻譯。</p>
+        <p class="empty-desc" style="font-size:12.5px;margin:0;">帶金色底線為已存譯文；點擊經句可查看或即時 AI 翻譯。</p>
       </div>`;
     return;
   }
@@ -8254,15 +8465,11 @@ function renderAnalysisPanel(errorMsg = null) {
   let aiBodyHtml = "";
 
   if (isTranslating) {
-    const p = els.providerSelect.value;
-    const shortModel =
-      p === "nvidia"
-        ? (state.nvidiaModel || "").split("/").pop()
-        : p === "ollama"
-          ? "Ollama"
-          : state.userModel;
-    setAiHeaderStatus(`⏳ 翻譯中 · ${shortModel}`, "badge-ai is-translating", `AI 翻譯中（${p} / ${shortModel}）`);
-    aiBodyHtml = `<p style="color:#766a59;font-size:13.5px;margin:0;">正在結合前後文與古大德法義翻譯，完成後自動存入 <code>${escapeHtml(transPath)}</code>...</p>`;
+    const engineLabel = getRetranslateEngineLabel();
+    aiBodyHtml = `
+      <div class="ai-source-bar is-user"><span class="ai-source-meta">⏳ 正在使用 ${escapeHtml(engineLabel)} 翻譯中...</span></div>
+      <p style="color:#766a59;font-size:13.5px;margin:0;">正在結合前後文與古大德法義翻譯，完成後自動存入 <code>${escapeHtml(transPath)}</code>...</p>
+    `;
     if (manualTranslateAborts.has(sid)) {
       aiBodyHtml += `<div class="action-row"><button class="secondary-btn" id="cancelTranslateBtn" title="中斷等待中的 AI 請求（最長 ${Math.round(MANUAL_TRANSLATE_TIMEOUT_MS / 1000)} 秒自動逾時）">⏹ 取消翻譯</button></div>`;
     }
@@ -8272,14 +8479,8 @@ function renderAnalysisPanel(errorMsg = null) {
       entry.versions?.[(entry.versions?.length || 1) - 1] ||
       {};
     const c = activeVer.content || {};
-    const fromKb = entry._lastFromKb !== false;
-    const shortModel = String(activeVer.model || activeVer.provider || "AI").split("/").pop();
-    const fullTitle = `${fromKb ? "本地知識庫命中" : "AI 新譯並已入庫"}（${activeVer.provider || "Gemini"}${activeVer.model ? ` / ${activeVer.model}` : ""}）`;
-    setAiHeaderStatus(
-      fromKb ? `知識庫 · ${shortModel}` : `新譯入庫 · ${shortModel}`,
-      fromKb ? "badge-kb" : "badge-ai",
-      fullTitle
-    );
+    const sourceBarHtml = buildTranslationSourceBarHtml(entry, activeVer);
+    const storageLabel = getEntryStoragePathLabel(activeVer);
 
     const termsHtml = (c.terms || [])
       .map(
@@ -8294,40 +8495,29 @@ function renderAnalysisPanel(errorMsg = null) {
           <summary>🧠 AI 思考過程 <span class="ai-reasoning-note">（${reasoningRec.text.length.toLocaleString()} 字${reasoningRec.batchSize > 1 ? `・本批 ${reasoningRec.batchSize} 句共用` : ""}・僅本次顯示，不存檔）</span></summary>
           <pre class="ai-reasoning-body">${escapeHtml(reasoningRec.text)}</pre>
         </details>`
-      : `<div class="ai-reasoning-hint">🧠 AI 思考過程：${
-          fromKb
-            ? "此句譯文讀自知識庫；思考內容不存檔，只有本次新譯（或按下方「重譯」）的句子才會顯示。"
-            : "此模型本次未回傳思考內容（非推理模型，或供應商未提供）。"
-        }</div>`;
+      : "";
 
     aiBodyHtml = `
+      ${sourceBarHtml}
       <div class="section-block"><h4>白話直譯</h4><p>${escapeHtml(c.literal_translation)}</p></div>
       <div class="section-block"><h4>白話口語化新譯</h4><p>${escapeHtml(c.colloquial_translation)}</p></div>
       <div class="section-block"><h4>法義解析</h4><p>${escapeHtml(c.dharma_analysis)}</p></div>
       ${termsHtml ? `<div class="section-block"><h4>名相註解</h4>${termsHtml}</div>` : ""}
       ${reasoningHtml}
       <div class="action-row">
-        <button class="secondary-btn" id="retranslateBtn">以目前引擎重譯並保留新版本</button>
-        <span style="font-size:11.5px;color:#766a59;">已存版本數：${entry.versions?.length || 1}</span>
-        <span id="aiConfiguredModelInfo" class="ai-configured-model-info" title="與設定中所指定之 AI 模型即時同步">目前模型：<code>${escapeHtml(getConfiguredAiModelLabel())}</code></span>
+        <button class="secondary-btn" id="retranslateBtn">🔄 改用 ${escapeHtml(getRetranslateEngineLabel())} 重譯此句</button>
       </div>
-      <div class="storage-path-note">分卷存檔位置：<code>${escapeHtml(transPath)}</code></div>
+      <div class="storage-path-note">存放位置：<code>${escapeHtml(storageLabel)}</code></div>
     `;
   } else {
-    const p = els.providerSelect.value;
-    const engName =
-      p === "nvidia"
-        ? `NVIDIA NIM (${(state.nvidiaModel || "").split("/").pop()})`
-        : p === "ollama"
-          ? "Ollama"
-          : `Gemini (${state.userModel})`;
-    setAiHeaderStatus("尚無譯文", "badge-ai", "本地知識庫尚無譯文；點擊左側經句可即時翻譯");
+    const engName = getRetranslateEngineLabel();
     const actionHint = els.autoHoverTranslate.checked
       ? `游標停留 0.5 秒將自動由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫。`
       : `請直接<strong>點擊左側經句</strong>，即由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫（或勾選頂部「游標停留自動 AI 翻譯」）。`;
     aiBodyHtml = `
+      <div class="ai-source-bar"><span class="ai-source-meta">📝 尚無譯文</span></div>
       <p style="font-size:12.5px;color:#766a59;margin:0;">
-        此句尚未在 <code>${escapeHtml(transPath)}</code> 建立譯文；${actionHint}
+        此句尚未建立譯文；${actionHint}
       </p>
     `;
   }
@@ -8337,6 +8527,15 @@ function renderAnalysisPanel(errorMsg = null) {
     ${aiBodyHtml}
     ${errorMsg ? `<div class="error-box">⚠️ ${escapeHtml(errorMsg)}</div>` : ""}
   `;
+
+  els.analysisPanel.querySelectorAll("[data-switch-ver-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetVerId = btn.dataset.switchVerId;
+      if (!entry || !targetVerId || entry.active_version_id === targetVerId) return;
+      entry.active_version_id = targetVerId;
+      renderAnalysisPanel();
+    });
+  });
 
   const retranslateBtn = document.getElementById("retranslateBtn");
   if (retranslateBtn) {

@@ -813,9 +813,38 @@ body {
 
 .ai-panel-header-left strong,
 .ai-panel-header-left .badge-lock,
+.ai-panel-header-left .follow-tts-toggle,
 .ai-panel-header .mini-btn {
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.follow-tts-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f9f2e1;
+  border: 1px solid #d4b986;
+  color: #6b411c;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1.35;
+}
+
+.follow-tts-toggle input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.follow-tts-toggle:has(input:checked) {
+  background: #efe0bd;
+  border-color: var(--accent);
+  color: #543111;
 }
 
 .ai-panel-header-left .badge-lock {
@@ -3180,4 +3209,85 @@ mark.comm-hit {
   margin: 8px 0 4px;
   font-size: 11.5px;
   color: #9a8c76;
+}
+
+/* 譯文來源列與 V1／V2 版本切換器 */
+.ai-source-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 2px 0 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f6f0e2;
+  border: 1px solid #e2d5bc;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #5b4832;
+}
+
+.ai-source-bar.is-builtin {
+  background: #edf6f0;
+  border-color: #c2dfc9;
+  color: #1f5436;
+}
+
+.ai-source-bar.is-user {
+  background: #eef4fa;
+  border-color: #c5d9ec;
+  color: #214e78;
+}
+
+.ai-source-bar.is-fresh {
+  background: #fdf5e4;
+  border-color: #e4c687;
+  color: #7c4d0f;
+}
+
+.ai-source-meta {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.ai-ver-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(140, 90, 43, 0.28);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.ai-ver-btn {
+  border: none;
+  background: transparent;
+  color: #6b4e2e;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ai-ver-btn:hover {
+  background: rgba(140, 90, 43, 0.12);
+}
+
+.ai-ver-btn.active {
+  background: var(--accent);
+  color: #fffdf8;
+}
+
+#retranslateBtn {
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
 }
