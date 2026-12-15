@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.64";
+const APP_VERSION = "Ver1.65";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -5663,6 +5663,7 @@ const PRELOADED_CANON_TRANSLATION_DIRS = {
   T08n0251: "T_03_般若部/T08n0251_般若波羅蜜多心經",
   T17n0842: "T_09_經集部/T17n0842_大方廣圓覺修多羅了義經",
   T14n0475: "T_09_經集部/T14n0475_維摩詰所說經",
+  T13n0411: "T_08_大集部/T13n0411_大乘大集地藏十輪經",
 };
 
 function computeClientLocalFascicles(sutraId, customNums = [], extraFascicles = []) {
@@ -6056,10 +6057,11 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     }
   }
 
-  // 決定預設精讀的單一古大德
-  const validIds = new Set((bundle.masters || []).map((m) => m.master_id));
+  // 決定預設精讀的單一古大德（依據大師 role=basis 不進註疏框，如夢參講述）
+  const displayableMasters = (bundle.masters || []).filter(isDisplayableMaster);
+  const validIds = new Set(displayableMasters.map((m) => m.master_id));
   if (sutraChanged || !state.selectedMasterId || !validIds.has(state.selectedMasterId)) {
-    const defMaster = (bundle.masters || []).find((m) => m.default_selected) || (bundle.masters || [])[0];
+    const defMaster = displayableMasters.find((m) => m.default_selected) || displayableMasters[0];
     state.selectedMasterId = defMaster ? defMaster.master_id : null;
   }
 
@@ -6252,11 +6254,16 @@ function updateKbStats() {
 }
 
 // ---------- 古大德 Pop-up 選單 ----------
+function isDisplayableMaster(m) {
+  // 依據大師（role=basis，如夢參《地藏十輪經講述》）只作譯經依據標籤，不進註疏框選單
+  return Boolean(m) && m.role !== "basis";
+}
+
 function renderMastersChips() {
   if (!state.bundle) return;
   els.mastersChips.innerHTML = "";
 
-  (state.bundle.masters || []).forEach((m) => {
+  (state.bundle.masters || []).filter(isDisplayableMaster).forEach((m) => {
     const item = document.createElement("button");
     const isSel = m.master_id === state.selectedMasterId;
     item.type = "button";
@@ -6325,6 +6332,7 @@ async function getCommIndex() {
 }
 
 function resolveClientCommentaryJuan(masterMeta, sutraFascicle, sutraTotal, commIndex) {
+  if (masterMeta && masterMeta.static) return 1; // 純靜態大師（如弘一《十輪經大旨》）只有卷一
   const mid = masterMeta?.master_id || "";
   const mapped = commIndex?.default_juan_map?.[mid]?.[String(sutraFascicle)];
   if (mapped) return mapped;
@@ -6505,7 +6513,32 @@ async function loadCommentaryFulltext(masterId, explicitJuan = null, opts = {}) 
 
   if (!data) {
     // 純前端模式
-    if (masterMeta && !masterMeta.primary_work) {
+    if (masterMeta && masterMeta.role === "basis") {
+      // 依據大師（如夢參《地藏十輪經講述》）：只作譯經依據標籤，不載入註疏框全文
+      state.commFull = null;
+      els.commMasterTitle.textContent = "夢參老和尚《地藏十輪經講述》（譯經依據）";
+      els.commAlignBadge.textContent = "無框內全文";
+      els.commAlignBadge.className = "align-badge hold";
+      els.commFullBody.innerHTML = `<div class="empty-state" style="padding:24px;"><p class="empty-desc" style="font-size:13px;margin:0;">本站十輪經譯文以夢參老和尚講述為依據，法義中以轉述並標示出處；講述全文未收錄於註疏框。右側註疏框請選弘一法師《十輪經大旨》對照。</p></div>`;
+      return;
+    }
+    if (masterMeta && masterMeta.static) {
+      // 純靜態大師（如弘一《十輪經大旨》）：只讀站內靜態檔，無 CBETA 線上典籍
+      try {
+        const res = await fetch(`./data/commentaries/${masterId}/001.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
+        if (!res.ok) throw new Error(`靜態註疏載入失敗（HTTP ${res.status}）`);
+        data = await res.json();
+        data.master = masterMeta;
+        data.juan = 1;
+        data.total_juans = 1;
+        data.local_juans = [1];
+      } catch (err) {
+        state.commFull = null;
+        els.commAlignBadge.textContent = "載入失敗";
+        els.commFullBody.innerHTML = `<div class="error-box">⚠️ 載入 ${escapeHtml(masterMeta.name || masterId)} 靜態註疏失敗：${escapeHtml(err.message)}</div>`;
+        return;
+      }
+    } else if (masterMeta && !masterMeta.primary_work) {
       // 無 CBETA 線上典籍者（如續法《纂要》、圓瑛《講義》），改用本卷精選註疏
       const localEntries = state.bundle?.commentaries?.[masterId] || [];
       data = {
@@ -6843,6 +6876,7 @@ let _commCrossJuanBusy = false;
 let _commAlignPendingId = null;
 
 async function fetchCommentaryJuanParagraphs(masterMeta, juan) {
+  if (masterMeta && masterMeta.static) return null; // 純靜態大師不跨卷取段
   const key = `${masterMeta.master_id}:${juan}`;
   if (_commJuanParaCache.has(key)) return _commJuanParaCache.get(key);
   let paras = null;
@@ -6879,8 +6913,53 @@ function getSentenceOrdinal(sentenceId) {
   return found >= 0 && total > 0 ? { idx: found, total } : null;
 }
 
+function alignStaticChapterCommentary(sentenceId) {
+  // 品級對齊（純靜態大師，如弘一《十輪經大旨》）：以 chapter_ranges 定品，品內再以詞組細定位
+  const paras = state.commFull.paragraphs || [];
+  const ranges = state.commFull.chapter_ranges || [];
+  if (!paras.length || !ranges.length) return;
+  let range = null;
+  for (const r of ranges) {
+    if (sentenceId >= r.start_sentence_id && sentenceId <= r.end_sentence_id) { range = r; break; }
+  }
+  if (!range) {
+    // 落在品範圍外（如卷題句）：取起始 ID 不大於本句的最後一品
+    for (const r of ranges) {
+      if (r.start_sentence_id <= sentenceId) range = r;
+    }
+  }
+  if (!range) range = ranges[0];
+  const staticChapter = range.static_chapter || range.chapter;
+  const badgeChapter = range.chapter.replace(/（.*）$/, "");
+  const chapterIdxs = [];
+  paras.forEach((p, i) => { if (p.chapter === staticChapter) chapterIdxs.push(i); });
+  if (!chapterIdxs.length) return;
+  let targetIdx = chapterIdxs[0];
+  let phrase = null;
+  const targetSent = findSentenceText(sentenceId);
+  if (targetSent) {
+    const chapterParas = chapterIdxs.map((i) => paras[i]);
+    const hit = findBestCommentaryMatch(targetSent, 0, chapterParas);
+    if (hit) {
+      targetIdx = chapterIdxs[hit.idx];
+      phrase = hit.phrase;
+    }
+  }
+  state.commCursorIdx = targetIdx;
+  state.commAlignedIdx = targetIdx;
+  state.commMatchedPhrase = phrase;
+  highlightAndScrollCommentary(targetIdx, phrase);
+  els.commAlignBadge.textContent = phrase ? `大旨對照・${badgeChapter}（引「${phrase}」）` : `大旨對照・${badgeChapter}`;
+  els.commAlignBadge.className = "align-badge match";
+}
+
 async function alignCommentaryToSentence(sentenceId, opts = {}) {
   if (!state.commFull || !state.commFull.paragraphs?.length) return;
+
+  if (state.commFull.master && state.commFull.master.align_mode === "chapter") {
+    alignStaticChapterCommentary(sentenceId);
+    return;
+  }
 
   const targetSent = findSentenceText(sentenceId);
   if (!targetSent) return;
@@ -9000,6 +9079,19 @@ function compactModelFamilyTag(ver) {
   return slug ? `(${slug})` : "";
 }
 
+function formatReferencedMasters(refs) {
+  // referenced_masters 映射顯示：依據大師（role=basis）標「譯經依據：夢參講述」，
+  // 已登記大師標「參考：<名> <著作>」，未登記者原樣顯示
+  const byId = {};
+  (state.bundle?.masters || []).forEach((m) => { byId[m.master_id] = m; });
+  return refs.map((r) => {
+    const m = byId[r];
+    if (m && m.role === "basis") return `譯經依據：${String(m.name || "").replace(/老和尚$/, "")}講述`;
+    if (m) return `參考：${String(m.name || "").split("（")[0]} ${m.work_title || ""}`.trim();
+    return `參考：${r}`;
+  });
+}
+
 function buildTranslationSourceBarHtml(entry, activeVer) {
   const versions = Array.isArray(entry?.versions) ? entry.versions : [];
   const modelTag = compactModelFamilyTag(activeVer);
@@ -9008,7 +9100,7 @@ function buildTranslationSourceBarHtml(entry, activeVer) {
   const refs = Array.isArray(activeVer?.referenced_masters)
     ? activeVer.referenced_masters.map((x) => String(x || "").trim()).filter(Boolean)
     : [];
-  const refPart = refs.length ? ` · 參考：${refs.join("、")}` : "";
+  const refPart = refs.length ? ` · ${formatReferencedMasters(refs).join(" · ")}` : "";
 
   let metaText = "";
   if (isFresh) {
