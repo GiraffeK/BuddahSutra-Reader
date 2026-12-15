@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.51";
+const APP_VERSION = "Ver1.52";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6313,6 +6313,8 @@ function resolveClientCommentaryJuan(masterMeta, sutraFascicle, sutraTotal, comm
   if (mapped) return mapped;
 
   const totalComm = Number(masterMeta?.total_juans) || 1;
+  // 單卷經（如圓覺經）：註疏先從第 1 卷載入，後段句子由跨卷對齊自動切卷
+  if (Number(sutraTotal) <= 1) return 1;
   if (mid === "chengguan_shuchao") {
     return Math.max(4, Math.min(totalComm, Math.round(4 + ((sutraFascicle - 1) * (totalComm - 4)) / Math.max(1, sutraTotal - 1))));
   }
@@ -6630,8 +6632,9 @@ function extractSearchPhrases(sentenceText) {
   return candidates;
 }
 
-function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0) {
-  if (!state.commFull || !state.commFull.paragraphs?.length) return null;
+function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride = null) {
+  const parasAll = parasOverride || state.commFull?.paragraphs;
+  if (!parasAll?.length) return null;
 
   const texts = Array.isArray(textOrTexts) ? textOrTexts : [textOrTexts];
   const phrases = [];
@@ -6648,7 +6651,7 @@ function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0) {
   if (!phrases.length) return null;
   phrases.sort((a, b) => b.length - a.length);
 
-  const paras = state.commFull.paragraphs;
+  const paras = parasAll;
   let bestIdx = null;
   let bestPhrase = null;
   let bestLen = 0;
@@ -6738,7 +6741,32 @@ function buildSilentCommentaryRefsBySentence(targetItems, cursorHint = null) {
   return { commentariesBySentence, matchedIdx };
 }
 
-function alignCommentaryToSentence(sentenceId) {
+const _commJuanParaCache = new Map();
+let _commCrossJuanBusy = false;
+
+async function fetchCommentaryJuanParagraphs(masterMeta, juan) {
+  const key = `${masterMeta.master_id}:${juan}`;
+  if (_commJuanParaCache.has(key)) return _commJuanParaCache.get(key);
+  let paras = null;
+  try {
+    const juanStr = String(juan).padStart(3, "0");
+    const res = await fetch(`./data/commentaries/${masterMeta.master_id}/${juanStr}.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
+    if (res.ok) {
+      const data = await res.json();
+      paras = data.paragraphs || null;
+    }
+  } catch {}
+  if (!paras && masterMeta.cbeta_id) {
+    try {
+      const data = await fetchCommentaryFromGitHubClient(masterMeta, juan);
+      paras = data.paragraphs || null;
+    } catch {}
+  }
+  _commJuanParaCache.set(key, paras);
+  return paras;
+}
+
+async function alignCommentaryToSentence(sentenceId) {
   if (!state.commFull || !state.commFull.paragraphs?.length) return;
 
   const targetSent = findSentenceText(sentenceId);
@@ -6752,10 +6780,41 @@ function alignCommentaryToSentence(sentenceId) {
     highlightAndScrollCommentary(hit.idx, hit.phrase);
     els.commAlignBadge.textContent = `對齊第 ${hit.idx + 1} 段（引「${hit.phrase}」）`;
     els.commAlignBadge.className = "align-badge match";
-  } else {
-    els.commAlignBadge.textContent = `保持第 ${state.commCursorIdx + 1} 段（未明引經文）`;
-    els.commAlignBadge.className = "align-badge hold";
+    return;
   }
+
+  // 本卷未命中：註疏多卷時跨卷搜尋，命中即自動切卷對齊（如單卷經配多卷註疏）
+  const masterMeta = state.commFull.master;
+  const totalJuans = Number(state.commFull.total_juans) || 1;
+  const curJuan = Number(state.commFull.juan) || 1;
+  if (!_commCrossJuanBusy && masterMeta && (masterMeta.primary_work || masterMeta.cbeta_id) && totalJuans > 1) {
+    _commCrossJuanBusy = true;
+    els.commAlignBadge.textContent = "跨卷搜尋對齊中...";
+    els.commAlignBadge.className = "align-badge hold";
+    try {
+      const order = [];
+      for (let d = 1; d < totalJuans; d++) {
+        if (curJuan + d <= totalJuans) order.push(curJuan + d);
+        if (curJuan - d >= 1) order.push(curJuan - d);
+      }
+      for (const juan of order) {
+        const paras = await fetchCommentaryJuanParagraphs(masterMeta, juan);
+        if (state.activeSentenceId !== sentenceId) return;
+        if (!paras?.length) continue;
+        const crossHit = findBestCommentaryMatch(targetSent, 0, paras);
+        if (crossHit) {
+          await loadCommentaryFulltext(masterMeta.master_id, juan);
+          return;
+        }
+      }
+    } finally {
+      _commCrossJuanBusy = false;
+    }
+    if (state.activeSentenceId !== sentenceId) return;
+  }
+
+  els.commAlignBadge.textContent = `保持第 ${state.commCursorIdx + 1} 段（未明引經文）`;
+  els.commAlignBadge.className = "align-badge hold";
 }
 
 function highlightAndScrollCommentary(paraIdx, matchedPhrase = null) {
