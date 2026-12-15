@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.52";
+const APP_VERSION = "Ver1.53";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -4101,19 +4101,19 @@ function bindEvents() {
   els.commJuanSelect.addEventListener("change", () => {
     const j = parseInt(els.commJuanSelect.value, 10);
     if (j && state.selectedMasterId) {
-      loadCommentaryFulltext(state.selectedMasterId, j).catch(() => {});
+      loadCommentaryFulltext(state.selectedMasterId, j, { manualJuan: true }).catch(() => {});
     }
   });
 
   els.prevCommJuanBtn.addEventListener("click", () => {
     if (state.commFull && state.commFull.juan > 1) {
-      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan - 1).catch(() => {});
+      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan - 1, { manualJuan: true }).catch(() => {});
     }
   });
 
   els.nextCommJuanBtn.addEventListener("click", () => {
     if (state.commFull && state.commFull.juan < state.commFull.total_juans) {
-      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan + 1).catch(() => {});
+      loadCommentaryFulltext(state.selectedMasterId, state.commFull.juan + 1, { manualJuan: true }).catch(() => {});
     }
   });
 
@@ -6433,7 +6433,7 @@ async function fetchCommentaryFromGitHubClient(masterMeta, targetJuan) {
   };
 }
 
-async function loadCommentaryFulltext(masterId, explicitJuan = null) {
+async function loadCommentaryFulltext(masterId, explicitJuan = null, opts = {}) {
   const masterMeta = (state.bundle?.masters || []).find((m) => m.master_id === masterId);
   els.commMasterTitle.textContent = masterMeta
     ? `${masterMeta.dynasty}・${masterMeta.name.split("（")[0]} ${masterMeta.work_title}`
@@ -6536,7 +6536,8 @@ async function loadCommentaryFulltext(masterId, explicitJuan = null) {
   renderCommFullBody();
 
   if (state.activeSentenceId) {
-    alignCommentaryToSentence(state.activeSentenceId);
+    // 使用者手動切卷時不自動跨卷跳回，尊重其瀏覽位置
+    alignCommentaryToSentence(state.activeSentenceId, { allowCrossJuan: !opts.manualJuan });
   } else {
     els.commAlignBadge.textContent = `已載入第 ${data.juan} 卷（共 ${data.paragraphs?.length || 0} 段）`;
     els.commAlignBadge.className = "align-badge";
@@ -6632,6 +6633,19 @@ function extractSearchPhrases(sentenceText) {
   return candidates;
 }
 
+const _commNormCache = new WeakMap();
+function normalizeCommMatchText(text) {
+  return String(text || "").replace(/[，、。；？！：「」『』《》〈〉【】\s\(\)（）—…·]/g, "");
+}
+function getNormalizedCommParas(paras) {
+  let norm = _commNormCache.get(paras);
+  if (!norm) {
+    norm = paras.map((p) => normalizeCommMatchText(p.text));
+    _commNormCache.set(paras, norm);
+  }
+  return norm;
+}
+
 function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride = null) {
   const parasAll = parasOverride || state.commFull?.paragraphs;
   if (!parasAll?.length) return null;
@@ -6651,41 +6665,31 @@ function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride 
   if (!phrases.length) return null;
   phrases.sort((a, b) => b.length - a.length);
 
+  // 全域評分搜尋：註疏段落先去標點正規化（經文引文常跨標點，原文比對會漏命中）；
+  // 以最長命中詞組優先，同長度取距游標最近且不落後於游標者，避免通用詞組搶先誤配。
   const paras = parasAll;
+  const normParas = getNormalizedCommParas(paras);
+  const cursor = Math.max(0, (Number(startCursorIdx) || 0) - 1);
   let bestIdx = null;
   let bestPhrase = null;
   let bestLen = 0;
+  let bestDist = Infinity;
 
-  // 順向搜尋
-  const cursor = Math.max(0, (Number(startCursorIdx) || 0) - 1);
-  for (let i = cursor; i < paras.length; i++) {
-    const text = paras[i].text;
+  for (let i = 0; i < paras.length; i++) {
+    const text = normParas[i];
+    let paraPhrase = null;
     for (const ph of phrases) {
-      if (text.includes(ph)) {
-        if (ph.length > bestLen) {
-          bestLen = ph.length;
-          bestIdx = i;
-          bestPhrase = ph;
-        }
-      }
+      if (text.includes(ph)) { paraPhrase = ph; break; } // phrases 已依長度降序，首中即本段最長
     }
-    if (bestIdx !== null && bestLen >= 4) break;
-  }
-
-  // 全域回溯備援
-  if (bestIdx === null) {
-    for (let i = 0; i < paras.length; i++) {
-      const text = paras[i].text;
-      for (const ph of phrases) {
-        if (text.includes(ph)) {
-          if (ph.length > bestLen) {
-            bestLen = ph.length;
-            bestIdx = i;
-            bestPhrase = ph;
-          }
-        }
-      }
-      if (bestIdx !== null && bestLen >= 4) break;
+    if (!paraPhrase) continue;
+    const len = paraPhrase.length;
+    const dist = i >= cursor ? i - cursor : (cursor - i) + paras.length; // 落後於游標者距離加權
+    if (len > bestLen || (len === bestLen && dist < bestDist)) {
+      bestLen = len;
+      bestDist = dist;
+      bestIdx = i;
+      bestPhrase = paraPhrase;
+      if (len >= 6 && i >= cursor) break; // 已達最長且不落後游標，無法再勝出
     }
   }
 
@@ -6766,7 +6770,7 @@ async function fetchCommentaryJuanParagraphs(masterMeta, juan) {
   return paras;
 }
 
-async function alignCommentaryToSentence(sentenceId) {
+async function alignCommentaryToSentence(sentenceId, opts = {}) {
   if (!state.commFull || !state.commFull.paragraphs?.length) return;
 
   const targetSent = findSentenceText(sentenceId);
@@ -6787,7 +6791,7 @@ async function alignCommentaryToSentence(sentenceId) {
   const masterMeta = state.commFull.master;
   const totalJuans = Number(state.commFull.total_juans) || 1;
   const curJuan = Number(state.commFull.juan) || 1;
-  if (!_commCrossJuanBusy && masterMeta && (masterMeta.primary_work || masterMeta.cbeta_id) && totalJuans > 1) {
+  if (opts.allowCrossJuan !== false && !_commCrossJuanBusy && masterMeta && (masterMeta.primary_work || masterMeta.cbeta_id) && totalJuans > 1) {
     _commCrossJuanBusy = true;
     els.commAlignBadge.textContent = "跨卷搜尋對齊中...";
     els.commAlignBadge.className = "align-badge hold";
