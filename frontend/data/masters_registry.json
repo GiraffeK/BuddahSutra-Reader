@@ -1195,6 +1195,66 @@
       "target_edition_label": "圓覺經",
       "total_juans": 4,
       "work_title": "《圓覺經析義疏》"
+    },
+    {
+      "cbeta_id": "T38n1776",
+      "default_selected": false,
+      "description": "隋代維摩疏記，地論學派解經代表。",
+      "dynasty": "隋",
+      "master_id": "huiyuan_weimo_yiji",
+      "name": "慧遠法師（淨影寺慧遠）",
+      "primary_work": "T1776",
+      "sutra_family": "vimalakirti",
+      "sutra_id": "T14n0475",
+      "target_edition": "T14n0475",
+      "target_edition_label": "羅什譯維摩詰經",
+      "total_juans": 4,
+      "work_title": "《維摩義記》"
+    },
+    {
+      "cbeta_id": "X18n0338",
+      "default_selected": false,
+      "description": "天台文疏正本，逐句消文，與玄疏相表裡；湛然略疏即據此刪略。",
+      "dynasty": "隋",
+      "master_id": "zhiyi_weimo_wenshu",
+      "name": "智顗大師（天台智者大師）",
+      "primary_work": "X0338",
+      "sutra_family": "vimalakirti",
+      "sutra_id": "T14n0475",
+      "target_edition": "T14n0475",
+      "target_edition_label": "羅什譯維摩詰經",
+      "total_juans": 28,
+      "work_title": "《維摩經文疏》"
+    },
+    {
+      "cbeta_id": "T38n1781",
+      "default_selected": false,
+      "description": "三論宗維摩疏，以二智為宗，另有《淨名玄論》八卷闡明宗旨。",
+      "dynasty": "隋",
+      "master_id": "jizang_weimo_yishu",
+      "name": "吉藏大師（嘉祥大師）",
+      "primary_work": "T1781",
+      "sutra_family": "vimalakirti",
+      "sutra_id": "T14n0475",
+      "target_edition": "T14n0475",
+      "target_edition_label": "羅什譯維摩詰經",
+      "total_juans": 6,
+      "work_title": "《維摩經義疏》"
+    },
+    {
+      "cbeta_id": "X19n0348",
+      "default_selected": false,
+      "description": "天台中興大師以無我義疏維摩，融通性相。",
+      "dynasty": "明",
+      "master_id": "chuandeng_weimo_wuwo",
+      "name": "傳燈法師（幽溪傳燈）",
+      "primary_work": "X0348",
+      "sutra_family": "vimalakirti",
+      "sutra_id": "T14n0475",
+      "target_edition": "T14n0475",
+      "target_edition_label": "羅什譯維摩詰經",
+      "total_juans": 12,
+      "work_title": "《維摩經無我疏》"
     }
   ]
 }
