@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.53";
+const APP_VERSION = "Ver1.54";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6328,9 +6328,16 @@ function resolveClientCommentaryJuan(masterMeta, sutraFascicle, sutraTotal, comm
   return Math.max(1, Math.min(totalComm, Math.round(ratio * totalComm + 0.5)));
 }
 
+const _githubXmlDocCache = new Map();
 function extractJuanFromXmlP5aClient(xmlText, targetJuan, workCode) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(xmlText, "application/xml");
+  // 同一部註疏跨卷搜尋會逐卷呼叫本函式；XML 只解析一次並快取，避免多卷註疏重複解析整份文件
+  let cached = _githubXmlDocCache.get(workCode);
+  if (!cached || cached.len !== xmlText.length) {
+    const parser = new DOMParser();
+    cached = { doc: parser.parseFromString(xmlText, "application/xml"), len: xmlText.length };
+    _githubXmlDocCache.set(workCode, cached);
+  }
+  const doc = cached.doc;
   const body = doc.getElementsByTagName("body")[0];
   if (!body) return [];
 
@@ -6770,6 +6777,21 @@ async function fetchCommentaryJuanParagraphs(masterMeta, juan) {
   return paras;
 }
 
+function getSentenceOrdinal(sentenceId) {
+  if (!state.bundle?.sutra) return null;
+  let idx = 0;
+  let total = 0;
+  let found = -1;
+  for (const p of state.bundle.sutra.paragraphs || []) {
+    for (const s of p.sentences || []) {
+      if (s.sentence_id === sentenceId) found = idx;
+      idx += 1;
+      total += 1;
+    }
+  }
+  return found >= 0 && total > 0 ? { idx: found, total } : null;
+}
+
 async function alignCommentaryToSentence(sentenceId, opts = {}) {
   if (!state.commFull || !state.commFull.paragraphs?.length) return;
 
@@ -6777,6 +6799,107 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
   if (!targetSent) return;
 
   const hit = findBestCommentaryMatch(targetSent, state.commCursorIdx);
+
+  // 跨卷強弱比較：本卷僅弱命中（通用詞組）或命中位置與句子在經中的相對位置相差過遠時，
+  // 搜尋其他卷次；他卷命中詞組更長、或同長但位置明顯更合理時才切卷，避免弱匹配阻斷跨卷。
+  const masterMeta = state.commFull.master;
+  const totalJuans = Number(state.commFull.total_juans) || 1;
+  const curJuan = Number(state.commFull.juan) || 1;
+  const ord = getSentenceOrdinal(sentenceId);
+  // 句子相對位置必須以全經計：多卷經（如華嚴 80 卷、楞嚴 10 卷）的 bundle 只含目前卷，
+  // 若只用卷內比例，後卷開頭的句子會被誤判成全經開頭而切錯註疏卷次
+  const sutraTotal = Number(state.bundle?.fascicle_count) || 1;
+  const fascicle = Number(state.currentFascicle) || 1;
+  const localRatio = ord ? ord.idx / ord.total : 0;
+  const ratio = sutraTotal <= 1 ? localRatio : (fascicle - 1 + localRatio) / sutraTotal;
+  const approxTotal = state.commFull.paragraphs.length * totalJuans;
+  const curGlobalApprox = hit ? (curJuan - 1) * state.commFull.paragraphs.length + hit.idx : 0;
+  const curDevApprox = hit ? Math.abs(curGlobalApprox - ratio * approxTotal) : Infinity;
+  const needCross =
+    opts.allowCrossJuan !== false &&
+    !_commCrossJuanBusy &&
+    masterMeta &&
+    (masterMeta.primary_work || masterMeta.cbeta_id) &&
+    totalJuans > 1 &&
+    (!hit || hit.phrase.length < 6 || curDevApprox > approxTotal * 0.2);
+
+  if (needCross) {
+    _commCrossJuanBusy = true;
+    els.commAlignBadge.textContent = "跨卷搜尋對齊中...";
+    els.commAlignBadge.className = "align-badge hold";
+    try {
+      const counts = {};
+      const parasByJuan = {};
+      counts[curJuan] = state.commFull.paragraphs.length;
+      parasByJuan[curJuan] = state.commFull.paragraphs;
+      // 候選卷次：註疏 ≤12 卷時全卷搜尋（圓覺、金剛、楞嚴等）；
+      // 大部頭註疏（如澄觀《演義鈔》90 卷）只搜預期位置附近的窗口，避免一次弱命中就載入全部卷次
+      let candidateJuans = [];
+      if (totalJuans <= 12) {
+        for (let j = 1; j <= totalJuans; j++) {
+          if (j !== curJuan) candidateJuans.push(j);
+        }
+      } else {
+        const anchor = Math.max(1, Math.min(totalJuans, Math.round(ratio * totalJuans + 0.5)));
+        const expected = resolveClientCommentaryJuan(masterMeta, fascicle, sutraTotal, _commIndexCache);
+        const candSet = new Set();
+        [anchor, expected, curJuan].forEach((c) => {
+          for (let d = -2; d <= 2; d++) {
+            const j = c + d;
+            if (j >= 1 && j <= totalJuans && j !== curJuan) candSet.add(j);
+          }
+        });
+        candidateJuans = Array.from(candSet).sort((a, b) => Math.abs(a - anchor) - Math.abs(b - anchor));
+      }
+      for (const j of candidateJuans) {
+        const paras = await fetchCommentaryJuanParagraphs(masterMeta, j);
+        if (state.activeSentenceId !== sentenceId) return;
+        if (paras?.length) {
+          parasByJuan[j] = paras;
+          counts[j] = paras.length;
+        }
+      }
+      const offsets = {};
+      let totalParas = 0;
+      const allFetched = totalJuans <= 12 && candidateJuans.every((j) => parasByJuan[j]);
+      if (allFetched) {
+        let acc = 0;
+        for (let j = 1; j <= totalJuans; j++) {
+          offsets[j] = acc;
+          acc += counts[j] || 0;
+          totalParas = acc;
+        }
+      } else {
+        // 未全卷載入時以目前卷段落數近似每卷長度推算全域位置（僅供強弱比較的門檻判斷）
+        const perJuan = state.commFull.paragraphs.length;
+        for (let j = 1; j <= totalJuans; j++) offsets[j] = (j - 1) * perJuan;
+        totalParas = approxTotal;
+      }
+      const expectedGlobal = ratio * totalParas;
+      const curDev = hit ? Math.abs(offsets[curJuan] + hit.idx - expectedGlobal) : Infinity;
+      let bestOther = null;
+      for (let j = 1; j <= totalJuans; j++) {
+        if (j === curJuan || !parasByJuan[j]) continue;
+        const h = findBestCommentaryMatch(targetSent, 0, parasByJuan[j]);
+        if (!h) continue;
+        const dev = Math.abs(offsets[j] + h.idx - expectedGlobal);
+        if (!bestOther || h.phrase.length > bestOther.hit.phrase.length || (h.phrase.length === bestOther.hit.phrase.length && dev < bestOther.dev)) {
+          bestOther = { juan: j, hit: h, dev };
+        }
+      }
+      if (
+        bestOther &&
+        (!hit || bestOther.hit.phrase.length > hit.phrase.length || (bestOther.hit.phrase.length === hit.phrase.length && bestOther.dev < curDev - totalParas * 0.1))
+      ) {
+        await loadCommentaryFulltext(masterMeta.master_id, bestOther.juan);
+        return;
+      }
+    } finally {
+      _commCrossJuanBusy = false;
+    }
+    if (state.activeSentenceId !== sentenceId) return;
+  }
+
   if (hit) {
     state.commCursorIdx = hit.idx;
     state.commAlignedIdx = hit.idx;
@@ -6785,36 +6908,6 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
     els.commAlignBadge.textContent = `對齊第 ${hit.idx + 1} 段（引「${hit.phrase}」）`;
     els.commAlignBadge.className = "align-badge match";
     return;
-  }
-
-  // 本卷未命中：註疏多卷時跨卷搜尋，命中即自動切卷對齊（如單卷經配多卷註疏）
-  const masterMeta = state.commFull.master;
-  const totalJuans = Number(state.commFull.total_juans) || 1;
-  const curJuan = Number(state.commFull.juan) || 1;
-  if (opts.allowCrossJuan !== false && !_commCrossJuanBusy && masterMeta && (masterMeta.primary_work || masterMeta.cbeta_id) && totalJuans > 1) {
-    _commCrossJuanBusy = true;
-    els.commAlignBadge.textContent = "跨卷搜尋對齊中...";
-    els.commAlignBadge.className = "align-badge hold";
-    try {
-      const order = [];
-      for (let d = 1; d < totalJuans; d++) {
-        if (curJuan + d <= totalJuans) order.push(curJuan + d);
-        if (curJuan - d >= 1) order.push(curJuan - d);
-      }
-      for (const juan of order) {
-        const paras = await fetchCommentaryJuanParagraphs(masterMeta, juan);
-        if (state.activeSentenceId !== sentenceId) return;
-        if (!paras?.length) continue;
-        const crossHit = findBestCommentaryMatch(targetSent, 0, paras);
-        if (crossHit) {
-          await loadCommentaryFulltext(masterMeta.master_id, juan);
-          return;
-        }
-      }
-    } finally {
-      _commCrossJuanBusy = false;
-    }
-    if (state.activeSentenceId !== sentenceId) return;
   }
 
   els.commAlignBadge.textContent = `保持第 ${state.commCursorIdx + 1} 段（未明引經文）`;
