@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.56";
+const APP_VERSION = "Ver1.57";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6683,38 +6683,44 @@ function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride 
   const startPhrase = clean.slice(0, 4);
   const phrases4 = phrases.filter((p) => p.length >= 4);
 
-  // 每段預算命中詞組與其覆蓋的經文位置集合
+  // 每段預算命中詞組與其覆蓋的經文位置集合（cov4 為主分數，cov3 供同分時決勝）
   const paraHits = normParas.map((text) => {
     const covered = new Set();
+    const covered3 = new Set();
     let longest = null;
-    for (const ph of phrases4) {
+    for (const ph of phrases) {
       if (!text.includes(ph)) continue;
-      if (!longest) longest = ph;
+      if (ph.length >= 4 && !longest) longest = ph;
       let at = clean.indexOf(ph);
       while (at !== -1) {
-        for (let k = at; k < at + ph.length; k++) covered.add(k);
+        for (let k = at; k < at + ph.length; k++) {
+          covered3.add(k);
+          if (ph.length >= 4) covered.add(k);
+        }
         at = clean.indexOf(ph, at + 1);
       }
     }
-    return { covered, longest, hasStart: startPhrase.length === 4 && text.includes(startPhrase) };
+    return { covered, covered3, longest, hasStart: startPhrase.length === 4 && text.includes(startPhrase) };
   });
 
   const WIN = 5;
   let best = null;
   for (let i = 0; i < paras.length; i++) {
     const union = new Set();
+    const union3 = new Set();
     let hasStart = false;
     for (let j = i; j < Math.min(i + WIN, paras.length); j++) {
       paraHits[j].covered.forEach((k) => union.add(k));
+      paraHits[j].covered3.forEach((k) => union3.add(k));
       if (paraHits[j].hasStart) hasStart = true;
     }
     const cov = union.size;
     if (cov < 4) continue;
     const dist = i >= cursor ? i - cursor : cursor - i + paras.length;
-    const cand = { winIdx: i, cov, hasStart, dist };
+    const cand = { winIdx: i, cov, cov3: union3.size, hasStart, dist };
     if (!best) { best = cand; continue; }
     if (cand.hasStart !== best.hasStart) { if (cand.hasStart) best = cand; continue; }
-    if (cand.cov > best.cov || (cand.cov === best.cov && cand.dist < best.dist)) best = cand;
+    if (cand.cov > best.cov || (cand.cov === best.cov && (cand.cov3 > best.cov3 || (cand.cov3 === best.cov3 && cand.dist < best.dist)))) best = cand;
   }
   if (!best) return null;
 
@@ -6731,7 +6737,7 @@ function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride 
     }
   }
 
-  return { idx: bestIdx, phrase: paraHits[bestIdx].longest, len: best.cov, paragraph: paras[bestIdx] };
+  return { idx: bestIdx, phrase: paraHits[bestIdx].longest, len: best.cov, len3: best.cov3, hasStart: best.hasStart, paragraph: paras[bestIdx] };
 }
 
 function buildSilentCommentaryRefForSentences(sentenceTexts, cursorHint = null) {
@@ -6851,7 +6857,7 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
     masterMeta &&
     (masterMeta.primary_work || masterMeta.cbeta_id) &&
     totalJuans > 1 &&
-    (!hit || hit.phrase.length < 6 || curDevApprox > approxTotal * 0.2);
+    (!hit || hit.len < 8 || curDevApprox > approxTotal * 0.2 || (hit.len < 12 && curDevApprox > approxTotal * 0.1));
 
   if (needCross) {
     _commCrossJuanBusy = true;
@@ -6889,6 +6895,47 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
           counts[j] = paras.length;
         }
       }
+      // 大部頭註疏窗口弱命中時逐步擴大搜尋：經卷與疏卷的內容分布未必線性對應
+      // （如華嚴經卷三十對應澄觀疏卷三十，而非比例推算的卷二十三），
+      // 窗口內覆蓋不足時依距錨點遠近繼續往外找強命中（上限 40 卷）。
+      // 弱命中判定須防通用句首詞組（如「善根迴向」）以覆蓋 4 冒充強命中而阻斷擴大：
+      // 句首命中僅在覆蓋 ≥6 時才算強，覆蓋 8–9 且無句首命中亦視為弱。
+      if (totalJuans > 12) {
+        const anchor = Math.max(1, Math.min(totalJuans, Math.round(ratio * totalJuans + 0.5)));
+        const fetchedSet = new Set(candidateJuans);
+        const evalWeak = () => {
+          let bestCov = hit ? hit.len : 0;
+          let bestStart = Boolean(hit?.hasStart);
+          for (const j of fetchedSet) {
+            if (!parasByJuan[j]) continue;
+            const h = findBestCommentaryMatch(targetSent, 0, parasByJuan[j]);
+            if (h) {
+              if (h.len > bestCov) bestCov = h.len;
+              if (h.hasStart) bestStart = true;
+            }
+          }
+          return bestCov < 8 ? !(bestStart && bestCov >= 6) : bestCov < 10 && !bestStart;
+        };
+        if (evalWeak()) {
+          const rest = [];
+          for (let j = 1; j <= totalJuans; j++) {
+            if (j !== curJuan && !fetchedSet.has(j)) rest.push(j);
+          }
+          rest.sort((a, b) => Math.abs(a - anchor) - Math.abs(b - anchor));
+          for (const j of rest) {
+            if (fetchedSet.size >= 40) break;
+            const paras = await fetchCommentaryJuanParagraphs(masterMeta, j);
+            if (state.activeSentenceId !== sentenceId) return;
+            fetchedSet.add(j);
+            if (paras?.length) {
+              parasByJuan[j] = paras;
+              counts[j] = paras.length;
+            }
+            if (!evalWeak()) break;
+          }
+          candidateJuans = Array.from(fetchedSet);
+        }
+      }
       const offsets = {};
       let totalParas = 0;
       const allFetched = totalJuans <= 12 && candidateJuans.every((j) => parasByJuan[j]);
@@ -6913,13 +6960,25 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
         const h = findBestCommentaryMatch(targetSent, 0, parasByJuan[j]);
         if (!h) continue;
         const dev = Math.abs(offsets[j] + h.idx - expectedGlobal);
-        if (!bestOther || h.phrase.length > bestOther.hit.phrase.length || (h.phrase.length === bestOther.hit.phrase.length && dev < bestOther.dev)) {
+        // 低覆蓋（<6）同分時 3 字覆蓋多為通用詞組噪音，改以位置偏差決勝，避免落到遠處的同分弱命中
+        if (
+          !bestOther ||
+          h.len > bestOther.hit.len ||
+          (h.len === bestOther.hit.len &&
+            (h.len < 6
+              ? dev < bestOther.dev || (dev === bestOther.dev && h.len3 > bestOther.hit.len3)
+              : h.len3 > bestOther.hit.len3 || (h.len3 === bestOther.hit.len3 && dev < bestOther.dev)))
+        ) {
           bestOther = { juan: j, hit: h, dev };
         }
       }
       if (
         bestOther &&
-        (!hit || bestOther.hit.phrase.length > hit.phrase.length || (bestOther.hit.phrase.length === hit.phrase.length && bestOther.dev < curDev - totalParas * 0.1))
+        (!hit ||
+          bestOther.hit.len >= hit.len + (hit.len < 8 ? 2 : 3) ||
+          (bestOther.hit.len === hit.len && bestOther.hit.len3 >= hit.len3 + 2) ||
+          (bestOther.hit.len > hit.len && bestOther.dev < curDev - totalParas * 0.1) ||
+          (bestOther.hit.len === hit.len && bestOther.dev < curDev - totalParas * 0.1))
       ) {
         await loadCommentaryFulltext(masterMeta.master_id, bestOther.juan);
         return;
