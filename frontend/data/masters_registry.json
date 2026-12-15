@@ -1255,6 +1255,41 @@
       "target_edition_label": "羅什譯維摩詰經",
       "total_juans": 12,
       "work_title": "《維摩經無我疏》"
+    },
+    {
+      "master_id": "hongyi_shilun_dazhi",
+      "sutra_id": "T13n0411",
+      "sutra_family": "dizang_shilun",
+      "dynasty": "民國",
+      "name": "弘一法師（演音）",
+      "work_title": "《地藏菩薩聖德大觀・十輪經大旨》",
+      "cbeta_id": "",
+      "primary_work": null,
+      "total_juans": 1,
+      "target_edition": "T13n0411",
+      "target_edition_label": "十輪經（大旨對照）",
+      "description": "弘一法師依蕅益《閱藏知津》提挈十輪經八品大旨，序品讚地藏功德錄寫尤詳。本站以品級對照呈現，讀經時同步對照本品大旨。",
+      "default_selected": true,
+      "role": "commentary",
+      "static": true,
+      "align_mode": "chapter"
+    },
+    {
+      "master_id": "mengcan_shilun_jiangshu",
+      "sutra_id": "T13n0411",
+      "sutra_family": "dizang_shilun",
+      "dynasty": "現代",
+      "name": "夢參老和尚",
+      "work_title": "《地藏十輪經講述》",
+      "cbeta_id": "",
+      "primary_work": null,
+      "total_juans": 0,
+      "target_edition": "T13n0411",
+      "target_edition_label": "十輪經（譯經依據）",
+      "description": "本站十輪經心性開釋版譯文之依據：法義依夢參老和尚講述逐句對應段落轉述並標示出處。講述全文未收錄於註疏框（版權所有，方廣文化出版）。",
+      "default_selected": false,
+      "role": "basis",
+      "static": false
     }
   ]
 }
