@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.60";
+const APP_VERSION = "Ver1.61";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6758,8 +6758,11 @@ function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride 
   // 落點段：視窗內首個含句首詞組的段落；無句首命中時取單段覆蓋最高者
   let bestIdx = best.winIdx;
   if (best.hasStart) {
+    // 含句首段落中取單段覆蓋最高者（Ver1.61）：同句首的前句引文段（如維摩
+    // 「隨其心淨則一切功德淨」#447）不得搶先於引本句全文的段落（#449）；同分取最早。
+    let bc = -1;
     for (let j = best.winIdx; j < Math.min(best.winIdx + WIN, paras.length); j++) {
-      if (paraHits[j].hasStart) { bestIdx = j; break; }
+      if (paraHits[j].hasStart && paraHits[j].covered.size > bc) { bc = paraHits[j].covered.size; bestIdx = j; }
     }
   } else {
     let bc = -1;
@@ -8879,7 +8882,17 @@ function isBuiltinVersion(ver) {
   if (prov.endsWith("-byok") || prov === "import") return false;
   if (prov === "muse" || prov === "seed_kb") return true;
   const vid = String(ver.version_id || "").toLowerCase();
-  return vid.startsWith("v_muse_") || vid.startsWith("v2_muse_");
+  return vid.startsWith("v_muse_") || vid.startsWith("v2_muse_") || vid.startsWith("v3_muse_");
+}
+
+function builtinVersionRank(ver) {
+  if (!ver || typeof ver !== "object") return 0;
+  const pv = String(ver.prompt_version || "").toLowerCase();
+  const vid = String(ver.version_id || "").toLowerCase();
+  if (pv.startsWith("v3") || vid.startsWith("v3")) return 3;
+  if (pv.startsWith("v2") || vid.startsWith("v2")) return 2;
+  if (pv.startsWith("v1") || vid.startsWith("v_muse_") || vid.startsWith("v1")) return 1;
+  return 0;
 }
 
 function mergePreloadedAndLocalEntry(preEntry, localEntry) {
@@ -8903,10 +8916,18 @@ function mergePreloadedAndLocalEntry(preEntry, localEntry) {
     seenIds.add(lv.version_id);
     mergedVers.push({ ...lv, _origin: lv._origin || (isBuiltinVersion(lv) ? "builtin" : "idb") });
   }
+  const localActive = mergedVers.find((v) => v.version_id === localEntry.active_version_id);
+  const preActive = mergedVers.find((v) => v.version_id === preEntry.active_version_id);
+  const preferPreActive =
+    localActive && preActive &&
+    isBuiltinVersion(localActive) && isBuiltinVersion(preActive) &&
+    builtinVersionRank(preActive) > builtinVersionRank(localActive);
   return {
     ...preEntry,
     ...localEntry,
-    active_version_id: localEntry.active_version_id || preEntry.active_version_id,
+    active_version_id: preferPreActive
+      ? preEntry.active_version_id
+      : localEntry.active_version_id || preEntry.active_version_id,
     versions: mergedVers,
   };
 }
