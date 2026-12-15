@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.58";
+const APP_VERSION = "Ver1.59";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6421,7 +6421,25 @@ async function fetchCommentaryFromGitHubClient(masterMeta, targetJuan) {
   }
 
   const workCode = masterMeta.primary_work || cbetaId;
-  const paragraphs = extractJuanFromXmlP5aClient(xmlText, targetJuan, workCode);
+  let paragraphs = extractJuanFromXmlP5aClient(xmlText, targetJuan, workCode);
+  let actualJuan = targetJuan;
+  if (!paragraphs.length) {
+    // CBETA 卷次 milestone 可能缺號（如淨源疏注缺卷 21–40）或登記總卷數與 XML 不符
+    // （如憨山綱要 XML 僅 44 卷）：改取最接近的實際存在卷次，避免整部註疏載入失敗
+    const avail = [];
+    const re = /<milestone[^>]*>/g;
+    let mm;
+    while ((mm = re.exec(xmlText))) {
+      if (!/unit="juan"/.test(mm[0])) continue;
+      const nm = mm[0].match(/n="(\d+)"/);
+      if (nm) avail.push(parseInt(nm[1], 10));
+    }
+    if (avail.length) {
+      avail.sort((a, b) => Math.abs(a - targetJuan) - Math.abs(b - targetJuan) || a - b);
+      actualJuan = avail[0];
+      paragraphs = extractJuanFromXmlP5aClient(xmlText, actualJuan, workCode);
+    }
+  }
   if (!paragraphs.length) {
     throw new Error(`CBETA (${cbetaId}) 查無第 ${targetJuan} 卷內容`);
   }
@@ -6433,7 +6451,7 @@ async function fetchCommentaryFromGitHubClient(masterMeta, targetJuan) {
     master_id: masterMeta.master_id,
     work: workCode,
     title: masterMeta.work_title || "",
-    juan: targetJuan,
+    juan: actualJuan,
     total_juans: Number(masterMeta.total_juans) || 1,
     paragraphs,
     fetched_from_cbeta: true,
@@ -6511,11 +6529,23 @@ async function loadCommentaryFulltext(masterId, explicitJuan = null, opts = {}) 
         try {
           els.commAlignBadge.textContent = `自 CBETA 下載卷 ${targetJuan}...`;
           data = await fetchCommentaryFromGitHubClient(masterMeta, targetJuan);
-          data.local_juans = Array.from(new Set([...localJuans, targetJuan])).sort((a, b) => a - b);
+          data.local_juans = Array.from(new Set([...localJuans, data.juan || targetJuan])).sort((a, b) => a - b);
         } catch (err) {
           state.commFull = null;
           els.commAlignBadge.textContent = "載入失敗";
           els.commFullBody.innerHTML = `<div class="error-box">⚠️ 載入 ${escapeHtml(masterMeta?.name || masterId)} 第 ${targetJuan} 卷失敗：${escapeHtml(err.message)}</div>`;
+          // 載入失敗時仍刷新卷次選單至目前大師的總卷數，避免殘留上一位大師的卷次顯示
+          const fbTotal = Number(masterMeta?.total_juans) || 1;
+          els.commJuanSelect.innerHTML = "";
+          for (let i = 1; i <= fbTotal; i++) {
+            const opt = document.createElement("option");
+            opt.value = String(i);
+            opt.textContent = `卷 ${i}/${fbTotal}`;
+            if (i === Math.min(targetJuan, fbTotal)) opt.selected = true;
+            els.commJuanSelect.appendChild(opt);
+          }
+          els.prevCommJuanBtn.disabled = true;
+          els.nextCommJuanBtn.disabled = true;
           return;
         }
       }
