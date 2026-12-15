@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.57";
+const APP_VERSION = "Ver1.58";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6972,9 +6972,47 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
           bestOther = { juan: j, hit: h, dev };
         }
       }
+      // 弱命中鄰句聚合決勝：孤立通用句（如華嚴百門「譬如真如…」）各卷覆蓋皆弱且相近，
+      // 位置偏差的比例錨點又未必正確；改以目標句前後鄰句在各卷的覆蓋總和決勝——
+      // 註疏釋的是整段文脈，正確卷次對鄰句群的覆蓋會明顯高出。
+      if (hit && hit.len < 6 && ord) {
+        const flatSents = [];
+        for (const p of state.bundle?.sutra?.paragraphs || []) {
+          for (const s of p.sentences || []) flatSents.push(s.text);
+        }
+        const neighbors = [];
+        for (let d = -3; d <= 3; d++) {
+          if (d === 0) continue;
+          const t = flatSents[ord.idx + d];
+          if (t) neighbors.push(t);
+        }
+        if (neighbors.length) {
+          const aggOf = (paras) => {
+            let sum = 0;
+            for (const t of neighbors) {
+              const h = findBestCommentaryMatch(t, 0, paras);
+              sum += h ? h.len : 0;
+            }
+            return sum;
+          };
+          const curAgg = aggOf(state.commFull.paragraphs);
+          let aggBest = null;
+          for (let j = 1; j <= totalJuans; j++) {
+            if (j === curJuan || !parasByJuan[j]) continue;
+            const h = findBestCommentaryMatch(targetSent, 0, parasByJuan[j]);
+            if (!h || h.len < hit.len) continue;
+            const agg = aggOf(parasByJuan[j]);
+            if (!aggBest || agg > aggBest.agg) aggBest = { juan: j, hit: h, agg };
+          }
+          if (aggBest && aggBest.agg >= curAgg + 4) {
+            bestOther = { juan: aggBest.juan, hit: aggBest.hit, dev: 0, forceSwitch: true };
+          }
+        }
+      }
       if (
         bestOther &&
-        (!hit ||
+        (bestOther.forceSwitch ||
+          !hit ||
           bestOther.hit.len >= hit.len + (hit.len < 8 ? 2 : 3) ||
           (bestOther.hit.len === hit.len && bestOther.hit.len3 >= hit.len3 + 2) ||
           (bestOther.hit.len > hit.len && bestOther.dev < curDev - totalParas * 0.1) ||
