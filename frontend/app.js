@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.61";
+const APP_VERSION = "Ver1.62";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -216,7 +216,16 @@ function markBackendUnavailable(err) {
 const dbHelper = {
   _db: null,
   async open() {
-    if (this._db) return this._db;
+    if (this._db) {
+      // 連線可能已被瀏覽器關閉（closing）：探測失敗就清快取重開，
+      // 避免之後 db.transaction() 丟「The database connection is closing」
+      try {
+        this._db.transaction("translations", "readonly").abort();
+        return this._db;
+      } catch (_) {
+        this._db = null;
+      }
+    }
     return new Promise((resolve, reject) => {
       // v2：確保既有瀏覽器升級時自動建立 custom_fascicles 資料表（修正重新整理後須重抓的問題）
       const req = indexedDB.open("BuddhaSutraReaderDB", 2);
@@ -233,7 +242,14 @@ const dbHelper = {
         }
       };
       req.onsuccess = (e) => {
-        this._db = e.target.result;
+        const db = e.target.result;
+        // 連線被關閉或他頁要求升級時清快取，下次 open() 重新建立
+        db.onclose = () => { if (this._db === db) this._db = null; };
+        db.onversionchange = () => {
+          try { db.close(); } catch (_) {}
+          if (this._db === db) this._db = null;
+        };
+        this._db = db;
         resolve(this._db);
       };
       req.onerror = (e) => reject(e.target.error);
@@ -6824,6 +6840,7 @@ function buildSilentCommentaryRefsBySentence(targetItems, cursorHint = null) {
 
 const _commJuanParaCache = new Map();
 let _commCrossJuanBusy = false;
+let _commAlignPendingId = null;
 
 async function fetchCommentaryJuanParagraphs(masterMeta, juan) {
   const key = `${masterMeta.master_id}:${juan}`;
@@ -6885,13 +6902,22 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
   const approxTotal = state.commFull.paragraphs.length * totalJuans;
   const curGlobalApprox = hit ? (curJuan - 1) * state.commFull.paragraphs.length + hit.idx : 0;
   const curDevApprox = hit ? Math.abs(curGlobalApprox - ratio * approxTotal) : Infinity;
-  const needCross =
+  const wantCross =
     opts.allowCrossJuan !== false &&
-    !_commCrossJuanBusy &&
     masterMeta &&
     (masterMeta.primary_work || masterMeta.cbeta_id) &&
     totalJuans > 1 &&
     (!hit || hit.len < 8 || curDevApprox > approxTotal * 0.2 || (hit.len < 12 && curDevApprox > approxTotal * 0.1));
+
+  // 跨卷搜尋進行中點了新句：登記待對齊並等搜尋結束補跑，先不以本卷弱命中落點
+  // （Ver1.61 實測：百門句首次點選短暫落疏卷23、再點才切卷30，即此競態）
+  if (wantCross && _commCrossJuanBusy) {
+    _commAlignPendingId = sentenceId;
+    els.commAlignBadge.textContent = "跨卷搜尋對齊中...";
+    els.commAlignBadge.className = "align-badge hold";
+    return;
+  }
+  const needCross = wantCross && !_commCrossJuanBusy;
 
   if (needCross) {
     _commCrossJuanBusy = true;
@@ -7057,6 +7083,13 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
       }
     } finally {
       _commCrossJuanBusy = false;
+      const _pending = _commAlignPendingId;
+      _commAlignPendingId = null;
+      if (_pending && _pending === state.activeSentenceId) {
+        setTimeout(() => {
+          if (state.activeSentenceId === _pending) alignCommentaryToSentence(_pending, opts);
+        }, 0);
+      }
     }
     if (state.activeSentenceId !== sentenceId) return;
   }
