@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.59";
+const APP_VERSION = "Ver1.60";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -5646,6 +5646,7 @@ const PRELOADED_CANON_TRANSLATION_DIRS = {
   T08n0235: "T_03_般若部/T08n0235_金剛般若波羅蜜經",
   T08n0251: "T_03_般若部/T08n0251_般若波羅蜜多心經",
   T17n0842: "T_09_經集部/T17n0842_大方廣圓覺修多羅了義經",
+  T14n0475: "T_09_經集部/T14n0475_維摩詰所說經",
 };
 
 function computeClientLocalFascicles(sutraId, customNums = [], extraFascicles = []) {
@@ -8915,6 +8916,7 @@ function getVersionShortTag(ver, idx, allVersions) {
   if (isBuiltinVersion(ver)) {
     const pv = String(ver.prompt_version || "").toLowerCase();
     const vid = String(ver.version_id || "").toLowerCase();
+    if (pv.startsWith("v3") || vid.startsWith("v3")) return "V3";
     if (pv.startsWith("v2") || vid.startsWith("v2")) return "V2";
     if (pv.startsWith("v1") || vid.startsWith("v_muse_") || vid.startsWith("v1")) return "V1";
     return `內建${idx + 1}`;
@@ -8960,7 +8962,7 @@ function buildTranslationSourceBarHtml(entry, activeVer) {
   } else if (isBuiltin) {
     const pv = String(activeVer?.prompt_version || "").toLowerCase();
     const vid = String(activeVer?.version_id || "").toLowerCase();
-    const vTag = pv.startsWith("v2") || vid.startsWith("v2") ? "V2" : "V1";
+    const vTag = pv.startsWith("v3") || vid.startsWith("v3") ? "V3" : pv.startsWith("v2") || vid.startsWith("v2") ? "V2" : "V1";
     metaText = `📘 內建預譯 · ${vTag}${modelTag}${refPart}`;
   } else {
     const ymd = formatVerDateYmd(activeVer?.created_at);
