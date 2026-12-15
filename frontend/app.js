@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.55";
+const APP_VERSION = "Ver1.56";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6673,36 +6673,65 @@ function findBestCommentaryMatch(textOrTexts, startCursorIdx = 0, parasOverride 
   if (!phrases.length) return null;
   phrases.sort((a, b) => b.length - a.length);
 
-  // 全域評分搜尋：註疏段落先去標點正規化（經文引文常跨標點，原文比對會漏命中）；
-  // 以最長命中詞組優先，同長度取距游標最近且不落後於游標者，避免通用詞組搶先誤配。
+  // 視窗覆蓋評分（Ver1.56）：古大德註疏常把一句經文拆成多個短引文段逐段消文，
+  // 單段最長詞組評分會被釋經題等處的長引文搶先。以連續 5 段視窗計算經文覆蓋字數，
+  // 並優先取含句首詞組的視窗（釋文單位多以句首引文開頭），同分取距游標最近且不落後者。
   const paras = parasAll;
   const normParas = getNormalizedCommParas(paras);
   const cursor = Math.max(0, (Number(startCursorIdx) || 0) - 1);
-  let bestIdx = null;
-  let bestPhrase = null;
-  let bestLen = 0;
-  let bestDist = Infinity;
+  const clean = normalizeCommMatchText(texts[0] || "");
+  const startPhrase = clean.slice(0, 4);
+  const phrases4 = phrases.filter((p) => p.length >= 4);
 
-  for (let i = 0; i < paras.length; i++) {
-    const text = normParas[i];
-    let paraPhrase = null;
-    for (const ph of phrases) {
-      if (text.includes(ph)) { paraPhrase = ph; break; } // phrases 已依長度降序，首中即本段最長
+  // 每段預算命中詞組與其覆蓋的經文位置集合
+  const paraHits = normParas.map((text) => {
+    const covered = new Set();
+    let longest = null;
+    for (const ph of phrases4) {
+      if (!text.includes(ph)) continue;
+      if (!longest) longest = ph;
+      let at = clean.indexOf(ph);
+      while (at !== -1) {
+        for (let k = at; k < at + ph.length; k++) covered.add(k);
+        at = clean.indexOf(ph, at + 1);
+      }
     }
-    if (!paraPhrase) continue;
-    const len = paraPhrase.length;
-    const dist = i >= cursor ? i - cursor : (cursor - i) + paras.length; // 落後於游標者距離加權
-    if (len > bestLen || (len === bestLen && dist < bestDist)) {
-      bestLen = len;
-      bestDist = dist;
-      bestIdx = i;
-      bestPhrase = paraPhrase;
-      if (len >= 6 && i >= cursor) break; // 已達最長且不落後游標，無法再勝出
+    return { covered, longest, hasStart: startPhrase.length === 4 && text.includes(startPhrase) };
+  });
+
+  const WIN = 5;
+  let best = null;
+  for (let i = 0; i < paras.length; i++) {
+    const union = new Set();
+    let hasStart = false;
+    for (let j = i; j < Math.min(i + WIN, paras.length); j++) {
+      paraHits[j].covered.forEach((k) => union.add(k));
+      if (paraHits[j].hasStart) hasStart = true;
+    }
+    const cov = union.size;
+    if (cov < 4) continue;
+    const dist = i >= cursor ? i - cursor : cursor - i + paras.length;
+    const cand = { winIdx: i, cov, hasStart, dist };
+    if (!best) { best = cand; continue; }
+    if (cand.hasStart !== best.hasStart) { if (cand.hasStart) best = cand; continue; }
+    if (cand.cov > best.cov || (cand.cov === best.cov && cand.dist < best.dist)) best = cand;
+  }
+  if (!best) return null;
+
+  // 落點段：視窗內首個含句首詞組的段落；無句首命中時取單段覆蓋最高者
+  let bestIdx = best.winIdx;
+  if (best.hasStart) {
+    for (let j = best.winIdx; j < Math.min(best.winIdx + WIN, paras.length); j++) {
+      if (paraHits[j].hasStart) { bestIdx = j; break; }
+    }
+  } else {
+    let bc = -1;
+    for (let j = best.winIdx; j < Math.min(best.winIdx + WIN, paras.length); j++) {
+      if (paraHits[j].covered.size > bc) { bc = paraHits[j].covered.size; bestIdx = j; }
     }
   }
 
-  if (bestIdx === null) return null;
-  return { idx: bestIdx, phrase: bestPhrase, paragraph: paras[bestIdx] };
+  return { idx: bestIdx, phrase: paraHits[bestIdx].longest, len: best.cov, paragraph: paras[bestIdx] };
 }
 
 function buildSilentCommentaryRefForSentences(sentenceTexts, cursorHint = null) {
