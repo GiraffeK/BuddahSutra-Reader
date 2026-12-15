@@ -1,0 +1,5255 @@
+{
+  "schema_version": "1.0",
+  "sutra_id": "T13n0411",
+  "fascicle": 3,
+  "entries": {
+    "T13n0411_003_p0008_s001": {
+      "sentence_id": "T13n0411_003_p0008_s001",
+      "source_text": "「利慧修定者，安住不放逸，為住勝義諦？",
+      "source_hash": "sha256:8db8d5790571",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「利慧的修定者，安住於不放逸，是住勝義諦嗎？",
+            "colloquial_translation": "「有銳利智慧的修定者，安住不放逸，是住勝義諦嗎？",
+            "dharma_analysis": "天藏總問第一問：修定者安住不放逸，究竟是住勝義諦，還是依止生死？夢參講述說，不放逸包括不掉舉、不昏沉，利慧修定者是否住勝義諦正是所問。心性上，問題的關鍵在「安住」的對象：心安住於定相，仍是生死邊；安住於勝義，才是解脫邊——修定先須辨明所住。",
+            "terms": [
+              {
+                "term": "勝義諦",
+                "explanation": "第一義諦，諸法實相的究竟真理，與世俗諦相對。"
+              },
+              {
+                "term": "不放逸",
+                "explanation": "精勤警覺、不掉舉不昏沉的修行態度。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s002": {
+      "sentence_id": "T13n0411_003_p0008_s002",
+      "source_text": "為依止生死？",
+      "source_hash": "sha256:f5221455490b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "還是依止於生死呢？",
+            "colloquial_translation": "還是依止生死？",
+            "dharma_analysis": "與前句成對：修定者的安住，另一可能是依止生死流轉。夢參講述說，問者問修定者是依止勝義還是依止生死流。心性上，依止之心若未斷，定修得再深也只是生死中的定——依止處決定修行的歸宿，這是無依行品的總問題。",
+            "terms": [
+              {
+                "term": "依止生死",
+                "explanation": "依託生死流轉而安住，心仍繫縛於生死。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s003": {
+      "sentence_id": "T13n0411_003_p0008_s003",
+      "source_text": "晝夜於法義，精勤而誦習，為渡煩惱海？",
+      "source_hash": "sha256:6e899f06007d",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "晝夜於法義，精勤地誦習，是為渡煩惱海嗎？",
+            "colloquial_translation": "晝夜於法義精勤誦習，是為渡煩惱海嗎？",
+            "dharma_analysis": "第二問轉到誦習：晝夜精勤誦習法義，是否真能渡煩惱海？夢參講述說，經中含第一義諦，誦習者是否渡煩惱海正是所問，並以念經散亂為例說明雜染心之難。心性上，誦習若口念心散，法義不入心，煩惱海依然在前——渡海靠的是心與法義相應，不是誦習的數量。",
+            "terms": [
+              {
+                "term": "法義",
+                "explanation": "佛法經文所含的義理，第一義諦。"
+              },
+              {
+                "term": "煩惱海",
+                "explanation": "煩惱廣大如海，眾生沉溺其中不得出。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s004": {
+      "sentence_id": "T13n0411_003_p0008_s004",
+      "source_text": "為退墮惡趣？",
+      "source_hash": "sha256:c316f2fb7050",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "還是退墮於惡趣呢？",
+            "colloquial_translation": "還是退墮惡趣？",
+            "dharma_analysis": "誦習的另一可能：不但不渡海，反而退墮惡趣。夢參講述說，這與修定之問同義，誦習修慧者也可能退墮。心性上，誦習若雜染心行之——口念心亂、乃至背熟後更散亂——功德雖有，退墮之險也在；問者把兩極並舉，逼修行者檢視自心。",
+            "terms": [
+              {
+                "term": "退墮惡趣",
+                "explanation": "修行退失、墮入惡道。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s005": {
+      "sentence_id": "T13n0411_003_p0008_s005",
+      "source_text": "勇猛勤營福，為定趣涅槃？",
+      "source_hash": "sha256:2b71af6438ce",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "勇猛地勤營福，是定趣於涅槃嗎？",
+            "colloquial_translation": "勇猛勤奮地營福，是定趣涅槃嗎？",
+            "dharma_analysis": "第三問轉到營福：勇猛營福者，是否能以福德趣向涅槃？夢參講述說，營福業的眾生是否能以福德力量趣向涅槃正是所問。心性上，福德能感善趣，卻未必能趣涅槃：營福之心若雜染求報，福只是生死中的資糧；心淨而營福，福才成涅槃之因。",
+            "terms": [
+              {
+                "term": "營福",
+                "explanation": "經營福業，作布施、佛事等積福之事。"
+              },
+              {
+                "term": "定趣涅槃",
+                "explanation": "決定趣向涅槃解脫。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s006": {
+      "sentence_id": "T13n0411_003_p0008_s006",
+      "source_text": "為處生死中，退墮於惡趣？",
+      "source_hash": "sha256:c822242aa32a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "還是處於生死中，退墮於惡趣呢？",
+            "colloquial_translation": "還是處生死中，退墮於惡趣？",
+            "dharma_analysis": "營福的另一可能：處生死中退墮惡趣。夢參講述說，營福者可能仍處生死、退墮惡趣。心性上，福業若以雜染心營之，福盡還墮；問者三問並舉——定、誦、福皆有出與墮兩途，決定處不在行門，而在行者之心淨染。",
+            "terms": [
+              {
+                "term": "處生死中",
+                "explanation": "安住於生死流轉之中，未得解脫。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s007": {
+      "sentence_id": "T13n0411_003_p0008_s007",
+      "source_text": "聰慧剎帝利，成就十種輪，為沈生死中？",
+      "source_hash": "sha256:a493a65efb28",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "聰慧的剎帝利，成就了十種輪，是沈於生死中嗎？",
+            "colloquial_translation": "聰慧的剎帝利成就十種輪，是沉生死中嗎？",
+            "dharma_analysis": "第四問回到十輪品的剎帝利王：成就十王輪者，是否仍沉生死？夢參講述說，剎帝利成就十王輪、登金輪王位，他還是在生死中浮沉還是當升佛果正是所問。心性上，世間輪王之德再圓滿，若心未出世，仍是生死中的成就——王輪與佛輪的差距在此被點出。",
+            "terms": [
+              {
+                "term": "十種輪",
+                "explanation": "剎帝利王的十種王輪，世間治國之德。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s008": {
+      "sentence_id": "T13n0411_003_p0008_s008",
+      "source_text": "為當升佛果？",
+      "source_hash": "sha256:266b75d4f634",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "還是當升於佛果呢？",
+            "colloquial_translation": "還是當升佛果？",
+            "dharma_analysis": "與前句成對：成就十王輪者，另一可能是當升佛果。夢參講述說，問者問輪王是沉生死還是成佛果。心性上，升佛果的關鍵不在王輪的圓滿，而在心是否由世間善轉向出世解脫；十王輪是佛十輪的喻，喻圓滿不等于法圓滿——問者在此逼出世出世之辨。",
+            "terms": [
+              {
+                "term": "升佛果",
+                "explanation": "成就佛果，證得無上菩提。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0008_s009": {
+      "sentence_id": "T13n0411_003_p0008_s009",
+      "source_text": "雜染心難伏，諸煩惱所亂，以何淨其心，修定福誦業？」",
+      "source_hash": "sha256:9c648bc334d2",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "雜染心難以調伏，被諸煩惱所擾亂，以何淨其心，修定、福、誦業呢？」",
+            "colloquial_translation": "雜染心難以調伏，被諸煩惱擾亂，以何淨其心，修定、福、誦業呢？」",
+            "dharma_analysis": "總問收束：定、誦、福三業的成敗，歸根在雜染心難伏、煩惱擾亂；以何淨心，是全品的總問題。夢參講述說，雜染心是善惡兩種心都有、不能專注一境，以何方法使心清淨修定修福，正是問者之意。心性上，這一句把前四問收攝為一：心淨則三業皆出，心染則三業皆墮——淨心之法，是無依行品將要開示的答案。此句為無依行品總綱，故法義從長。",
+            "terms": [
+              {
+                "term": "雜染心",
+                "explanation": "善惡雜染、不能專注一境的心。"
+              },
+              {
+                "term": "淨其心",
+                "explanation": "使心清淨，去除煩惱擾亂。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s001": {
+      "sentence_id": "T13n0411_003_p0010_s001",
+      "source_text": "「善男子！",
+      "source_hash": "sha256:838b38a80795",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「善男子啊！",
+            "colloquial_translation": "「善男子！聽著：",
+            "dharma_analysis": "佛答天藏前的呼喚：總問已提出，佛將以無依行大記別法作答。呼喚喚聽者注意，答案不在三業本身，而在行法有依無依。呼喚之後的答覆，將以三世諸佛共同宣說的記別法，點出行法有依無依的判準。",
+            "terms": [
+              {
+                "term": "善男子",
+                "explanation": "佛對聽法者的親切稱呼，指具善根、堪受教法的男子。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s002": {
+      "sentence_id": "T13n0411_003_p0010_s002",
+      "source_text": "有大記別法名無依行，過去一切諸佛世尊，為欲成熟諸有情故、為令厭離生死法故、為令除斷業煩惱故、為令三乘速圓滿故，宣說住持此無依行大記別法。",
+      "source_hash": "sha256:10a3033a1264",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "有大記別法名為無依行，過去一切諸佛世尊，為欲成熟諸有情的緣故、為令厭離生死法的緣故、為令除斷業煩惱的緣故、為令三乘速圓滿的緣故，宣說住持此無依行大記別法。",
+            "colloquial_translation": "有大記別法名為無依行；過去一切諸佛世尊，為成熟眾生、令厭離生死、令除斷業煩惱、令三乘速圓滿，宣說住持此無依行大記別法。",
+            "dharma_analysis": "夢參講述說，大記別是授記之法，過去諸佛皆為成熟有情、斷業煩惱、圓滿三乘而宣說無依行。心性上，無依行是行法無善根所依：過去諸佛早已指出，修行成敗繫於有依無依——此法是三世諸佛共同的診斷。",
+            "terms": [
+              {
+                "term": "大記別法",
+                "explanation": "佛授記、記別未來成佛等事的大法。"
+              },
+              {
+                "term": "無依行",
+                "explanation": "行法時無善法所依止，修行不能成就善根功德。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s003": {
+      "sentence_id": "T13n0411_003_p0010_s003",
+      "source_text": "現在十方諸佛世尊，亦為成熟諸有情故、為令厭離生死法故、為令除斷業煩惱故、為令三乘速圓滿故，宣說住持此無依行大記別法。",
+      "source_hash": "sha256:c1b8eeebf5ed",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "現在十方諸佛世尊，也為成熟諸有情的緣故、為令厭離生死法的緣故、為令除斷業煩惱的緣故、為令三乘速圓滿的緣故，宣說住持此無依行大記別法。",
+            "colloquial_translation": "現在十方諸佛世尊，也為成熟眾生、令厭離生死、令除斷業煩惱、令三乘速圓滿，宣說住持此無依行大記別法。",
+            "dharma_analysis": "夢參講述說，現在十方諸佛亦同宣說此法，三世諸佛皆然。心性上，現在諸佛的宣說說明無依行之病不分時代：當下修行者若行法無依，結局與過去無異——此句把古法拉到當下，令讀者自檢。",
+            "terms": [
+              {
+                "term": "住持",
+                "explanation": "住持護持正法，令法久住。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s004": {
+      "sentence_id": "T13n0411_003_p0010_s004",
+      "source_text": "未來一切諸佛世尊，亦為成熟諸有情故、為令厭離生死法故、為令除斷業煩惱故、為令三乘速圓滿故，宣說住持此無依行大記別法。",
+      "source_hash": "sha256:89b463c538f1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "未來一切諸佛世尊，也為成熟諸有情的緣故、為令厭離生死法的緣故、為令除斷業煩惱的緣故、為令三乘速圓滿的緣故，宣說住持此無依行大記別法。",
+            "colloquial_translation": "未來一切諸佛世尊，也為成熟眾生、令厭離生死、令除斷業煩惱、令三乘速圓滿，宣說住持此無依行大記別法。",
+            "dharma_analysis": "夢參講述說，未來諸佛亦宣說此法，正法、像法、末法皆是記別的涵義。心性上，三世並舉是說此法則超越時空：心性修行的依止法則古今不變——未來修行者亦當以有依行自勉，末法眾生尤須記取。",
+            "terms": [
+              {
+                "term": "三乘速圓滿",
+                "explanation": "聲聞、緣覺、菩薩三乘速得圓滿成就。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s005": {
+      "sentence_id": "T13n0411_003_p0010_s005",
+      "source_text": "汝於過去諸如來所，已具得聞此無依行大記別法。",
+      "source_hash": "sha256:0d12439d29ae",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "你在過去諸位如來那裡，已經完整聽聞了這個無依行大記別法。",
+            "colloquial_translation": "你過去在諸佛座前，早就把這套無依行大記別法聽得齊全了。",
+            "dharma_analysis": "過去諸佛面前已聞此法，今再請問，不是為自己求新知，而是為末世眾生重開此門。夢參講述指出，天藏大梵天早已親歷雜染心難伏的經驗，這一問是把自身體證化為眾生的路標。聞法若只積知識而不回照自心，舊聞難成新悟。",
+            "terms": [
+              {
+                "term": "無依行",
+                "explanation": "行法時善根功德無所依處的狀態，此處指使修行不能生功德的種種行法。"
+              },
+              {
+                "term": "大記別法",
+                "explanation": "記別即授記、預言；大記別法指佛對未來眾生修行成敗所作的大授記之法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s006": {
+      "sentence_id": "T13n0411_003_p0010_s006",
+      "source_text": "我於今者亦為成熟諸有情故、為令厭離生死法故、為令除斷業煩惱故、為令三乘速圓滿故，宣說住持此無依行大記別法。",
+      "source_hash": "sha256:3d326bee1b6a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "我如今也為了成熟諸有情的緣故、為了令厭離生死法的緣故、為了令除斷業煩惱的緣故、為了令三乘迅速圓滿的緣故，宣說住持這個無依行大記別法。",
+            "colloquial_translation": "我現在也同樣宣說並住持這套無依行大記別法，目的有四：成熟眾生、使人厭離生死、斷除業與煩惱、讓三乘修行快速圓滿。",
+            "dharma_analysis": "四個「為令」是本品的發心座標：成熟有情是果，厭離生死是轉向，除斷業煩惱是下手，三乘速圓滿是歸宿。夢參講述說，三世諸佛皆為讓眾生斷業斷惑、離生死證涅槃而宣說此法。讀者對照自心：我修行是為成熟自他，還是為增益我執？",
+            "terms": [
+              {
+                "term": "成熟諸有情",
+                "explanation": "使眾生善根成熟、堪受解脫之法。"
+              },
+              {
+                "term": "三乘",
+                "explanation": "聲聞乘、緣覺乘、菩薩乘三種趣向解脫的修行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s007": {
+      "sentence_id": "T13n0411_003_p0010_s007",
+      "source_text": "汝應諦聽！",
+      "source_hash": "sha256:0679d51eeb60",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "你應當諦實聽聞！",
+            "colloquial_translation": "你要真切地聽進去！",
+            "dharma_analysis": "「諦聽」不是耳朵接收聲音，而是如理聽聞：聽時不以成見先行判斷，讓法義直入自心。夢參講述強調，佛對十地菩薩也說諦聽、如理聽，因為聞慧是一切修行的入口，不聞則無從思惟，更無從修證。心散亂時聽法如水過石；諦聽的當下，心先收攝，法才有落處。",
+            "terms": [
+              {
+                "term": "諦聽",
+                "explanation": "諦實、如理地聽聞，不以妄心揀擇法義。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s008": {
+      "sentence_id": "T13n0411_003_p0010_s008",
+      "source_text": "善思念之！",
+      "source_hash": "sha256:86fe9de44efd",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "好好思惟憶念它！",
+            "colloquial_translation": "要好好想一想、記在心裡！",
+            "dharma_analysis": "聞後須思：把所聽法義在心中反覆思惟、憶持不忘，聞慧才轉成思慧。夢參講述說，聞思修三慧次第不可跳過，不思惟便成盲修，作法再勤也摸不到門路。心性開釋正在此處：思惟不是向外找答案，而是把法義照回自心，看清自己哪一念與法相違。",
+            "terms": [
+              {
+                "term": "善思念",
+                "explanation": "善加思惟憶念所聞法義，令其在心中成熟。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0010_s009": {
+      "sentence_id": "T13n0411_003_p0010_s009",
+      "source_text": "吾當為汝分別解說。」",
+      "source_hash": "sha256:917a5bf0f624",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "我將為你分別解說。」",
+            "colloquial_translation": "我來為你一項一項講清楚。」",
+            "dharma_analysis": "「分別解說」預告下文的條分縷析：十種、又十種，逐項點名。夢參講述說佛隨問答、令問者心喜，解說的目的不是炫示辯才，而是把眾生含混的雜染心逐項照破。修行最怕籠統自欺——「我大概還好」；分別解說的智慧，是把心病一條條攤開，對治才有著力點。",
+            "terms": [
+              {
+                "term": "分別解說",
+                "explanation": "逐項分別、條理分明地解說法義。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0011_s001": {
+      "sentence_id": "T13n0411_003_p0011_s001",
+      "source_text": "爾時，天藏大梵天言：「唯然。",
+      "source_hash": "sha256:6161c69e88d2",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "那時，天藏大梵天說：「是的，誠然如此。",
+            "colloquial_translation": "這時天藏大梵天回答：「是的，正是這樣。",
+            "dharma_analysis": "「唯然」是領受之詞：問者先放下自己的成見，全心承接佛的開示。夢參講述中天藏大梵天願諦聽、希望聽佛宣說，顯示求法者應有的心態——不是辯論求勝，而是虛心領受。心性上看，我慢未下，法水不入；一句唯然，正是把自心容器先倒空的功夫。",
+            "terms": [
+              {
+                "term": "天藏大梵天",
+                "explanation": "大梵天王名天藏，久植善根、住第十地的菩薩化現，為本品當機請問者。"
+              },
+              {
+                "term": "唯然",
+                "explanation": "應諾領受之詞，表誠然如是、願受教誨。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0011_s002": {
+      "sentence_id": "T13n0411_003_p0011_s002",
+      "source_text": "世尊！",
+      "source_hash": "sha256:fd4b778ef6bf",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "世尊啊！",
+            "colloquial_translation": "世尊！",
+            "dharma_analysis": "一聲「世尊」是稱呼佛的十號之一，表佛為世間所尊。短短二字，承載的是歸依的心：問者把自己安放在弟子位上，法義才有傳遞的通道。心性開釋不離稱名——稱名當下若心不在焉，只是聲音；心若真誠歸敬，稱名即是攝心歸依的實修。",
+            "terms": [
+              {
+                "term": "世尊",
+                "explanation": "佛十號之一，謂佛為世間天人所共尊敬。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0011_s003": {
+      "sentence_id": "T13n0411_003_p0011_s003",
+      "source_text": "願樂欲聞。」",
+      "source_hash": "sha256:30bc6f2b9c6f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "我願意樂意聽聞。」",
+            "colloquial_translation": "我很願意聽。」",
+            "dharma_analysis": "「願樂欲聞」三字層層加深：願是發心，樂是歡喜，欲聞是渴求。夢參講述說天藏大梵天一定照佛囑託、願諦聽，希望聽到佛說。求法的心若只是禮貌性的「聽聽看」，法義入耳不入心；願樂欲聞的渴切，本身就是善根成熟的相狀，也是聽法得益的第一因。",
+            "terms": [
+              {
+                "term": "願樂欲聞",
+                "explanation": "發願、歡喜、渴求聽聞正法的心態。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s001": {
+      "sentence_id": "T13n0411_003_p0012_s001",
+      "source_text": "佛言：「大梵！",
+      "source_hash": "sha256:fbbce63b8aec",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "佛說：「大梵天啊！",
+            "colloquial_translation": "佛開口說：「大梵天！",
+            "dharma_analysis": "佛直呼「大梵」，把開示的對象定在當機者身上，也讓一切讀者自覺代入。蕅益提綱指出本品由天藏大梵天請問禪、誦、營福三業為出為墜而起，佛的回答正是對一切「雜染心修行者」的總答覆。心性上看，被佛點名的當下，就是自心被照見的當下——讀者莫作旁觀者。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王的略稱，此處指天藏大梵天。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s002": {
+      "sentence_id": "T13n0411_003_p0012_s002",
+      "source_text": "有十種無依行法。",
+      "source_hash": "sha256:5a910e55c9cc",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "有十種的無依行法。",
+            "colloquial_translation": "有十種會讓修行落空的無依行法。",
+            "dharma_analysis": "此句是本品第一組病名總標：行法本應是生功德善根的所依處，若緣念邪見、遇惡友引誘，所作便無善根可依，反生罪過。夢參講述開宗明義指出，「無依」就是行法時沒有功德善根為所依止，於是修定、誦習、營福都可能反成墮因。此為全品總綱，後文兩組十法皆從此展開。",
+            "terms": [
+              {
+                "term": "無依行法",
+                "explanation": "使修行失去善根依處、不能生成功德的種種行法。"
+              },
+              {
+                "term": "所依處",
+                "explanation": "修行功德善根所依止之處，如正見、戒律、資緣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s003": {
+      "sentence_id": "T13n0411_003_p0012_s003",
+      "source_text": "若修定者，隨有一行，尚不能成欲界善根，設使先成，尋還退失，況當能成色、無色定，乃至三乘隨成一乘。",
+      "source_hash": "sha256:54c5f05ca4ff",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若是修定的人，隨有一種行法，尚且不能成就欲界善根，假使先前成就，很快又退失，何況能成就色界、無色界定，乃至三乘隨成一乘。",
+            "colloquial_translation": "修定的人只要沾上一種這種行法，連欲界的善根都成就不了；就算以前成就過，也會很快退失，更別說成就色界、無色界的禪定，乃至成就三乘中的任何一乘了。",
+            "dharma_analysis": "一句話立下全品的判準：無依行之害不在「進步慢」，而在「根基崩」——欲界善根尚不能成，已成的也退失。夢參講述以逆水行舟喻之：未達不退位者一懈怠便退，福報善根不是無限量，今生不修今生即耗損。此句為第一組十法樞紐：先看清「退失」的嚴重，才肯逐項自檢。",
+            "terms": [
+              {
+                "term": "欲界善根",
+                "explanation": "欲界中能感人天福報的善業根基，是修定的最低成就。"
+              },
+              {
+                "term": "色、無色定",
+                "explanation": "色界四禪與無色界四空定的合稱，為三界定境。"
+              },
+              {
+                "term": "退失",
+                "explanation": "已成就的善根功德因放逸或惡行而喪失。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s004": {
+      "sentence_id": "T13n0411_003_p0012_s004",
+      "source_text": "何等為十？",
+      "source_hash": "sha256:bd0af9c30b82",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "哪十種呢？",
+            "colloquial_translation": "是哪十種呢？",
+            "dharma_analysis": "「何等為十」是徵問之詞，佛自問自答，把含混的警告轉成可逐項核對的清單。夢參講述說這是徵啟的意思。心性修行最怕知病名而不知病相：徵問一起，讀者便被邀請逐項對照自心——我犯的是哪一種？分別清楚，對治才開始。",
+            "terms": [
+              {
+                "term": "何等為十",
+                "explanation": "徵問「哪十種」的發問語，引出下文列舉。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s005": {
+      "sentence_id": "T13n0411_003_p0012_s005",
+      "source_text": "一者、世有一類，雖欲修定，而乏資緣，經求擾亂。",
+      "source_hash": "sha256:95be3c06610b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第一種、世間有一類人，雖然想要修定，卻缺乏資緣，被經求所擾亂。",
+            "colloquial_translation": "第一種：世上有一類人想修定，卻缺少修行的資糧條件，心被奔波求取擾得不得安寧。",
+            "dharma_analysis": "乏資緣是外緣之障：無寂靜處、無人護持、衣食無著，心便被「明日無米下鍋」的妄想佔據，定無從生。夢參講述說修定資糧有二——外在的處所衣食，與內在懺悔消業障的法資糧，缺一不可。心性上看，資緣匱乏時心攀緣求取，正是貪心借「修行需要」之名現行；先安頓資緣，才談得上攝心。",
+            "terms": [
+              {
+                "term": "資緣",
+                "explanation": "修行所需的資糧條件，包括處所、衣食、護持與法門資糧。"
+              },
+              {
+                "term": "經求擾亂",
+                "explanation": "奔波營求資緣而使心擾亂不安。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s006": {
+      "sentence_id": "T13n0411_003_p0012_s006",
+      "source_text": "二者、復有一類，雖欲修定，而犯尸羅，行諸惡行。",
+      "source_hash": "sha256:c61ac4813303",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第二種、又有一類人，雖然想要修定，卻違犯尸羅，行種種惡行。",
+            "colloquial_translation": "第二種：又有一類人想修定，卻破了戒律，做出種種惡行。",
+            "dharma_analysis": "犯尸羅是戒基之障：尸羅本是防非止惡、生善的根本，戒一破，惡行隨起，心被罪業牽引，定境如無根之木。夢參講述說，尸羅是保護修行者的，犯戒行惡而想修定是不可能的。心性上看，戒不是束縛，而是心安的護欄——心有愧疚牽掛，坐下也只是與妄念角力，先持戒清淨，定才有地基。",
+            "terms": [
+              {
+                "term": "尸羅",
+                "explanation": "梵語音譯，即戒律，防非止惡、清淨身口意的學處。"
+              },
+              {
+                "term": "惡行",
+                "explanation": "違犯戒律的身口意不善行為。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s007": {
+      "sentence_id": "T13n0411_003_p0012_s007",
+      "source_text": "三者、復有一類，雖欲修定，而顛倒見，妄執吉凶，身心剛強。",
+      "source_hash": "sha256:8f2b701f77ab",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第三種、又有一類人，雖然想要修定，卻持顛倒見，妄執吉凶，身心剛強。",
+            "colloquial_translation": "第三種：又有一類人想修定，卻抱著顛倒的見解，妄自執著吉凶禍福，身心剛強不肯受教。",
+            "dharma_analysis": "顛倒見是見解之障：把吉凶歸於方位格局，不信善惡因果，心被外境牽著走，身心剛強、拒絕正見。夢參講述指出，吉人處惡地惡地也變吉，一切在人不在處所；顛倒見的根是因果顛倒。心性上看，妄執吉凶是把自心的安危交給外境，定力未生先被恐懼與貪求佔滿——正見一起，心才肯安住。",
+            "terms": [
+              {
+                "term": "顛倒見",
+                "explanation": "顛倒因果的錯誤見解，如妄執吉凶由外境決定。"
+              },
+              {
+                "term": "妄執吉凶",
+                "explanation": "虛妄執著吉凶禍福的徵兆，不信善惡因果。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s008": {
+      "sentence_id": "T13n0411_003_p0012_s008",
+      "source_text": "四者、復有一類，雖欲修定，而心掉動，不順賢聖，諸根輕躁。",
+      "source_hash": "sha256:3335d53427e8",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第四種、又有一類人，雖然想要修定，卻心掉動，不順從賢聖，諸根輕躁。",
+            "colloquial_translation": "第四種：又有一類人想修定，卻心浮動不安，不順從賢聖的教導，諸根輕浮躁動。",
+            "dharma_analysis": "心掉動是散亂之障：掉舉使心如猿攀緣，六根向外尋伺，身體坐不下去。夢參講述說修定須收攝六根、尋寂靜處，眼耳對境要靜下來，否則定修不下去。心性上看，掉動的根是心不甘寂寞、向外找刺激；順賢聖教導收攝諸根，正是把心從外境收回自心的第一步。",
+            "terms": [
+              {
+                "term": "掉動",
+                "explanation": "心掉舉浮動、妄念紛飛不能安住的狀態。"
+              },
+              {
+                "term": "諸根輕躁",
+                "explanation": "眼耳鼻舌身意諸根輕浮躁動，向外攀緣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s009": {
+      "sentence_id": "T13n0411_003_p0012_s009",
+      "source_text": "五者、復有一類，雖欲修定，而離間語破亂彼此。",
+      "source_hash": "sha256:1ab358cf0ca0",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第五種、又有一類人，雖然想要修定，卻以離間語破亂彼此。",
+            "colloquial_translation": "第五種：又有一類人想修定，卻說挑撥離間的話，破壞彼此的和合。",
+            "dharma_analysis": "離間語是口業之障：挑撥是非、破壞他人和合，表面是言語，根子是嫉妒與爭勝之心。夢參講述說，看人家好了便生嫉妒、在中間造謠生事，正是離間語的病根。心性上看，口業不清淨，心便被是非佔據，定中浮現的盡是人我計較；修定先修口——不破人和合，心才有和合的定境。",
+            "terms": [
+              {
+                "term": "離間語",
+                "explanation": "挑撥離間、破壞他人和合的言語，十不善業之一。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s010": {
+      "sentence_id": "T13n0411_003_p0012_s010",
+      "source_text": "六者、復有一類，雖欲修定，而麁惡語毀罵賢聖。",
+      "source_hash": "sha256:db238a371479",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第六種、又有一類人，雖然想要修定，卻以麁惡語毀罵賢聖。",
+            "colloquial_translation": "第六種：又有一類人想修定，卻用粗惡的言語毀謗辱罵賢聖。",
+            "dharma_analysis": "麁惡語毀罵賢聖，是口業中最傷福德的一種：毀罵的對象是賢聖，斷的是自己的福田與善緣。夢參講述指出，粗惡語背後常藏爭名爭利之心，並非無故罵人。心性上看，毀罵賢聖是瞋心與慢心同時現行——見人勝己便不平；定力生於柔和恭敬的心，口出惡言者，心先自傷。",
+            "terms": [
+              {
+                "term": "麁惡語",
+                "explanation": "粗暴惡毒、傷人的言語，即惡口。"
+              },
+              {
+                "term": "毀罵賢聖",
+                "explanation": "毀謗辱罵賢人聖者，斷自身福德善緣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s011": {
+      "sentence_id": "T13n0411_003_p0012_s011",
+      "source_text": "七者、復有一類，雖欲修定，而雜穢語及虛誑語。",
+      "source_hash": "sha256:2039c01f9219",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第七種、又有一類人，雖然想要修定，卻說雜穢語及虛誑語。",
+            "colloquial_translation": "第七種：又有一類人想修定，卻說雜穢無義的話和虛假欺誑的話。",
+            "dharma_analysis": "雜穢語與虛誑語，一是綺語閒談耗散心力，一是妄語欺人損壞誠信，兩者都使心失去真誠與專注。夢參講述說，雜穢語是無意義的閒聊再加上不乾淨的話，虛誑語是說假話騙人。心性上看，言語散漫的心，定中也散漫；口業歸於誠實簡淨，心才收得住、定得下。",
+            "terms": [
+              {
+                "term": "雜穢語",
+                "explanation": "雜亂污穢、無意義的言語，即綺語。"
+              },
+              {
+                "term": "虛誑語",
+                "explanation": "虛假欺誑的言語，即妄語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s012": {
+      "sentence_id": "T13n0411_003_p0012_s012",
+      "source_text": "八者、復有一類，雖欲修定，而懷貪嫉於他所得利養、恭敬，心不歡悅。",
+      "source_hash": "sha256:3fcfba68f8f6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第八種、又有一類人，雖然想要修定，卻懷貪嫉，對於他人所得的利養、恭敬，心不歡悅。",
+            "colloquial_translation": "第八種：又有一類人想修定，卻懷著貪心與嫉妒，看到別人得到利養恭敬，心裡不歡喜。",
+            "dharma_analysis": "貪嫉是意業之障：自己貪而不得，見人得利養恭敬便嫉妒不悅，隨喜心全失。夢參講述說，嫉妒者不但不隨喜，反生障礙破壞之心。心性上看，嫉妒是把他人的福報看成自己的損失，心量被「我」佔滿；定力需要寬廣隨喜的心——見人得益而歡喜，心才容得下定境的安穩。",
+            "terms": [
+              {
+                "term": "貪嫉",
+                "explanation": "貪求而不得、嫉妒他人所得的煩惱。"
+              },
+              {
+                "term": "利養",
+                "explanation": "物質供養與利益受用。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s013": {
+      "sentence_id": "T13n0411_003_p0012_s013",
+      "source_text": "九者、復有一類，雖欲修定，而懷瞋忿於諸有情，心常憤恚。",
+      "source_hash": "sha256:039a3bd95121",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第九種、又有一類人，雖然想要修定，卻懷瞋忿，對於諸有情，心常憤恚。",
+            "colloquial_translation": "第九種：又有一類人想修定，卻懷著瞋恨忿怒，對一切眾生心裡常生憤恚。",
+            "dharma_analysis": "瞋忿是意業中最燒心的障：看人不順、看事不順，瞋在心、忿顯於相，常懷憤恚。夢參講述以憤世嫉俗喻之——不涉利害也對眾生常生忿恨。心性上看，瞋心如火，定境如水，火在心頭水無從積聚；修定先修慈忍，把對眾生的憤恚轉成憐憫，定才有清涼的地基。",
+            "terms": [
+              {
+                "term": "瞋忿",
+                "explanation": "瞋恨與忿怒的煩惱，瞋藏於心、忿顯於相。"
+              },
+              {
+                "term": "憤恚",
+                "explanation": "憤怒惱恨的心行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s014": {
+      "sentence_id": "T13n0411_003_p0012_s014",
+      "source_text": "十者、復有一類，雖欲修定，而懷邪見撥無因果。",
+      "source_hash": "sha256:d5f37d9221e1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第十種、又有一類人，雖然想要修定，卻懷邪見，撥無因果。",
+            "colloquial_translation": "第十種：又有一類人想修定，卻懷著邪見，否定因果報應。",
+            "dharma_analysis": "邪見撥無因果是見惑之根：不信作善得善報、作惡受惡報，修行的方向盤便被拆掉，定再深也只是無根的靜。夢參講述說，邪見即愚痴，撥無因果是貪瞋痴三毒中痴的現行。心性上看，斷因果見者心無敬畏、行無準繩；先立正見知因果，定力才有歸向解脫的羅盤。",
+            "terms": [
+              {
+                "term": "邪見",
+                "explanation": "否定因果、不信善惡報應的錯誤見解。"
+              },
+              {
+                "term": "撥無因果",
+                "explanation": "撥除否定善惡因果報應，屬斷見。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s015": {
+      "sentence_id": "T13n0411_003_p0012_s015",
+      "source_text": "大梵！",
+      "source_hash": "sha256:29c17bee04e1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "大梵天啊！",
+            "colloquial_translation": "大梵天！",
+            "dharma_analysis": "十法列完，佛再呼「大梵」收束：這不是知識清單，而是要當機者當下對照自心。心性修行中，聽法若無「這正是我」的自覺，清單只是清單；一聲呼喚把聽者拉回自心——十種之中，我中了哪幾種？自檢的心一起，開示才完成它的工作。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王的略稱，此處指天藏大梵天。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s016": {
+      "sentence_id": "T13n0411_003_p0012_s016",
+      "source_text": "當知是名十種無依行法。",
+      "source_hash": "sha256:40e18a3ee359",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "應當知道，這就名為十種無依行法。",
+            "colloquial_translation": "要知道，這些就叫做十種無依行法。",
+            "dharma_analysis": "「當知是名」是結名之句：十種病相合稱無依行法，病名既立，對治便有總綱。夢參講述說，無依就是行法時不依善法、沒有善法所依，所作反成惡業。心性上看，結名不是標籤，而是提醒修行者：資緣、戒、見、口、意任一處失依，修行整體便失去依止——依處要全，心才安。",
+            "terms": [
+              {
+                "term": "無依行法",
+                "explanation": "使修行失去善根依處的十種行法之總名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0012_s017": {
+      "sentence_id": "T13n0411_003_p0012_s017",
+      "source_text": "若修定者，隨有一行，尚不能成欲界善根，設使先成，尋還退失，況當能成色、無色定，乃至三乘隨成一乘。",
+      "source_hash": "sha256:54c5f05ca4ff",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若是修定的人，隨有一種行法，尚且不能成就欲界善根，假使先前成就，很快又退失，何況能成就色界、無色界定，乃至三乘隨成一乘。",
+            "colloquial_translation": "修定的人只要犯上其中一種，連欲界善根都成不了；先前成過的也會很快退失，更不用說色界、無色界定和三乘果位了。",
+            "dharma_analysis": "十法列完，佛重述判準，與開頭首尾呼應：不是十種全犯才墮，隨有一種便足以退失。夢參講述說，依三寶、信因果、隨作隨懺便是有依，功德不退；反之，隨懺隨犯而不改，善根如漏器盛水。心性上看，重述是加深警覺——讀者逐項對照後，更知「隨有一行」的分量，不敢輕忽任一小障。",
+            "terms": [
+              {
+                "term": "欲界善根",
+                "explanation": "欲界中能感人天福報的善業根基。"
+              },
+              {
+                "term": "退失",
+                "explanation": "已成就的善根功德因惡行或放逸而喪失。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s001": {
+      "sentence_id": "T13n0411_003_p0013_s001",
+      "source_text": "「復次，大梵！",
+      "source_hash": "sha256:d1aea3981ff6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「再說，大梵天啊！",
+            "colloquial_translation": "「再者，大梵天！",
+            "dharma_analysis": "「復次」開啟第二組十法：第一組偏重戒、見、口、意的粗障，第二組轉入更細微的「樂著」。夢參講述說前面十法是初行，還有十法使深定亦退。心性次第上看，粗障易見、樂著難覺——修行愈深入，障礙愈細微，此句是提醒讀者：過了第一關，還有更隱蔽的心病要照破。",
+            "terms": [
+              {
+                "term": "復次",
+                "explanation": "再說、其次，開啟下文的轉折語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s002": {
+      "sentence_id": "T13n0411_003_p0013_s002",
+      "source_text": "又有十種無依行法。",
+      "source_hash": "sha256:960d24be6e0b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "又還有十種無依行法。",
+            "colloquial_translation": "還有另外十種無依行法。",
+            "dharma_analysis": "第二組十法的總標：障礙從「犯戒造惡」轉為「樂著五欲與尋伺」，病相更細、更貼近修定者的日常。夢參講述說，這十法具足一種，連過去生所成就的深定也會退失。心性上看，樂著是貪心的溫和版——不覺得自己在犯錯，只覺得「喜歡而已」；正因不自覺，才是最難斷的定障。",
+            "terms": [
+              {
+                "term": "無依行法",
+                "explanation": "使修行失去善根依處的種種行法。"
+              },
+              {
+                "term": "樂著",
+                "explanation": "心樂於某境而耽著不捨的貪著。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s003": {
+      "sentence_id": "T13n0411_003_p0013_s003",
+      "source_text": "若修定者、隨有一行，終不能成諸三摩地，設使先成，尋還退失。",
+      "source_hash": "sha256:e7c032b78ab4",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若是修定的人，隨有一種行法，終究不能成就諸三摩地，假使先前成就，很快又退失。",
+            "colloquial_translation": "修定的人只要沾上一種，終究成就不了各種三摩地；就算以前成就過，也會很快退失。",
+            "dharma_analysis": "第二組的判準比第一組更深：第一組壞的是欲界善根，這一組壞的是三摩地本身——深定亦不能成、已成亦退。夢參講述說，三摩地即三昧深定，隨有一法便舍掉退墮。心性上看，樂著與定是水火：心一向外樂著某境，定境便漏一分；此句為第二組樞紐，先立判準再逐項點名。",
+            "terms": [
+              {
+                "term": "三摩地",
+                "explanation": "梵語音譯，即三昧，心專注一境的深定。"
+              },
+              {
+                "term": "退失",
+                "explanation": "已成就的定境功德因樂著而喪失。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s004": {
+      "sentence_id": "T13n0411_003_p0013_s004",
+      "source_text": "何等為十？",
+      "source_hash": "sha256:bd0af9c30b82",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "哪十種呢？",
+            "colloquial_translation": "是哪十種呢？",
+            "dharma_analysis": "再次徵問，把第二組的十種樂著逐項攤開。與第一組的徵問不同：這次要照破的不是明顯的惡行，而是修行者自以為無傷大雅的喜好。夢參講述說這十種名詞會一個一個解釋。心性上看，徵問在此是邀請自省：我日常樂著的是什麼？答案往往比戒律清單更誠實。",
+            "terms": [
+              {
+                "term": "何等為十",
+                "explanation": "徵問「哪十種」的發問語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s005": {
+      "sentence_id": "T13n0411_003_p0013_s005",
+      "source_text": "一者、樂著事業。",
+      "source_hash": "sha256:82ace26d7d6f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第一種、樂著事業。",
+            "colloquial_translation": "第一種：耽著於事業經營。",
+            "dharma_analysis": "樂著事業，是心被世間事務佔滿：經營籌劃、奔忙應酬，坐下也停不下盤算。夢參講述把此列為使深定退失的首法。心性上看，事業本身非惡，樂著才是病——心以「有事做」逃避寂靜，定境需要的無事之心便無從生起；放下事業的牽掛半刻，心才有入定的空隙。",
+            "terms": [
+              {
+                "term": "樂著事業",
+                "explanation": "心耽著於世間事業經營，事務佔滿心念。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s006": {
+      "sentence_id": "T13n0411_003_p0013_s006",
+      "source_text": "二者、樂著談論。",
+      "source_hash": "sha256:e6ee0777752d",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第二種、樂著談論。",
+            "colloquial_translation": "第二種：耽著於談論閒聊。",
+            "dharma_analysis": "樂著談論，是口舌的樂著：喜歡議論、閒談、說長道短，心隨言語流轉不停。夢參講述將談論與事業、睡眠並列為退失深定的樂著。心性上看，談論之樂是心不甘寂寞的出口——嘴停了心還在續講；修定先學止語，讓言語的慣性停下來，心的聲音才聽得見。",
+            "terms": [
+              {
+                "term": "樂著談論",
+                "explanation": "心耽著於談話議論，口舌不停、心隨言轉。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s007": {
+      "sentence_id": "T13n0411_003_p0013_s007",
+      "source_text": "三者、樂著睡眠。",
+      "source_hash": "sha256:ed3a86bab66a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第三種、樂著睡眠。",
+            "colloquial_translation": "第三種：耽著於睡眠。",
+            "dharma_analysis": "樂著睡眠是昏沉蓋的現行：以睡逃避精進，心沉沒於無記，定慧無從生起。夢參講述說睡眠是懈怠，把好時間都耽誤了，修定者初夜後夜當舍睡眠精進修學。心性上看，睡眠之樂是心向內塌陷的安逸——與掉舉的外散正相反，兩者同樣使心不能安住一境；醒覺提起，定才有明亮的底子。",
+            "terms": [
+              {
+                "term": "樂著睡眠",
+                "explanation": "心耽著睡眠，以昏沉逃避精進。"
+              },
+              {
+                "term": "昏沉",
+                "explanation": "心沉沒無記、不能明覺的狀態，五蓋之一。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s008": {
+      "sentence_id": "T13n0411_003_p0013_s008",
+      "source_text": "四者、樂著營求。",
+      "source_hash": "sha256:646633b094d3",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第四種、樂著營求。",
+            "colloquial_translation": "第四種：耽著於營求謀取。",
+            "dharma_analysis": "樂著營求，是心不斷向外謀取：求名、求利、求供養、求肯定，營求不停心不停。夢參講述在下文說，追求受用信施因緣會發起惡心心所，招致種種過罪。心性上看，營求的根是「我不足」的匱乏感——心以求取填補空虛，愈求愈空；知足少欲一立，營求的引擎便熄火，定心自安。",
+            "terms": [
+              {
+                "term": "樂著營求",
+                "explanation": "心耽著於營謀求取，名利供養無有厭足。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s009": {
+      "sentence_id": "T13n0411_003_p0013_s009",
+      "source_text": "五者、樂著艶色。",
+      "source_hash": "sha256:808ac6177473",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第五種、樂著艶色。",
+            "colloquial_translation": "第五種：耽著於美艶的色相。",
+            "dharma_analysis": "樂著艶色是眼根的貪著：美色當前，心隨色轉，定境被欲火燒穿。夢參講述把艶色列入五欲樂著，指出五欲熾盛正是末法修道難的根源。心性上看，色相本無自性，樂著是心把幻影當實有——觀色如聚沫、不淨，貪著便無所附著；眼根收攝，心才不被色塵牽走。",
+            "terms": [
+              {
+                "term": "艶色",
+                "explanation": "美艶的色相，眼根所貪著的境界。"
+              },
+              {
+                "term": "五欲",
+                "explanation": "色、聲、香、味、觸五種欲境。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s010": {
+      "sentence_id": "T13n0411_003_p0013_s010",
+      "source_text": "六者、樂著妙聲。",
+      "source_hash": "sha256:2e15ecbc0d0c",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第六種、樂著妙聲。",
+            "colloquial_translation": "第六種：耽著於美妙的聲音。",
+            "dharma_analysis": "樂著妙聲是耳根的貪著：好聽的聲音、音樂、讚美之言，心隨聲轉、患得患失。夢參講述以妙聲為五欲之一，修定者須耳聞聲而靜下來。心性上看，聲音來去無蹤，樂著它如抓水月——讚聲則喜、謗聲則怒，心全被外聲操縱；耳根安住，聞聲不隨，定境才穩。",
+            "terms": [
+              {
+                "term": "妙聲",
+                "explanation": "美妙悅耳的聲音，耳根所貪著的境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s011": {
+      "sentence_id": "T13n0411_003_p0013_s011",
+      "source_text": "七者、樂著芬香。",
+      "source_hash": "sha256:8fb24f0084bc",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第七種、樂著芬香。",
+            "colloquial_translation": "第七種：耽著於芬芳的香氣。",
+            "dharma_analysis": "樂著芬香是鼻根的貪著：香氣雖微細，卻能勾起心細膩的貪求，定中一念香想，境隨念轉。夢參講述把芬香列入五欲樂著，提醒修定者諸根皆須收攝。心性上看，香塵最細、最易被輕忽，正顯樂著的隱微——粗欲易斷，細香難覺；連一縷香氣都不取著，心才真清淨。",
+            "terms": [
+              {
+                "term": "芬香",
+                "explanation": "芬芳的香氣，鼻根所貪著的境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s012": {
+      "sentence_id": "T13n0411_003_p0013_s012",
+      "source_text": "八者、樂著美味。",
+      "source_hash": "sha256:8eec5e01e50e",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第八種、樂著美味。",
+            "colloquial_translation": "第八種：耽著於美味的食物。",
+            "dharma_analysis": "樂著美味是舌根的貪著：口腹之欲日日現行，吃時挑揀、吃後回味，心被味塵佔據。夢參講述說少欲知足、知足者常樂，貪求美食正是多欲不知足的寫照。心性上看，美味之樂短暫而強烈，食後心更散亂昏沉；飲食知量、如藥想，舌根的貪著便失去主場，定心易安。",
+            "terms": [
+              {
+                "term": "美味",
+                "explanation": "美味的食物，舌根所貪著的境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s013": {
+      "sentence_id": "T13n0411_003_p0013_s013",
+      "source_text": "九者、樂著細觸。",
+      "source_hash": "sha256:fddc009e4694",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第九種、樂著細觸。",
+            "colloquial_translation": "第九種：耽著於細滑的觸覺。",
+            "dharma_analysis": "樂著細觸是身根的貪著：柔軟舒適的觸覺、安逸的身體感受，心貪戀舒適而不肯吃修定的苦。夢參講述說，人因貪心大、未覺肉體無常，便處處為身體找舒服。心性上看，細觸之樂使人避苦就安，精進心被安逸磨鈍；看清身體是幻化無常，舒適的貪著便鬆動，定力才肯下苦功。",
+            "terms": [
+              {
+                "term": "細觸",
+                "explanation": "細滑柔軟的觸覺感受，身根所貪著的境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s014": {
+      "sentence_id": "T13n0411_003_p0013_s014",
+      "source_text": "十者、樂著尋伺。",
+      "source_hash": "sha256:acab8933cdb7",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "第十種、樂著尋伺。",
+            "colloquial_translation": "第十種：耽著於尋伺思惟。",
+            "dharma_analysis": "樂著尋伺是意根的貪著，也是十法中最細微者：心喜歡思索推求、分別計度，連修定都在「想」定。夢參講述說尋伺是追求的意思，具資緣者乃至不善尋伺皆不起。心性上看，尋伺是粗細分別心的運作，初禪尚有尋伺，定愈深尋伺愈息；樂著思惟者以思代定，永遠停在定的門外——放下思索，心才真入靜。",
+            "terms": [
+              {
+                "term": "尋伺",
+                "explanation": "尋是粗的推求，伺是細的察伺，指分別思惟的心行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s015": {
+      "sentence_id": "T13n0411_003_p0013_s015",
+      "source_text": "大梵！",
+      "source_hash": "sha256:29c17bee04e1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "大梵天啊！",
+            "colloquial_translation": "大梵天！",
+            "dharma_analysis": "第二組十法列完，佛再呼大梵收束：五欲加事業、談論、睡眠、營求、尋伺，十種樂著從身到心、由粗到細，正是修定者日常的自省地圖。心性上看，呼喚在此是把清單還給讀者自心——我樂著的是哪一項？認出自己的那一項，比背誦十項更重要。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王的略稱，此處指天藏大梵天。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s016": {
+      "sentence_id": "T13n0411_003_p0013_s016",
+      "source_text": "當知是名十種無依行法。",
+      "source_hash": "sha256:40e18a3ee359",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "應當知道，這就名為十種無依行法。",
+            "colloquial_translation": "要知道，這些也叫做十種無依行法。",
+            "dharma_analysis": "第二組結名：樂著同樣使修行無依——心依五欲而行，便不依善法而行，定功德無從生。夢參講述說，行法不依善法而作種種惡業行，就是無依。心性上看，結名的意義是把「喜好」也納入修行檢視：無依不只指造惡，凡心有所樂著而失正念處，皆是無依。",
+            "terms": [
+              {
+                "term": "無依行法",
+                "explanation": "使修行失去善根依處的十種樂著之總名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s017": {
+      "sentence_id": "T13n0411_003_p0013_s017",
+      "source_text": "若修定者隨有一行，終不能成諸三摩地，設使先成，尋還退失。",
+      "source_hash": "sha256:4be164ca898c",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若是修定的人隨有一種行法，終究不能成就諸三摩地，假使先前成就，很快又退失。",
+            "colloquial_translation": "修定的人只要有一種這種樂著，終究成就不了三摩地；先前成過的也會很快退失。",
+            "dharma_analysis": "判準重述，與第二組開頭呼應：樂著一項，定便漏一項，過去成就也保不住。夢參講述說，想求三昧深定而有樂著是不可能的，不但現生不成，過去有的也尋還退失。心性上看，重述的用意是破除「小喜好無礙大修行」的自欺——定如盛水之器，一孔之漏足以傾盡，樂著正是那一孔。",
+            "terms": [
+              {
+                "term": "三摩地",
+                "explanation": "梵語音譯，即三昧，心專注一境的深定。"
+              },
+              {
+                "term": "退失",
+                "explanation": "已成就的定境因樂著而喪失。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s018": {
+      "sentence_id": "T13n0411_003_p0013_s018",
+      "source_text": "若不能成諸三摩地，雖集所餘諸善法聚，而有是事，追求受用信施因緣，發起惡心心所有法，於諸國王、大臣等所犯諸過罪，或被呵罵、或被捶打、或被斷截肢節手足。",
+      "source_hash": "sha256:fd5603c90a1d",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若不能成就諸三摩地，雖然積集其餘諸善法聚，卻有這樣的事：追求受用信施因緣，發起惡心心所有法，於諸國王、大臣等處犯諸過罪，或被呵罵、或被捶打、或被斷截肢節手足。",
+            "colloquial_translation": "如果成就不了三摩地，就算積了其他善法，也會發生這種事：追求享用信施供養的因緣，生起惡心與相應的心所法，在國王大臣面前犯下種種過罪，有的被呵罵、有的被捶打、有的被砍斷手足肢節。",
+            "dharma_analysis": "此句揭示樂著的連鎖惡果：定不成，心便轉向追求信施受用，惡心所隨之而起，進而在王臣面前犯過受罰。夢參講述說，追求受用就是追求享受，化緣得失之間惡念生起，與心相應的忿等煩惱俱來。心性上看，定力缺席時，善法也會被貪心挪用——誦經作佛事成了謀取供養的工具，善行變質，果報自來。",
+            "terms": [
+              {
+                "term": "信施",
+                "explanation": "信眾布施供養的財物飲食。"
+              },
+              {
+                "term": "惡心心所有法",
+                "explanation": "與惡心同時相應生起的心所法，如忿、恨等煩惱。"
+              },
+              {
+                "term": "善法聚",
+                "explanation": "積集的種種善法功德。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0013_s019": {
+      "sentence_id": "T13n0411_003_p0013_s019",
+      "source_text": "由是因緣，或成重病長時受苦、或疾命終於三惡趣，隨生一所，乃至或生無間地獄，如嗢達洛迦、阿邏荼底沙、瞿波理迦、提婆達多，如是等類，退失靜慮，乃至墮於無間地獄，受無量種難忍大苦。」",
+      "source_hash": "sha256:9b2e51a3cca6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "由於這個因緣，或者成了重病長時受苦，或者很快命終，於三惡趣隨生一處，乃至或者生到無間地獄，如嗢達洛迦、阿邏荼底沙、瞿波理迦、提婆達多，如是等類，退失靜慮，乃至墮於無間地獄，受無量種難忍大苦。」",
+            "colloquial_translation": "因此有的人生了重病長久受苦，有的很快命終，墮入三惡趣中的一處，甚至生到無間地獄——就像嗢達洛迦、阿邏荼底沙、瞿波理迦、提婆達多那一類人，退失了靜慮，乃至墮入無間地獄，受無量種難以忍受的大苦。」",
+            "dharma_analysis": "此句把樂著的果報推到極致：退失靜慮者非只定功盡失，還可能重病、早死、墮三惡趣乃至無間地獄。夢參講述舉提婆達多為例：修道十二年不得道便怨懟學神通作惡，定退而業成。心性上看，舉例不是嚇人，而是照破「退失沒什麼」的輕心——定退之後心無所依，惡業便接管人生，苦果自招。",
+            "terms": [
+              {
+                "term": "三惡趣",
+                "explanation": "地獄、餓鬼、畜生三種惡道。"
+              },
+              {
+                "term": "無間地獄",
+                "explanation": "受苦無間斷的最重地獄，即阿鼻地獄。"
+              },
+              {
+                "term": "靜慮",
+                "explanation": "梵語禪那的意譯，即禪定。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s001": {
+      "sentence_id": "T13n0411_003_p0014_s001",
+      "source_text": "爾時，世尊告阿若多憍陳那言：「吾聽汝等，給阿練若修定苾芻，最上房舍、最上臥具、最上飲食，一切僧事，皆應放免。",
+      "source_hash": "sha256:b212fb2ba7ec",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "那時，世尊告訴阿若多憍陳那說：「我聽許你們，給阿練若修定苾芻最上房舍、最上臥具、最上飲食，一切僧事，皆應放免。",
+            "colloquial_translation": "這時世尊對阿若多憍陳那說：「我允許你們給在阿練若修定的比丘最好的房舍、最好的臥具、最好的飲食，一切僧團事務都應當免除。",
+            "dharma_analysis": "佛親自下令護持修定者：給最上資緣、免一切僧事，讓修定者安心辦道。夢參講述說，憍陳那是上首弟子、掌管分配，佛命他給修定比丘最好的照顧。心性上看，這是僧團制度的心性設計——先除修定者的外緣牽掛，心才有專注的可能；護持他人修定，本身就是護持自心向道。",
+            "terms": [
+              {
+                "term": "阿練若",
+                "explanation": "梵語音譯，指寂靜處、山林閒靜之處。"
+              },
+              {
+                "term": "苾芻",
+                "explanation": "梵語音譯，即比丘，受具足戒的出家男眾。"
+              },
+              {
+                "term": "放免",
+                "explanation": "免除僧團雜務勞役。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s002": {
+      "sentence_id": "T13n0411_003_p0014_s002",
+      "source_text": "所以者何？",
+      "source_hash": "sha256:44e1f92edcc6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "為什麼這樣說呢？",
+            "colloquial_translation": "這是為什麼呢？",
+            "dharma_analysis": "「所以者何」是徵問因由：佛給修定者特殊待遇，必有深意，下文即釋其故。夢參講述說這是徵啟的意思。心性上看，徵問引導讀者不只知其然、更知其所以然——理解護持修定的道理，自己護持他人與自修時才有正確的心態，不流於形式。",
+            "terms": [
+              {
+                "term": "所以者何",
+                "explanation": "徵問「為什麼這樣說」的發問語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s003": {
+      "sentence_id": "T13n0411_003_p0014_s003",
+      "source_text": "諸修定者，若乏資緣，即便發起一切惡心心所有法，不能成就諸三摩地，乃至墮於無間地獄，受無量種難忍大苦。",
+      "source_hash": "sha256:a3336f1e55af",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "諸修定者，若缺乏資緣，即便發起一切惡心心所有法，不能成就諸三摩地，乃至墮於無間地獄，受無量種難忍大苦。",
+            "colloquial_translation": "修定的人如果缺乏資緣，就會生起一切惡心與相應心所，成就不了三摩地，乃至墮入無間地獄，受無量種難忍大苦。",
+            "dharma_analysis": "此句是第一種無依行「乏資緣」的果報總釋：資緣缺，心生怨懟攀緣，惡心所俱起，定不成而墮惡趣。夢參講述以住山道友抱怨鹽少為例：資糧不足，修定者便想攀緣施主，定無從修。心性上看，怨心是定最大的內賊——外緣不順時心先起怨，定境未生已敗；安頓資緣，正是先安頓這顆易怨的心。",
+            "terms": [
+              {
+                "term": "資緣",
+                "explanation": "修行所需的資糧條件。"
+              },
+              {
+                "term": "惡心心所有法",
+                "explanation": "與惡心相應同時生起的煩惱心所。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s004": {
+      "sentence_id": "T13n0411_003_p0014_s004",
+      "source_text": "修定行者，若具資緣，諸三摩地未成能成，若先已成，終不退失，由此不起一切惡法，廣說乃至不善尋伺，往生天上證得涅槃。",
+      "source_hash": "sha256:6ab99f75fb41",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "修定行者，若具備資緣，諸三摩地未成就的能成就，若先前已成就，終究不退失，由此不起一切惡法，廣說乃至不善尋伺，往生天上證得涅槃。",
+            "colloquial_translation": "修定的人若具備資緣，沒成就的三摩地能成就，已成就的終究不退失，因此一切惡法都不生起，乃至不善的尋伺也不生，將來往生天上、證得涅槃。",
+            "dharma_analysis": "此句與前句成正反對照：具資緣則定成而不退，惡法不起，乃至細微的不善尋伺也息，終至生天證涅槃。夢參講述說，有定力心能降伏得住，一切惡法不起，進而修四禪四空、證三乘果位。心性上看，資緣具足的真義是心無外求——心安於所依，尋伺自息，定慧的次第由此展開。",
+            "terms": [
+              {
+                "term": "三摩地",
+                "explanation": "梵語音譯，即三昧深定。"
+              },
+              {
+                "term": "尋伺",
+                "explanation": "粗細分別思惟的心行。"
+              },
+              {
+                "term": "涅槃",
+                "explanation": "煩惱斷盡、生死寂滅的解脫境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s005": {
+      "sentence_id": "T13n0411_003_p0014_s005",
+      "source_text": "修定行者，若未成就諸三摩地，初夜、後夜當捨睡眠，精進修學，遠離憒閙，少欲知足，無所顧戀，一切貪、瞋、忿覆、惱害、憍慢、貢高、慳悋、嫉妬、離間、麁惡、虛誑、雜穢、一切人間嬉戲、放逸，皆悉遠離。",
+      "source_hash": "sha256:3d8f2441c8be",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "修定行者，若未成就諸三摩地，初夜、後夜應當捨棄睡眠，精進修學，遠離憒閙，少欲知足，無所顧戀，一切貪、瞋、忿覆、惱害、憍慢、貢高、慳悋、嫉妒、離間、麁惡、虛誑、雜穢、一切人間嬉戲、放逸，皆悉遠離。",
+            "colloquial_translation": "修定的人若還沒成就三摩地，初夜和後夜應當捨棄睡眠，精進修學，遠離喧鬧，少欲知足、無所貪戀；一切貪、瞋、忿覆、惱害、憍慢、貢高、慳吝、嫉妒、離間、粗惡、虛誑、雜穢，以及一切人間的嬉戲放逸，都要全部遠離。",
+            "dharma_analysis": "此句是修定者的日課總綱：減睡、精進、遠鬧、少欲知足，再逐項遠離貪瞋慢嫉等煩惱與口業。夢參講述說，未得定者要辛苦一點，初夜後夜精進、少欲知足者常樂，並逐一解說憍慢、慳吝、嫉妒的心相。此句為修定行者相樞紐：定未成時的功夫，全在這份清單的落實——逐項對照自心，定境的地基便一寸寸築起。",
+            "terms": [
+              {
+                "term": "初夜後夜",
+                "explanation": "夜分三時之初夜與後夜，修行者於此二時精進修學。"
+              },
+              {
+                "term": "忿覆",
+                "explanation": "忿怒與覆藏過失的煩惱。"
+              },
+              {
+                "term": "少欲知足",
+                "explanation": "欲望少而知足安分，修定者的基本心態。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s006": {
+      "sentence_id": "T13n0411_003_p0014_s006",
+      "source_text": "如是行者，應受釋、梵、護世四王、轉輪王等，讚歎、禮拜、恭敬、承事奉施百千那庾多供，況剎帝利、婆羅門、茷舍、戍達羅等。",
+      "source_hash": "sha256:840f94423953",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如是行者，應受釋、梵、護世四王、轉輪王等，讚歎、禮拜、恭敬、承事奉施百千那庾多供，何況剎帝利、婆羅門、茷舍、戍達羅等。",
+            "colloquial_translation": "這樣的行者，應當接受帝釋、梵天、護世四天王、轉輪王等的讚歎、禮拜、恭敬、承事與百千那庾多的供養，何況剎帝利、婆羅門、吠舍、戍達羅等種姓的人。",
+            "dharma_analysis": "如是修定的行者，天王轉輪王尚應供養，何況人間四姓。此句表面說福田，實則肯定修定者的價值：能遠離諸障精進修定者，是世間最值得護持的人。夢參講述說，這是佛鼓勵修定的人，未得定者已應受供養，何況已得三摩地者。心性上看，供養修定者是種福田，也是隨喜定功德——見人精進修定而恭敬，自心向道之念同時被滋養。",
+            "terms": [
+              {
+                "term": "護世四王",
+                "explanation": "護持世間的四天王。"
+              },
+              {
+                "term": "那庾多",
+                "explanation": "梵語音譯，極大數目。"
+              },
+              {
+                "term": "剎帝利",
+                "explanation": "印度四姓之一，王族武士種姓。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0014_s007": {
+      "sentence_id": "T13n0411_003_p0014_s007",
+      "source_text": "未得定者，尚應受此讚歎、禮拜、恭敬、承事奉施供養，何況已得三摩地者！」",
+      "source_hash": "sha256:7a2d8ca7124e",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "未得定者，尚且應受此讚歎、禮拜、恭敬、承事奉施供養，何況已得三摩地者！」",
+            "colloquial_translation": "還沒得定的人尚且應受這樣的讚歎禮拜供養，何況已經得到三摩地的人！」",
+            "dharma_analysis": "此句以「尚應……何況」推尊修定者：未得定而精進者已堪受供養，已得定者更不待言。夢參講述提醒，供養多少也與過去善根福德有關，修慧不修福者偶有托空缽，佛的推尊是鼓勵修定而非保證福報。心性上看，恭敬修定者貴在隨喜其向道之心——隨喜心起，自心的定種同時被灌溉。",
+            "terms": [
+              {
+                "term": "三摩地",
+                "explanation": "梵語音譯，即三昧深定。"
+              },
+              {
+                "term": "承事奉施",
+                "explanation": "侍奉承事並奉上供養。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0016_s001": {
+      "sentence_id": "T13n0411_003_p0016_s001",
+      "source_text": "「修定能斷惑，餘業所不能，故修定為尊，智者應供養。」",
+      "source_hash": "sha256:e355ae060dce",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「修定能斷除惑染，其餘業行所不能，所以修定為尊，有智慧的人應當供養。」",
+            "colloquial_translation": "「修定能斷除煩惱迷惑，其他修行辦不到，所以修定最尊貴，有智慧的人應當供養修定者。」",
+            "dharma_analysis": "此頌是修定行者相的結論：斷惑唯定能辦，誦習營福皆不能及，故修定為尊。夢參講述說，惑是迷惑、無正知正見，心隨境轉便墮落；有定力則心能轉境，心能轉境即同如來。心性上看，此頌點出全品修行次第的頂點——定不是諸修行之一，而是斷惑的關鍵樞紐；供養修定者，正是供養自心將來斷惑的因。",
+            "terms": [
+              {
+                "term": "斷惑",
+                "explanation": "斷除煩惱迷惑。"
+              },
+              {
+                "term": "修定為尊",
+                "explanation": "修定在諸修行中最為尊貴，因其能斷惑。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s001": {
+      "sentence_id": "T13n0411_003_p0019_s001",
+      "source_text": "「又善男子！",
+      "source_hash": "sha256:77174d6ef7d4",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「又，善男子啊！",
+            "colloquial_translation": "「再者，善男子！",
+            "dharma_analysis": "話題轉入破戒出家者：佛再呼善男子，把開示對象從修定者擴及一切護持三寶的人。蕅益提綱指出，本品次明出家破戒猶能生人十種殊勝思惟，不宜非理辱害。心性上看，轉題的呼喚提醒讀者放下「破戒者不值得恭敬」的成見——下文正是要照破這份分別心。",
+            "terms": [
+              {
+                "term": "善男子",
+                "explanation": "對信受佛法、具善根的男眾的稱呼。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s002": {
+      "sentence_id": "T13n0411_003_p0019_s002",
+      "source_text": "於我法中而出家者，雖破戒行，而諸有情覩其形相，應生十種殊勝思惟，當獲無量功德寶聚。",
+      "source_hash": "sha256:545330999887",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "於我法中而出家者，雖然破戒行，而諸有情看見其形相，應生十種殊勝思惟，當獲無量功德寶聚。",
+            "colloquial_translation": "在我法中出家的人，雖然破了戒行，但眾生看見他的形相，應當生起十種殊勝思惟，將獲得無量功德寶聚。",
+            "dharma_analysis": "此句立下十種殊勝思惟的總綱：破戒者的形相——袈裟、威儀——本身能令見者生殊勝思惟而獲功德。夢參講述說，見者只見比丘之相，便因之念佛念法念僧生起信敬。心性上看，功德生於見者的心：以清淨心看僧相，善根自生；以分別心挑過失，功德自失。見相生心，是全段的心性機制。",
+            "terms": [
+              {
+                "term": "殊勝思惟",
+                "explanation": "見僧相而生起的殊勝善念思惟。"
+              },
+              {
+                "term": "功德寶聚",
+                "explanation": "無量功德積聚如寶藏。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s003": {
+      "sentence_id": "T13n0411_003_p0019_s003",
+      "source_text": "何等為十？",
+      "source_hash": "sha256:bd0af9c30b82",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "哪十種呢？",
+            "colloquial_translation": "是哪十種呢？",
+            "dharma_analysis": "徵問十種殊勝思惟，下文逐項展開念佛、念戒、念施、念忍、念出家、念定、念慧等。夢參講述逐項解說見破戒比丘而生殊勝想的因緣。心性上看，徵問在此是邀請讀者自檢：我見僧相時生的是殊勝思惟，還是挑剔分別？十種思惟的清單，正是對治分別心的藥方。",
+            "terms": [
+              {
+                "term": "何等為十",
+                "explanation": "徵問「哪十種」的發問語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s004": {
+      "sentence_id": "T13n0411_003_p0019_s004",
+      "source_text": "謂我法中而出家者，雖破戒行，而諸有情或有見已，生於念佛、慇重、信敬、殊勝思惟，由是因緣終不歸信諸外道師書論徒眾，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:38578249cf13",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "所謂於我法中而出家者，雖然破戒行，而諸有情或有見已，生於念佛、慇重、信敬、殊勝思惟，由此因緣終不歸信諸外道師書論徒眾，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "就是說，在我法中出家的人雖然破戒，但有的眾生見了，生起念佛、殷重信敬的殊勝思惟；由此因緣，終究不歸信外道的師、書、論、徒眾，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第一種思惟是念佛信敬：見僧相而念佛功德，生殷重信敬，由此不歸外道、趣入涅槃城。夢參講述說，見破戒比丘而想到佛法，由此歸依三寶、離一切恐怖證涅槃。心性上看，念佛的心一起，心便有了歸向——信敬是心性由散亂轉向安定的第一步，外道邪師的誘惑因此失去市場。",
+            "terms": [
+              {
+                "term": "念佛",
+                "explanation": "憶念佛的功德相好而生信敬。"
+              },
+              {
+                "term": "外道師書論徒眾",
+                "explanation": "外道的師長、典籍、論說與徒眾，合稱外道三寶。"
+              },
+              {
+                "term": "大涅槃城",
+                "explanation": "離諸怖畏的涅槃境界，喻如安穩之城。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s005": {
+      "sentence_id": "T13n0411_003_p0019_s005",
+      "source_text": "或有見已，生念聖戒殊勝思惟，由是因緣能離殺生、離不與取、離欲邪行、離虛誑語、離飲諸酒生放逸處，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:0b55a8dd33f2",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念聖戒殊勝思惟，由此因緣能離殺生、離不與取、離欲邪行、離虛誑語、離飲諸酒生放逸處，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念聖戒的殊勝思惟；由此因緣能遠離殺生、遠離不與取、遠離欲邪行、遠離虛誑語、遠離飲酒生放逸處，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第二種思惟是念聖戒：見僧相而思惟持戒清淨，進而自守五戒——離殺、盜、淫、妄、酒。夢參講述說，見者以為這位比丘是斷貪瞋痴、不殺不盜的，便生起殊勝感而自離諸惡。心性上看，戒是心性的護欄：念戒的心一起，身口意自然收斂；見僧相而自守戒，正是把他人的形相轉成自心的戒體。",
+            "terms": [
+              {
+                "term": "聖戒",
+                "explanation": "聖者所持的清淨戒律，此處指五戒等。"
+              },
+              {
+                "term": "不與取",
+                "explanation": "未經給與而取，即偷盜。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s006": {
+      "sentence_id": "T13n0411_003_p0019_s006",
+      "source_text": "或有見已，生念布施殊勝思惟，由是因緣得大財位，親近、供養、正至、正行，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:1ab89f4cacad",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念布施殊勝思惟，由此因緣得大財位，親近、供養、正至、正行，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念布施的殊勝思惟；由此因緣得到大財位，親近供養、正至正行，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第三種思惟是念布施：見僧相而生供養布施之心，由此得大財位、親近正行。夢參講述說，見者把比丘當聖僧看待而生布施想，種下善根。心性上看，布施是對治慳吝的藥：見僧相而捨心起，貪著便鬆動一分；財位之報是外果，心量擴大才是布施的心性實效——捨得，心才容得下法。",
+            "terms": [
+              {
+                "term": "布施",
+                "explanation": "以財物或法布施眾生，對治慳吝。"
+              },
+              {
+                "term": "正行",
+                "explanation": "正當的修行，趣向正道之行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s007": {
+      "sentence_id": "T13n0411_003_p0019_s007",
+      "source_text": "或有見已，生念忍辱，柔和質直殊勝思惟，由是因緣便能遠離離間、麁惡、雜穢、瞋忿，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:1cb9f9595ed9",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念忍辱，柔和質直殊勝思惟，由此因緣便能遠離離間、麁惡、雜穢、瞋忿，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念忍辱、柔和質直的殊勝思惟；由此因緣便能遠離離間、粗惡、雜穢、瞋忿，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第四種思惟是念忍辱：見僧相而思惟柔和質直，進而遠離離間粗惡等口業與瞋忿。夢參講述說，這是忍辱波羅蜜，見形相而使人遠離瞋恨雜穢。心性上看，忍辱是瞋心的對治：柔和質直的心一起，口業的鋒芒自收；修定十障中的離間、麁惡、瞋忿，正在此被一念忍辱照破。",
+            "terms": [
+              {
+                "term": "忍辱",
+                "explanation": "忍受侮辱惱害而不生瞋心，六度之一。"
+              },
+              {
+                "term": "柔和質直",
+                "explanation": "性情柔和、質樸正直。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s008": {
+      "sentence_id": "T13n0411_003_p0019_s008",
+      "source_text": "或有見已，生念出家、精勤修行殊勝思惟，由是因緣能捨家法，趣於非家，勇猛、精進、修諸勝行，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:8030a07a3b19",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念出家、精勤修行殊勝思惟，由此因緣能捨家法，趣於非家，勇猛、精進、修諸勝行，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念出家、精勤修行的殊勝思惟；由此因緣能捨棄家法，趣向非家，勇猛精進修諸勝行，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第五種思惟是念出家精勤：見僧相而嚮往出家修行，捨家法、趣非家，勇猛精進。夢參講述以道濟禪師等示現逆行者為例，說明見相生心不可輕判——外相破戒者或內密菩薩行。心性上看，出家之念是出離心的種子：見僧相而生「我亦當精勤」的自勉，世俗牽掛便鬆動一分。",
+            "terms": [
+              {
+                "term": "非家",
+                "explanation": "出家非家之行，捨世俗家法而修道。"
+              },
+              {
+                "term": "勝行",
+                "explanation": "殊勝的修行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s009": {
+      "sentence_id": "T13n0411_003_p0019_s009",
+      "source_text": "或有見已，生念遠離諸散亂心靜慮等至殊勝思惟，由是因緣心樂山林、阿練若處，晝夜精勤修諸定行，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:955c519aa2db",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念遠離諸散亂心靜慮等至殊勝思惟，由此因緣心樂山林、阿練若處，晝夜精勤修諸定行，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念遠離散亂心、靜慮等至的殊勝思惟；由此因緣心樂於山林阿練若處，晝夜精勤修諸定行，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第六種思惟是念靜慮等至：見僧相而嚮往遠離散亂、樂住山林晝夜修定。夢參講述說，見修定比丘能生長智慧、得定，恭敬三寶之心使過去善根漸漸成長。心性上看，念定的心一起，散亂便有了對治的方向——嚮往寂靜是定種的萌芽；見相生定念，正是把他人的定相轉成自心的定願。",
+            "terms": [
+              {
+                "term": "靜慮等至",
+                "explanation": "靜慮即禪定，等至即定境的成就安住。"
+              },
+              {
+                "term": "阿練若",
+                "explanation": "寂靜處、山林閒靜之處。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s010": {
+      "sentence_id": "T13n0411_003_p0019_s010",
+      "source_text": "或有見已，生念智慧殊勝思惟，由是因緣欣樂聽聞讀誦正法，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:87ebc87531f8",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念智慧殊勝思惟，由此因緣欣樂聽聞讀誦正法，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念智慧的殊勝思惟；由此因緣歡喜聽聞讀誦正法，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第七種思惟是念智慧：見僧相而生求智之心，欣樂聽聞讀誦正法。夢參講述說，見者因形相而生殊勝想，種善根最後成道證入涅槃城。心性上看，念智慧是思慧的發端——心願意聽聞正法，愚痴便有了被照破的入口；聞法的心若只是好奇，智慧不生，欣樂聽聞的誠切才是慧根。",
+            "terms": [
+              {
+                "term": "智慧",
+                "explanation": "了知諸法實相、破除愚痴的明智。"
+              },
+              {
+                "term": "聽聞讀誦正法",
+                "explanation": "聽聞、讀誦佛所說的正法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0019_s011": {
+      "sentence_id": "T13n0411_003_p0019_s011",
+      "source_text": "或有見已，生念宿殖出離善根殊勝思惟、軟語慰問，乃至禮足，由是因緣當生尊貴大勢力家，無量有情咸共瞻仰，乃至能入離諸怖畏大涅槃城。",
+      "source_hash": "sha256:fc285c329425",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有見已，生念宿殖出離善根殊勝思惟、軟語慰問，乃至禮足，由此因緣當生尊貴大勢力家，無量有情咸共瞻仰，乃至能入離諸怖畏大涅槃城。",
+            "colloquial_translation": "有的見了，生起念宿殖出離善根的殊勝思惟，軟語慰問乃至禮足；由此因緣將生於尊貴大勢力家，無量有情共同瞻仰，乃至能進入離諸怖畏的大涅槃城。",
+            "dharma_analysis": "第八種思惟是念宿殖出離善根：見僧相而憶念自己宿世所種的出離善根，以軟語慰問、禮足恭敬，由此生尊貴家、為眾瞻仰。夢參講述說，恭敬三寶使善根如苗受水土滋潤，久而成就。心性上看，宿善被喚醒是修行的重要機制——一念恭敬，沉睡的善根便醒；軟語禮足的謙下，正是喚醒善根的心行。",
+            "terms": [
+              {
+                "term": "宿殖出離善根",
+                "explanation": "宿世所種植的出離生死善根。"
+              },
+              {
+                "term": "禮足",
+                "explanation": "頂禮足下，表最深恭敬。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0020_s001": {
+      "sentence_id": "T13n0411_003_p0020_s001",
+      "source_text": "「善男子！",
+      "source_hash": "sha256:838b38a80795",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「善男子啊！",
+            "colloquial_translation": "「善男子！",
+            "dharma_analysis": "十種思惟說完，佛再呼善男子作結論：下文將明言剎帝利王臣不合辱害破戒出家者。心性上看，結論前的呼喚是把十種思惟的功德還給讀者——見僧相生殊勝心者得功德，辱害僧相者自損功德；呼喚當下，讀者當自問站在哪一邊。",
+            "terms": [
+              {
+                "term": "善男子",
+                "explanation": "對具善根信受佛法者的稱呼。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0020_s002": {
+      "sentence_id": "T13n0411_003_p0020_s002",
+      "source_text": "於我法中而出家者，雖破戒行，而諸有情覩其形相，生此十種殊勝思惟，當獲無量功德寶聚。",
+      "source_hash": "sha256:a0d20065776b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "於我法中而出家者，雖然破戒行，而諸有情看見其形相，生此十種殊勝思惟，當獲無量功德寶聚。",
+            "colloquial_translation": "在我法中出家的人雖然破戒，但眾生看見他的形相，生起這十種殊勝思惟，將獲得無量功德寶聚。",
+            "dharma_analysis": "佛把十種思惟收束成一句定論：出家者縱使戒行有虧，他那身袈裟形相仍是眾生種福的緣。夢參講述強調，見者眼中只認僧相、不計其戒行，念佛信敬之心便由相而生。功德的鑰匙握在見者手裡——心清淨，處處是福田；心挑剔，福田也成荒地。",
+            "terms": [
+              {
+                "term": "殊勝思惟",
+                "explanation": "見僧相而生起的殊勝善念。"
+              },
+              {
+                "term": "功德寶聚",
+                "explanation": "無量功德積聚如寶藏。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0020_s003": {
+      "sentence_id": "T13n0411_003_p0020_s003",
+      "source_text": "是故一切剎帝利王、大臣、宰相，決定不合以鞭杖等捶拷其身，或閉牢獄、或復呵罵、或解支節、或斷其命。",
+      "source_hash": "sha256:6383c75b6a2a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "是故一切剎帝利王、大臣、宰相，決定不應當以鞭杖等捶拷他的身體，或閉牢獄、或復呵罵、或解支節、或斷他的命。",
+            "colloquial_translation": "因此一切剎帝利王、大臣、宰相，決定不應當用鞭杖等捶拷他的身體，或關閉牢獄、或呵罵、或解斷肢節、或斷他的命。",
+            "dharma_analysis": "此句是十種思惟的制度結論：王臣決定不合以刑罰辱害出家者，哪怕破戒。夢參講述說，依俗正法尚且不合，況依非法；辱害三寶者自招惡報。心性上看，禁止辱害不只是保護僧人，更是保護辱害者自心——瞋心辱僧，斷的是自己的福田與善緣；恭敬僧相，心先自淨。",
+            "terms": [
+              {
+                "term": "剎帝利王",
+                "explanation": "王族種姓的國王。"
+              },
+              {
+                "term": "捶拷",
+                "explanation": "以鞭杖捶打拷問。"
+              },
+              {
+                "term": "解支節",
+                "explanation": "解斷肢體關節。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0021_s001": {
+      "sentence_id": "T13n0411_003_p0021_s001",
+      "source_text": "「復次，大梵！",
+      "source_hash": "sha256:d1aea3981ff6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「再說，大梵天啊！",
+            "colloquial_translation": "「再者，大梵天！",
+            "dharma_analysis": "「復次」開啟破戒者仍為善知識的比喻段：從十種思惟的「見相生心」，進到破戒苾芻本身的餘勢饒益。蕅益提綱說本品次明破戒猶能生人殊勝思惟、不宜非理辱害，此段正是其展開。僧相本身還藏著饒益眾生的力量。",
+            "terms": [
+              {
+                "term": "復次",
+                "explanation": "再說、其次的轉折語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0021_s002": {
+      "sentence_id": "T13n0411_003_p0021_s002",
+      "source_text": "若有依我而出家者，犯戒、惡行、內懷腐敗如穢蝸螺，實非沙門自稱沙門，實非梵行自稱梵行，恒為種種煩惱所勝，敗壞傾覆。",
+      "source_hash": "sha256:490b55e00f37",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若有依我而出家的人，犯戒、惡行、內懷腐敗如穢蝸螺，實非沙門卻自稱沙門，實非梵行卻自稱梵行，恒為種種煩惱所勝，敗壞傾覆。",
+            "colloquial_translation": "若有依我出家的人，犯戒造惡、內心懷著腐敗像穢蝸螺，實在不是沙門卻自稱沙門，實在不是梵行卻自稱梵行，常被種種煩惱戰勝，敗壞傾覆。",
+            "dharma_analysis": "此句先把破戒者的實況說盡：內懷腐敗如穢蝸螺，非沙門稱沙門、非梵行稱梵行，恒被煩惱所勝。夢參講述說，破戒者如蝸牛藏殼內雜穢，煩惱勝過善業。佛不護短——先照破真面目，下文的「仍為善知識」才不流於鄉愿。",
+            "terms": [
+              {
+                "term": "穢蝸螺",
+                "explanation": "穢污的蝸牛螺，喻內心腐敗雜穢。"
+              },
+              {
+                "term": "沙門",
+                "explanation": "出家修道者的通稱，勤息煩惱者。"
+              },
+              {
+                "term": "梵行",
+                "explanation": "清淨的修行，離欲清淨之行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0021_s003": {
+      "sentence_id": "T13n0411_003_p0021_s003",
+      "source_text": "如是苾芻，雖破禁戒、行諸惡行，而為一切天、龍、藥叉、健達縛、阿素洛、揭路荼、緊捺洛、莫呼洛伽、人、非人等作善知識，示導無量功德伏藏。",
+      "source_hash": "sha256:489041cef52b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如是苾芻，雖然破禁戒、行諸惡行，而為一切天、龍、藥叉、健達縛、阿素洛、揭路荼、緊捺洛、莫呼洛伽、人、非人等作善知識，示導無量功德伏藏。",
+            "colloquial_translation": "這樣的比丘，雖然破了禁戒、行諸惡行，卻能為一切天、龍、藥叉、健達縛、阿素洛、揭路荼、緊捺洛、莫呼洛伽、人、非人等作善知識，示導無量功德伏藏。",
+            "dharma_analysis": "破戒苾芻仍能為八部眾作善知識、示導功德伏藏，關鍵在僧相所承載的三寶種性，不在他個人的戒行。夢參講述以惡龍不吃頂袈裟者為例，說一片袈裟含藏無量功德伏藏。見僧相而知有佛法可歸，眾生便有了向道的門。",
+            "terms": [
+              {
+                "term": "善知識",
+                "explanation": "能示導正法、引人向道的師友。"
+              },
+              {
+                "term": "功德伏藏",
+                "explanation": "隱藏的無量功德寶藏。"
+              },
+              {
+                "term": "藥叉",
+                "explanation": "天龍八部之一，護法鬼神眾。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0021_s004": {
+      "sentence_id": "T13n0411_003_p0021_s004",
+      "source_text": "如是苾芻雖非法器，而剃鬚髮，被服袈裟，進止威儀同諸賢聖。",
+      "source_hash": "sha256:05ce21138713",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如是苾芻雖然不是法器，而剃鬚髮，被服袈裟，進止威儀同諸賢聖。",
+            "colloquial_translation": "這樣的比丘雖然不是法器，卻剃除鬚髮、披服袈裟，行住進止的威儀與諸賢聖相同。",
+            "dharma_analysis": "「雖非法器」與「威儀同賢聖」並陳：破戒者盛不住法，卻仍具出家形相威儀。夢參講述說，他雖非好器皿，但剃髮披袈裟、舉止威儀與賢聖一樣。形相威儀是無聲的說法，見者由威儀生恭敬、種善根。",
+            "terms": [
+              {
+                "term": "法器",
+                "explanation": "堪受佛法、能盛載法義的根器。"
+              },
+              {
+                "term": "威儀",
+                "explanation": "行住坐臥進止的莊嚴儀態。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0021_s005": {
+      "sentence_id": "T13n0411_003_p0021_s005",
+      "source_text": "因見彼故，無量有情種種善根皆得生長，又能開示無量有情善趣生天涅槃正路。",
+      "source_hash": "sha256:bf682ececf88",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "因見到他的緣故，無量有情種種善根皆得生長，又能開示無量有情善趣生天涅槃的正路。",
+            "colloquial_translation": "因為見到他的緣故，無量有情的種種善根都得生長，又能開示無量有情善趣、生天、涅槃的正路。",
+            "dharma_analysis": "見僧相的雙重效應：善根生長，且能開示善趣生天涅槃正路。夢參講述說，凡出過家者再少也會說幾句佛法，能開示眾生信仰三寶、恭敬布施的道路。善根如苗得滋潤，正路是方向的給予，破戒者形相成了眾生的善緣。",
+            "terms": [
+              {
+                "term": "善根",
+                "explanation": "能生善果的根本善業種子。"
+              },
+              {
+                "term": "善趣",
+                "explanation": "善道趣向，如人天善趣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0021_s006": {
+      "sentence_id": "T13n0411_003_p0021_s006",
+      "source_text": "是故依我而出家者，若持戒，若破戒，下至無戒，我尚不許轉輪聖王及餘國王、諸大臣等依俗正法以鞭杖等捶拷其身，或閉牢獄、或復呵罵、或解支節、或斷其命，況依非法！",
+      "source_hash": "sha256:2b5c6dfbe45c",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "是故依我而出家的人，若持戒，若破戒，下至無戒，我尚不許轉輪聖王及餘國王、諸大臣等依俗正法以鞭杖等捶拷他的身體，或閉牢獄、或復呵罵、或解支節、或斷他的命，況依非法！",
+            "colloquial_translation": "因此依我出家的人，無論持戒、破戒乃至無戒，我尚且不許轉輪聖王及其他國王大臣等依世俗正法用鞭杖捶拷他的身體，或關牢獄、呵罵、解肢節、斷其命，何況依非法！",
+            "dharma_analysis": "禁令的極致表述：持戒、破戒、無戒一律不許王臣依俗正法刑罰，況非法。夢參講述說，依俗正法尚且不合，辱害三寶者自招惡報。此句照破「以正義之名行瞋心」的自欺：瞋心辱僧仍是自損福田，恭敬僧相才是護自心。",
+            "terms": [
+              {
+                "term": "轉輪聖王",
+                "explanation": "具足七寶、統治四洲的聖王。"
+              },
+              {
+                "term": "俗正法",
+                "explanation": "世俗的正當法律。"
+              },
+              {
+                "term": "下至無戒",
+                "explanation": "乃至戒行全無的程度。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0022_s001": {
+      "sentence_id": "T13n0411_003_p0022_s001",
+      "source_text": "「大梵！",
+      "source_hash": "sha256:96e3a925b833",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「大梵天啊！",
+            "colloquial_translation": "「大梵天！",
+            "dharma_analysis": "佛呼大梵，開啟三喻：牛麝喻、眼藥喻、燒香喻，逐喻說明破戒者餘勢饒益眾生的道理。心性上看，比喻的用意是把抽象的「戒德餘勢」化成可感的圖像——讀者若只聽禁令易生不平，聽了比喻才懂恭敬僧相的深意，呼喚正是邀請換一個角度看破戒者。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王的略稱。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0022_s002": {
+      "sentence_id": "T13n0411_003_p0022_s002",
+      "source_text": "如是破戒惡行苾芻，雖於我法毘奈耶中名為死尸，而有出家戒德餘勢。",
+      "source_hash": "sha256:8064fb9383c1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如是破戒惡行苾芻，雖然於我法毘奈耶中名為死尸，而有出家戒德餘勢。",
+            "colloquial_translation": "這樣的破戒惡行比丘，雖然在我的法毘奈耶中名為死尸，卻還有出家戒德的餘勢。",
+            "dharma_analysis": "「名為死尸」與「戒德餘勢」並陳：律中破四根本者如死尸棄於法海，卻仍有初出家持戒的餘勢未盡。夢參講述說，破四根本戒名為死屍，但最初持清淨戒的勢力還沒有完全盡。一念清淨的功德不因後來破戒而全滅。",
+            "terms": [
+              {
+                "term": "毘奈耶",
+                "explanation": "梵語音譯，即律藏，調伏身口意的戒律典籍。"
+              },
+              {
+                "term": "戒德餘勢",
+                "explanation": "出家受戒持戒的功德餘留勢力。"
+              },
+              {
+                "term": "死尸",
+                "explanation": "喻破根本戒者於律中如死屍被棄。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0022_s003": {
+      "sentence_id": "T13n0411_003_p0022_s003",
+      "source_text": "譬如牛麝身命終後，雖是無識傍生死尸，而牛有黃，而麝有香，能為無量無邊有情作大饒益。",
+      "source_hash": "sha256:8e3dd21e3c80",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "譬如牛麝身命終後，雖然是無識傍生死尸，而牛有黃，而麝有香，能為無量無邊有情作大饒益。",
+            "colloquial_translation": "譬如牛和麝身命終後，雖然是無識的畜生死尸，但牛有牛黃、麝有麝香，能為無量無邊有情作大饒益。",
+            "dharma_analysis": "牛麝喻：牛死而牛黃可入藥，麝死而麝香可濟人，死尸尚能饒益眾生。夢參講述詳說牛黃奪不治之症、麝香為寶，死後仍能醫人病苦。此喻照破「破戒者全無價值」的斷定——看人只看眼前過失，正是分別心的短視。",
+            "terms": [
+              {
+                "term": "牛黃",
+                "explanation": "牛體內所生可入藥的寶物。"
+              },
+              {
+                "term": "麝香",
+                "explanation": "麝所產的香料藥物。"
+              },
+              {
+                "term": "傍生",
+                "explanation": "畜生道的眾生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0022_s004": {
+      "sentence_id": "T13n0411_003_p0022_s004",
+      "source_text": "破戒苾芻亦復如是，雖於我法毘奈耶中名為死尸，而有出家戒德餘勢，能為無量無邊有情作大饒益。",
+      "source_hash": "sha256:3baccac20e11",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "破戒苾芻亦復如是，雖然於我法毘奈耶中名為死尸，而有出家戒德餘勢，能為無量無邊有情作大饒益。",
+            "colloquial_translation": "破戒比丘也是這樣，雖然在我的法毘奈耶中名為死尸，卻有出家戒德餘勢，能為無量無邊有情作大饒益。",
+            "dharma_analysis": "喻合：破戒苾芻如牛麝，戒德餘勢能饒益無邊有情。夢參講述說，破戒比丘雖名死屍，而出家戒德餘勢能為無量有情作大饒益。僧相如牛黃麝香，是可濟眾生病苦的寶；識寶者自珍重，差別只在眼光。",
+            "terms": [
+              {
+                "term": "戒德餘勢",
+                "explanation": "出家持戒功德的餘留勢力。"
+              },
+              {
+                "term": "大饒益",
+                "explanation": "極大的利益饒益。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0023_s001": {
+      "sentence_id": "T13n0411_003_p0023_s001",
+      "source_text": "「大梵！",
+      "source_hash": "sha256:96e3a925b833",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「大梵天啊！",
+            "colloquial_translation": "「大梵天！",
+            "dharma_analysis": "再呼大梵，開啟第二喻眼藥喻：從牛麝的「死後饒益」進到眼藥的「開人法眼」。心性上看，三喻層層加深——餘勢不只能饒益，還能開眾生的智慧法眼；呼喚在此是提醒讀者準備看更深一層的道理。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王的略稱。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0023_s002": {
+      "sentence_id": "T13n0411_003_p0023_s002",
+      "source_text": "譬如賈客入於大海，殺彼一類無量眾生，挑取其目，與末達那果和合擣簁成眼寶藥。",
+      "source_hash": "sha256:0c0658d8bf84",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "譬如賈客入於大海，殺了彼一類無量眾生，挑取其目，與末達那果和合擣簁，成眼寶藥。",
+            "colloquial_translation": "譬如商人進入大海，殺了那一類無量眾生，挑取牠們的眼睛，與末達那果和合搗篩成眼寶藥。",
+            "dharma_analysis": "眼藥喻的喻體：商人取海中眾生之目和末達那果製成眼藥。夢參講述說，末達那果又叫醉人果，取魚目搗合而成醫眼之藥。心性上看，此喻取意在「以死物開生眼」——喻體本身帶殺業色彩，正顯佛說喻不避世間實況；讀者當取其義：看似無用之物，能成開眼之藥。",
+            "terms": [
+              {
+                "term": "賈客",
+                "explanation": "商人。"
+              },
+              {
+                "term": "末達那果",
+                "explanation": "一種果實，與魚目合製眼藥。"
+              },
+              {
+                "term": "眼寶藥",
+                "explanation": "治療眼疾的寶藥。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0023_s003": {
+      "sentence_id": "T13n0411_003_p0023_s003",
+      "source_text": "若諸有情盲冥無目乃至胞胎而生盲者，持此寶藥塗彼眼中，所患皆除得明淨目。",
+      "source_hash": "sha256:0c46289cf36f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若諸有情盲冥無目乃至胞胎而生盲的人，持此寶藥塗在彼眼中，所患皆除，得明淨目。",
+            "colloquial_translation": "若有眾生盲冥無目，乃至在胞胎中生來就盲的，拿這寶藥塗在眼中，所患皆除，得到明淨的眼睛。",
+            "dharma_analysis": "眼藥之效：生盲者塗藥即得明淨目。夢參講述說，生來是瞎子者用此藥一抹便看得見、眼珠恢復。心性上看，盲冥喻眾生的無明——法眼未開者如生盲，僧相的出現如寶藥塗眼，使人看見有佛法、有正路；開眼的功德不在藥的貴賤，在能令盲者見明。",
+            "terms": [
+              {
+                "term": "盲冥無目",
+                "explanation": "盲目昏暗、無目能見。"
+              },
+              {
+                "term": "明淨目",
+                "explanation": "明亮清淨的眼睛。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0023_s004": {
+      "sentence_id": "T13n0411_003_p0023_s004",
+      "source_text": "破戒苾芻亦復如是，雖於我法毘奈耶中名為死尸，而有出家威儀形相，能令無量無邊有情，暫得見者尚獲清淨智慧法眼，況能為他宣說正法！",
+      "source_hash": "sha256:b54f2157ad9e",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "破戒苾芻亦復如是，雖然於我法毘奈耶中名為死尸，而有出家威儀形相，能令無量無邊有情，暫得見者尚獲清淨智慧法眼，況能為他宣說正法！",
+            "colloquial_translation": "破戒比丘也是這樣，雖然在我的法毘奈耶中名為死尸，卻有出家威儀形相，能令無量無邊有情，哪怕暫時見到也尚且獲得清淨智慧法眼，何況能為他人宣說正法！",
+            "dharma_analysis": "眼藥喻合：破戒者威儀形相能令見者獲智慧法眼，暫見尚且如此，何況說法。夢參講述說，暫時見他一下子都能獲得清淨智慧法眼，是見者種的善根。以恭敬心見僧相，法眼自開；以挑剔心見僧相，眼藥也塗不進去。",
+            "terms": [
+              {
+                "term": "智慧法眼",
+                "explanation": "清淨智慧的法眼，能見正法實相。"
+              },
+              {
+                "term": "威儀形相",
+                "explanation": "出家者的莊嚴儀態與形相。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s001": {
+      "sentence_id": "T13n0411_003_p0024_s001",
+      "source_text": "「大梵！",
+      "source_hash": "sha256:96e3a925b833",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「大梵天啊！",
+            "colloquial_translation": "「大梵天！",
+            "dharma_analysis": "三呼大梵，開啟第三喻燒香喻：從開法眼進到熏香氣——破戒者自身墮落，卻令他人聞生天涅槃之香。心性上看，三喻至此完成「自他」對照：自受其報、他得其益；呼喚提醒讀者，這是全段最難接受也最深刻的一喻，須放下「善惡必同報於一身」的直線思惟。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王的略稱。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s002": {
+      "sentence_id": "T13n0411_003_p0024_s002",
+      "source_text": "譬如燒香，其質雖壞，而氣芬馥熏他令香。",
+      "source_hash": "sha256:18ebb5774fe2",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "譬如燒香，其質雖然壞，而氣芬馥，熏他令香。",
+            "colloquial_translation": "譬如燒香，它的質地雖然壞了，但香氣芬馥，能熏他人令其香。",
+            "dharma_analysis": "燒香喻：香質已壞而香氣芬馥，熏他令香。夢參講述說，燒香質雖壞，氣味還是芬馥，人受薰染便有香氣。心性上看，香氣喻功德的薰習——功德如香，不因載體敗壞而失其薰染之力；眾生在僧相的香氣中薰久了，向道之心自生，正是「薰習」的心性機制。",
+            "terms": [
+              {
+                "term": "芬馥",
+                "explanation": "香氣濃郁芬芳。"
+              },
+              {
+                "term": "熏他令香",
+                "explanation": "以香氣熏染他人令其亦香。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s003": {
+      "sentence_id": "T13n0411_003_p0024_s003",
+      "source_text": "破戒苾芻亦復如是，由破戒故非良福田；",
+      "source_hash": "sha256:1962bc83a747",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "破戒苾芻亦復如是，由於破戒的緣故，非良福田；",
+            "colloquial_translation": "破戒比丘也是這樣，因為破戒的緣故，不是良善的福田；",
+            "dharma_analysis": "燒香喻合前半：破戒者非良福田——供養他所得福德有限，佛不諱言。夢參講述說，由於破戒，他不是好福田。心性上看，先承認「非良福田」再說下文的饒益，正是佛說法的誠實：恭敬僧相不是盲目抬舉，而是分清福田良劣與形相功德兩件事——福田雖劣，香氣仍在。",
+            "terms": [
+              {
+                "term": "福田",
+                "explanation": "供養修福的對象，如田能生福果。"
+              },
+              {
+                "term": "非良福田",
+                "explanation": "因破戒而非優良的福田。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s004": {
+      "sentence_id": "T13n0411_003_p0024_s004",
+      "source_text": "雖恒晝夜信施所燒，身壞命終墮三惡趣，而為無量無邊有情作大饒益，謂皆令得聞於生天涅槃香氣。",
+      "source_hash": "sha256:eeccfe695e8f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "雖然恒晝夜信施所燒，身壞命終墮三惡趣，而為無量無邊有情作大饒益，謂皆令得聞於生天涅槃香氣。",
+            "colloquial_translation": "雖然他恒常晝夜被信施所燒，身壞命終墮入三惡趣，卻能為無量無邊有情作大饒益，就是令他們都得聞生天涅槃的香氣。",
+            "dharma_analysis": "燒香喻合後半：破戒者受信施如香被燒，命終自墮三惡趣，卻令眾生聞生天涅槃香氣。夢參講述說，他自己破戒受報墮惡道，但身上還有以前受戒持戒的香氣。自墮與他益並存，業報各歸其主，功德薰習遍及他人。",
+            "terms": [
+              {
+                "term": "信施所燒",
+                "explanation": "受信眾布施供養如香被燒，喻受供而自損。"
+              },
+              {
+                "term": "生天涅槃香氣",
+                "explanation": "生天與涅槃功德的香氣，喻法益薰習。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s005": {
+      "sentence_id": "T13n0411_003_p0024_s005",
+      "source_text": "是故大梵！",
+      "source_hash": "sha256:e858127af1e8",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "是故大梵天啊！",
+            "colloquial_translation": "因此，大梵天！",
+            "dharma_analysis": "「是故」總結三喻，引出白衣應守護恭敬的結論。心性上看，三喻說完，道理已足：牛麝餘勢、眼藥開眼、燒香熏他，皆證破戒者形相能饒益眾生；結論的呼喚是把道理還給讀者落實——懂了比喻，下一步是改變對僧相的態度。",
+            "terms": [
+              {
+                "term": "是故",
+                "explanation": "因此、所以的總結語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s006": {
+      "sentence_id": "T13n0411_003_p0024_s006",
+      "source_text": "如是破戒惡行苾芻，一切白衣皆應守護、恭敬、供養。",
+      "source_hash": "sha256:33749b6164c9",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如是破戒惡行的苾芻，一切白衣皆應守護、恭敬、供養。",
+            "colloquial_translation": "這樣的破戒惡行比丘，一切白衣都應當守護、恭敬、供養。",
+            "dharma_analysis": "結論落在白衣的行動：守護、恭敬、供養破戒苾芻。夢參講述說，不看僧面看佛面——恭敬的是三寶種性與僧相，功德不因他破戒而泯滅。以恭敬心對僧相，自己的善根被滋養；白衣的修行，正在這一念恭敬。",
+            "terms": [
+              {
+                "term": "白衣",
+                "explanation": "在家信眾的通稱。"
+              },
+              {
+                "term": "守護",
+                "explanation": "守護三寶，不令受辱害。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s007": {
+      "sentence_id": "T13n0411_003_p0024_s007",
+      "source_text": "我終不許諸在家者，以鞭杖等捶拷其身，或閉牢獄、或復呵罵、或解支節、或斷其命。",
+      "source_hash": "sha256:98d7a1e29c0e",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "我終不許諸在家的人，以鞭杖等捶拷他的身體，或閉牢獄、或復呵罵、或解支節、或斷他的命。",
+            "colloquial_translation": "我終究不許諸在家者用鞭杖等捶拷他的身體，或關閉牢獄、呵罵、解肢節、斷其命。",
+            "dharma_analysis": "禁令對在家者重申：終不許鞭杖牢獄加於僧相。夢參講述說，白衣莫說三寶過，輕視謗毀僧人者自受其報。心性上看，重申禁令是護白衣的心——在家者最易以「護法」之名行瞋心，佛先堵住這條自損之路；僧眾的過失自有僧法處理，白衣的功課是恭敬。",
+            "terms": [
+              {
+                "term": "在家者",
+                "explanation": "在家信眾。"
+              },
+              {
+                "term": "捶拷",
+                "explanation": "以鞭杖捶打拷問。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s008": {
+      "sentence_id": "T13n0411_003_p0024_s008",
+      "source_text": "我唯許彼清淨僧眾，於布薩時、或自恣時驅擯令出。",
+      "source_hash": "sha256:f8bdaad10a88",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "我唯許那清淨僧眾，於布薩時、或自恣時驅擯令出。",
+            "colloquial_translation": "我只允許清淨僧眾在布薩時或自恣時驅擯令他出眾。",
+            "dharma_analysis": "處置權歸清淨僧眾：布薩、自恣時依法驅擯。夢參講述說，布薩是半月誦戒之時，僧眾於此時依法制裁破戒者、驅逐出僧團。心性上看，僧事僧決是制度的智慧——處置破戒者須依法、由清淨僧眾行之，瞋心私刑與依法羯磨，一字之差天壤之別；白衣守分，僧團自淨。",
+            "terms": [
+              {
+                "term": "布薩",
+                "explanation": "半月誦戒、僧眾集會說戒的法會。"
+              },
+              {
+                "term": "自恣",
+                "explanation": "安居圓滿時僧眾自恣舉罪懺悔的法會。"
+              },
+              {
+                "term": "驅擯",
+                "explanation": "依法驅逐擯除出僧團。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s009": {
+      "sentence_id": "T13n0411_003_p0024_s009",
+      "source_text": "一切給施四方僧物、飲食、資具不聽受用；",
+      "source_hash": "sha256:b65f738c2034",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "一切給施四方僧的物、飲食、資具，不聽受用；",
+            "colloquial_translation": "一切給施四方僧的物品、飲食、資具，不許他受用；",
+            "dharma_analysis": "驅擯的實質內容之一：四方僧物飲食資具不聽受用，取消僧團福利。夢參講述說，凡供養和合僧的飲食資具，他這一份永遠沒有了。心性上看，剝奪受用而不傷身體，是僧法的分寸——制裁指向其「僧眾資格」，不指向其身命；懲戒有度，正是慈悲與律制並行。",
+            "terms": [
+              {
+                "term": "四方僧物",
+                "explanation": "供養十方僧眾的財物。"
+              },
+              {
+                "term": "資具",
+                "explanation": "資生器具，如衣缽臥具等。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s010": {
+      "sentence_id": "T13n0411_003_p0024_s010",
+      "source_text": "一切沙門毘奈耶事，皆令驅出不得在眾。",
+      "source_hash": "sha256:25f4fdf3108a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "一切沙門毘奈耶的事，皆令驅出，不得在眾。",
+            "colloquial_translation": "一切沙門毘奈耶的事，都令他驅出不得在眾中。",
+            "dharma_analysis": "驅擯內容之二：一切律事羯磨皆令驅出、不得在眾。夢參講述說，凡作羯磨律事就把他驅出去，不得在大眾中。心性上看，僧團的清淨靠邊界維護——破戒者不在眾，僧眾的和合清淨得以保全；邊界是保護而非仇恨，這是律制的心性智慧。",
+            "terms": [
+              {
+                "term": "毘奈耶事",
+                "explanation": "律藏所制的僧團羯磨事務。"
+              },
+              {
+                "term": "不得在眾",
+                "explanation": "不許參與僧眾集會羯磨。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0024_s011": {
+      "sentence_id": "T13n0411_003_p0024_s011",
+      "source_text": "而我不許加其鞭杖，繫縛斷命。」",
+      "source_hash": "sha256:85b08547b464",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "而我不許加給他鞭杖，繫縛斷命。」",
+            "colloquial_translation": "但我不許對他加鞭杖、繫縛斷命。」",
+            "dharma_analysis": "制裁的底線：驅擯可以，鞭杖繫縛斷命絕對不許。夢參講述說，佛不許可對破戒比丘加以鞭杖繫縛斷命。心性上看，底線劃在身體與命根——僧法制裁的是資格與受用，永遠不傷身命；這條底線正是慈悲的底線，護持的是制裁者自心不墮瞋殺之業。",
+            "terms": [
+              {
+                "term": "繫縛斷命",
+                "explanation": "捆綁拘繫乃至斷其命根。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0025_s001": {
+      "sentence_id": "T13n0411_003_p0025_s001",
+      "source_text": "爾時，世尊而說頌曰：",
+      "source_hash": "sha256:55b7f2f5293f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "那時，世尊而說頌說：",
+            "colloquial_translation": "這時世尊說了一首偈頌：",
+            "dharma_analysis": "佛說頌總結破戒者勝外道之義，偈頌以瞻博迦華為喻。心性上看，散文說理、偈頌攝心——道理說盡後以頌收束，令聽者憶持不忘；讀經至此，頌文正是把三喻與禁令凝成一句可攜帶的心法。",
+            "terms": [
+              {
+                "term": "頌",
+                "explanation": "偈頌，以韻文總結法義。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0026_s001": {
+      "sentence_id": "T13n0411_003_p0026_s001",
+      "source_text": "「瞻博迦華雖萎悴，而尚勝彼諸餘華，破戒、惡行諸苾芻，猶勝一切外道眾。",
+      "source_hash": "sha256:d3305112daf1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「瞻博迦華雖然萎悴，而尚勝彼諸餘華，破戒、惡行諸苾芻，猶勝一切外道眾。",
+            "colloquial_translation": "「瞻博迦花雖然萎悴，卻還勝過其他諸花；破戒惡行的比丘，猶勝一切外道眾。",
+            "dharma_analysis": "瞻博迦華喻：花雖萎悴，香氣仍勝餘花；破戒苾芻猶勝一切外道眾。夢參講述說，瞻博迦華香氣萎悴都要勝過餘花，破戒比丘對外道眾還強。勝外道的原因不在品行，而在僧相承載的三寶種性與正法方向。",
+            "terms": [
+              {
+                "term": "瞻博迦華",
+                "explanation": "印度香花，香氣勝餘花。"
+              },
+              {
+                "term": "外道眾",
+                "explanation": "佛教以外的宗教徒眾。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s001": {
+      "sentence_id": "T13n0411_003_p0030_s001",
+      "source_text": "「復次，大梵！",
+      "source_hash": "sha256:d1aea3981ff6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「再說，大梵天啊！",
+            "colloquial_translation": "「再者，大梵天！",
+            "dharma_analysis": "「復次」開啟根本罪段：從破戒者餘勢的寬容，轉入根本罪與定障的嚴峻判準。蕅益提綱說本品次明五無間罪、四根本罪、謗三寶罪皆非佛弟子，宜極護持四根本戒。心性上看，寬嚴並陳正是佛法全貌——恭敬僧相不廢根本戒的嚴肅，兩者同護自心。",
+            "terms": [
+              {
+                "term": "復次",
+                "explanation": "再說、其次的轉折語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s002": {
+      "sentence_id": "T13n0411_003_p0030_s002",
+      "source_text": "或有遮罪無依行法、或有性罪無依行法；",
+      "source_hash": "sha256:56c6ed0f8880",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "或有遮罪的無依行法、或有性罪的無依行法；",
+            "colloquial_translation": "或者有遮罪的無依行法，或者有性罪的無依行法；",
+            "dharma_analysis": "罪分遮性：遮罪是佛為護世譏嫌而遮止的罪，性罪是本性即惡的罪，兩者皆能成無依行法。夢參講述就性罪講根本與非根本之分。心性上看，分辨遮性是戒學的精細處——遮罪傷威儀福德，性罪傷根本善根；知罪的性質，懺悔與對治才有輕重次第，不致輕重倒置。",
+            "terms": [
+              {
+                "term": "遮罪",
+                "explanation": "佛為護持世間譏嫌而遮止的罪，如飲酒等。"
+              },
+              {
+                "term": "性罪",
+                "explanation": "本性即是惡的罪，如殺盜淫妄。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s003": {
+      "sentence_id": "T13n0411_003_p0030_s003",
+      "source_text": "於性罪中，或有根本無依行法。",
+      "source_hash": "sha256:d4d266619ce0",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "於性罪之中，或有根本的無依行法。",
+            "colloquial_translation": "在性罪之中，或者有根本的無依行法。",
+            "dharma_analysis": "性罪再分根本：根本罪是性罪中最重者，犯之則善根根本受損。夢參講述說，性罪裡頭有根本、有非根本。心性上看，「根本」二字點出戒學的核心——有些過失傷枝葉，有些傷樹根；護戒的功夫，首要在根本處不失，枝葉的懺悔才有依處。",
+            "terms": [
+              {
+                "term": "根本無依行法",
+                "explanation": "性罪中根本重罪所成的無依行法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s004": {
+      "sentence_id": "T13n0411_003_p0030_s004",
+      "source_text": "云何根本無依行法？",
+      "source_hash": "sha256:988bf374c8b6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "什麼是根本無依行法呢？",
+            "colloquial_translation": "什麼叫做根本無依行法呢？",
+            "dharma_analysis": "徵問根本無依行法的內容，下文即列四根本罪。夢參講述逐項解說淫殺盜妄四根本。心性上看，徵問在此是戒學的警鐘——「根本」不是抽象名詞，而是四種具體的身口意行為；逐項認清，護戒才有明確的紅線。",
+            "terms": [
+              {
+                "term": "根本無依行法",
+                "explanation": "根本重罪所成的無依行法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s005": {
+      "sentence_id": "T13n0411_003_p0030_s005",
+      "source_text": "謂若苾芻行非梵行犯根本罪，或以故思殺異生人犯根本罪，或復偷盜非三寶物犯根本罪，或大妄語犯根本罪。",
+      "source_hash": "sha256:5a6de5affcfa",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "所謂若苾芻行非梵行犯根本罪，或者以故思殺異生人犯根本罪，或者又偷盜非三寶物犯根本罪，或者大妄語犯根本罪。",
+            "colloquial_translation": "就是說：比丘行非梵行犯根本罪，或者故意思惟殺害異生人犯根本罪，或者偷盜非三寶物犯根本罪，或者大妄語犯根本罪。",
+            "dharma_analysis": "四根本罪列舉：非梵行、故思殺人、偷盜、大妄語。夢參講述說，大妄語是未證言證騙取信仰，四者即淫殺盜妄。四根本是心性墮落的四個深淵——淫牽欲、殺起瞋、盜起貪、妄起誑；護住四根本，心性大廈的柱子便立住。",
+            "terms": [
+              {
+                "term": "非梵行",
+                "explanation": "違犯梵行的淫欲行為。"
+              },
+              {
+                "term": "故思殺異生人",
+                "explanation": "故意思惟謀劃殺害他人。"
+              },
+              {
+                "term": "大妄語",
+                "explanation": "未證言證、未得言得的大欺誑語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s006": {
+      "sentence_id": "T13n0411_003_p0030_s006",
+      "source_text": "若有苾芻，於此四種根本罪中，隨犯一種，於諸苾芻所作事業令受折伏，一切給施四方僧物，皆悉不聽於中受用。",
+      "source_hash": "sha256:bfde3bed819e",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若有苾芻，於此四種根本罪之中，隨犯一種，於諸苾芻所作事業令受折伏，一切給施四方僧物，皆悉不聽在其中受用。",
+            "colloquial_translation": "若有比丘在這四種根本罪中隨犯一種，他在諸比丘所作事業上令受折伏，一切給施四方僧物都不許他在其中受用。",
+            "dharma_analysis": "犯根本罪的僧法處置：受折伏、四方僧物不聽受用。夢參講述說，犯根本罪者事業受挫折，房舍衣物僧眾之物都不能分給他。處置仍不傷身命——制裁止於資格與受用，折伏是令其自省的壓力，不是報復。",
+            "terms": [
+              {
+                "term": "折伏",
+                "explanation": "挫折降伏，令犯者受挫自省。"
+              },
+              {
+                "term": "四方僧物",
+                "explanation": "供養十方僧眾的財物。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s007": {
+      "sentence_id": "T13n0411_003_p0030_s007",
+      "source_text": "而亦不合加其鞭杖、或閉牢獄、或復呵罵、或解支節、或斷其命。",
+      "source_hash": "sha256:59b097c70d4b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "而亦不合加給他鞭杖、或閉牢獄、或復呵罵、或解支節、或斷他的命。",
+            "colloquial_translation": "但也不應當對他加鞭杖、或關閉牢獄、呵罵、解肢節、斷其命。",
+            "dharma_analysis": "根本罪者亦不合刑罰加身：禁令在此達到最嚴峻的考驗——最重罪者仍不許鞭杖牢獄。夢參講述說，這種人雖取消福利，亦不合加鞭杖閉牢獄。心性上看，慈悲的底線不因對象罪重而移動——刑罰僧相的瞋心業報，不因對方有罪而減輕；護持僧相，護的是自心的福田。",
+            "terms": [
+              {
+                "term": "鞭杖",
+                "explanation": "鞭打的刑具。"
+              },
+              {
+                "term": "解支節",
+                "explanation": "解斷肢體關節。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s008": {
+      "sentence_id": "T13n0411_003_p0030_s008",
+      "source_text": "如是名為，於性罪中，根本重罪無依行法。",
+      "source_hash": "sha256:cee646d578fa",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如是名為，於性罪之中，根本重罪的無依行法。",
+            "colloquial_translation": "這樣就名為性罪中的根本重罪無依行法。",
+            "dharma_analysis": "結名：性罪中根本重罪無依行法。夢參講述說，這些都是不生善法功德的無依行法。心性上看，結名的用意是把四根本罪與全品主題扣合——無依行的極致就是根本罪：行法不但無功德可依，反而根本斷送善根；知其為「根本重罪」，護戒之心才不敢有絲毫僥倖。",
+            "terms": [
+              {
+                "term": "根本重罪",
+                "explanation": "四根本罪等最重的性罪。"
+              },
+              {
+                "term": "無依行法",
+                "explanation": "使修行失去善根依處的行法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s009": {
+      "sentence_id": "T13n0411_003_p0030_s009",
+      "source_text": "何故說名為根本罪？",
+      "source_hash": "sha256:42da07e1d030",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "為什麼說名為根本罪呢？",
+            "colloquial_translation": "為什麼叫做根本罪呢？",
+            "dharma_analysis": "徵問「根本」之名，下文以墮惡趣釋之。夢參講述說，犯時心猛利與否、因緣輕重都要分別，這是學戒的精細。心性上看，徵問引導讀者理解「根本」不是恐嚇詞彙，而是因果結構的描述——此罪是惡趣的根本因，知因果結構，畏罪之心才生得有理。",
+            "terms": [
+              {
+                "term": "根本罪",
+                "explanation": "能為惡趣根本因的最重性罪。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s010": {
+      "sentence_id": "T13n0411_003_p0030_s010",
+      "source_text": "謂若有人犯此四法，身壞命終墮諸惡趣，是諸惡趣根本罪故，是故說名為根本罪。",
+      "source_hash": "sha256:c3647f8db161",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "所謂若有人犯此四法，身壞命終墮諸惡趣，是諸惡趣根本罪故，是故說名為根本罪。",
+            "colloquial_translation": "就是說，若有人犯這四法，身壞命終墮入諸惡趣，因為是諸惡趣的根本罪，所以叫做根本罪。",
+            "dharma_analysis": "根本之名釋義：犯四法者命終墮惡趣，此罪是惡趣的根本因，故名根本罪。夢參講述說，犯淫邪行墮畜生道等，依犯時情節猛利與否而有輕重。心性上看，因果的「根本」在心——四法皆起於貪瞋痴的猛利現行，心一猛利，業便成根；護心於微時，根本罪便無從生起。",
+            "terms": [
+              {
+                "term": "身壞命終",
+                "explanation": "身體壞滅、命終之時。"
+              },
+              {
+                "term": "惡趣",
+                "explanation": "地獄餓鬼畜生等惡道趣向。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s011": {
+      "sentence_id": "T13n0411_003_p0030_s011",
+      "source_text": "何故無間及近無間根本罪等，說名極重大罪惡業無依行法？",
+      "source_hash": "sha256:d8b9c6d7fade",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "為什麼無間及近無間根本罪等，說名極重大罪惡業無依行法呢？",
+            "colloquial_translation": "為什麼無間罪、近無間罪、根本罪等，叫做極重大罪惡業無依行法呢？",
+            "dharma_analysis": "徵問極重大罪之名，下文以鐵摶喻釋其墮落之速。夢參講述說，無間及近無間根本罪說名極重大罪惡業無依行法。心性上看，罪名層層加重——根本、無間、極重大——是佛以名相警策心性：罪的重量不在外在刑罰，而在墮落的速度與深度；知其極重，護心才極嚴。",
+            "terms": [
+              {
+                "term": "無間",
+                "explanation": "無間斷，果報無間斷的最重罪。"
+              },
+              {
+                "term": "極重大罪惡業",
+                "explanation": "極其重大的罪惡業行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s012": {
+      "sentence_id": "T13n0411_003_p0030_s012",
+      "source_text": "善男子！",
+      "source_hash": "sha256:a75defd3adf2",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "善男子啊！",
+            "colloquial_translation": "善男子！",
+            "dharma_analysis": "佛呼善男子，準備以鐵摶喻說明極重罪墮落之速。心性上看，比喻前的呼喚是攝心——極重罪的道理沉重，聽者須以敬畏心承接；一聲善男子，把讀者安放在求法者位置上，喻義才入心。",
+            "terms": [
+              {
+                "term": "善男子",
+                "explanation": "對具善根信受佛法者的稱呼。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s013": {
+      "sentence_id": "T13n0411_003_p0030_s013",
+      "source_text": "譬如鐵摶、鉛錫摶等，擲置空中，終無暫住，必速墮地。",
+      "source_hash": "sha256:17a77da1f442",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "譬如鐵摶、鉛錫摶等，擲置於空中，終無暫住，必速墮地。",
+            "colloquial_translation": "譬如鐵團、鉛錫團等，擲到空中，終究不能暫住，必定快速墮地。",
+            "dharma_analysis": "鐵摶喻：重物擲空必速墮地，無暫住之理。夢參講述說，重的物品擲往空中不能暫住、落得非常快，喻作業猛利者命終一念間墮地獄如射箭。心性上看，此喻照破「死後還有轉圜」的僥倖——業力猛利時，墮落不給中陰停留的機會；護心於生前，正是因為死後無可挽回。",
+            "terms": [
+              {
+                "term": "鐵摶",
+                "explanation": "鐵團，沉重的鐵塊。"
+              },
+              {
+                "term": "終無暫住",
+                "explanation": "終究不能在空中暫時停住。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s014": {
+      "sentence_id": "T13n0411_003_p0030_s014",
+      "source_text": "造五無間及近無間四根本罪，并謗正法、疑三寶等，二種罪人亦復如是。",
+      "source_hash": "sha256:088810806277",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "造五無間及近無間四根本罪，并謗正法、疑三寶等的二種罪人，亦復如是。",
+            "colloquial_translation": "造五無間罪、近無間四根本罪，以及謗正法、疑三寶等的兩種罪人，也是這樣。",
+            "dharma_analysis": "喻合：五無間、近無間四根本、謗法疑三寶二種罪人，墮落如鐵摶。夢參講述說，這兩種罪人很快墮地獄。謗法疑三寶與殺盜淫妄同列極重——見解之罪與行為之罪同重，因為斷的是眾生的法眼與歸依；護心須護見。",
+            "terms": [
+              {
+                "term": "五無間",
+                "explanation": "殺父、殺母、殺阿羅漢、出佛身血、破和合僧五種無間罪。"
+              },
+              {
+                "term": "謗正法",
+                "explanation": "誹謗佛所說正法，斷眾生法眼。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s015": {
+      "sentence_id": "T13n0411_003_p0030_s015",
+      "source_text": "若人於此十一罪中，隨造一種，身壞命終，無餘間隔，定生無間大地獄中，受諸劇苦。",
+      "source_hash": "sha256:31f5100a8842",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若人於此十一罪之中，隨造一種，身壞命終，無餘間隔，定生無間大地獄之中，受諸劇苦。",
+            "colloquial_translation": "若人在這十一種罪中隨造一種，身壞命終，無有間隔，決定生到無間大地獄中，受種種劇苦。",
+            "dharma_analysis": "十一罪隨造一種即定生無間地獄：五無間、四根本、謗法疑三寶二種，合計十一。夢參講述說，隨犯一種，身壞命終無餘間隔，定生無間大地獄受諸劇苦。「隨造一種」呼應全品判準——紅線一條即是生死之界。",
+            "terms": [
+              {
+                "term": "十一罪",
+                "explanation": "五無間、四根本及謗法疑三寶二種罪的合稱。"
+              },
+              {
+                "term": "無餘間隔",
+                "explanation": "命終與墮落之間無有間隔。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s016": {
+      "sentence_id": "T13n0411_003_p0030_s016",
+      "source_text": "故名極重大罪惡業無依行法。",
+      "source_hash": "sha256:4d6739493fcd",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "故名為極重大罪惡業無依行法。",
+            "colloquial_translation": "所以叫做極重大罪惡業無依行法。",
+            "dharma_analysis": "結名極重大罪：墮落如鐵摶、定生無間地獄，故名極重大罪惡業無依行法。夢參講述說，這種苦難非常劇烈，故名極重大的罪惡業無依行法。無依行法的譜系至此完整：從乏資緣到極重罪，輕重雖異，失依則一。",
+            "terms": [
+              {
+                "term": "極重大罪惡業無依行法",
+                "explanation": "極重罪業所成的無依行法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s017": {
+      "sentence_id": "T13n0411_003_p0030_s017",
+      "source_text": "犯此極重大罪惡業無依行法，補特伽羅於現身中，決定不能盡諸煩惱，尚不能成諸三摩地，況能趣入正性離生！",
+      "source_hash": "sha256:def704da65a1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "犯此極重大罪惡業無依行法的補特伽羅，於現身之中，決定不能盡諸煩惱，尚不能成諸三摩地，況能趣入正性離生！",
+            "colloquial_translation": "犯這極重大罪惡業無依行法的眾生，在現身中決定不能盡除諸煩惱，尚且不能成就諸三摩地，何況能趣入正性離生！",
+            "dharma_analysis": "全批結句：犯極重罪者現身不能盡煩惱、不能成三摩地，況趣入正性離生。夢參講述說，今生想除盡煩惱證佛果不可能，得定也不可能；然大乘懺法拜懺稱名仍能消罪，唯當生難成。護四根本戒、遠離十無依行，正是保住解脫之門。",
+            "terms": [
+              {
+                "term": "補特伽羅",
+                "explanation": "梵語音譯，指眾生個體。"
+              },
+              {
+                "term": "正性離生",
+                "explanation": "趣入聖道正性、遠離生死煩惱的境界。"
+              },
+              {
+                "term": "三摩地",
+                "explanation": "梵語音譯，即三昧深定。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0030_s018": {
+      "sentence_id": "T13n0411_003_p0030_s018",
+      "source_text": "彼人命終定生地獄受諸重苦。",
+      "source_hash": "sha256:a2dc11f3b4c6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "那個人命終之後，決定生到地獄，承受種種重苦。",
+            "colloquial_translation": "這種人死後，必定墮入地獄，受盡種種劇烈的痛苦。",
+            "dharma_analysis": "重罪的果報如鐵丸擲空，命終一念即墮，不容暫住。夢參講述說，犯十一重罪者現身決定不能盡煩惱、不能成三摩地，拜懺雖可消業，當生亦難成就。此句照破「造業無礙」的僥倖心：心念一動，業力已定，守心須在起念之前。",
+            "terms": [
+              {
+                "term": "地獄",
+                "explanation": "造極重惡業者命終所生之處，受劇烈苦報，無有間斷。"
+              },
+              {
+                "term": "重苦",
+                "explanation": "地獄中難以忍受的種種劇烈痛苦。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s001": {
+      "sentence_id": "T13n0411_003_p0031_s001",
+      "source_text": "「復次，大梵！",
+      "source_hash": "sha256:d1aea3981ff6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「再說，大梵天！",
+            "colloquial_translation": "「接著說，大梵天啊！",
+            "dharma_analysis": "前文說盡破戒墮落之相，此處轉入護戒得益的正面開示。夢參講述指出，前段說作惡破戒者，此段與之對比，說持戒者之功德。修行次第先明因果輕重，方知護戒為何是出離的根本，不可輕忽。",
+            "terms": [
+              {
+                "term": "大梵",
+                "explanation": "大梵天王，此處指請法的天藏大梵。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s002": {
+      "sentence_id": "T13n0411_003_p0031_s002",
+      "source_text": "若善男子、若善女人，以淨信心歸依我法，或趣聲聞乘、或趣獨覺乘、或趣大乘，於我法中淨信出家、受具足戒，於諸學處深心敬重、於四根本性罪戒中，堅固、勇猛、精勤守護。",
+      "source_hash": "sha256:d32a90ad5a7b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若有善男子、若有善女人，以清淨的信心歸依我的法，或趣向聲聞乘、或趣向獨覺乘、或趣向大乘，在我的法中以淨信出家、受具足戒，於諸學處深心敬重、於四根本性罪戒中，堅固、勇猛、精勤守護。",
+            "colloquial_translation": "若善男善女以清淨信心歸依佛法，或修聲聞乘、或修獨覺乘、或修大乘，在佛法中以淨信出家、受具足戒，對一切戒學深心敬重，對四根本性罪戒堅固勇猛、精勤守護。",
+            "dharma_analysis": "護戒的根在淨信心與深心：信不雜名利，深心即至誠懇切。夢參講述說，受戒容易、守四根本戒難，須堅固不退、精勤守護，一點放逸不得。此句照破「受戒即得戒」的輕慢心：戒體靠日日守心成就。",
+            "terms": [
+              {
+                "term": "四根本性罪戒",
+                "explanation": "殺、盜、淫、妄四種性罪根本戒，犯之即斷戒體、墮惡趣。"
+              },
+              {
+                "term": "具足戒",
+                "explanation": "比丘、比丘尼所受的完整戒律。"
+              },
+              {
+                "term": "深心",
+                "explanation": "至誠懇切、具足一切善法之心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s003": {
+      "sentence_id": "T13n0411_003_p0031_s003",
+      "source_text": "如是之人，常為一切人、非人等，隨逐擁衛，名不虛受人天供養，於三乘中隨所欣樂，速能趣入成辦究竟。",
+      "source_hash": "sha256:b1ff376935d8",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "像這樣的人，常為一切人、非人等隨逐擁衛，名為不虛受人天供養，於三乘中隨所欣樂，速能趣入、成辦究竟。",
+            "colloquial_translation": "這樣的人，常受一切人與非人跟隨護衛，稱為不白受人天供養；在三乘中隨其所好，很快就能趣入、成就究竟。",
+            "dharma_analysis": "持戒清淨者受供養而不虛受，因為戒德自有護法擁衛。夢參講述說，四根本不犯，其餘細行一懺即淨，不障修道，隨所欣樂速能趣入究竟。此句照破求供養的貪心：福田不在外求，在自心戒德圓滿。",
+            "terms": [
+              {
+                "term": "不虛受",
+                "explanation": "受供養而德行堪受，不白受施主的供養。"
+              },
+              {
+                "term": "三乘",
+                "explanation": "聲聞乘、獨覺乘、大乘三種趣向解脫的教法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s004": {
+      "sentence_id": "T13n0411_003_p0031_s004",
+      "source_text": "是故，真實求涅槃者，寧捨身命，終不毀犯如是四法。",
+      "source_hash": "sha256:569840e489da",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "所以，真實求涅槃的人，寧可捨棄身命，終究不毀犯這四法。",
+            "colloquial_translation": "因此，真正求涅槃的人，寧願捨棄生命，也絕不毀犯這四條根本戒。",
+            "dharma_analysis": "護戒到寧捨身命，是把清淨心看得重於身命。夢參講述舉草系比丘為證：被繫於草而不敢動，寧死不破戒。此句照破「保命為先」的執著：身命可捨，戒心一失，出離之路即斷。",
+            "terms": [
+              {
+                "term": "涅槃",
+                "explanation": "滅盡煩惱、不生不滅的解脫境界。"
+              },
+              {
+                "term": "四法",
+                "explanation": "殺、盜、淫、妄四種根本戒法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s005": {
+      "sentence_id": "T13n0411_003_p0031_s005",
+      "source_text": "所以者何？",
+      "source_hash": "sha256:44e1f92edcc6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "這是什麼緣故呢？",
+            "colloquial_translation": "為什麼這樣說呢？",
+            "dharma_analysis": "此問引出三因之說：護戒何以關乎涅槃，須從得涅槃的因緣說起。夢參講述在此徵啟下文三因，說明一切有情要由三因得涅槃樂。修行先問清因果次第，才不致盲修瞎練。",
+            "terms": [
+              {
+                "term": "涅槃",
+                "explanation": "滅盡煩惱、不生不滅的解脫境界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s006": {
+      "sentence_id": "T13n0411_003_p0031_s006",
+      "source_text": "諸有情類，要由三因得涅槃樂：一者、依止如來為因；",
+      "source_hash": "sha256:695d23d664b1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "諸有情類，必須由三因得涅槃樂：一者、依止如來為因；",
+            "colloquial_translation": "一切眾生，必須靠三種因緣得涅槃之樂：第一，依止如來為因；",
+            "dharma_analysis": "得涅槃的第一因是依止如來，即依佛為師、依佛知見。夢參講述說，三因即依止三寶為因，佛是修道的根本依託。此句照破「自力獨修」的孤慢：心性雖本具覺性，仍須依佛指引方能認取。",
+            "terms": [
+              {
+                "term": "依止如來",
+                "explanation": "依佛為師、依佛的知見與教導修行。"
+              },
+              {
+                "term": "涅槃樂",
+                "explanation": "證得涅槃、滅盡煩惱的安樂。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s007": {
+      "sentence_id": "T13n0411_003_p0031_s007",
+      "source_text": "二者、依我聖教為因；",
+      "source_hash": "sha256:247fceb10d23",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "二者、依我的聖教為因；",
+            "colloquial_translation": "第二，依佛的聖教為因；",
+            "dharma_analysis": "第二因是依聖教，即依法而修，不依個人臆測。夢參講述說，聖教為因就是法為因，經律論三藏皆在其中。此句照破「隨意解經」的習氣：離開聖教，心性開釋便成妄想，次第全失。",
+            "terms": [
+              {
+                "term": "聖教",
+                "explanation": "佛所宣說的經律論教法，是修行的依據。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s008": {
+      "sentence_id": "T13n0411_003_p0031_s008",
+      "source_text": "三者、依我弟子為因。",
+      "source_hash": "sha256:61e2629d62e0",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "三者、依我的弟子為因。",
+            "colloquial_translation": "第三，依佛的弟子為因。",
+            "dharma_analysis": "第三因是依僧，即依佛弟子眾為修行伴侶與福田。夢參講述說，依弟子就是依僧，對一切僧眾不起分別、平等供養，福報自生。此句照破「揀擇僧相」的分別心：分別心一起，三寶因即被自心遮斷。",
+            "terms": [
+              {
+                "term": "弟子",
+                "explanation": "佛的出家弟子眾，即僧寶。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s009": {
+      "sentence_id": "T13n0411_003_p0031_s009",
+      "source_text": "諸有情類依此三因，精勤修行，得涅槃樂。",
+      "source_hash": "sha256:4a0a213a384e",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "諸有情類依著這三因，精勤地修行，就能得涅槃樂。",
+            "colloquial_translation": "一切眾生依這三種因緣，精勤修行，便得涅槃之樂。",
+            "dharma_analysis": "三因具足還須精勤修行，因緣成熟方證涅槃。夢參講述說，依三寶晝夜持誦、精進勇猛不懈怠，功德無量。此句置回次第：依佛、依法、依僧是因，精勤是行，因行具足，心性方得開顯。",
+            "terms": [
+              {
+                "term": "三因",
+                "explanation": "依止如來、依聖教、依弟子三種得涅槃的因緣。"
+              },
+              {
+                "term": "精勤",
+                "explanation": "精進勤奮、勇猛不懈怠地修行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s010": {
+      "sentence_id": "T13n0411_003_p0031_s010",
+      "source_text": "若人毀犯如是四法，我非彼師，彼非弟子。",
+      "source_hash": "sha256:774232e828de",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若人毀犯這四法，我不是他的師，他不是我的弟子。",
+            "colloquial_translation": "若有人毀犯這四條根本戒，佛不是他的師父，他也不是佛的弟子。",
+            "dharma_analysis": "犯四根本者師徒之名當下斷絕，因為戒體已破、法脈已斷。夢參講述說，毀犯四法者佛不承認其為弟子，要擯出佛法之外。此句照破「名相歸依」的自欺：口稱弟子，心行背戒，名實已不相應。",
+            "terms": [
+              {
+                "term": "四法",
+                "explanation": "殺、盜、淫、妄四種根本戒法。"
+              },
+              {
+                "term": "弟子",
+                "explanation": "依佛受教、隨順佛語的修行者。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s011": {
+      "sentence_id": "T13n0411_003_p0031_s011",
+      "source_text": "若人毀犯如是四法，則為違越我所宣說甚深廣大、無常、苦、空、無我相應利益安樂，一切有情別解脫教。",
+      "source_hash": "sha256:2490ed37ace5",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若人毀犯這四法，便是違越我所宣說的甚深廣大、無常、苦、空、無我相應的利益安樂一切有情的別解脫教。",
+            "colloquial_translation": "若有人毀犯這四條根本戒，就是違背佛所宣說的甚深廣大、與無常、苦、空、無我相應、能利益安樂一切眾生的別解脫教。",
+            "dharma_analysis": "別解脫教與無常苦空無我相應，護戒即是護持實相知見。夢參講述說，持一條戒即解脫一分束縛，戒與四聖諦相應。此句照破「戒與慧分家」的誤解：犯戒者先失的，是觀照無常無我的心。",
+            "terms": [
+              {
+                "term": "別解脫教",
+                "explanation": "佛所制戒律，持一戒即別別解脫一分束縛，故稱別解脫。"
+              },
+              {
+                "term": "無常、苦、空、無我",
+                "explanation": "四聖諦所攝的實相觀：諸法無常、是苦、性空、無我。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0031_s012": {
+      "sentence_id": "T13n0411_003_p0031_s012",
+      "source_text": "若越如是別解脫教，則於一切靜慮、等持，皆成盲冥，不能趣入，為諸煩惱、惡業纏縛，於三乘法亦為非器，當墮惡趣受諸重苦。",
+      "source_hash": "sha256:5d6ea2f9d950",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若越過這別解脫教，便於一切靜慮、等持，皆成盲冥，不能趣入，為諸煩惱、惡業纏縛，於三乘法亦為非器，當墮惡趣受諸重苦。",
+            "colloquial_translation": "若違越這別解脫教，對一切靜慮、等持都成了盲冥，不能趣入，被種種煩惱、惡業纏縛，對三乘法也成了非法器，將墮入惡趣受種種重苦。",
+            "dharma_analysis": "犯戒者修定如盲人處暗，靜慮等持皆不能趣入。夢參講述說，違越別解脫教者為煩惱惡業纏縛，於三乘法亦為非器。此句照破「破戒仍可得定」的妄想：戒不清淨，心無依止，定慧無從生起。",
+            "terms": [
+              {
+                "term": "靜慮",
+                "explanation": "靜心思惟修習，即禪定。"
+              },
+              {
+                "term": "等持",
+                "explanation": "心平等持於一境的定境，即三摩地。"
+              },
+              {
+                "term": "盲冥",
+                "explanation": "如盲人處於黑暗，於法不能趣入。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s001": {
+      "sentence_id": "T13n0411_003_p0032_s001",
+      "source_text": "「若善男子、若善女人，於我所說別解脫教、所制四種根本重罪，清淨無犯，我是彼師，彼是弟子，隨順我語，善住我法，一切所作皆當成滿。",
+      "source_hash": "sha256:548a2cdbb008",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「若善男子、若善女人，於我所說的別解脫教、所制的四種根本重罪，清淨無犯，我是他的師，他是我的弟子，隨順我的話，善住我的法，一切所作皆當成滿。",
+            "colloquial_translation": "「若善男善女，對佛所說的別解脫教、所制的四種根本重罪清淨無犯，佛是他的師父，他是佛的弟子，隨順佛語，善住佛法，一切所作都將圓滿成就。",
+            "dharma_analysis": "清淨無犯者師徒相應、所作皆成，因為心與法合。夢參講述說，佛法就是心法，善用其心、斷煩惱，隨順佛語者一切所作皆當成滿。此句照破「向外求成」的攀緣：成就的關鍵在自心善住法中。",
+            "terms": [
+              {
+                "term": "隨順我語",
+                "explanation": "依教奉行，佛怎麼說便怎麼做。"
+              },
+              {
+                "term": "善住我法",
+                "explanation": "安住於佛法之中，不離正法修行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s002": {
+      "sentence_id": "T13n0411_003_p0032_s002",
+      "source_text": "此人善住尸羅蘊故，名為善住一切善法、或名具足住聲聞乘、或名具足住獨覺乘、或名具足住於大乘。",
+      "source_hash": "sha256:54ffb02c9e11",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "此人善住尸羅蘊的緣故，名為善住一切善法、或名具足住聲聞乘、或名具足住獨覺乘、或名具足住於大乘。",
+            "colloquial_translation": "此人因為善住尸羅蘊，稱為善住一切善法，或稱為具足安住聲聞乘，或具足安住獨覺乘，或具足安住大乘。",
+            "dharma_analysis": "善住尸羅蘊即安住一切善法，三乘皆以戒為住處。夢參講述說，尸羅是防非止惡，蘊中藏無量善法功德。此句置回次第：無論趣向哪一乘，戒蘊都是安住的根本，心性由此得所依。",
+            "terms": [
+              {
+                "term": "尸羅蘊",
+                "explanation": "尸羅即戒律，蘊指其中蘊藏無量善法功德。"
+              },
+              {
+                "term": "聲聞乘",
+                "explanation": "依四聖諦修行、趣向阿羅漢果的教法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s003": {
+      "sentence_id": "T13n0411_003_p0032_s003",
+      "source_text": "所以者何？",
+      "source_hash": "sha256:44e1f92edcc6",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "這是什麼緣故呢？",
+            "colloquial_translation": "為什麼這樣說呢？",
+            "dharma_analysis": "此問引出護戒為善法勝因的道理。夢參講述在此說明：護持四根本法，是建立一切有漏無漏善法的最殊勝之因。修行須知根本所在，才不致捨本逐末、枝葉用功。",
+            "terms": [
+              {
+                "term": "善法",
+                "explanation": "能生福德、趣向解脫的一切善行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s004": {
+      "sentence_id": "T13n0411_003_p0032_s004",
+      "source_text": "若能護持如是性罪四根本法，當知則為建立一切有漏、無漏善法勝因。",
+      "source_hash": "sha256:344137ba87a5",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若能護持這性罪四根本法，應知便是建立一切有漏、無漏善法的勝因。",
+            "colloquial_translation": "若能護持這四種性罪根本法，應當知道，這就是建立一切有漏、無漏善法的最殊勝之因。",
+            "dharma_analysis": "護戒是世出世間一切善法的勝因：求人天福報、證無漏果位，皆依此四法。夢參講述說，四根本不犯，是建立一切有漏無漏善法最殊勝的因。此句照破「戒只是束縛」的偏見：戒是生善之因，非障道之物。",
+            "terms": [
+              {
+                "term": "有漏",
+                "explanation": "世間法，煩惱未盡、仍漏落生死者。"
+              },
+              {
+                "term": "無漏",
+                "explanation": "出世間法，煩惱斷盡、證得解脫者。"
+              },
+              {
+                "term": "勝因",
+                "explanation": "最殊勝的生因，能生起一切善法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s005": {
+      "sentence_id": "T13n0411_003_p0032_s005",
+      "source_text": "是故，護持如是四法，名為一切善法根本。",
+      "source_hash": "sha256:6d91d2fce1d9",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "所以，護持這四法，名為一切善法的根本。",
+            "colloquial_translation": "因此，護持這四條根本戒，稱為一切善法的根本。",
+            "dharma_analysis": "四法為一切善法根本，如樹之根：根固則枝葉繁茂。夢參講述說，能持好五戒，一切善法的根本都具足，乃至逐漸成佛。此句照破「重慧輕戒」的偏修：心性開顯須以戒為根基，根失則法不生。",
+            "terms": [
+              {
+                "term": "善法根本",
+                "explanation": "一切善法生起的根基，即護持四根本戒。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s006": {
+      "sentence_id": "T13n0411_003_p0032_s006",
+      "source_text": "如依大地，一切藥穀、卉木、叢林、皆得生長；",
+      "source_hash": "sha256:1c8c858e9867",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如同依著大地，一切藥穀、卉木、叢林，都能生長；",
+            "colloquial_translation": "就像依靠大地，一切藥草穀物、花卉樹木、叢林，都能生長；",
+            "dharma_analysis": "大地喻護戒：萬物依地而生，善法依戒而長。夢參講述說，沒有大地一切事物不能存在，護四根本戒的目的就是生長一切善法。此句照破「善法自生」的錯覺：善法須有戒的土壤，心地不淨則善苗難發。",
+            "terms": [
+              {
+                "term": "大地",
+                "explanation": "喻護持四根本戒，是生長一切善法的依託。"
+              },
+              {
+                "term": "藥穀",
+                "explanation": "藥草與穀物，喻種種善法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s007": {
+      "sentence_id": "T13n0411_003_p0032_s007",
+      "source_text": "如是依止極善護持四根本戒，一切善法皆得生長。",
+      "source_hash": "sha256:6f6da8d61bfe",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "像這樣依止極善護持四根本戒，一切善法皆得生長。",
+            "colloquial_translation": "同樣，依止極善護持四根本戒，一切善法都能生長。",
+            "dharma_analysis": "善法生長全靠護戒為依止，戒如大地任持萬物。夢參講述說，一切善法都是靠護持四根本戒，不護戒者善法生長極慢。此句置回次第：先護根本戒，善法方有生長之處，修行不可跳過地基。",
+            "terms": [
+              {
+                "term": "極善護持",
+                "explanation": "以最清淨、堅固的心護持戒律。"
+              },
+              {
+                "term": "善法",
+                "explanation": "能生福德、趣向解脫的一切善行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s008": {
+      "sentence_id": "T13n0411_003_p0032_s008",
+      "source_text": "如依大地，一切諸山，小輪圍山、大輪圍山、妙高山王，皆得安住；",
+      "source_hash": "sha256:499d348b9538",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如同依著大地，一切諸山，小輪圍山、大輪圍山、妙高山王，都能安住；",
+            "colloquial_translation": "就像依靠大地，一切諸山——小輪圍山、大輪圍山、妙高山王——都能安住；",
+            "dharma_analysis": "諸山依地安住，喻三乘依戒安住而不傾動。夢參講述說，一切山得依靠大地而安住，護戒的目的正在使善法安住。此句照破「定慧可離戒安住」的妄想：無戒之定如山無地，終必傾覆。",
+            "terms": [
+              {
+                "term": "妙高山王",
+                "explanation": "須彌山，諸山之王，喻三乘聖法之高廣。"
+              },
+              {
+                "term": "安住",
+                "explanation": "安穩住持而不傾動退失。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s009": {
+      "sentence_id": "T13n0411_003_p0032_s009",
+      "source_text": "如是依止極善護持四根本戒，諸聲聞乘及獨覺乘、無上大乘，皆得安住。",
+      "source_hash": "sha256:0892e0ada2d5",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "像這樣依止極善護持四根本戒，諸聲聞乘及獨覺乘、無上大乘，皆得安住。",
+            "colloquial_translation": "同樣，依止極善護持四根本戒，聲聞乘、獨覺乘、無上大乘，都能安住。",
+            "dharma_analysis": "三乘皆依護戒安住，戒是三乘共同的住處。夢參講述說，根本戒能生根本智慧，犯戒則智慧不生、福德喪失，善法不能安住。此句照破「大乘可廢戒」的偏見：乘雖有三，戒為共依，心性安住無二。",
+            "terms": [
+              {
+                "term": "無上大乘",
+                "explanation": "趣向無上正等菩提、廣度眾生的菩薩乘。"
+              },
+              {
+                "term": "安住",
+                "explanation": "安穩住持而不傾動退失。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s010": {
+      "sentence_id": "T13n0411_003_p0032_s010",
+      "source_text": "如依大地，求得一切世間美味；",
+      "source_hash": "sha256:99af15a2475d",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "如同依著大地，能求得一切世間的美味；",
+            "colloquial_translation": "就像依靠大地，能求得一切世間美味；",
+            "dharma_analysis": "大地出美味，喻護戒能求得世出世間種種殊勝之果。夢參講述說，想得禪定三昧、乃至成佛，不護四根本戒皆不可得。此句照破「果可離因求」的僥倖：美味出於大地，聖果出於戒德。",
+            "terms": [
+              {
+                "term": "世間美味",
+                "explanation": "世間種種殊勝受用，喻修行所求的種種果報。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s011": {
+      "sentence_id": "T13n0411_003_p0032_s011",
+      "source_text": "如是依止極善護持四根本戒，求得一切念定、總持、安忍聖道，乃至無上正等菩提。",
+      "source_hash": "sha256:a742145f352b",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "像這樣依止極善護持四根本戒，求得一切念定、總持、安忍聖道，乃至無上正等菩提。",
+            "colloquial_translation": "同樣，依止極善護持四根本戒，能求得一切念定、總持、安忍聖道，乃至無上正等菩提。",
+            "dharma_analysis": "念定、總持、安忍聖道乃至菩提，皆依護戒求得。夢參講述說，不護四根本戒，想求念清淨、定清淨、得三昧都不可得，成佛更是無望。此句置回次第：戒為定慧之本，心性由戒入定、由定發慧而證菩提。",
+            "terms": [
+              {
+                "term": "總持",
+                "explanation": "即陀羅尼、三昧，持善不失、持惡不起的定力。"
+              },
+              {
+                "term": "無上正等菩提",
+                "explanation": "佛的究竟覺悟，無上圓滿的智慧。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s012": {
+      "sentence_id": "T13n0411_003_p0032_s012",
+      "source_text": "又如大地，於淨、不淨皆等任持；",
+      "source_hash": "sha256:556f61ece8d9",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "又如大地，於淨、不淨皆平等任持；",
+            "colloquial_translation": "又像大地，對乾淨與不乾淨都平等任持；",
+            "dharma_analysis": "大地不擇淨穢，喻護戒者心平等無分別。夢參講述說，大地沒有選擇，淨與不淨皆平等任持，佛以此喻持戒者對破戒者亦應平等。此句照破「揀擇對象」的分別心：心若揀擇，善法生處即被自心堵塞。",
+            "terms": [
+              {
+                "term": "等任持",
+                "explanation": "平等承載、任持一切，不揀擇淨穢。"
+              },
+              {
+                "term": "淨、不淨",
+                "explanation": "清淨與污穢，喻持戒者與破戒者。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s013": {
+      "sentence_id": "T13n0411_003_p0032_s013",
+      "source_text": "極善護持四根本戒，諸善男子、及善女人，亦復如是，於其法器及非法器，其心平等，不譏、不弄、不自貢高、不卒呵舉，能為一切善法生處。",
+      "source_hash": "sha256:5b543c38a993",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "極善護持四根本戒的諸善男子、及善女人，也像這樣，於其法器及非法器，其心平等，不譏、不弄、不自貢高、不卒呵舉，能為一切善法生處。",
+            "colloquial_translation": "極善護持四根本戒的善男善女，也同樣對法器與非法器心懷平等，不譏諷、不戲弄、不自高自大、不輕率呵責舉罪，能成為一切善法的生長之處。",
+            "dharma_analysis": "護戒者對法器非法器平等，不譏不弄、不自貢高。夢參講述說，不要表示「我是持清淨戒的、你是破戒的」，要以平等心對待。此句照破持戒者的貢高心：戒德一成貢高，善法生處反成煩惱生處。",
+            "terms": [
+              {
+                "term": "法器",
+                "explanation": "堪受佛法、能盛法修行的根器。"
+              },
+              {
+                "term": "非法器",
+                "explanation": "破戒、暫不堪受佛法的根器。"
+              },
+              {
+                "term": "貢高",
+                "explanation": "自高自大、輕視他人的慢心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s014": {
+      "sentence_id": "T13n0411_003_p0032_s014",
+      "source_text": "又如大地，一切有情皆共受用而得存活；",
+      "source_hash": "sha256:aa590f9c46e8",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "又如同大地，一切有情都能共同受用而得以存活；",
+            "colloquial_translation": "又像大地，一切眾生都共同受用而得以存活；",
+            "dharma_analysis": "大地為一切有情共受用，喻護戒者為一切眾生所依止。夢參講述說，護住四根本戒，佛法就能久住世間，一切有情皆共依止。此句照破「自了護戒」的狹心：戒德圓滿者，其存在本身即是眾生的依託。",
+            "terms": [
+              {
+                "term": "共受用",
+                "explanation": "一切眾生共同享用、依止而存活。"
+              },
+              {
+                "term": "存活",
+                "explanation": "依大地而得以生存長養。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0032_s015": {
+      "sentence_id": "T13n0411_003_p0032_s015",
+      "source_text": "極善護持四根本戒諸善男子及善女人，亦復如是，於諸如來所說正法，生長第一歡喜淨信，於諸有情無差別想，以四攝法平等攝受，一切有情皆共依止，受用法樂而自存活。」",
+      "source_hash": "sha256:be85d57c0491",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "極善護持四根本戒的諸善男子及善女人，也像這樣，於諸如來所說正法，生長第一歡喜淨信，於諸有情無差別想，以四攝法平等攝受，一切有情皆共依止，受用法樂而自存活。」",
+            "colloquial_translation": "極善護持四根本戒的善男善女，也同樣對如來所說正法生起第一歡喜的淨信，對一切眾生不起差別想，以四攝法平等攝受，一切眾生都共同依止，受用法樂而存活。」",
+            "dharma_analysis": "護戒者以淨信、四攝平等攝受眾生，使一切有情受用法樂。夢參講述說，四攝法是布施、愛語、利行、同事，隨根機給法即是真平等。此句照破「護戒只為自清淨」的偏執：戒的究竟是攝受眾生、同證法樂。",
+            "terms": [
+              {
+                "term": "四攝法",
+                "explanation": "布施、愛語、利行、同事四種攝受眾生的方法。"
+              },
+              {
+                "term": "淨信",
+                "explanation": "清淨堅定的信心，不雜邪見。"
+              },
+              {
+                "term": "法樂",
+                "explanation": "依佛法修行所得的法喜安樂。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s001": {
+      "sentence_id": "T13n0411_003_p0036_s001",
+      "source_text": "「復次，優波離！",
+      "source_hash": "sha256:40569f9d1f12",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「再說，優波離！",
+            "colloquial_translation": "「接著說，優波離啊！",
+            "dharma_analysis": "此處轉入舉罪之法：護戒者雖平等待人，僧團仍須如法舉罪。夢參講述指出，優波離持律第一，問平等待人與制裁破戒如何並行。修行次第中，慈悲與律制不相違背，須依法而行。",
+            "terms": [
+              {
+                "term": "優波離",
+                "explanation": "佛弟子中持律第一的尊者，主持律藏結集。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s002": {
+      "sentence_id": "T13n0411_003_p0036_s002",
+      "source_text": "若有苾芻毀犯禁戒，與僧共住；",
+      "source_hash": "sha256:a04bef049be1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "若有苾芻毀犯了禁戒，還與僧眾共住；",
+            "colloquial_translation": "若有比丘毀犯禁戒，仍與僧眾共住；",
+            "dharma_analysis": "破戒者仍在僧團共住，舉罪須有如法程序，不可率爾呵舉。夢參講述說，他毀犯禁戒但還在僧團里跟大眾僧共住，須由清淨者依法處理。此句照破「見過即斥」的瞋心：舉罪先正自心與程序，方不生新過。",
+            "terms": [
+              {
+                "term": "苾芻",
+                "explanation": "比丘的音譯，受具足戒的出家男眾。"
+              },
+              {
+                "term": "禁戒",
+                "explanation": "佛所禁止、制定的戒律。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s003": {
+      "sentence_id": "T13n0411_003_p0036_s003",
+      "source_text": "於僧眾中有餘苾芻，軌則所行皆悉具足，一切五德無不圓滿。",
+      "source_hash": "sha256:76d2577ac6b1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "在僧眾中有其他的苾芻，軌則所行都悉數具足，一切五德沒有不圓滿的。",
+            "colloquial_translation": "僧眾中有其他比丘，威儀軌則所行都具足，一切五德無不圓滿。",
+            "dharma_analysis": "舉罪者須先具足五德：自他五德圓滿，方有資格舉人之罪。夢參講述說，舉罪五德是知時、真實、柔和、慈心、利益，自他皆圓滿。此句照破「自不清淨而舉人」的覆藏心：舉罪先照自心，方能照人。",
+            "terms": [
+              {
+                "term": "五德",
+                "explanation": "舉罪者須具的五種德行：知時、真實、柔和、慈心、利益。"
+              },
+              {
+                "term": "軌則",
+                "explanation": "出家人的威儀行持與僧團規矩。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s004": {
+      "sentence_id": "T13n0411_003_p0036_s004",
+      "source_text": "應從坐起，整理衣服，恭敬頂禮苾芻僧足，便至破戒惡苾芻前，求聽舉罪，作如是言：『長老憶念，我今欲舉長老所犯，以實非虛妄，應時不非時，軟語非麁獷，慈心不瞋恚，利益非損減，為令如來法眼、法燈久熾盛故。",
+      "source_hash": "sha256:b720a55179a3",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "應當從座起身，整理衣服，恭敬地頂禮苾芻僧足，便到破戒惡苾芻面前，求聽舉罪，作如是的言說：『長老憶念，我今欲舉長老所犯的罪，以實不是虛妄，應時不是非時，軟語不是麁獷，慈心不是瞋恚，利益不是損減，為了令如來法眼、法燈久久熾盛的緣故。",
+            "colloquial_translation": "應當從座位起身，整理衣服，恭敬頂禮比丘僧足，便到破戒惡比丘面前，請求聽許舉罪，這樣說：『長老請憶念，我現在要舉長老所犯的罪，是真實不是虛妄，是應時不是非時，是軟語不是粗獷，是慈心不是瞋恚，是利益不是損減，為了使如來的法眼、法燈長久熾盛。",
+            "dharma_analysis": "舉罪五法——實、時、軟語、慈心、利益——是舉罪者的心性檢驗。夢參講述說，我說的是事實、應時、柔和、慈心、利益你，不是損減你。此句照破舉罪中的瞋恨與炫耀：心不慈、語不軟，舉罪即成造罪。",
+            "terms": [
+              {
+                "term": "求聽舉罪",
+                "explanation": "舉罪前先請求對方聽許，是如法舉罪的程序。"
+              },
+              {
+                "term": "法眼",
+                "explanation": "佛法如眼目，能照見正路，令眾生得度。"
+              },
+              {
+                "term": "軟語",
+                "explanation": "柔和善順的語言，非粗獷惡語。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s005": {
+      "sentence_id": "T13n0411_003_p0036_s005",
+      "source_text": "長老聽者，我當如法舉長老罪。』",
+      "source_hash": "sha256:20c816abaf66",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "長老若聽許，我就當如法舉長老的罪。』",
+            "colloquial_translation": "長老若聽許，我就如法舉長老的罪。』",
+            "dharma_analysis": "舉罪須得對方聽許，方如法而舉，尊重對方亦是護持其慚愧心。夢參講述說，請你長老允許我說你的過，聽者便可如法舉罪。此句照破「強行揭過」的我慢：依法而舉，舉的是罪，護的是人。",
+            "terms": [
+              {
+                "term": "如法舉罪",
+                "explanation": "依佛制程序、如實舉發所犯之罪。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s006": {
+      "sentence_id": "T13n0411_003_p0036_s006",
+      "source_text": "彼若聽者，便應如法如實舉之。",
+      "source_hash": "sha256:ff75cca59a96",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "他若聽許，便應如法如實舉出。",
+            "colloquial_translation": "他若聽許，就應當如法如實地舉出他的罪。",
+            "dharma_analysis": "對方聽許後如實舉罪，不增不減，是舉罪者的誠實心。夢參講述說，前面比丘聽他說的是對的、許可檢舉，就可以如法舉這個罪。此句照破舉罪中的誇大與隱瞞：如實二字，是舉罪者自心的清淨。",
+            "terms": [
+              {
+                "term": "如實",
+                "explanation": "依事實真實舉發，不增減、不虛妄。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s007": {
+      "sentence_id": "T13n0411_003_p0036_s007",
+      "source_text": "彼若不聽，復應頂禮上座僧足，恭敬白言：『如是苾芻，犯如是事，我依五法如實舉之。』",
+      "source_hash": "sha256:12e520232cdb",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "他若不聽，復應頂禮上座僧足，恭敬白言：『如是苾芻，犯如是事，我依五法如實舉之。』",
+            "colloquial_translation": "他若不聽，又應當頂禮上座僧足，恭敬地說：『這位比丘犯了這樣的事，我依五法如實舉出。』",
+            "dharma_analysis": "對方不聽時轉白上座，依五法如實舉之，不與人爭勝。夢參講述說，他不聽，便頂禮上座、恭敬白陳，依戒條戒文如實舉之。此句照破「不達目的不罷休」的執著：舉罪依僧團法，不依個人意氣。",
+            "terms": [
+              {
+                "term": "上座",
+                "explanation": "僧臘高、主持僧事的大德比丘。"
+              },
+              {
+                "term": "五法",
+                "explanation": "舉罪的五種如法條件：真實、應時、軟語、慈心、利益。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_003_p0036_s008": {
+      "sentence_id": "T13n0411_003_p0036_s008",
+      "source_text": "時僧眾中上坐苾芻，應審觀察能舉、所舉，及所犯事虛實輕重，依毘奈耶及素怛纜，方便撿問、慰喻、呵責，以七種法如應滅除，若犯重罪應重治罰、若犯中罪應中治罰、若犯輕罪應輕治罰，令其慚愧懺悔所犯。」",
+      "source_hash": "sha256:7e6a70be9cf3",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "那時僧眾中的上座苾芻，應審觀察能舉、所舉，及所犯事的虛實輕重，依毘奈耶及素怛纜，方便撿問、慰喻、呵責，以七種法如應滅除，若犯重罪應重治罰、若犯中罪應中治罰、若犯輕罪應輕治罰，令其慚愧懺悔所犯。」",
+            "colloquial_translation": "那時僧眾中的上座比丘，應當審慎觀察能舉的人、所舉的人，及所犯之事的虛實輕重，依毘奈耶及素怛纜，善巧地檢問、慰喻、呵責，以七種法相應滅除：犯重罪應重治罰，犯中罪應中治罰，犯輕罪應輕治罰，令他慚愧懺悔所犯。」",
+            "dharma_analysis": "上座審察虛實輕重、依律經方便治罰，目的在令其慚愧懺悔。夢參講述說，應重的重治、應輕的輕治，達到令破戒者懺悔、以後不再作的目的。此句照破「治罪為懲罰」的瞋心：律制的歸趣是喚醒慚愧、回復清淨。",
+            "terms": [
+              {
+                "term": "毘奈耶",
+                "explanation": "律藏，佛所制戒律的總稱。"
+              },
+              {
+                "term": "素怛纜",
+                "explanation": "經藏，佛所說經典的總稱。"
+              },
+              {
+                "term": "七種法",
+                "explanation": "七種滅除罪過的如法方法，如憶念法、自說法等。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

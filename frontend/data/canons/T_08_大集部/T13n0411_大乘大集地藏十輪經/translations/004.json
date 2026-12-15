@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.0",
+  "sutra_id": "T13n0411",
+  "fascicle": 4,
+  "entries": {
+    "T13n0411_004_p0015_s001": {
+      "sentence_id": "T13n0411_004_p0015_s001",
+      "source_text": "「『被殑伽沙等，諸佛法幢相，觀此離諸惡，必不害眾生。』",
+      "source_hash": "sha256:b884af9872f4",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「『披著殑伽沙等諸佛的法幢相，觀看此人已離諸惡，必定不害眾生。』",
+            "colloquial_translation": "「『他披著恆河沙數諸佛的法幢相，看他已遠離諸惡，必定不會傷害眾生。』",
+            "dharma_analysis": "象王見袈裟即信其離惡不害，是敬重法幢相的淨信。夢參講述說，袈裟是一切諸佛的法幢相，披此衣者已離諸惡，怎會害眾生。此句照破「以相疑心」的分別：象王敬的是法相，護的是自心清淨。",
+            "terms": [
+              {
+                "term": "法幢相",
+                "explanation": "袈裟是諸佛法幢之相，表解脫與慈悲。"
+              },
+              {
+                "term": "殑伽沙",
+                "explanation": "恆河沙，喻數量無量。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0016_s001": {
+      "sentence_id": "T13n0411_004_p0016_s001",
+      "source_text": "「時，彼母象以頌答曰：",
+      "source_hash": "sha256:5f438f9a4cee",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「那時，那母象以頌答道：",
+            "colloquial_translation": "「這時，母象用偈頌回答說：",
+            "dharma_analysis": "母象以頌答象王，代表世間依相狀判斷的常情。夢參講述在此轉入母象的質疑：披法服而執弓箭，恐怕是假的。此句置回次第：世間智慧依事相判斷，菩薩行依清淨心判斷，兩者在此對照。",
+            "terms": [
+              {
+                "term": "母象",
+                "explanation": "象王的配偶，以世間常情判斷來者。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0017_s001": {
+      "sentence_id": "T13n0411_004_p0017_s001",
+      "source_text": "「『雖知被法服，而執持弓箭，是惡旃荼羅，樂惡無悲愍。』",
+      "source_hash": "sha256:07349490db35",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「『雖知披著法服，而執持弓箭，是惡旃荼羅，樂惡無悲愍。』",
+            "colloquial_translation": "「『明知他披著法服，卻手持弓箭，這是惡旃荼羅，喜好作惡、沒有悲愍。』",
+            "dharma_analysis": "母象依弓箭斷定來者是惡人，是依事相起疑的世間心。夢參講述說，披法服怎麼會拿弓箭，他們是假的、是惡旃荼羅。此句照破「依相生疑」的習氣：事相雖實，若隨疑心起瞋，仍失清淨。",
+            "terms": [
+              {
+                "term": "旃荼羅",
+                "explanation": "印度種姓中從事屠殺等業的惡人。"
+              },
+              {
+                "term": "法服",
+                "explanation": "出家人的袈裟法衣。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0018_s001": {
+      "sentence_id": "T13n0411_004_p0018_s001",
+      "source_text": "「時，大象王復說頌曰：",
+      "source_hash": "sha256:df7e971f254a",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「那時，大象王又說頌道：",
+            "colloquial_translation": "「這時，大象王又說偈頌道：",
+            "dharma_analysis": "象王復說頌，是以清淨心回應母象的疑慮。夢參講述指出，象王說不管他們吧，只要看見袈裟就具足慈悲。此句照破「隨境轉心」的動搖：菩薩行者境來不轉，守住一念淨信。",
+            "terms": [
+              {
+                "term": "象王",
+                "explanation": "青蓮目大象王，過去世修菩薩行的象。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0019_s001": {
+      "sentence_id": "T13n0411_004_p0019_s001",
+      "source_text": "「『見袈裟一相，知是慈悲本，此必歸佛者，愍念諸眾生。",
+      "source_hash": "sha256:e24dcbc22360",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「『見袈裟一相，知是慈悲的根本，此必是歸佛的人，愍念諸眾生。",
+            "colloquial_translation": "「『看見袈裟這一個相，就知道是慈悲的根本，這必定是歸依佛的人，會愍念一切眾生。",
+            "dharma_analysis": "見袈裟知慈悲本，是象王以法相印心、不依人事分別。夢參講述說，披袈裟的人都是慈悲的根本，一定歸依佛、愍念眾生。此句照破「揀擇真假僧」的分別心：敬法相者，自心先得慈悲。",
+            "terms": [
+              {
+                "term": "慈悲本",
+                "explanation": "慈悲的根本，袈裟表佛的慈悲解脫之相。"
+              },
+              {
+                "term": "歸佛",
+                "explanation": "歸依佛、為佛弟子。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0019_s002": {
+      "sentence_id": "T13n0411_004_p0019_s002",
+      "source_text": "汝勿懷疑慮，宜應速攝心，被此法衣人，欲渡生死海。』",
+      "source_hash": "sha256:3696ad56c489",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "你不要懷疑慮，應當速速攝心，披此法衣的人，欲渡生死海。』",
+            "colloquial_translation": "你不要懷疑，應當趕快收攝自心，披這法衣的人，是要渡生死海的。』",
+            "dharma_analysis": "「速攝心」是象王對母象的修行勸勉：疑慮一起，先攝自心。夢參講述說，你把心收攝回來，不要這樣想，披法衣者都是想渡生死海的。此句照破「心隨疑轉」的散亂：攝心是菩薩行當下的功夫。",
+            "terms": [
+              {
+                "term": "攝心",
+                "explanation": "收攝散亂的心念，安住正念。"
+              },
+              {
+                "term": "生死海",
+                "explanation": "生死輪迴如大海，眾生沉溺其中。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0020_s001": {
+      "sentence_id": "T13n0411_004_p0020_s001",
+      "source_text": "「時，旃荼羅即以毒箭彎弓審射，中象王心。",
+      "source_hash": "sha256:941997112a2f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「那時，旃荼羅即以毒箭彎弓審射，中象王的心。",
+            "colloquial_translation": "「這時，旃荼羅就用毒箭彎弓瞄準射出，射中象王的心臟。",
+            "dharma_analysis": "毒箭中象王心，是淨信遭遇詐害的試煉時刻。夢參講述說，正在說的時候，旃荼羅用毒箭射中象王心臟。此句照破「善無善報」的退心：菩薩行不以果報順逆為進退，境逆正是驗心處。",
+            "terms": [
+              {
+                "term": "毒箭",
+                "explanation": "塗毒的箭，旃荼羅射殺象王的凶器。"
+              },
+              {
+                "term": "旃荼羅",
+                "explanation": "印度種姓中從事屠殺等業的惡人。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0020_s002": {
+      "sentence_id": "T13n0411_004_p0020_s002",
+      "source_text": "母象見之，舉聲號呴悲哀哽噎，以頌白言：",
+      "source_hash": "sha256:5303448a4e32",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "母象見了，舉聲號哭、悲哀哽噎，以頌白言：",
+            "colloquial_translation": "母象見了，放聲號哭、悲哀哽咽，用偈頌說：",
+            "dharma_analysis": "母象號哭是愛別離的悲痛，情愛之心當下現前。夢參講述在此敘母象舉聲號哭、悲哀哽咽，將以頌勸報復。此句照破「悲痛生瞋」的連鎖：悲若不轉化為慈悲，便成報復之因。",
+            "terms": [
+              {
+                "term": "號哭",
+                "explanation": "放聲悲哭，愛別離苦的表現。"
+              },
+              {
+                "term": "哽噎",
+                "explanation": "悲哀哽咽、不能出聲。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0021_s001": {
+      "sentence_id": "T13n0411_004_p0021_s001",
+      "source_text": "「『被此法衣人，宜應定歸佛，威儀雖寂靜，而懷毒惡心。",
+      "source_hash": "sha256:c8362b6fa197",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「『披此法衣的人，應當定是歸佛的，威儀雖寂靜，而懷毒惡心。",
+            "colloquial_translation": "「『披這法衣的人，本應必定歸依佛，威儀雖然寂靜，卻懷著毒惡之心。",
+            "dharma_analysis": "母象指出來者威儀寂靜而心懷毒惡，是依事實生起的怨恨。夢參講述說，他的威儀看起來很好，可是心太壞了。此句照破「以怨報怨」的前念：看清惡心是智慧，不隨惡心起瞋才是菩薩行。",
+            "terms": [
+              {
+                "term": "威儀",
+                "explanation": "行住坐臥的莊嚴行相。"
+              },
+              {
+                "term": "毒惡心",
+                "explanation": "懷毒害眾生的惡心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0021_s002": {
+      "sentence_id": "T13n0411_004_p0021_s002",
+      "source_text": "應速踏彼身，令其命根斷，滅此怨令盡，以射天身故。』",
+      "source_hash": "sha256:b2dc98c43545",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "應速踏他的身，令其命根斷，滅此怨令盡，以射天身的緣故。』",
+            "colloquial_translation": "應當趕快踏死他的身體，令他命根斷絕，滅盡這怨恨，因為他射了天身。』",
+            "dharma_analysis": "母象勸踏殺報復，是瞋恨心最熾盛的一刻。夢參講述說，母象說把他們殺了，怨恨心才能消失。此句照破報復心的合理化：以殺止怨，怨恨相續不斷，菩薩行在此分判。",
+            "terms": [
+              {
+                "term": "命根斷",
+                "explanation": "生命斷絕、死亡。"
+              },
+              {
+                "term": "天身",
+                "explanation": "象王之身，母象尊稱象王如天。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0022_s001": {
+      "sentence_id": "T13n0411_004_p0022_s001",
+      "source_text": "「時，大象王以頌答曰：",
+      "source_hash": "sha256:bb8782ec8545",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「那時，大象王以頌答道：",
+            "colloquial_translation": "「這時，大象王用偈頌回答說：",
+            "dharma_analysis": "象王以頌答母象，是以清淨心止息報復的關鍵轉折。夢參講述指出，大象王不許母象報復，以頌勸她不要生惡心。此句置回次第：菩薩行在最痛的當下，仍以法攝心、攝他。",
+            "terms": [
+              {
+                "term": "象王",
+                "explanation": "青蓮目大象王，過去世修菩薩行的象。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0023_s001": {
+      "sentence_id": "T13n0411_004_p0023_s001",
+      "source_text": "「『寧速捨身命，不應生惡心，彼雖懷詐心，猶似佛弟子。",
+      "source_hash": "sha256:196769b41c95",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「『寧可速捨身命，不應生惡心，他雖懷詐心，猶似佛弟子。",
+            "colloquial_translation": "「『寧可趕快捨棄身命，也不應生惡心，他雖然懷著詐心，仍相似佛弟子。",
+            "dharma_analysis": "寧捨身命不生惡心，是象王菩薩行的核心：清淨心重於身命。夢參講述說，身命舍了沒有關係，清淨心是不能壞的。此句照破「護命生瞋」的本能：瞋心一起，菩薩行當下退失。",
+            "terms": [
+              {
+                "term": "詐心",
+                "explanation": "欺詐偽裝之心，假扮沙門害象。"
+              },
+              {
+                "term": "佛弟子",
+                "explanation": "歸依佛、披袈裟的出家弟子。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0023_s002": {
+      "sentence_id": "T13n0411_004_p0023_s002",
+      "source_text": "智者非為命，而壞清淨心，為度諸有情，常習菩提行。』",
+      "source_hash": "sha256:a5f7af37eaa7",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "智者不為命，而壞清淨心，為度諸有情，常習菩提行。』",
+            "colloquial_translation": "有智慧的人不會為了保命而壞了清淨心，為了度一切眾生，常修習菩提行。』",
+            "dharma_analysis": "智者不為命壞清淨心，常習菩提行度眾生，是象王的發心所在。夢參講述說，有清淨心就是菩提行，一定能證菩提果。此句照破「自利保命」的狹心：菩提行以度眾生為命，清淨心即是道場。",
+            "terms": [
+              {
+                "term": "清淨心",
+                "explanation": "無貪瞋癡染污、安住慈悲的心。"
+              },
+              {
+                "term": "菩提行",
+                "explanation": "趣向菩提、利益眾生的菩薩行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0024_s001": {
+      "sentence_id": "T13n0411_004_p0024_s001",
+      "source_text": "「時，大象王心生悲愍，徐問人曰：『汝何所須？』",
+      "source_hash": "sha256:4e5e62229b53",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「那時，大象王心生悲愍，徐徐問人道：『你需要什麼？』",
+            "colloquial_translation": "「這時，大象王心生悲愍，慢慢地問那人說：『你需要什麼？』",
+            "dharma_analysis": "象王對射者心生悲愍、徐問所須，是以慈悲轉化怨敵。夢參講述說，他對射他的人不只不傷害，反倒悲愍他們，柔和地問需要什麼。此句照破「受害者必報復」的定見：悲愍心能改寫怨結的走向。",
+            "terms": [
+              {
+                "term": "悲愍",
+                "explanation": "慈悲憐愍眾生之苦的心。"
+              },
+              {
+                "term": "徐問",
+                "explanation": "慢慢地、柔和善順地詢問。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0024_s002": {
+      "sentence_id": "T13n0411_004_p0024_s002",
+      "source_text": "彼人答曰：『欲須汝牙。』",
+      "source_hash": "sha256:511647e19421",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "那人答道：『欲須你的牙。』",
+            "colloquial_translation": "那人回答說：『想要你的牙。』",
+            "dharma_analysis": "旃荼羅直言欲須象牙，貪求之心赤裸現前。夢參講述在此敘彼人答曰欲須汝牙，象王聽見很歡喜。此句照破「貪求必引瞋恨」的常情：菩薩行者見貪不起瞋，反以布施滿其願。",
+            "terms": [
+              {
+                "term": "牙",
+                "explanation": "象牙，旃荼羅奉王命所求取的寶牙。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0025_s001": {
+      "sentence_id": "T13n0411_004_p0025_s001",
+      "source_text": "「象王歡喜，即自拔牙施旃荼羅，而說頌曰：",
+      "source_hash": "sha256:5ba6c9c724e7",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「象王歡喜，即自拔牙施旃荼羅，而說頌道：",
+            "colloquial_translation": "「象王歡喜，就自己拔下牙布施給旃荼羅，並說偈頌道：",
+            "dharma_analysis": "象王歡喜自拔牙布施，是布施波羅蜜的極致行持。夢參講述說，象王聽見很歡喜，就自己拔牙施予旃荼羅。此句照破「施身生苦」的退心：歡喜布施者，施時心無所住，苦即轉為道。",
+            "terms": [
+              {
+                "term": "自拔牙",
+                "explanation": "象王親自拔下自己的象牙布施。"
+              },
+              {
+                "term": "施",
+                "explanation": "布施，捨己所有利益眾生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0026_s001": {
+      "sentence_id": "T13n0411_004_p0026_s001",
+      "source_text": "「『我以白牙今施汝，無忿、無恨、無貪惜；",
+      "source_hash": "sha256:022beb9c657f",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「『我以白牙今施你，無忿、無恨、無貪惜；",
+            "colloquial_translation": "「『我現在把白牙布施給你，沒有忿怒、沒有怨恨、沒有貪惜；",
+            "dharma_analysis": "無忿無恨無貪惜，是象王布施時的心性寫照：三毒不起。夢參講述說，我對身體沒有貪心，你射我我也不憤恨怨恨。此句照破布施中的我執：施而無忿恨貪惜，才是清淨布施。",
+            "terms": [
+              {
+                "term": "白牙",
+                "explanation": "象王潔白的象牙，六牙具足的寶牙。"
+              },
+              {
+                "term": "貪惜",
+                "explanation": "貪戀吝惜自己的所有。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0026_s002": {
+      "sentence_id": "T13n0411_004_p0026_s002",
+      "source_text": "願此施福當成佛，滅諸眾生煩惱病。』",
+      "source_hash": "sha256:5048f504f124",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "願這布施的福德將來當成佛，滅除諸眾生的煩惱病。』",
+            "colloquial_translation": "願以這布施的福德將來成佛，滅除一切眾生的煩惱病。』",
+            "dharma_analysis": "象王以施福回向成佛、滅眾生煩惱病，布施歸趣在菩提。夢參講述說，願以布施福德當成佛，滅一切眾生煩惱病苦。此句照破「布施求福報」的狹心：大乘布施以成佛度生為願，福德方成菩提資糧。",
+            "terms": [
+              {
+                "term": "施福",
+                "explanation": "布施所生的福德。"
+              },
+              {
+                "term": "煩惱病",
+                "explanation": "煩惱如病，令眾生身心不安、流轉生死。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0027_s001": {
+      "sentence_id": "T13n0411_004_p0027_s001",
+      "source_text": "「善男子！",
+      "source_hash": "sha256:838b38a80795",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "「善男子啊！",
+            "colloquial_translation": "「善男子啊！",
+            "dharma_analysis": "佛以「善男子」喚起聽者注意，將總結象王本生為修行鑑戒。夢參講述在此轉入佛的總結開示：當觀過去象王的菩薩行。此句置回次第：本生故事說完，須落實為當下修行的觀照。",
+            "terms": [
+              {
+                "term": "善男子",
+                "explanation": "佛對修行者的稱呼，具善根的男子。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0027_s002": {
+      "sentence_id": "T13n0411_004_p0027_s002",
+      "source_text": "當觀如是過去象王，雖受無暇傍生趣身，為求阿耨多羅三藐三菩提故，而能棄捨身命無悋，恭敬、尊重著袈裟人。",
+      "source_hash": "sha256:73927cd0e067",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "應當觀看如是過去象王，雖受無暇傍生趣身，為求阿耨多羅三藐三菩提的緣故，而能棄捨身命無悋，恭敬、尊重著袈裟人。",
+            "colloquial_translation": "應當觀看這位過去的象王，雖然受無暇的畜生身，為了求無上正等菩提，卻能棄捨身命毫不吝惜，恭敬尊重披袈裟的人。",
+            "dharma_analysis": "象王雖受畜生身而能捨身命、敬袈裟，證菩薩行不擇身分。夢參講述說，象王棄捨身命不吝惜，恭敬尊重著袈裟人，袈裟就是忍辱衣。此句照破「身分決定修行」的偏見：心性清淨，畜生身亦行菩薩道。",
+            "terms": [
+              {
+                "term": "傍生趣",
+                "explanation": "畜生道，傍生即畜生。"
+              },
+              {
+                "term": "阿耨多羅三藐三菩提",
+                "explanation": "無上正等正覺，佛的究竟覺悟。"
+              },
+              {
+                "term": "無暇",
+                "explanation": "沒有修法閒暇的惡趣身分。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T13n0411_004_p0027_s003": {
+      "sentence_id": "T13n0411_004_p0027_s003",
+      "source_text": "雖彼為怨，而不加報。",
+      "source_hash": "sha256:490d17004ca1",
+      "active_version_id": "v2_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v2_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v2.0",
+          "referenced_masters": [
+            "mengcan_shilun_jiangshu"
+          ],
+          "created_at": "2026-12-15",
+          "content": {
+            "literal_translation": "雖他為怨，而不加報。",
+            "colloquial_translation": "雖然他是怨敵，卻不加報復。",
+            "dharma_analysis": "雖彼為怨而不加報，是象王本生的總結：怨而不報，菩薩行成就。夢參講述說，他射死象王，象王應當仇恨，卻不報復，以象王之力報復五人不得活命。此句照破「有仇必報」的世間定理：不報怨者，怨結當下解脫。",
+            "terms": [
+              {
+                "term": "加報",
+                "explanation": "加害報復、以怨報怨。"
+              },
+              {
+                "term": "怨",
+                "explanation": "怨敵、仇恨的對象。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
