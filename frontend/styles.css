@@ -1119,6 +1119,13 @@ body {
   box-shadow: 0 0 0 2px rgba(211, 158, 56, 0.2);
 }
 
+.comm-phrase-hit {
+  background: #f7d774;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 700;
+}
+
 .comm-para-meta {
   display: flex;
   align-items: center;
