@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.50";
+const APP_VERSION = "Ver1.51";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -5645,6 +5645,7 @@ const PRELOADED_CANON_TRANSLATION_DIRS = {
   T19n0945: "T_10_密教部/T19n0945_楞嚴經",
   T08n0235: "T_03_般若部/T08n0235_金剛般若波羅蜜經",
   T08n0251: "T_03_般若部/T08n0251_般若波羅蜜多心經",
+  T17n0842: "T_09_經集部/T17n0842_大方廣圓覺修多羅了義經",
 };
 
 function computeClientLocalFascicles(sutraId, customNums = [], extraFascicles = []) {
