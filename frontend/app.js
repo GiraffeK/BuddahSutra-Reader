@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.54";
+const APP_VERSION = "Ver1.55";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -6577,7 +6577,8 @@ function renderCommFullBody() {
   const frag = document.createDocumentFragment();
   state.commFull.paragraphs.forEach((p, idx) => {
     const div = document.createElement("div");
-    div.className = "comm-para" + (p.type === "heading" ? " comm-heading" : "");
+    div.className =
+      "comm-para" + (p.type === "heading" ? " comm-heading" : "") + (idx === state.commAlignedIdx ? " aligned" : "");
     div.dataset.commIndex = String(idx);
     div.dataset.paraId = p.para_id;
 
@@ -6916,22 +6917,27 @@ async function alignCommentaryToSentence(sentenceId, opts = {}) {
 
 function highlightAndScrollCommentary(paraIdx, matchedPhrase = null) {
   const container = els.commFullBody;
-  container.querySelectorAll(".comm-para.highlighted").forEach((el) => el.classList.remove("highlighted"));
+  container.querySelectorAll(".comm-para.aligned").forEach((el) => el.classList.remove("aligned"));
 
   const targetEl = container.querySelector(`[data-comm-index="${paraIdx}"]`);
   if (!targetEl) return;
 
-  targetEl.classList.add("highlighted");
+  targetEl.classList.add("aligned");
 
   if (matchedPhrase) {
     const textDiv = targetEl.querySelector(".comm-para-text");
     if (textDiv) {
       const raw = textDiv.textContent;
-      const parts = raw.split(matchedPhrase);
-      if (parts.length > 1) {
-        textDiv.innerHTML = parts
-          .map((p) => escapeHtml(p))
-          .join(`<span class="comm-phrase-hit">${escapeHtml(matchedPhrase)}</span>`);
+      // matchedPhrase 為去標點正規化詞組；原文引文常跨標點，以容許標點插入的正規式標色
+      const esc = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const pattern = matchedPhrase.split("").map(esc).join("[，、。；？！：「」『』《》〈〉【】\\s]*");
+      const re = new RegExp(pattern);
+      const m = raw.match(re);
+      if (m) {
+        textDiv.innerHTML =
+          escapeHtml(raw.slice(0, m.index)) +
+          `<span class="comm-phrase-hit">${escapeHtml(m[0])}</span>` +
+          escapeHtml(raw.slice(m.index + m[0].length));
       }
     }
   }
