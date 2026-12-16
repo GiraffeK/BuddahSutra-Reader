@@ -4052,6 +4052,73 @@ mark.comm-hit {
   font-size: 14px;
   cursor: pointer;
 }
+/* Ver1.84：首頁受持區 */
+.home-kept-section {
+  margin-top: 14px;
+  border-top: 1px dashed #d5be92;
+  padding-top: 10px;
+}
+.home-kept-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent, #8c5a2b);
+  margin-bottom: 8px;
+}
+.home-kept-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 8px;
+  border-radius: 10px;
+}
+.home-kept-item + .home-kept-item {
+  border-top: 1px solid rgba(213, 190, 146, 0.45);
+}
+.home-kept-item-new {
+  animation: home-kept-flash 2.4s ease;
+}
+@keyframes home-kept-flash {
+  0% { background: rgba(201, 162, 75, 0.38); }
+  100% { background: rgba(201, 162, 75, 0); }
+}
+.home-kept-main {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+.home-kept-verse {
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 600;
+}
+.home-kept-gloss {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.home-kept-meta {
+  font-size: 12px;
+  color: var(--accent, #8c5a2b);
+  margin-top: 3px;
+}
+.home-kept-del {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d5be92;
+  border-radius: 8px;
+  background: var(--bg-surface, #fffdf8);
+  color: var(--text-muted);
+  font-size: 13px;
+  cursor: pointer;
+}
 .prayer-view {
   position: fixed;
   top: 0;
