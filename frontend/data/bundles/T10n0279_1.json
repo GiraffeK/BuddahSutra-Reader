@@ -5510,28 +5510,6 @@
       "locked_by_human": false,
       "versions": [
         {
-          "version_id": "v_seed_001",
-          "provider": "seed_kb",
-          "model": "initial_curated_kb",
-          "prompt_version": "v1.0",
-          "referenced_masters": [
-            "chengguan_shuchao",
-            "hanshan_gangyao"
-          ],
-          "created_at": "2026-11-23T11:16:00+08:00",
-          "content": {
-            "literal_translation": "如是我聞：",
-            "colloquial_translation": "我（阿難）親自聽佛陀這樣宣說：",
-            "dharma_analysis": "此句為佛經標準開篇語（信成就與聞成就）。依清涼澄觀《華嚴疏鈔》，「如是」表所傳教法與佛陀親證理智相應無誤，「我聞」表親聞傳承，確立《華嚴經》一真法界教法之真實可靠性。",
-            "terms": [
-              {
-                "term": "如是我聞",
-                "explanation": "佛教經典標準開場語，意指親耳聽聞佛陀如此開示，兼具「信成就」與「聞成就」。"
-              }
-            ]
-          }
-        },
-        {
           "version_id": "v2_muse_1",
           "provider": "muse",
           "model": "muse-spark",
@@ -5594,33 +5572,6 @@
       "active_version_id": "v3_muse_1",
       "locked_by_human": false,
       "versions": [
-        {
-          "version_id": "v_seed_002",
-          "provider": "seed_kb",
-          "model": "initial_curated_kb",
-          "prompt_version": "v1.0",
-          "referenced_masters": [
-            "chengguan_shuchao",
-            "litongxuan_lun",
-            "hanshan_gangyao"
-          ],
-          "created_at": "2026-11-23T11:16:00+08:00",
-          "content": {
-            "literal_translation": "在某個時候，佛陀在摩竭提國的阿蘭若法菩提道場之中，初次證得無上正覺。",
-            "colloquial_translation": "那個時候，佛陀在摩竭提國一處清淨無諍的菩提道場裡，剛剛證悟圓滿成佛。",
-            "dharma_analysis": "依清涼澄觀《疏鈔》，「阿蘭若法」不僅指外在寂靜林野，更指遠離一切煩惱戲論的清淨法性；李通玄《新華嚴經論》進一步直指眾生一念回光頓悟自心，即是「始成正覺」，揭開華嚴一真法界的序幕。",
-            "terms": [
-              {
-                "term": "阿蘭若法",
-                "explanation": "梵語 Araṇya，原指寂靜無諍處；於華嚴中特指離一切煩惱喧雜的真實法性。"
-              },
-              {
-                "term": "菩提場",
-                "explanation": "佛陀證悟無上正等正覺的聖地，象徵法身智慧圓滿顯現之處。"
-              }
-            ]
-          }
-        },
         {
           "version_id": "v2_muse_1",
           "provider": "muse",
@@ -6544,7 +6495,7 @@
           ],
           "created_at": "2026-12-13T08:00:00+08:00",
           "content": {
-            "literal_translation": "那樹周圍都放光明，於光明中雨摩尼寶，摩尼寶內，有諸菩薩，其眾如雲，一同時出現。",
+            "literal_translation": "這棵樹的四周全都放出光明，在光明裡面降下摩尼寶；摩尼寶裡面，有各位菩薩，他們的人數多得像雲一樣，在同一個時候出現出來。",
             "colloquial_translation": "那樹四周都放光明，光明中灑下摩尼寶，摩尼寶裡有諸菩薩，眾多如雲，一同出現。",
             "dharma_analysis": "此句屬樹嚴之妙用自在，澄觀分三：依菩提智放教智光、依智光雨圓明法寶、教成悲智菩薩現前。光寶菩薩展轉成益，寫菩提智起用攝生、悲智相資。此妙用與下句恒出妙音合顯樹用，智光法寶菩薩妙音，展轉無盡。",
             "terms": [
@@ -6569,7 +6520,7 @@
           ],
           "created_at": "2026-12-15T12:00:00+08:00",
           "content": {
-            "literal_translation": "那樹周圍都放光明，於光明中雨摩尼寶，摩尼寶內，有諸菩薩，其眾如雲，一同時出現。",
+            "literal_translation": "這棵樹的四周全都放出光明，光裡面降下摩尼寶，寶裡頭有許多菩薩，人數多得像雲一樣，同一時間一起現身。",
             "colloquial_translation": "那樹四周都放光明，光明中灑下摩尼寶，摩尼寶裡有諸菩薩，眾多如雲，一同出現。",
             "dharma_analysis": "菩提樹四周放出光明，光明中降下摩尼寶，寶裡又出現如雲般眾多的菩薩。澄觀說這是層層相生的妙用：先有覺悟的智慧放出教導之光，依著光降下能利益眾生的法寶，法寶又喚醒眾生、使他們成為菩薩現身助人。真正的智慧不會停在自己身上：光生法，法生人，人再去照別人。修行人若學了法只收藏不用，光就熄了；把法用出去、讓別人也站起來，才是菩提樹的活法。",
             "terms": [
