@@ -77,7 +77,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 20px;
+  /* Ver1.79：Home 膠囊鈕高 44px，padding 由 10px 降為 5px 保持頂欄總高 54px（app-shell/home-view 的 calc 基準） */
+  padding: 5px 20px;
   background: #c8b89a;
   background: linear-gradient(90deg, #b8a382 0%, #cdbda1 100%);
   color: #fffdf8;
@@ -2442,6 +2443,13 @@ mark.comm-hit {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   }
 
+  /* Ver1.79：手機版 Home 膠囊鈕維持 44px 觸控高；經名 flex:1 截斷吸收寬度，徽章與 Home（flex-shrink:0）優先保留 */
+  .home-capsule-btn {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 13.5px;
+  }
+
   .search-box-wrap {
     display: none;
   }
@@ -3503,6 +3511,34 @@ mark.comm-hit {
   flex-shrink: 0;
 }
 .home-nav-btn:hover { background: rgba(255, 253, 248, 0.3); }
+/* Ver1.79：Home 改實心膠囊鈕（accent 底＋白字「⌂ 首頁」），與圓鈕群視覺區隔；觸控高 ≥44px */
+.home-capsule-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #6f4520;
+  background: #8c5a2b;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(80, 50, 15, 0.35);
+}
+.home-capsule-btn:hover { background: #7a4e24; }
+.home-capsule-btn:active { background: #6b411c; }
+/* Ver1.79：窄手機（≤480px）頂欄寬度預算——縮間距、隱藏裝飾蓮花，經名截斷吸收剩餘寬度，徽章與 Home 不被擠掉 */
+@media (max-width: 480px) {
+  .topbar-left { gap: 4px; }
+  .brand-icon { display: none; }
+  .home-capsule-btn { padding: 0 10px; font-size: 13px; }
+  .topbar-version-badge { font-size: 10px; padding: 1px 5px; }
+}
 .share-nav-btn svg { display: block; margin: 0 auto; }
 .advanced-nav-btn {
   border: 1px solid rgba(255, 253, 248, 0.55);
