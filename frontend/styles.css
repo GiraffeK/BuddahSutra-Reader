@@ -4417,3 +4417,12 @@ mark.comm-hit {
     transition: none;
   }
 }
+
+/* Ver1.93 缺字顯示正規化標註：Tier 2 代字虛線底線（title 顯示原字），Tier 3 ◈ 缺字標記 */
+.glyph-sub {
+border-bottom: 1px dotted rgba(140, 90, 43, 0.65);
+}
+.glyph-unknown {
+color: #9a6a2f;
+border-bottom: 1px dotted rgba(154, 106, 47, 0.8);
+}
