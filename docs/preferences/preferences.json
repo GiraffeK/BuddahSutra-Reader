@@ -320,7 +320,36 @@
       }
     ],
     "tongda_in_translation_entries": false,
-    "tongda_note": "通達判別只出現在 QA 報告與複核文件，絕不寫入譯文條目、不上站"
+    "tongda_note": "通達判別只出現在 QA 報告與複核文件，絕不寫入譯文條目、不上站",
+    "noun_not_translated": {
+      "rule": "無法義（顯白）名詞不譯與 sim 判讀（2026-12-16 使用者定，同日 10:20 修正）",
+      "user_quote": "其實經文內有很多名詞例如山河大地、大自然、神佛名稱、人名、……那些名詞大部分是不用譯的",
+      "user_correction": "名詞不譯新規則—>應該要修正為無法義（顯白）名詞不譯（2026-12-16 10:20）",
+      "plain_noun_categories": [
+        "自然名物",
+        "神佛菩薩名號",
+        "人名地名",
+        "數字與列舉項",
+        "國名器物名"
+      ],
+      "plain_noun_definition": "字面即義、無教義負載的名詞；譯文保留原字屬正確譯法，不計入照抄，計入 sim 豁免占比；名號內含法義字屬名號組成不計法義用法",
+      "dharma_noun_definition": "字面之外有教義負載的名相（菩提、涅槃、般若、真如、寂滅、如來藏、本妙覺心等；判定依據：各經 terms 名相詞表中的教義名相＋人工教義詞表，詞表 noun_lexicon.json dharma_terms）",
+      "dharma_noun_rule": "有法義名詞不是不譯對象：直譯可保留原字，但其義必須由名相註解承載；sim 判讀不計入豁免占比（已承載者計入並註明法義由名相承載）；未承載顯著（distinct>=2 或占比>=15%）判待補名相，補名相後可保留、不重譯框架",
+      "sim_judgment": "名詞占比校正三類：框架已轉且高 sim 主要來自無法義名詞（或已承載法義名詞）→無法義名詞主導（合理保留，登錄理由）；框架已轉但法義名詞未承載→待補名相；高 sim 來自虛詞與句式未轉換→虛詞近抄（列訂正批次重譯，重譯時一併檢查名相承載）",
+      "golden_case": {
+        "sentence_id": "T14n0475_001_p0006_s001",
+        "field": "literal",
+        "noun_ratio": 0.972,
+        "sim": 0.903,
+        "classification": "無法義名詞主導",
+        "user_comment": "像這個就翻的很好了（2026-12-16 09:40）"
+      },
+      "detail_files": [
+        "01-譯經風格.md §3 無法義（顯白）名詞不譯與 sim 判讀",
+        "02-法義品質.md §5 T16",
+        "files/名詞不譯邏輯與抽查帶重新分類-20261216.md（修訂章節）"
+      ]
+    }
   },
   "reading_ux": {
     "never_start_from_preface": true,
@@ -346,7 +375,11 @@
       "T6": "Ver1.52-1.59 對齊修復程式路徑靜態檢查",
       "T7": "黃金序列：跨卷、回點",
       "T8": "舊版 Safari 守衛（語法/runtime API/啟動路徑）",
-      "T9": "卷一雙副本一致性 + V3 守衛（無 v1 殘留）"
+      "T9": "卷一雙副本一致性 + V3 守衛（無 v1 殘留）",
+      "T13": "相似度硬檢：直譯/白話 sim>0.9 flag（豁免逐句註明理由；硬門檻 0.9 不變）",
+      "T14": "名相循環掃描（等於詞條/重複開頭/過短/相似度>0.55）",
+      "T15": "抽查帶報告模式：src_len>25 且 0.85<sim<=0.9 列清單逐列複判（不判 FAIL）",
+      "T16": "名詞占比分類（無法義（顯白）名詞不譯）：抽查帶與 T13>0.9 明細三類分類無法義名詞主導（合理保留）/虛詞近抄（需重譯）/待補名相（有法義名詞未由名相承載）；法義名詞不計入豁免占比（已承載者計入並註明）"
     },
     "offline_flag": "--offline",
     "run_before": [
@@ -354,7 +387,19 @@
       "commentary_related_push",
       "weekly_patrol"
     ],
-    "script": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/align_sqa.py"
+    "script": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/align_sqa.py",
+    "noun_classifier": {
+      "lexicon": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/noun_lexicon.json",
+      "lexicon_words": 1643,
+      "dharma_terms": 852,
+      "dharma_method": "有法義判定：cat_of 類別佛學專名（各經 terms 教義名相彙整）＋人工教義詞表（dharma_terms）；列舉項以法義詞覆蓋率>=0.6 判法義；專名內含法義字屬名號組成不計；法義名詞承載判定：見於本句 terms；未承載顯著門檻 distinct>=2 或占比>=15%",
+      "band_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/t15_spotcheck_band.json",
+      "t13_detail_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/t13_noun_detail.json",
+      "retranslation_batches_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/t15_retranslation_batches.json",
+      "dharma_gap_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/t16_dharma_gap.json",
+      "calibration": "前版 160 列人工標註一致率 160/160、獨立抽樣 90.0%；法義修正後三類抽樣 30 列複判初測 83.3%，校準調整（白話骨架守衛、動詞轉換分支、法義詞補表）後 90.0%（27/30，2026-12-16）",
+      "negative_validation": "SQA_NOUN_LEXICON_EMPTY=1 詞表清空時 T16 黃金/列舉/邊界檢查應 FAIL；SQA_NOUN_DHARMA_OFF=1 停用法義標記時「法義名詞無名相不得保留」檢查應 FAIL"
+    }
   },
   "version_policy": {
     "active_version_field": "active_version_id",
