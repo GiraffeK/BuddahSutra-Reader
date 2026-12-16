@@ -1,1 +1,384 @@
-{"citation":{"backcheck_required":true,"quote_max_chars_single":220,"quote_max_chars_total":300,"referenced_masters_rule":"實引實列：只列法義實際點名且有註疏原文依據的大師"},"commentary_pairings":{"T08n0235":{"auxiliary":{"cbeta_id":"X25n0474","master":"憨山德清","master_id":"hanshan_jueyi","work":"金剛經決疑"},"primary":{"cbeta_id":"B07n0023","master":"江味農","master_id":"jiang_weinong_jiangyi","work":"金剛般若波羅蜜經講義"},"registered_others":["T33n1701","T33n1700","T33n1704","T33n1703"],"sutra":"金剛經","translator":"鳩摩羅什"},"T08n0251":{"auxiliary":{"cbeta_id":"X26n0542","master":"憨山德清","note":"譯經輔據","work":"心經直說"},"primary":{"cbeta_id":"T33n1712","master":"法藏","master_id":"fazang_xinjing_lueshu","work":"般若波羅蜜多心經略疏"},"registered_others":["T33n1710"],"sutra":"心經","translator":"玄奘"},"T10n0279":{"authority":{"cbeta_id":"T35n1735/T36n1736","master":"澄觀","master_id":"chengguan_shuchao","work":"大方廣佛華嚴經疏+隨疏演義鈔"},"pairing_rule":"澄觀疏鈔為法義權威核對；憨山綱要+李通玄合論講法落筆成白話；疏家術語當句展開","plain_language":[{"cbeta_id":"X08n0240","master":"憨山德清","master_id":"hanshan_gangyao","work":"大方廣佛華嚴經綱要"},{"cbeta_id":"T36n1739","master":"李通玄","master_id":"litongxuan_lun","work":"新華嚴經論"}],"registered_others":["X07n0234","T35n1732","T35n1733","X05n0229"],"sutra":"華嚴經（八十華嚴）"},"T13n0411":{"commentary_box":{"master":"弘一","master_id":"hongyi_shilun_dazhi","note":"靜態節錄","work":"地藏菩薩聖德大觀・十輪經大旨"},"scope":"A 心性核心全譯 / B 相關簡譯 / C 非心性不譯+每品導讀；神昉序四喻 13 句作導讀","sutra":"地藏十輪經（心性開釋版）","translation_basis":{"master":"夢參","master_id":"mengcan_shilun_jiangshu","note":"譯經依據，註疏框無全文","work":"地藏十輪經講述"}},"T14n0475":{"auxiliary":{"cbeta_id":"T38n1777","master":"智顗","master_id":"zhiyi_weimo_xuanshu","work":"維摩經玄疏"},"primary":{"cbeta_id":"T38n1775","master":"僧肇","master_id":"sengzhao_weimo_zhu","work":"注維摩詰經"},"registered_others":["T38n1776","X18n0338","T38n1781","X19n0348"],"sutra":"維摩詰所說經","translator":"鳩摩羅什"},"T16n0670":{"excluded":"寶臣注大乘入楞伽經註十卷本 T16n0671，譯本不符不登記","pending_registry_additions":["X17n0321","T39n1790","X17n0323","X17n0324","T39n1789","X17n0329"],"primary":{"cbeta_id":"X17n0326","master":"憨山德清","master_id":"hanshan_lengqie_ji","work":"觀楞伽經記"},"sutra":"楞伽經（四卷本）"},"T17n0842":{"primary":{"cbeta_id":"T39n1795","master":"宗密","master_id":"zongmi_yuanjue_lueshu","work":"圓覺經略疏"},"registered_others":["X09n0243","X10n0252","X10n0250","X10n0258","X10n0259","X10n0263"],"sutra":"圓覺經"},"T19n0945":{"auxiliary":{"cbeta_id":"X12n0275","master":"交光真鑑","master_id":"jiaoguang_zhengmai","work":"楞嚴經正脈疏"},"primary":{"cbeta_id":"X12n0279","master":"憨山德清","master_id":"hanshan_tongyi","work":"楞嚴經通議"},"registered_others":["X13n0285","X12n0281","T39n1799","X11n0270","X12n0272","X12n0276","X14n0289","X15n0306","X16n0308","X16n0316"],"sutra":"楞嚴經"},"T48n2008":{"auxiliary":[{"cbeta_id":"YP11n0017","master":"演培","master_id":"yanpei_tanjing_jiangji","work":"六祖壇經講記"},{"cbeta_id":"G155n2589","master":"許聖可","master_id":"xushengke_tanjing_jieyi","work":"法寶壇經解義"}],"note":"無古代逐句註疏；契嵩贊在 T48n2008 卷首","primary":{"cbeta_id":"G155n2590","master":"丁福保","master_id":"dingfubao_tanjing_jianzhu","work":"六祖大師法寶壇經箋註"},"sutra":"六祖壇經"}},"dharma_analysis":{"char_floor":60,"pivotal_max":300,"principle":"達意優先：字數太少不達意時允許且應該多寫；多出的字必須多出一層義理或契心指點，不得灌水","quality_levels":["契心入心","啟發開悟","明心見性"],"sentences_target":"2-4","typical_max":220,"typical_min":80},"entry_format":{"content_fields":["literal_translation","colloquial_translation","dharma_analysis","terms"],"fields":["sentence_id","source_text","source_hash","active_version_id","locked_by_human","versions"],"model":"muse-spark","provider":"muse","sentence_id_source":"site parser extractJuanFromXmlP5aClient + splitSentencesZhClient","source_hash_format":"sha256:<first 12 hex of sha256(text)>"},"meta":{"human_docs":["讀經程式與譯經準則.md","01-譯經風格.md","02-法義品質.md","03-程式coding.md","04-流程規則.md"],"name":"BuddahSutra-Reader preferences","repo_mirror":"docs/preferences/","source_of_truth":"~/workspace/goals/buddahsutra-reader/preferences/","updated":"2026-12-15","version":"1.0"},"publishing":{"catalog_local_fascicles_for_new":[],"catalog_status_for_new":"planned","grandfathered_bundle_sutras":["T17n0842"],"json_indent":2,"new_sutra_translations_only":true,"preload_original_text":false,"push_batch_reason":"4-file batches hit HTTP 413 at ~14MB","push_batch_size_files":2,"push_method":"github push-files with NUL-delimited paths file","register_preloaded_dirs":"PRELOADED_CANON_TRANSLATION_DIRS","stats_update":"translation_count only; preloaded fascicle_count unchanged","sync_to_github_main_before_work":true,"translations_dir_pattern":"frontend/data/canons/<division>/<sutra_dir>/translations/NNN.json","user_approval_required_before_push":true,"version_sync_points":["app.js APP_VERSION","index.html version display","index.html ?v= cache param"]},"qa":{"citation_backcheck_spot_check_min":5,"commentary_coverage_required":1.0,"every_pitfall_becomes_test_case":true,"flag_rules":{"citation_backcheck_failure":true,"colloquial_verbatim_copy_min_chars":20,"dharma_chars_above":300,"dharma_chars_below":80,"jargon_terms":["舉因","結用","多門","四事","科判","疏云","鈔云"],"jargon_without_plain_expansion":true,"literal_verbatim_copy_of_sutra":true,"referenced_masters_mismatch":true},"mechanical_first":true,"spot_check_min_per_batch":5,"systematic_issue_escalates_to_full_review":true,"tongda_criteria":[{"id":"youju","name":"有據","rule":"義理依古大德判釋，能指出依據（哪位大師、哪一段判釋）；自創義理或與註疏相違判不通達"},{"id":"qixin","name":"契心","rule":"點明此句照破何種心念執著、啟發何種覺悟；只複述原句或只下定義判不通達"},{"id":"cidi","name":"次第","rule":"與前後句、章旨、本經修行次第相連貫；孤立解句或與上下文矛盾判不通達"},{"id":"dayi","name":"達意","rule":"讀者只讀法義能複述此句義理與修行落點；不能則加寫至達意"}],"tongda_in_translation_entries":false,"tongda_note":"通達判別只出現在 QA 報告與複核文件，絕不寫入譯文條目、不上站"},"reading_ux":{"never_start_from_preface":true,"old_safari_guard":"~/workspace/goals/goal-4/hidden_files/ver136-hardening/check-old-safari.py","old_safari_targets":["iPhone 11 / Safari 16.0","iPad 9th gen / iPadOS 15.2"],"read_from_sentence":true,"title_sentence_starts_at_first_body_sentence":true},"sqa":{"case_doc":"~/workspace/goals/buddahsutra-reader/files/註疏對齊sQA機械檢測試案例-20261215.md","groups":{"T1":"registry total_juans == CBETA milestone 最大卷號","T10":"落點案例（落點取含句首的最高覆蓋段）","T11":"競態/IndexedDB 守衛","T12":"直譯照抄經文掃描（正規化比對+豁免）","T2":"每部註疏首/中/末卷次可載入（含缺卷 clamp）","T3":"黃金對齊案例落點","T4":"靜態檢查：高亮 class、版號三處一致、統計對帳","T5":"資料完整性：hash、重複 ID、引用登記、判別洩漏、bundle 數、PRELOADED dirs；法義 <60 字 WARN","T6":"Ver1.52-1.59 對齊修復程式路徑靜態檢查","T7":"黃金序列：跨卷、回點","T8":"舊版 Safari 守衛（語法/runtime API/啟動路徑）","T9":"卷一雙副本一致性 + V3 守衛（無 v1 殘留）"},"offline_flag":"--offline","run_before":["alignment_related_push","commentary_related_push","weekly_patrol"],"script":"~/workspace/goals/buddahsutra-reader/hidden_files/sqa/align_sqa.py"},"version_policy":{"active_version_field":"active_version_id","drop_v1":true,"keep_versions":["v2","v3"],"new_translations_ship_current_version_only":true,"remove_v1_at_assembly":true,"user_own_translations_unaffected":true,"v2_errors_retranslated_in_v2_logic":true,"v2_logic_preserved":true},"workflow":{"batch_notifications_silent":true,"notifications_brief_key_points_only":true,"pilot_first":true,"pilot_requires_user_approval_to_scale":true,"push_approval_with_qa_numbers":true,"qa_table_written_per_batch":true}}
+{
+  "citation": {
+    "backcheck_required": true,
+    "quote_max_chars_single": 220,
+    "quote_max_chars_total": 300,
+    "referenced_masters_rule": "實引實列：只列法義實際點名且有註疏原文依據的大師"
+  },
+  "commentary_pairings": {
+    "T08n0235": {
+      "auxiliary": {
+        "cbeta_id": "X25n0474",
+        "master": "憨山德清",
+        "master_id": "hanshan_jueyi",
+        "work": "金剛經決疑"
+      },
+      "primary": {
+        "cbeta_id": "B07n0023",
+        "master": "江味農",
+        "master_id": "jiang_weinong_jiangyi",
+        "work": "金剛般若波羅蜜經講義"
+      },
+      "registered_others": [
+        "T33n1701",
+        "T33n1700",
+        "T33n1704",
+        "T33n1703"
+      ],
+      "sutra": "金剛經",
+      "translator": "鳩摩羅什"
+    },
+    "T08n0251": {
+      "auxiliary": {
+        "cbeta_id": "X26n0542",
+        "master": "憨山德清",
+        "note": "譯經輔據",
+        "work": "心經直說"
+      },
+      "primary": {
+        "cbeta_id": "T33n1712",
+        "master": "法藏",
+        "master_id": "fazang_xinjing_lueshu",
+        "work": "般若波羅蜜多心經略疏"
+      },
+      "registered_others": [
+        "T33n1710"
+      ],
+      "sutra": "心經",
+      "translator": "玄奘"
+    },
+    "T10n0279": {
+      "authority": {
+        "cbeta_id": "T35n1735/T36n1736",
+        "master": "澄觀",
+        "master_id": "chengguan_shuchao",
+        "work": "大方廣佛華嚴經疏+隨疏演義鈔"
+      },
+      "pairing_rule": "澄觀疏鈔為法義權威核對；憨山綱要+李通玄合論講法落筆成白話；疏家術語當句展開",
+      "plain_language": [
+        {
+          "cbeta_id": "X08n0240",
+          "master": "憨山德清",
+          "master_id": "hanshan_gangyao",
+          "work": "大方廣佛華嚴經綱要"
+        },
+        {
+          "cbeta_id": "T36n1739",
+          "master": "李通玄",
+          "master_id": "litongxuan_lun",
+          "work": "新華嚴經論"
+        }
+      ],
+      "registered_others": [
+        "X07n0234",
+        "T35n1732",
+        "T35n1733",
+        "X05n0229"
+      ],
+      "sutra": "華嚴經（八十華嚴）"
+    },
+    "T13n0411": {
+      "commentary_box": {
+        "master": "弘一",
+        "master_id": "hongyi_shilun_dazhi",
+        "note": "靜態節錄",
+        "work": "地藏菩薩聖德大觀・十輪經大旨"
+      },
+      "scope": "A 心性核心全譯 / B 相關簡譯 / C 非心性不譯+每品導讀；神昉序四喻 13 句作導讀",
+      "sutra": "地藏十輪經（心性開釋版）",
+      "translation_basis": {
+        "master": "夢參",
+        "master_id": "mengcan_shilun_jiangshu",
+        "note": "譯經依據，註疏框無全文",
+        "work": "地藏十輪經講述"
+      }
+    },
+    "T14n0475": {
+      "auxiliary": {
+        "cbeta_id": "T38n1777",
+        "master": "智顗",
+        "master_id": "zhiyi_weimo_xuanshu",
+        "work": "維摩經玄疏"
+      },
+      "primary": {
+        "cbeta_id": "T38n1775",
+        "master": "僧肇",
+        "master_id": "sengzhao_weimo_zhu",
+        "work": "注維摩詰經"
+      },
+      "registered_others": [
+        "T38n1776",
+        "X18n0338",
+        "T38n1781",
+        "X19n0348"
+      ],
+      "sutra": "維摩詰所說經",
+      "translator": "鳩摩羅什"
+    },
+    "T16n0670": {
+      "excluded": "寶臣注大乘入楞伽經註十卷本 T16n0671，譯本不符不登記",
+      "pending_registry_additions": [
+        "X17n0321",
+        "T39n1790",
+        "X17n0323",
+        "X17n0324",
+        "T39n1789",
+        "X17n0329"
+      ],
+      "primary": {
+        "cbeta_id": "X17n0326",
+        "master": "憨山德清",
+        "master_id": "hanshan_lengqie_ji",
+        "work": "觀楞伽經記"
+      },
+      "sutra": "楞伽經（四卷本）"
+    },
+    "T17n0842": {
+      "primary": {
+        "cbeta_id": "T39n1795",
+        "master": "宗密",
+        "master_id": "zongmi_yuanjue_lueshu",
+        "work": "圓覺經略疏"
+      },
+      "registered_others": [
+        "X09n0243",
+        "X10n0252",
+        "X10n0250",
+        "X10n0258",
+        "X10n0259",
+        "X10n0263"
+      ],
+      "sutra": "圓覺經"
+    },
+    "T19n0945": {
+      "auxiliary": {
+        "cbeta_id": "X12n0275",
+        "master": "交光真鑑",
+        "master_id": "jiaoguang_zhengmai",
+        "work": "楞嚴經正脈疏"
+      },
+      "primary": {
+        "cbeta_id": "X12n0279",
+        "master": "憨山德清",
+        "master_id": "hanshan_tongyi",
+        "work": "楞嚴經通議"
+      },
+      "registered_others": [
+        "X13n0285",
+        "X12n0281",
+        "T39n1799",
+        "X11n0270",
+        "X12n0272",
+        "X12n0276",
+        "X14n0289",
+        "X15n0306",
+        "X16n0308",
+        "X16n0316"
+      ],
+      "sutra": "楞嚴經"
+    },
+    "T48n2008": {
+      "auxiliary": [
+        {
+          "cbeta_id": "YP11n0017",
+          "master": "演培",
+          "master_id": "yanpei_tanjing_jiangji",
+          "work": "六祖壇經講記"
+        },
+        {
+          "cbeta_id": "G155n2589",
+          "master": "許聖可",
+          "master_id": "xushengke_tanjing_jieyi",
+          "work": "法寶壇經解義"
+        }
+      ],
+      "note": "無古代逐句註疏；契嵩贊在 T48n2008 卷首",
+      "primary": {
+        "cbeta_id": "G155n2590",
+        "master": "丁福保",
+        "master_id": "dingfubao_tanjing_jianzhu",
+        "work": "六祖大師法寶壇經箋註"
+      },
+      "sutra": "六祖壇經"
+    }
+  },
+  "dharma_analysis": {
+    "char_floor": 60,
+    "pivotal_max": 300,
+    "principle": "達意優先：字數太少不達意時允許且應該多寫；多出的字必須多出一層義理或契心指點，不得灌水",
+    "quality_levels": [
+      "契心入心",
+      "啟發開悟",
+      "明心見性"
+    ],
+    "sentences_target": "2-4",
+    "typical_max": 220,
+    "typical_min": 80
+  },
+  "entry_format": {
+    "content_fields": [
+      "literal_translation",
+      "colloquial_translation",
+      "dharma_analysis",
+      "terms"
+    ],
+    "fields": [
+      "sentence_id",
+      "source_text",
+      "source_hash",
+      "active_version_id",
+      "locked_by_human",
+      "versions"
+    ],
+    "model": "muse-spark",
+    "provider": "muse",
+    "sentence_id_source": "site parser extractJuanFromXmlP5aClient + splitSentencesZhClient",
+    "source_hash_format": "sha256:<first 12 hex of sha256(text)>"
+  },
+  "meta": {
+    "human_docs": [
+      "讀經程式與譯經準則.md",
+      "01-譯經風格.md",
+      "02-法義品質.md",
+      "03-程式coding.md",
+      "04-流程規則.md"
+    ],
+    "name": "BuddahSutra-Reader preferences",
+    "repo_mirror": "docs/preferences/",
+    "source_of_truth": "~/workspace/goals/buddahsutra-reader/preferences/",
+    "updated": "2026-12-16",
+    "version": "1.0"
+  },
+  "publishing": {
+    "catalog_local_fascicles_for_new": [],
+    "catalog_status_for_new": "planned",
+    "grandfathered_bundle_sutras": [
+      "T17n0842"
+    ],
+    "json_indent": 2,
+    "new_sutra_translations_only": true,
+    "preload_original_text": false,
+    "push_batch_reason": "4-file batches hit HTTP 413 at ~14MB",
+    "push_batch_size_files": 2,
+    "push_method": "github push-files with NUL-delimited paths file",
+    "register_preloaded_dirs": "PRELOADED_CANON_TRANSLATION_DIRS",
+    "stats_update": "translation_count only; preloaded fascicle_count unchanged",
+    "sync_to_github_main_before_work": true,
+    "translations_dir_pattern": "frontend/data/canons/<division>/<sutra_dir>/translations/NNN.json",
+    "user_approval_required_before_push": true,
+    "version_sync_points": [
+      "app.js APP_VERSION",
+      "index.html version display",
+      "index.html ?v= cache param"
+    ]
+  },
+  "qa": {
+    "citation_backcheck_spot_check_min": 5,
+    "commentary_coverage_required": 1.0,
+    "every_pitfall_becomes_test_case": true,
+    "flag_rules": {
+      "citation_backcheck_failure": true,
+      "colloquial_verbatim_copy_min_chars": 20,
+      "dharma_chars_above": 300,
+      "dharma_chars_below": 80,
+      "jargon_terms": [
+        "舉因",
+        "結用",
+        "多門",
+        "四事",
+        "科判",
+        "疏云",
+        "鈔云"
+      ],
+      "jargon_without_plain_expansion": true,
+      "literal_verbatim_copy_of_sutra": true,
+      "referenced_masters_mismatch": true
+    },
+    "mechanical_first": true,
+    "spot_check_min_per_batch": 5,
+    "systematic_issue_escalates_to_full_review": true,
+    "tongda_criteria": [
+      {
+        "id": "youju",
+        "name": "有據",
+        "rule": "義理依古大德判釋，能指出依據（哪位大師、哪一段判釋）；自創義理或與註疏相違判不通達"
+      },
+      {
+        "id": "qixin",
+        "name": "契心",
+        "rule": "點明此句照破何種心念執著、啟發何種覺悟；只複述原句或只下定義判不通達"
+      },
+      {
+        "id": "cidi",
+        "name": "次第",
+        "rule": "與前後句、章旨、本經修行次第相連貫；孤立解句或與上下文矛盾判不通達"
+      },
+      {
+        "id": "dayi",
+        "name": "達意",
+        "rule": "讀者只讀法義能複述此句義理與修行落點；不能則加寫至達意"
+      }
+    ],
+    "tongda_in_translation_entries": false,
+    "tongda_note": "通達判別只出現在 QA 報告與複核文件，絕不寫入譯文條目、不上站"
+  },
+  "reading_ux": {
+    "never_start_from_preface": true,
+    "old_safari_guard": "~/workspace/goals/goal-4/hidden_files/ver136-hardening/check-old-safari.py",
+    "old_safari_targets": [
+      "iPhone 11 / Safari 16.0",
+      "iPad 9th gen / iPadOS 15.2"
+    ],
+    "read_from_sentence": true,
+    "title_sentence_starts_at_first_body_sentence": true
+  },
+  "sqa": {
+    "case_doc": "~/workspace/goals/buddahsutra-reader/files/註疏對齊sQA機械檢測試案例-20261215.md",
+    "groups": {
+      "T1": "registry total_juans == CBETA milestone 最大卷號",
+      "T10": "落點案例（落點取含句首的最高覆蓋段）",
+      "T11": "競態/IndexedDB 守衛",
+      "T12": "直譯照抄經文掃描（正規化比對+豁免）",
+      "T2": "每部註疏首/中/末卷次可載入（含缺卷 clamp）",
+      "T3": "黃金對齊案例落點",
+      "T4": "靜態檢查：高亮 class、版號三處一致、統計對帳",
+      "T5": "資料完整性：hash、重複 ID、引用登記、判別洩漏、bundle 數、PRELOADED dirs；法義 <60 字 WARN",
+      "T6": "Ver1.52-1.59 對齊修復程式路徑靜態檢查",
+      "T7": "黃金序列：跨卷、回點",
+      "T8": "舊版 Safari 守衛（語法/runtime API/啟動路徑）",
+      "T9": "卷一雙副本一致性 + V3 守衛（無 v1 殘留）"
+    },
+    "offline_flag": "--offline",
+    "run_before": [
+      "alignment_related_push",
+      "commentary_related_push",
+      "weekly_patrol"
+    ],
+    "script": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/align_sqa.py"
+  },
+  "version_policy": {
+    "active_version_field": "active_version_id",
+    "drop_v1": true,
+    "keep_versions": [
+      "v2",
+      "v3"
+    ],
+    "new_translations_ship_current_version_only": true,
+    "remove_v1_at_assembly": true,
+    "user_own_translations_unaffected": true,
+    "v2_errors_retranslated_in_v2_logic": true,
+    "v2_logic_preserved": true
+  },
+  "workflow": {
+    "batch_notifications_silent": true,
+    "notifications_brief_key_points_only": true,
+    "pilot_first": false,
+    "pilot_requires_user_approval_to_scale": false,
+    "push_approval_with_qa_numbers": true,
+    "qa_table_written_per_batch": true,
+    "user_facing_terms": {
+      "trial_translation": "試譯/試改（不用 pilot 一詞，2026-12-16 使用者定）"
+    },
+    "trial_translation": "skipped_per_user_2026-12-16_direct_full_translation"
+  }
+}
