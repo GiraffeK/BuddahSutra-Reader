@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.85";
+const APP_VERSION = "Ver1.86";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -4282,9 +4282,11 @@ async function init() {
   if (!resumed) {
     showHome();
   }
+  // Ver1.86：一次性清除舊版受持收藏記錄（受持不再記錄；清除後不再寫入，gate 日期標記保留運作）
+  try { localStorage.removeItem("buddhasutra_prayer_kept"); } catch (e) { /* 忽略 */ }
   // Ver1.83：每天第一次開站先顯示祈請頁（今日已受持/直接進入者不再攔截，續讀邏輯不變）
   if (!prayerGateDoneToday()) {
-    openPrayer(false, true);
+    openPrayer(true);
   }
 }
 
@@ -10183,31 +10185,8 @@ function fortuneSticks() {
   return homeState.fortunePool?.sticks || [];
 }
 
-function stickToDaily(stick) {
-  return {
-    source_text: stick.source_text,
-    plain: stick.hint,
-    source_label: `《${stick.sutra_name}》`,
-    sutra_id: stick.sutra_id,
-    fascicle: stick.fascicle,
-    sentence_id: stick.sentence_id,
-    stick_no: stick.stick_no,
-  };
-}
-
-// Ver1.81：今日一句改由日期種子從 346 支籤池定支（籤池未載入時退回舊 18 支）
-function pickDailySentence() {
-  const d = new Date();
-  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const sticks = fortuneSticks();
-  if (sticks.length) return stickToDaily(sticks[dailyHash(key) % sticks.length]);
-  const list = homeState.homeData?.daily_sentences || [];
-  if (!list.length) return null;
-  return list[dailyHash(key) % list.length];
-}
-
 // ---------- Ver1.81 祈請開示 ----------
-const PRAYER_KEPT_KEY = "buddhasutra_prayer_kept";
+// Ver1.86：受持不再記錄/顯示清單——受持後直接進入該句讀經頁；舊受持收藏於首次載入一次性清除（見 init）
 const PRAYER_GATE_KEY = "buddhasutra_prayer_gate_date";
 // Ver1.83：祈請頁為開站第一頁——每天第一次開站先祈請，受持或「直接進入讀經」後標記今日完成
 function prayerTodayKey() {
@@ -10241,7 +10220,6 @@ const prayerState = {
   smokeRaf: 0,
   particles: [],
   intensity: 1,
-  listOpen: false,
   gateMode: false,
   drawnThisOpen: false,
 };
@@ -10253,107 +10231,6 @@ const PRAYER_CHANT_DWELL_MS = 2000;
 function prayerReducedMotion() {
   return typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function readPrayerKept() {
-  try {
-    const raw = localStorage.getItem(PRAYER_KEPT_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function writePrayerKept(arr) {
-  try {
-    localStorage.setItem(PRAYER_KEPT_KEY, JSON.stringify(arr));
-  } catch (e) { /* 本機儲存不可用時靜默略過 */ }
-}
-
-function prayerKeptCount() {
-  return readPrayerKept().length;
-}
-
-function isPrayerKept(stickNo) {
-  return readPrayerKept().some((k) => k && k.stick_no === stickNo);
-}
-
-function keepPrayerStick(stick) {
-  const arr = readPrayerKept();
-  if (arr.some((k) => k && k.stick_no === stick.stick_no)) return arr;
-  const d = new Date();
-  const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  arr.push({ stick_no: stick.stick_no, date });
-  writePrayerKept(arr);
-  return arr;
-}
-
-// Ver1.84：首頁受持區——列出全部受持經句（新→舊），點句跳讀經位置，可刪單筆
-function removePrayerKept(stickNo) {
-  writePrayerKept(readPrayerKept().filter((k) => k && k.stick_no !== stickNo));
-}
-
-function renderHomeKept(highlightStickNo = null) {
-  const sec = homeEl("homeKeptSection");
-  const list = homeEl("homeKeptList");
-  if (!sec || !list) return;
-  const byNo = {};
-  for (const s of fortuneSticks()) byNo[s.stick_no] = s;
-  const kept = readPrayerKept().filter((k) => k && byNo[k.stick_no]);
-  if (!kept.length) {
-    sec.style.display = "none";
-    list.innerHTML = "";
-    return;
-  }
-  sec.style.display = "block";
-  list.innerHTML = "";
-  // 新→舊：後受持者在前（同日多筆以受持順序反轉）
-  const sorted = kept.slice().reverse();
-  for (const k of sorted) {
-    const s = byNo[k.stick_no];
-    const item = document.createElement("div");
-    item.className = "home-kept-item" + (highlightStickNo === k.stick_no ? " home-kept-item-new" : "");
-    item.dataset.stickNo = String(k.stick_no);
-    const main = document.createElement("button");
-    main.type = "button";
-    main.className = "home-kept-main";
-    main.title = "點此進該經該句閱讀";
-    main.innerHTML =
-      `<div class="home-kept-verse">${escapeHtml(s.source_text)}</div>` +
-      `<div class="home-kept-gloss">${escapeHtml(s.hint || "")}</div>` +
-      `<div class="home-kept-meta">《${escapeHtml(s.sutra_name)}》・${escapeHtml(k.date || "")} 受持・點此進該經閱讀</div>`;
-    main.addEventListener("click", () => openSutraFromHome(s.sutra_id, s.fascicle, s.sentence_id));
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "home-kept-del";
-    del.textContent = "刪除";
-    del.setAttribute("aria-label", `刪除受持句《${s.sutra_name}》`);
-    del.addEventListener("click", () => {
-      removePrayerKept(k.stick_no);
-      updatePrayerCounts();
-      renderHomeKept();
-    });
-    item.appendChild(main);
-    item.appendChild(del);
-    list.appendChild(item);
-  }
-}
-
-function scrollToHomeKept() {
-  const sec = homeEl("homeKeptSection");
-  if (!sec || sec.style.display === "none") return;
-  setTimeout(() => {
-    try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { /* 舊瀏覽器忽略 */ }
-  }, 60);
-}
-
-function updatePrayerCounts() {
-  const n = prayerKeptCount();
-  const hc = homeEl("homePrayerCount");
-  if (hc) hc.textContent = String(n);
-  const pc = homeEl("prayerCount");
-  if (pc) pc.textContent = String(n);
 }
 
 // 籤等加權抽籤：中籤 50% / 上籤 35% / 上上籤 15%，同籤等內隨機，不連續重複
@@ -10462,7 +10339,7 @@ function renderPrayerIdle() {
   prayerState.busy = false;
 }
 
-function openPrayer(showList = false, gateMode = false) {
+function openPrayer(gateMode = false) {
   const view = homeEl("prayerView");
   if (!view) return;
   view.style.display = "block";
@@ -10476,8 +10353,6 @@ function openPrayer(showList = false, gateMode = false) {
   if (skipBtn) skipBtn.style.display = gateMode ? "" : "none";
   loadPrayerBg();
   renderPrayerIdle();
-  updatePrayerCounts();
-  if (showList) togglePrayerList(true);
   startPrayerSmoke();
 }
 
@@ -10540,9 +10415,8 @@ function runPrayerRitual() {
         prayerState.busy = false;
         if (keep) {
           keep.style.display = "";
-          const already = isPrayerKept(stick.stick_no);
-          keep.disabled = already;
-          keep.innerHTML = already ? UICO.lotus + "已受持" : "受持此句";
+          keep.disabled = false;
+          keep.textContent = "受持此句";
         }
       }, reduced ? 0 : 900);
     };
@@ -10580,38 +10454,6 @@ function runPrayerRitual() {
     }, PRAYER_CHANT_FIRST_MS + i * PRAYER_CHANT_STEP_MS);
   });
   prayerLater(showCard, PRAYER_CHANT_FIRST_MS + 2 * PRAYER_CHANT_STEP_MS + PRAYER_CHANT_DWELL_MS);
-}
-
-function togglePrayerList(forceOpen) {
-  const lv = homeEl("prayerListView");
-  if (!lv) return;
-  prayerState.listOpen = typeof forceOpen === "boolean" ? forceOpen : !prayerState.listOpen;
-  lv.style.display = prayerState.listOpen ? "block" : "none";
-  if (!prayerState.listOpen) return;
-  const kept = readPrayerKept();
-  const byNo = {};
-  for (const s of fortuneSticks()) byNo[s.stick_no] = s;
-  if (!kept.length) {
-    lv.innerHTML = `<div class="prayer-list-empty">尚無受持的句子。<br>祈請一句，覺得受用就按「受持此句」收進來。</div>`;
-    return;
-  }
-  lv.innerHTML = "";
-  const sorted = kept.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
-  for (const k of sorted) {
-    const s = byNo[k.stick_no];
-    if (!s) continue;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "prayer-list-item";
-    btn.innerHTML =
-      `<div class="prayer-list-verse">${escapeHtml(s.source_text)}</div>` +
-      `<div class="prayer-list-meta">《${escapeHtml(s.sutra_name)}》・${escapeHtml(k.date || "")} 受持・點此進該經閱讀</div>`;
-    btn.addEventListener("click", () => {
-      closePrayer();
-      openSutraFromHome(s.sutra_id, s.fascicle, s.sentence_id);
-    });
-    lv.appendChild(btn);
-  }
 }
 
 // ---------- 祈請淡煙（canvas 粒子，畫面下方緩升的氛圍薄煙） ----------
@@ -10706,22 +10548,7 @@ function homeSutraDisplayName(sutraId) {
 function renderHome() {
   const data = homeState.homeData;
   const stats = homeState.builtinStats;
-  // 每日一句
-  const daily = pickDailySentence();
-  const dq = homeEl("homeDailyQuote");
-  if (dq) {
-    if (daily) {
-      dq.textContent = daily.source_text;
-      homeEl("homeDailyPlain").textContent = daily.plain;
-      homeEl("homeDailySrc").textContent = `${daily.source_label}・點句進該經閱讀`;
-    } else {
-      dq.textContent = "每日一句載入中…";
-      homeEl("homeDailyPlain").textContent = "";
-      homeEl("homeDailySrc").textContent = "";
-    }
-  }
-  updatePrayerCounts();
-  renderHomeKept();
+  // Ver1.86：首頁不再主動顯示今日一句與受持經句，祈請卡只留「合掌祈請」入口
   // 三步導覽 / 繼續閱讀卡（二擇一）
   const rec = readLastRead();
   const guideCard = homeEl("homeGuideCard");
@@ -11416,33 +11243,17 @@ function initHomeUi() {
   homeEl("homeAdvLink")?.addEventListener("click", () => openAdvanced());
   homeEl("homeAdvApiLink")?.addEventListener("click", () => openAdvanced(true));
   homeEl("advancedBackBtn")?.addEventListener("click", () => closeAdvanced());
-  homeEl("homeDailyBtn")?.addEventListener("click", () => {
-    const daily = pickDailySentence();
-    if (daily) openSutraFromHome(daily.sutra_id, daily.fascicle, daily.sentence_id);
-  });
   homeEl("homePrayerBtn")?.addEventListener("click", () => openPrayer());
-  homeEl("homePrayerListBtn")?.addEventListener("click", () => {
-    // Ver1.84：受持清單改在首頁受持區呈現，點擊捲動定位
-    renderHomeKept();
-    if (prayerKeptCount()) scrollToHomeKept();
-    else showCbetaToast("尚無受持的句子，祈請一句收進來。", 4);
-  });
   homeEl("prayerCloseBtn")?.addEventListener("click", () => closePrayer());
   homeEl("prayerGoBtn")?.addEventListener("click", () => runPrayerRitual());
-  homeEl("prayerListBtn")?.addEventListener("click", () => togglePrayerList());
   homeEl("prayerKeepBtn")?.addEventListener("click", () => {
     const stick = prayerState.current;
     if (!stick) return;
-    // Ver1.84：受持後（gate 與首頁入口一致）存收藏→標記今日 gate→回首頁→定位受持區顯示新句
-    keepPrayerStick(stick);
-    updatePrayerCounts();
+    // Ver1.86：受持不記錄、不顯示清單——標記今日 gate 後直接進入該句讀經頁（進句即是回應，不打擾閱讀）
     markPrayerGateDone();
     prayerState.gateMode = false;
     closePrayer();
-    showHome();
-    renderHomeKept(stick.stick_no);
-    scrollToHomeKept();
-    showCbetaToast(`已受持《${stick.sutra_name}》一句`, 4);
+    openSutraFromHome(stick.sutra_id, stick.fascicle, stick.sentence_id);
   });
   homeEl("prayerSkipBtn")?.addEventListener("click", () => finishPrayerGate());
   homeEl("homeResumeBtn")?.addEventListener("click", () => {
