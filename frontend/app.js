@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.92";
+const APP_VERSION = "Ver1.93";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -210,6 +210,649 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+// ==================== Ver1.93 缺字顯示正規化（tofu □ 修復） ====================
+// iPhone 系統字型（PingFang TC / Songti TC）缺 CJK 擴展 B 以上與私用區字形，
+// CBETA 原文與站內譯文中的生僻字會顯示為 □。此處於「渲染時」把缺字換成通行字，
+// 不改原始資料與 sentence_id 對齊；朗讀（normalizeSutraPronunciation）、搜尋與
+// 註疏對齊（applyGlyphMapForMatch）同步套用同一對照。
+// 對照分級：1 = 異體/有據代字（靜默替換）；2 = 同音/推定代字（虛線底線＋原字提示）；
+// 3 = 讀音未明（以 ◈ 標示缺字位置，提示保留原字與碼位）。
+// 對照表證據：Unihan 異體、CBETA rdg 異文、譯文對照、Unihan 讀音同音代字（詳 QA 總表）。
+const GLYPH_DISPLAY_MAP = {
+  "㐀": ["丘",1],
+  "㐅": ["五",1],
+  "㐫": ["凶",1],
+  "㐮": ["襄",1],
+  "㐯": ["庸",1],
+  "㐱": ["鬒",1],
+  "㐴": ["攀",1],
+  "㐵": ["儒",1],
+  "㐷": ["傌",1],
+  "㐽": ["偑",1],
+  "㑄": ["侮",1],
+  "㑩": ["儸",1],
+  "㒋": ["廝",1],
+  "㒚": ["穩",1],
+  "㒰": ["全",1],
+  "㒲": ["財",1],
+  "㒷": ["興",1],
+  "㓁": ["网",1],
+  "㓓": ["湳",1],
+  "㓖": ["滭",1],
+  "㓗": ["潔",1],
+  "㓟": ["披",1],
+  "㓮": ["彫",1],
+  "㓷": ["劓",1],
+  "㓸": ["斲",1],
+  "㔱": ["斞",1],
+  "㔾": ["節",2],
+  "㕑": ["廚",2],
+  "㕚": ["爪",1],
+  "㕞": ["刷",1],
+  "㖊": ["噚",1],
+  "㖞": ["喎",1],
+  "㗁": ["顎",2,"如來口上㗁有大人相"],
+  "㗌": ["至",2,"咒語音譯字"],
+  "㗖": ["啖",1],
+  "㗚": ["哩",2,"咒語音譯字"],
+  "㗳": ["嗒",1],
+  "㘁": ["嘷",2],
+  "㘅": ["銜",1],
+  "㘑": ["哩",2,"咒語音譯字"],
+  "㘕": ["懵",2],
+  "㙮": ["塔",1],
+  "㙳": ["轗",1],
+  "㚝": ["奎",1],
+  "㚣": ["姣",1],
+  "㛀": ["媰",1],
+  "㛛": ["娠",1],
+  "㛤": ["孋",1],
+  "㜑": ["婆",2,"犍闥㜑城即乾闥婆城"],
+  "㜸": ["孽",2,"心魔自起深㜸"],
+  "㝃": ["娩",1],
+  "㝛": ["宿",1],
+  "㝦": ["寯",1],
+  "㝵": ["礙",1],
+  "㝹": ["耨",2,"阿㝹樓馱（Aniruddha）之音譯字"],
+  "㞐": ["居",1],
+  "㟗": ["邠",1],
+  "㟢": ["埼",1],
+  "㟥": ["嵾",1],
+  "㠊": ["嶇",1],
+  "㠯": ["以",1],
+  "㠶": ["帆",1],
+  "㡎": ["幓",1],
+  "㡘": ["簾",2],
+  "㡿": ["斥",1],
+  "㢡": ["將",2,"提㢡阿難"],
+  "㣶": ["邅",1],
+  "㣺": ["心",1],
+  "㣼": ["忍",1],
+  "㤒": ["笨",1],
+  "㤖": ["懧",1],
+  "㤭": ["憍",1],
+  "㤵": ["慈",1],
+  "㤽": ["懤",1],
+  "㥃": ["悶",1],
+  "㥒": ["才",2,"我之不㥒無窮"],
+  "㥪": ["慺",1],
+  "㥲": ["瞋",1],
+  "㥵": ["慁",1],
+  "㦧": ["憯",1],
+  "㧃": ["收",1],
+  "㧑": ["撝",1],
+  "㧖": ["扼",1],
+  "㧛": ["攬",2],
+  "㧜": ["擸",1],
+  "㧣": ["秼",2],
+  "㧰": ["擽",1],
+  "㨉": ["抿",1],
+  "㨗": ["捷",1],
+  "㨝": ["楔",2],
+  "㨫": ["攬",2],
+  "㨼": ["撂",1],
+  "㩁": ["搉",1],
+  "㩜": ["攬",1],
+  "㪅": ["更",1],
+  "㪯": ["舉",1],
+  "㫃": ["偃",1],
+  "㫋": ["旃",1],
+  "㫚": ["曶",1],
+  "㬅": ["曼",1],
+  "㬱": ["朁",1],
+  "㬵": ["膠",2],
+  "㭊": ["析",1],
+  "㭎": ["棡",1],
+  "㭏": ["椲",1],
+  "㭑": ["枺",1],
+  "㭒": ["耜",1],
+  "㭨": ["椰",1],
+  "㮈": ["捺",2],
+  "㮣": ["概",2],
+  "㯃": ["漆",1],
+  "㯭": ["櫓",1],
+  "㯶": ["棕",1],
+  "㯽": ["檳",1],
+  "㰍": ["櫳",1],
+  "㱩": ["殰",1],
+  "㱿": ["殼",1],
+  "㲉": ["卵",2],
+  "㲒": ["菢",2],
+  "㲓": ["毧",1],
+  "㲲": ["氎",2,"白氎（棉布）；異文作疊"],
+  "㲿": ["瀇",1],
+  "㳄": ["涎",1],
+  "㳔": ["濧",1],
+  "㳕": ["灡",1],
+  "㳡": ["濄",1],
+  "㳷": ["泯",2],
+  "㳽": ["瀰",1],
+  "㴋": ["潚",1],
+  "㴑": ["溯",1],
+  "㴔": ["潝",1],
+  "㵎": ["澗",1],
+  "㵒": ["沸",1],
+  "㶉": ["鸂",1],
+  "㶿": ["勃",2],
+  "㷉": ["熨",1],
+  "㷠": ["燐",1],
+  "㷪": ["臇",2],
+  "㻅": ["璯",1],
+  "㻛": ["湯",1],
+  "㼼": ["甄",2],
+  "㽣": ["域",1],
+  "㽽": ["痼",1],
+  "㿟": ["皦",1],
+  "㿷": ["糙",1],
+  "䀋": ["鹽",1],
+  "䀠": ["瞿",1],
+  "䀢": ["瞬",1],
+  "䀹": ["睫",1],
+  "䁖": ["瞜",1],
+  "䂓": ["規",1],
+  "䂫": ["夯",1],
+  "䃅": ["磾",1],
+  "䃘": ["硜",1],
+  "䄃": ["殃",1],
+  "䄍": ["蜡",1],
+  "䄺": ["稊",1],
+  "䅟": ["穇",1],
+  "䅶": ["耨",2],
+  "䆋": ["秋",1],
+  "䆫": ["窗",1],
+  "䇲": ["筴",1],
+  "䇿": ["策",1],
+  "䈇": ["罩",1],
+  "䉤": ["籔",1],
+  "䉵": ["饌",1],
+  "䊜": ["糰",1],
+  "䋲": ["繩",1],
+  "䌥": ["縯",1],
+  "䌫": ["纜",1],
+  "䌷": ["紬",1],
+  "䌸": ["縳",1],
+  "䌹": ["絅",1],
+  "䌽": ["綵",1],
+  "䍁": ["繸",1],
+  "䏓": ["朊",1],
+  "䏕": ["飪",1],
+  "䏝": ["膞",1],
+  "䐪": ["臇",1],
+  "䐰": ["饈",1],
+  "䑃": ["朦",1],
+  "䑛": ["舐",2,"以舌抵物曰䑛，舐之義"],
+  "䒒": ["苕",1],
+  "䓓": ["薵",1],
+  "䓕": ["薳",1],
+  "䓖": ["藭",1],
+  "䓨": ["罃",1],
+  "䓾": ["莎",1],
+  "䔉": ["蒜",2,"五辛：蔥、韭、䔉、薤、興渠"],
+  "䕌": ["稚",1],
+  "䕭": ["蕁",1],
+  "䖈": ["虐",1],
+  "䖍": ["虔",1],
+  "䖏": ["處",1],
+  "䖣": ["蚤",1],
+  "䖧": ["蛆",1],
+  "䗍": ["螺",1],
+  "䗖": ["螮",1],
+  "䘑": ["脈",2],
+  "䘚": ["卒",1],
+  "䘠": ["袚",1],
+  "䘺": ["綻",1],
+  "䙓": ["襬",1],
+  "䙝": ["褻",1],
+  "䚶": ["訞",1],
+  "䛡": ["話",1],
+  "䛷": ["該",2],
+  "䛻": ["誘",1],
+  "䛼": ["譭",1],
+  "䜊": ["嘈",1],
+  "䜣": ["訢",1],
+  "䜩": ["讌",1],
+  "䜶": ["豇",1],
+  "䝋": ["豵",1],
+  "䝙": ["貙",1],
+  "䝜": ["狻",1],
+  "䝤": ["獠",1],
+  "䞐": ["賰",1],
+  "䞓": ["赬",1],
+  "䟢": ["躎",1],
+  "䟦": ["跋",1],
+  "䟽": ["疏",1],
+  "䠊": ["剕",1],
+  "䠱": ["躅",1],
+  "䢙": ["敗",1],
+  "䣩": ["醇",1],
+  "䤠": ["鍺",1],
+  "䥀": ["捵",1],
+  "䥐": ["牟",1],
+  "䥨": ["鑢",1],
+  "䥽": ["鏺",1],
+  "䦆": ["钁",1],
+  "䦓": ["覘",1],
+  "䨘": ["霰",1],
+  "䨱": ["覆",1],
+  "䩄": ["靦",1],
+  "䪿": ["囟",1],
+  "䬒": ["颼",1],
+  "䬡": ["翥",1],
+  "䭾": ["陀",1],
+  "䮚": ["楞",2,"䮚伽城即楞伽城"],
+  "䯄": ["騧",1],
+  "䯊": ["珂",2],
+  "䯌": ["尻",1],
+  "䰗": ["鬮",1],
+  "䰞": ["煮",1],
+  "䱅": ["鮇",1],
+  "䱇": ["鱔",2],
+  "䱷": ["漁",1],
+  "䱽": ["鯧",1],
+  "䲝": ["鯧",2],
+  "䲠": ["鰆",1],
+  "䲡": ["魷",2],
+  "䲣": ["漁",2],
+  "䳘": ["鵝",1],
+  "䴔": ["鵁",1],
+  "䴕": ["鴷",1],
+  "䴖": ["鶄",1],
+  "䴗": ["鶪",1],
+  "䴘": ["鷈",1],
+  "䴙": ["鷿",2],
+  "䴸": ["麩",1],
+  "䶏": ["涕",1],
+  "䶩": ["嚌",2],
+  "䶮": ["龑",1],
+  "𠃊": ["尹",2,"音譯/罕用字，同音代字"],
+  "𠃔": ["允",2,"義亦𠃔當"],
+  "𠇍": ["今",2],
+  "𠊷": ["至",2,"音譯/罕用字，同音代字"],
+  "𠍴": ["除",2,"疑盡悔𠍴"],
+  "𠎝": ["愆",2,"不染於𠎝尤"],
+  "𠐻": ["囝",2,"音譯/罕用字，同音代字"],
+  "𠒎": ["洪",2,"長𠒎短；平行文本作纖洪長短"],
+  "𠔃": ["兮",1],
+  "𠕋": ["冊",1],
+  "𠗂": ["賀",2,"音譯/罕用字，同音代字"],
+  "𠗉": ["協",2,"音譯/罕用字，同音代字"],
+  "𠗦": ["憑",1],
+  "𠗨": ["渫",1],
+  "𠘕": ["西",2,"音譯/罕用字，同音代字"],
+  "𠜳": ["崩",2,"音譯/罕用字，同音代字"],
+  "𠠪": ["剜",2,"音譯/罕用字，同音代字"],
+  "𠢕": ["務",1],
+  "𠩋": ["斥",1],
+  "𠮳": ["滿",2],
+  "𠯗": ["咂",1],
+  "𠱚": ["哢",2,"音譯/罕用字，同音代字"],
+  "𠴊": ["◈",3,"悉曇字母音節，讀音未明"],
+  "𠻱": ["伶",2,"音譯/罕用字，同音代字"],
+  "𠻳": ["嚦",2,"舌自絞𠻳；即組字式[口*隸]"],
+  "𠼐": ["哩",2,"咒語音譯字"],
+  "𠼝": ["哩",2,"咒語音譯字"],
+  "𠽱": ["噻",2],
+  "𠾆": ["哩",2,"咒語音譯字"],
+  "𠿒": ["◈",3,"地獄聲響擬聲字，讀音未明"],
+  "𠿘": ["嘴",2,"音譯/罕用字，同音代字"],
+  "𡀍": ["愈",1],
+  "𡀔": ["路",2],
+  "𡂡": ["樹",2,"音譯/罕用字，同音代字"],
+  "𡃤": ["喇",2],
+  "𡄣": ["迷",2,"音譯/罕用字，同音代字"],
+  "𡇪": ["藏",2,"T20n1159A 經題「密藏大道心驅策法」之藏"],
+  "𡋯": ["勃",2,"欝𡋯之象；異文作燉"],
+  "𡍫": ["冊",2,"音譯/罕用字，同音代字"],
+  "𡎰": ["哋",2,"法華陀羅尼「涅隷𡎰柅」音譯字"],
+  "𡎺": ["竹",2,"音譯/罕用字，同音代字"],
+  "𡕏": ["嗓",2,"音譯/罕用字，同音代字"],
+  "𡟎": ["醜",2,"妍𡟎狀貌"],
+  "𡱁": ["糞",1],
+  "𡱈": ["局",1],
+  "𡷨": ["峌",1],
+  "𡸠": ["壓",2,"以石𡸠之、𡸠山地獄"],
+  "𡺲": ["峻",2,"高𡺲"],
+  "𢄶": ["化",2,"音譯/罕用字，同音代字"],
+  "𢆯": ["糸",2,"音譯/罕用字，同音代字"],
+  "𢇛": ["坼",2,"音譯/罕用字，同音代字"],
+  "𢇲": ["迷",2,"音譯/罕用字，同音代字"],
+  "𢌞": ["◈",3,"評林「𢌞根者，鳥知涅槃」讀音未明"],
+  "𢍉": ["鄙",2,"𢍉陋"],
+  "𢔌": ["令",2,"譯文作使/令"],
+  "𢕘": ["崔",2,"音譯/罕用字，同音代字"],
+  "𢖲": ["忙",2],
+  "𢘋": ["特",2,"音譯/罕用字，同音代字"],
+  "𢙼": ["杏",2,"音譯/罕用字，同音代字"],
+  "𢛡": ["囉",2,"咒語「畔陀那𢛡乞叉那」：rakṣaṇa 之囉"],
+  "𢠺": ["博",2,"音譯/罕用字，同音代字"],
+  "𢤱": ["壟",2,"維摩「象馬𢤱悷不調」"],
+  "𢬵": ["姘",2,"音譯/罕用字，同音代字"],
+  "𢭀": ["旋",2],
+  "𢯫": ["段",2,"音譯/罕用字，同音代字"],
+  "𢱍": ["抓",2,"譯文作抓撮"],
+  "𢹂": ["攜",2,"垂手提𢹂、不𢹂一文"],
+  "𣃆": ["刳",2,"若鑿若𣃆若斫"],
+  "𣇲": ["昏",1],
+  "𣍧": ["明",1],
+  "𣐬": ["杻",2],
+  "𣗥": ["棘",2,"松直𣗥曲"],
+  "𣝕": ["尖",2,"音譯/罕用字，同音代字"],
+  "𣡩": ["剜",2,"音譯/罕用字，同音代字"],
+  "𣢁": ["西",2,"音譯/罕用字，同音代字"],
+  "𣣋": ["陵",1],
+  "𣧩": ["終",2,"命將𣧩、命𣧩"],
+  "𣩠": ["盡",2,"譯文作不減少"],
+  "𣯛": ["釐",2],
+  "𣲽": ["冗",2,"音譯/罕用字，同音代字"],
+  "𣵀": ["涅",1],
+  "𣵡": ["汗",2],
+  "𣷽": ["浸",1],
+  "𣽈": ["如",2,"音譯/罕用字，同音代字"],
+  "𤊹": ["勃",2,"音蒲沒反，大也盛也"],
+  "𤍜": ["灶",2,"音譯/罕用字，同音代字"],
+  "𤏙": ["煖",1],
+  "𤑫": ["蓬",2,"𤑫𤊹音薄紅反"],
+  "𤗯": ["崔",2,"音譯/罕用字，同音代字"],
+  "𤘽": ["鉤",1],
+  "𤙖": ["吽",1],
+  "𤚲": ["搆",1],
+  "𤚼": ["垢",2,"音譯/罕用字，同音代字"],
+  "𤛆": ["牦",2,"𤛆牛愛尾"],
+  "𤛓": ["擠",2,"𤛓於牛角得幾升乳、牛𤛓乳"],
+  "𤛗": ["克",2,"音譯/罕用字，同音代字"],
+  "𤟑": ["力",2,"音譯/罕用字，同音代字"],
+  "𤥭": ["車",2,"音譯/罕用字，同音代字"],
+  "𤦲": ["磲",1],
+  "𤧑": ["鈴",2,"𤧑鐸"],
+  "𤨏": ["瑣",2,"𤨏末"],
+  "𤱶": ["畎",2,"舜發於𤱶畝之中"],
+  "𤳖": ["扳",2,"音譯/罕用字，同音代字"],
+  "𤴯": ["幻",2,"音譯/罕用字，同音代字"],
+  "𤴻": ["桃",2,"音譯/罕用字，同音代字"],
+  "𤴽": ["病",2,"舌𤴽；譯文作舌病"],
+  "𤻲": ["療",2,"𤻲治"],
+  "𤼣": ["攣",1],
+  "𤿺": ["簸",1],
+  "𥄝": ["面",2,"音譯/罕用字，同音代字"],
+  "𥅟": ["狡",2,"音譯/罕用字，同音代字"],
+  "𥇒": ["潔",2,"音譯/罕用字，同音代字"],
+  "𥈇": ["堧",2,"音譯/罕用字，同音代字"],
+  "𥈑": ["猴",2,"音譯/罕用字，同音代字"],
+  "𥌊": ["盼",1],
+  "𥏹": ["狡",2,"音譯/罕用字，同音代字"],
+  "𥢶": ["快",2,"音譯/罕用字，同音代字"],
+  "𥣪": ["攪",2,"以山為𥣪、𥣪乳海"],
+  "𥧌": ["寐",1],
+  "𥨊": ["息",2,"抱持𥨊臥、不可停𥨊"],
+  "𥯤": ["葦",2,"竹𥯤；讀音 wěi"],
+  "𦓷": ["耘",1],
+  "𦕈": ["微",2,"幽𦕈；譯文作幽微"],
+  "𦘕": ["畫",1],
+  "𦙆": ["尺",2,"音譯/罕用字，同音代字"],
+  "𦝣": ["恰",2,"音譯/罕用字，同音代字"],
+  "𦝨": ["接",2,"音譯/罕用字，同音代字"],
+  "𦟛": ["充",2,"雙臂𦟛長、纖𦟛齊等"],
+  "𦢊": ["雹",2,"音譯/罕用字，同音代字"],
+  "𦦨": ["纓",2,"華嚴「寶𦦨華網」：華纓之纓"],
+  "𦵔": ["肴",1],
+  "𦼮": ["稈",1],
+  "𦾨": ["溺",2,"沈𦾨；他處作沈溺"],
+  "𦾵": ["穹",2,"音譯/罕用字，同音代字"],
+  "𦿔": ["蔽",2,"如衣之𦿔醜"],
+  "𧂐": ["薪",1],
+  "𧄼": ["凳",2,"音譯/罕用字，同音代字"],
+  "𧈻": ["蚊",2],
+  "𧉑": ["太",2,"音譯/罕用字，同音代字"],
+  "𧋐": ["昔",2,"音譯/罕用字，同音代字"],
+  "𧌃": ["匝",2,"音譯/罕用字，同音代字"],
+  "𧌘": ["吠",2,"音譯/罕用字，同音代字"],
+  "𧏙": ["螳",2,"𧏙蜋化蟬"],
+  "𧔥": ["未",2,"音譯/罕用字，同音代字"],
+  "𧞽": ["遲",1],
+  "𧢻": ["觸",2,"熏藥烟𧢻、隨𧢻有緣眾生"],
+  "𧣦": ["交",2,"音譯/罕用字，同音代字"],
+  "𧤩": ["鰥",1],
+  "𧦹": ["鉢",2],
+  "𧧌": ["◈",3,"X35n0652 作者「清 𧧌震述」之人名用字，讀音未明"],
+  "𧧸": ["別",2,"音譯/罕用字，同音代字"],
+  "𧪠": ["愱",1],
+  "𧮂": ["讒",2,"聽次妃之𧮂、為嫡所𧮂"],
+  "𧮡": ["斗",2,"音譯/罕用字，同音代字"],
+  "𧷤": ["賾",2,"見天下之𧷤"],
+  "𧹞": ["赧",2,"咒語音譯字"],
+  "𧿽": ["頗",2,"音譯/罕用字，同音代字"],
+  "𨁟": ["哦",1],
+  "𨂫": ["拓",2,"音譯/罕用字，同音代字"],
+  "𨂲": ["乒",2,"音譯/罕用字，同音代字"],
+  "𨅊": ["哲",2,"音譯/罕用字，同音代字"],
+  "𨈛": ["肢",1],
+  "𨒬": ["吃",2,"音譯/罕用字，同音代字"],
+  "𨓏": ["陟",2,"昇𨓏"],
+  "𨗉": ["超",2,"𨗉軼百宗之外"],
+  "𨜶": ["意",2,"音譯/罕用字，同音代字"],
+  "𨤤": ["咧",2,"音譯/罕用字，同音代字"],
+  "𨤲": ["釐",1],
+  "𨥨": ["矛",2],
+  "𨧧": ["灼",2,"音譯/罕用字，同音代字"],
+  "𨪏": ["及",2,"音譯/罕用字，同音代字"],
+  "𨫼": ["鑊",2,"天形如𨫼"],
+  "𨳝": ["挺",2,"音譯/罕用字，同音代字"],
+  "𨵃": ["瓜",2,"音譯/罕用字，同音代字"],
+  "𨵦": ["窬",2,"闚𨵦之徒"],
+  "𨶒": ["閻",2,"𨶒老子、𨶒浮檀色"],
+  "𨶳": ["闚",2,"𨶳覘，伺視也"],
+  "𨷂": ["開",2],
+  "𨷲": ["鑰",2,"關𨷲世界之名用字"],
+  "𨹔": ["佗",2,"音譯/罕用字，同音代字"],
+  "𨽻": ["力",2,"音譯/罕用字，同音代字"],
+  "𩀟": ["鑴",2],
+  "𩃰": ["佗",2,"音譯/罕用字，同音代字"],
+  "𩃱": ["佗",2,"音譯/罕用字，同音代字"],
+  "𩅮": ["岑",2,"音譯/罕用字，同音代字"],
+  "𩇯": ["肥",2,"音譯/罕用字，同音代字"],
+  "𩉪": ["毯",2,"氈𩉪"],
+  "𩑔": ["枯",2,"形𩑔瘦；讀音 kū"],
+  "𩑶": ["囫",2,"音譯/罕用字，同音代字"],
+  "𩒙": ["類",1],
+  "𩕐": ["料",2,"音譯/罕用字，同音代字"],
+  "𩕳": ["橣",2,"音譯/罕用字，同音代字"],
+  "𩛞": ["保",2,"音譯/罕用字，同音代字"],
+  "𩜁": ["伶",2,"音譯/罕用字，同音代字"],
+  "𩜶": ["妵",2,"音譯/罕用字，同音代字"],
+  "𩢍": ["瓜",2,"音譯/罕用字，同音代字"],
+  "𩣺": ["奔",2,"音譯/罕用字，同音代字"],
+  "𩥇": ["站",2,"音譯/罕用字，同音代字"],
+  "𩬊": ["髮",1],
+  "𩭄": ["髮",1],
+  "𩯭": ["鬢",2],
+  "𩰭": ["郭",2,"音譯/罕用字，同音代字"],
+  "𩲓": ["妖",1],
+  "𪄲": ["商",2,"音譯/罕用字，同音代字"],
+  "𪏭": ["梨",1],
+  "𪐴": ["◈",3,"咒語音節，讀音未明"],
+  "𪗇": ["髻",2,"金剛𪗇菩薩、輪𪗇天王之名用字"],
+  "𪘨": ["齋",2,"阿麼𪘨法；讀音 zhāi"],
+  "𪙁": ["摣",2],
+  "𪻱": ["嬛",2,"琅𪻱"],
+  "𪾼": ["翳",1],
+  "𭌚": ["◈",3,"咒語「閉𭌚多」音節未明"],
+  "𭬥": ["◈",3,"正脈疏引「𭬥李曰」之人名用字，讀音未明"],
+  "𮗿": ["淨",2,"義𮗿諷誦文：義淨"],
+  "灰": ["灰",1],
+  "󳴹": ["權",2,"江味農講義私用區缺字，依文義作權（權巧方便）"],
+};
+const GLYPH_COMPOSITION_MAP = {
+  "[口*隸]": ["嚦",2,"即𠻳，舌自絞嚦"],
+  "[魚*暴]": ["曝",1],
+  "[厄*殳]": ["臣",2,"遼道𢱍之人名用字"],
+  "[峚-大+(企-止)]": ["密",2,"T20n1159A 經題首字，校讀作密（密藏）"],
+};
+const CB_GAIJI_MAP = {
+  "CB00416": "帚",
+  "CB01194": "徧",
+  "CB01222": "底",
+  "CB01239": "婆",
+  "CB01475": "磁",
+  "CB01500": "渠",
+  "CB01830": "涅",
+  "CB03273": "隸",
+  "CB04503": "埋",
+  "CB04505": "抺",
+  "CB04524": "陶",
+  "CB04529": "鈔",
+  "CB04547": "𩣺",
+  "CB04574": "蚖",
+  "CB04587": "懽",
+  "CB04590": "號",
+  "CB04592": "𦙆",
+  "CB04621": "∵",
+  "CB04627": "禊",
+  "CB04633": "樤",
+  "CB04654": "竭",
+  "CB04679": "𣏐",
+  "CB04688": "鐫",
+  "CB04734": "娶",
+  "CB04758": "褋",
+  "CB04939": "謬",
+};
+const GLYPH_COMPOSITION_ENTRIES = Object.entries(GLYPH_COMPOSITION_MAP);
+
+function glyphCodePointLabel(ch) {
+return "U+" + ch.codePointAt(0).toString(16).toUpperCase();
+}
+
+function glyphEntryTitle(entry, orig) {
+const to = entry[0];
+const tier = entry[1];
+const note = entry[2] || "";
+const isComp = orig.startsWith("[");
+const origLabel = isComp? `原組字式：${orig}`: `原字：${orig} ${glyphCodePointLabel(orig)}`;
+if (tier === 3) {
+return `${origLabel}（系統字型未收，暫以 ◈ 標示）${note? "；" + note: ""}`;
+}
+return `${origLabel}，顯示作「${to}」${note? "（" + note + "）": ""}`;
+}
+
+function glyphEntryHtml(entry, orig) {
+const to = entry[0];
+const tier = entry[1];
+if (tier === 1) return escapeHtml(to);
+const cls = tier === 3? "glyph-unknown": "glyph-sub";
+return `<span class="${cls}" title="${escapeHtml(glyphEntryTitle(entry, orig))}">${escapeHtml(to)}</span>`;
+}
+
+function normalizeDisplayGlyphs(text) {
+let out = String(text?? "");
+if (!out) return out;
+for (const [k, v] of GLYPH_COMPOSITION_ENTRIES) {
+if (out.includes(k)) out = out.split(k).join(v[0]);
+}
+// 未收錄的 CBETA 組字式（含 * 或 +）以 ◈ 標示；[*] 為校勘標記，保留不動
+out = out.replace(/\[[^\]\[]*[*+][^\]\[]*\]/g, (m) => (m === "[*]" || m === "[＊]")? m: "◈");
+let res = "";
+for (const ch of out) {
+const e = GLYPH_DISPLAY_MAP[ch];
+res += e? e[0]: ch;
+}
+return res;
+}
+
+function buildDisplayGlyphHtml(text) {
+const raw = String(text?? "");
+if (!raw) return "";
+let html = "";
+let idx = 0;
+while (idx < raw.length) {
+if (raw[idx] === "[") {
+let matched = false;
+for (const [k, v] of GLYPH_COMPOSITION_ENTRIES) {
+if (raw.startsWith(k, idx)) {
+html += glyphEntryHtml(v, k);
+idx += k.length;
+matched = true;
+break;
+}
+}
+if (matched) continue;
+const gm = /^\[[^\]\[]*[*+][^\]\[]*\]/.exec(raw.slice(idx));
+if (gm && gm[0]!== "[*]" && gm[0]!== "[＊]") {
+html += `<span class="glyph-unknown" title="${escapeHtml("原組字式：" + gm[0] + "（系統字型未收，暫以 ◈ 標示）")}">◈</span>`;
+idx += gm[0].length;
+continue;
+}
+}
+const ch = String.fromCodePoint(raw.codePointAt(idx));
+const e = GLYPH_DISPLAY_MAP[ch];
+html += e? glyphEntryHtml(e, ch): escapeHtml(ch);
+idx += ch.length;
+}
+return html;
+}
+
+// 比對用正規化：顯示代字套用後再濾除 ◈ 缺字標記，使經文/註疏/搜尋詞三方一致
+function applyGlyphMapForMatch(text) {
+return normalizeDisplayGlyphs(text).replace(/◈/g, "");
+}
+
+// 建立「顯示字元 → 原文字元區間」索引，供註疏引文標色在正規化座標命中後回映原文
+function buildGlyphDisplayIndex(origText) {
+const origChars = Array.from(String(origText?? ""));
+const display = [];
+const map = [];
+let i = 0;
+while (i < origChars.length) {
+if (origChars[i] === "[") {
+let matched = false;
+for (const [k, v] of GLYPH_COMPOSITION_ENTRIES) {
+const kChars = Array.from(k);
+if (origChars.slice(i, i + kChars.length).join("") === k) {
+display.push(v[0]);
+map.push({ origStart: i, origEnd: i + kChars.length});
+i += kChars.length;
+matched = true;
+break;
+}
+}
+if (matched) continue;
+const rest = origChars.slice(i).join("");
+const gm = /^\[[^\]\[]*[*+][^\]\[]*\]/.exec(rest);
+if (gm && gm[0]!== "[*]" && gm[0]!== "[＊]") {
+const gLen = Array.from(gm[0]).length;
+display.push("◈");
+map.push({ origStart: i, origEnd: i + gLen});
+i += gLen;
+continue;
+}
+}
+const ch = origChars[i];
+const e = GLYPH_DISPLAY_MAP[ch];
+display.push(e? e[0]: ch);
+map.push({ origStart: i, origEnd: i + 1});
+i += 1;
+}
+return { displayText: display.join(""), displayChars: display, map, origChars};
 }
 
 function isLocalhostOrigin() {
@@ -1845,7 +2488,9 @@ function saveCustomPronunciations(list) {
 }
 
 function normalizeSutraPronunciation(text) {
-  const clean = String(text || "").replace(/\[\*\]|\[＊\]/g, "");
+  const origClean = String(text || "").replace(/\[\*\]|\[＊\]/g, "");
+ // Ver1.93：缺字先換通行字再正音（𤦲→磲 等），g2pW 覆寫仍以原句雜湊查表
+ const clean = normalizeDisplayGlyphs(origClean);
   // 以區段陣列保留「已正音」標記與原句字元位移，避免第 1、2 層規則被第 3 層 g2pW／注音反查覆寫
   let segs = [{ text: clean, locked: false, origStart: 0 }];
 
@@ -1894,7 +2539,7 @@ function normalizeSutraPronunciation(text) {
   }
 
   const mode = bopomofoState.mode || "off";
-  const sentOv = getG2pwSentenceOverrides(clean);
+  const sentOv = getG2pwSentenceOverrides(origClean);
   const convertSegmentByBopomofo = (str, origStart) => {
     const chars = Array.from(str);
     const out = [];
@@ -3030,7 +3675,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
     }
 
     const mode = getLockScreenMode();
-    const sutraTitle = state.bundle?.sutra?.sutra_title || state.currentSutraId || "佛經朗讀";
+    const sutraTitle = normalizeDisplayGlyphs(state.bundle?.sutra?.sutra_title || state.currentSutraId || "佛經朗讀");
     const juan = state.currentFascicle ? `卷第 ${state.currentFascicle}` : "";
     const progress = ttsState.queue.length ? `第 ${ttsState.idx + 1}/${ttsState.queue.length} 句` : "";
     const metaProgress = [juan, progress].filter(Boolean).join(" · ");
@@ -3042,7 +3687,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
       ttsState.flatChunksSource = ttsState.queue;
     }
 
-    const currentSentence = (ttsState.queue[ttsState.idx]?.text || "").replace(/\s+/g, "").trim();
+    const currentSentence = normalizeDisplayGlyphs((ttsState.queue[ttsState.idx]?.text || "").replace(/\s+/g, "").trim());
     const curChunks = splitLockScreenChunks(currentSentence, 11);
     const { cIdx, chunkRatio, charCount } = pickChunkProgressDetail(curChunks, chunkProgressRatio);
     const flatBase = ttsState.qIdxToFlatStart[ttsState.idx] || 0;
@@ -3083,11 +3728,11 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
       }
       const pageStart10 = originFlat18 + pageIdx10 * 10;
       artist = [juan, `第 ${pageIdx10 + 1}/${totalPages10} 頁`].filter(Boolean).join(" · ");
-      artworkRows = ttsState.flatChunks18.slice(pageStart10, pageStart10 + 10).map((x) => x.text);
+      artworkRows = ttsState.flatChunks18.slice(pageStart10, pageStart10 + 10).map((x) => normalizeDisplayGlyphs(x.text));
       artworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
       if (pageIdx10 + 1 < totalPages10) {
         const nextStart10 = originFlat18 + (pageIdx10 + 1) * 10;
-        nextArtworkRows = ttsState.flatChunks18.slice(nextStart10, nextStart10 + 10).map((x) => x.text);
+        nextArtworkRows = ttsState.flatChunks18.slice(nextStart10, nextStart10 + 10).map((x) => normalizeDisplayGlyphs(x.text));
         nextArtworkOpts = { highlightRow: -1, staticTitle: "", lineCount: 10 };
       }
       sessionKey = `${playbackState}|page10|${pageStart10}|${title}|${artist}`;
@@ -3106,11 +3751,11 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
       }
       const pageStart = originFlat + pageIdx * 6;
       artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
-      artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);
+      artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => normalizeDisplayGlyphs(x.text));
       artworkOpts = { highlightRow: -1, staticTitle: "" };
       if (pageIdx + 1 < totalPages) {
         const nextPageStart = originFlat + (pageIdx + 1) * 6;
-        nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
+        nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => normalizeDisplayGlyphs(x.text));
         nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
       }
       sessionKey = `${playbackState}|page6|${pageStart}|${title}|${artist}`;
@@ -3124,11 +3769,11 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
       const pageIdx = Math.min(totalPages - 1, Math.floor(relPos / 5));
       const pageStart = originFlat + pageIdx * 5;
       artist = [juan, `第 ${pageIdx + 1}/${totalPages} 頁`].filter(Boolean).join(" · ");
-      artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => x.text);
+      artworkRows = ttsState.flatChunks.slice(pageStart, pageStart + 6).map((x) => normalizeDisplayGlyphs(x.text));
       artworkOpts = { highlightRow: -1, staticTitle: "" };
       if (pageIdx + 1 < totalPages) {
         const nextPageStart = originFlat + (pageIdx + 1) * 5;
-        nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => x.text);
+        nextArtworkRows = ttsState.flatChunks.slice(nextPageStart, nextPageStart + 6).map((x) => normalizeDisplayGlyphs(x.text));
         nextArtworkOpts = { highlightRow: -1, staticTitle: "" };
       }
       sessionKey = `${playbackState}|page5|${pageStart}|${title}|${artist}`;
@@ -3157,8 +3802,8 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
       sessionKey = `${playbackState}|scroll|${flatPos}|${title}|${artist}`;
     } else if (mode === "text_2line") {
       // 方案 3：純雙行即時經文（封面為靜態蓮花圖永不重繪，零閃爍、Standby 最即時）
-      title = ttsState.flatChunks[flatPos]?.text || currentSentence || sutraTitle;
-      artist = ttsState.flatChunks[flatPos + 1]?.text || "";
+       title = normalizeDisplayGlyphs(ttsState.flatChunks[flatPos]?.text || currentSentence || sutraTitle);
+ artist = normalizeDisplayGlyphs(ttsState.flatChunks[flatPos + 1]?.text || "");
       artworkOpts = { highlightRow: -1, staticTitle: sutraTitle };
       sessionKey = `${playbackState}|2line|${title}|${artist}|${sutraTitle}`;
     } else {
@@ -3169,7 +3814,7 @@ function updateTtsMediaSession(playbackState, chunkProgressRatio = 0, options = 
 
     if (typeof MediaMetadata !== "undefined" && (options.forceMetadata || sessionKey !== _lastMediaSessionKey)) {
       _lastMediaSessionKey = sessionKey;
-      const artworkUrl = getArtworkWithPingPong(artworkRows, artworkOpts, nextArtworkRows, nextArtworkOpts);
+      const artworkUrl = getArtworkWithPingPong(artworkRows.map((r) => normalizeDisplayGlyphs(r)), artworkOpts, nextArtworkRows? nextArtworkRows.map((r) => normalizeDisplayGlyphs(r)): nextArtworkRows, nextArtworkOpts);
       navigator.mediaSession.metadata = new MediaMetadata({
         title,
         artist,
@@ -3798,7 +4443,7 @@ function updateMobileSentenceBar() {
     els.mobileSentenceBar.style.display = "none";
     return;
   }
-  els.mobileSentencePreview.textContent = txt;
+  els.mobileSentencePreview.innerHTML = buildDisplayGlyphHtml(txt);
   const isTranslating = state.translatingSet.has(sid);
   const hasTrans = Boolean(state.bundle?.translations?.[sid]);
   if (els.mobileGoAiBtn) {
@@ -4151,56 +4796,81 @@ async function ensureG2pwForFascicle(sutraId, fascicle) {
 }
 
 function buildBopomofoRubyHtml(text, mode) {
-  const dict = bopomofoState.dict;
-  if (!dict || mode === "off") return escapeHtml(text);
+const dict = bopomofoState.dict;
+if (!dict || mode === "off") return buildDisplayGlyphHtml(text);
 
-  const rawText = String(text || "");
-  const sentOv = getG2pwSentenceOverrides(rawText);
-  const chars = Array.from(rawText);
-  const out = [];
-  let i = 0;
-  while (i < chars.length) {
-    // 1. 優先比對佛經破音詞組（長詞組優先）
-    let matchedPhrase = null;
-    const rem = chars.slice(i, i + 10).join("");
-    for (const ph of dict.sortedPhrases) {
-      if (rem.startsWith(ph)) {
-        matchedPhrase = ph;
-        break;
-      }
-    }
-    if (matchedPhrase) {
-      const bopos = dict.phrases[matchedPhrase];
-      const phChars = Array.from(matchedPhrase);
-      for (let k = 0; k < phChars.length; k++) {
-        const ch = phChars[k];
-        const defaultBp = dict.chars[ch] || "";
-        const bp = bopos[k] || defaultBp;
-        const isPolyChar = Boolean(bp && defaultBp && bp !== defaultBp);
-        const isRareChar = dict.rareSet.has(ch);
-        if (bp && (mode === "all" || isPolyChar || isRareChar)) {
-          out.push(renderZhuyinUnitHtml(ch, bp, isPolyChar));
-        } else {
-          out.push(escapeHtml(ch));
-        }
-      }
-      i += phChars.length;
-      continue;
-    }
+const rawText = String(text || "");
+const sentOv = getG2pwSentenceOverrides(rawText);
+const chars = Array.from(rawText);
+const out = [];
+const dispOf = (c) => {
+const e = GLYPH_DISPLAY_MAP[c];
+return e? e[0]: c;
+};
+const unitHtml = (c, bp, isPoly) => {
+const e = GLYPH_DISPLAY_MAP[c];
+const unit = renderZhuyinUnitHtml(dispOf(c), bp, isPoly);
+if (e && e[1] >= 2) {
+return `<span class="${e[1] === 3? "glyph-unknown": "glyph-sub"}" title="${escapeHtml(glyphEntryTitle(e, c))}">${unit}</span>`;
+}
+return unit;
+};
+let i = 0;
+while (i < chars.length) {
+// 0. CBETA 組字式整段以對應字顯示（經文句中罕見；g2pW 索引以原字位移為準）
+let compHandled = false;
+for (const [k, v] of GLYPH_COMPOSITION_ENTRIES) {
+const kChars = Array.from(k);
+if (chars.slice(i, i + kChars.length).join("") === k) {
+out.push(glyphEntryHtml(v, k));
+i += kChars.length;
+compHandled = true;
+break;
+}
+}
+if (compHandled) continue;
 
-    // 2. 單字處理（優先採用本機 g2pW 離線上下文破音覆寫）
-    const ch = chars[i];
-    const g2pwBp = sentOv?.[String(i)] || "";
-    const bp = g2pwBp || dict.chars[ch];
-    const isG2pwPoly = Boolean(g2pwBp);
-    if (bp && (mode === "all" || isG2pwPoly || dict.rareSet.has(ch))) {
-      out.push(renderZhuyinUnitHtml(ch, bp, isG2pwPoly));
-    } else {
-      out.push(escapeHtml(ch));
-    }
-    i += 1;
-  }
-  return out.join("");
+// 1. 優先比對佛經破音詞組（長詞組優先）
+let matchedPhrase = null;
+const rem = chars.slice(i, i + 10).join("");
+for (const ph of dict.sortedPhrases) {
+if (rem.startsWith(ph)) {
+matchedPhrase = ph;
+break;
+}
+}
+if (matchedPhrase) {
+const bopos = dict.phrases[matchedPhrase];
+const phChars = Array.from(matchedPhrase);
+for (let k = 0; k < phChars.length; k++) {
+const ch = phChars[k];
+const defaultBp = dict.chars[dispOf(ch)] || dict.chars[ch] || "";
+const bp = bopos[k] || defaultBp;
+const isPolyChar = Boolean(bp && defaultBp && bp!== defaultBp);
+const isRareChar = dict.rareSet.has(ch) || dict.rareSet.has(dispOf(ch));
+if (bp && (mode === "all" || isPolyChar || isRareChar)) {
+out.push(unitHtml(ch, bp, isPolyChar));
+} else {
+out.push(buildDisplayGlyphHtml(ch));
+}
+}
+i += phChars.length;
+continue;
+}
+
+// 2. 單字處理（優先採用本機 g2pW 離線上下文破音覆寫）
+const ch = chars[i];
+const g2pwBp = sentOv?.[String(i)] || "";
+const bp = g2pwBp || dict.chars[dispOf(ch)] || dict.chars[ch];
+const isG2pwPoly = Boolean(g2pwBp);
+if (bp && (mode === "all" || isG2pwPoly || dict.rareSet.has(ch) || dict.rareSet.has(dispOf(ch)))) {
+out.push(unitHtml(ch, bp, isG2pwPoly));
+} else {
+out.push(buildDisplayGlyphHtml(ch));
+}
+i += 1;
+}
+return out.join("");
 }
 
 function rerenderSutraPreservingScroll() {
@@ -5422,7 +6092,7 @@ const FEATURED_SUTRA_GROUPS = [
 const featuredOpenKeys = new Set();
 
 function normalizeAnchorText(text) {
-  return String(text || "").replace(/[\s，。、：；！？「」『』（）()〔〕【】．・,.:;!?'"“”‘’—…]/g, "");
+  return applyGlyphMapForMatch(text).replace(/[\s，。、：；！？「」『』（）()〔〕【】．・,.:;!?'"“”‘’—…]/g, "");
 }
 
 function findSentenceIdByAnchor(sutraData, anchor) {
@@ -5462,7 +6132,7 @@ function buildFeaturedSection(q) {
   for (const div of state.catalog?.divisions || []) {
     for (const s of div.sutras || []) sutraIndex.set(s.sutra_id, s);
   }
-  const matches = (text) => !q || String(text || "").toLowerCase().includes(q);
+  const matches = (text) => !q || String(text || "").toLowerCase().includes(q) || normalizeDisplayGlyphs(text).toLowerCase().includes(normalizeDisplayGlyphs(q));
 
   const groupEls = [];
   for (const group of FEATURED_SUTRA_GROUPS) {
@@ -5638,12 +6308,12 @@ function createSutraNodeEl(sutra) {
     ? `${sutra.sutra_id}・卷${state.currentFascicle}`
     : sutra.sutra_id;
   const caretHtml = inStock ? `<span style="opacity:0.65;margin-right:3px;">${isExpanded ? "▾" : "▸"}</span>` : "";
-  sBtn.innerHTML = `<span>${caretHtml}${escapeHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
-  sBtn.title = `${sutra.sutra_id}｜${sutra.translator}（共 ${sutra.fascicle_count} 卷）`;
+  sBtn.innerHTML = `<span>${caretHtml}${buildDisplayGlyphHtml(sutra.title)} <span class="sidebar-cbeta-code">${escapeHtml(cbetaLabel)}</span></span>${badge}`;
+  sBtn.title = `${sutra.sutra_id}｜${normalizeDisplayGlyphs(sutra.translator || "")}（共 ${sutra.fascicle_count} 卷）`;
 
   sBtn.addEventListener("click", () => {
     if (!inStock && !hasCbetaId) {
-      alert(`《${sutra.title}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
+      alert(`《${normalizeDisplayGlyphs(sutra.title)}》（${sutra.sutra_id}）尚無對應 CBETA 編號。`);
       return;
     }
     if (inStock && sutra.sutra_id === state.currentSutraId) {
@@ -5662,7 +6332,7 @@ function createSutraNodeEl(sutra) {
     delBtn.className = "sutra-del-btn";
     delBtn.innerHTML = UICO.trash;
     delBtn.title = "刪除此經本機原文與 AI 翻譯，退回雲端";
-    delBtn.setAttribute("aria-label", `刪除 ${sutra.title} 並退回雲端`);
+    delBtn.setAttribute("aria-label", `刪除 ${normalizeDisplayGlyphs(sutra.title)} 並退回雲端`);
     delBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       deleteLocalSutra(sutra);
@@ -5699,15 +6369,16 @@ function createSutraNodeEl(sutra) {
 
 function renderCatalogTree(query) {
   if (!state.catalog) return;
-  const q = query.toLowerCase();
-  const frag = document.createDocumentFragment();
+   const q = query.toLowerCase();
+ const qn = normalizeDisplayGlyphs(q);
+ const frag = document.createDocumentFragment();
 
   // 頂部集結區：「已入庫佛經」（置於阿含部之前，方便快速選讀與管理）
   const inStockSutras = [];
   for (const div of state.catalog.divisions || []) {
     for (const s of div.sutras || []) {
       if (!isSutraInStock(s)) continue;
-      if (!q || s.title.toLowerCase().includes(q) || s.sutra_id.toLowerCase().includes(q)) {
+      if (!q || s.title.toLowerCase().includes(q) || normalizeDisplayGlyphs(s.title).toLowerCase().includes(qn) || s.sutra_id.toLowerCase().includes(q)) {
         inStockSutras.push(s);
       }
     }
@@ -5743,7 +6414,7 @@ function renderCatalogTree(query) {
 
   state.catalog.divisions.forEach((div) => {
     const matchingSutras = div.sutras.filter(
-      (s) => !q || s.title.toLowerCase().includes(q) || s.sutra_id.toLowerCase().includes(q)
+      (s) => !q || s.title.toLowerCase().includes(q) || normalizeDisplayGlyphs(s.title).toLowerCase().includes(qn) || s.sutra_id.toLowerCase().includes(q)
     );
     const divMatch = !q || div.name.toLowerCase().includes(q) || matchingSutras.length > 0;
     if (!divMatch) return;
@@ -5824,8 +6495,9 @@ function scheduleKbIndexSearch(query) {
 }
 
 function searchClientKb(query) {
-  const q = query.trim().toLowerCase();
-  const translations = [];
+   const q = query.trim().toLowerCase();
+ const qn = normalizeDisplayGlyphs(q);
+ const translations = [];
   const sentences = [];
 
   // 1. 當前卷已譯句子
@@ -5837,7 +6509,7 @@ function searchClientKb(query) {
         {};
       const c = activeVer.content || {};
       const fullText = (entry.source_text || "") + (c.colloquial_translation || "") + (c.literal_translation || "");
-      if (fullText.toLowerCase().includes(q)) {
+      if (fullText.toLowerCase().includes(q) || normalizeDisplayGlyphs(fullText).toLowerCase().includes(qn)) {
         translations.push({
           sutra_id: state.currentSutraId,
           sutra_title: state.bundle.sutra?.sutra_title || state.currentSutraId,
@@ -5855,7 +6527,7 @@ function searchClientKb(query) {
   if (state.bundle?.sutra?.paragraphs) {
     for (const p of state.bundle.sutra.paragraphs) {
       for (const s of p.sentences || []) {
-        if (s.text && s.text.toLowerCase().includes(q)) {
+        if (s.text && (s.text.toLowerCase().includes(q) || normalizeDisplayGlyphs(s.text).toLowerCase().includes(qn))) {
           sentences.push({
             sutra_id: state.currentSutraId,
             sutra_title: state.bundle.sutra?.sutra_title || state.currentSutraId,
@@ -5900,8 +6572,8 @@ function renderKbSearchDropdown(data) {
       const f = g.first_seen_fascicle || 1;
       html += `
         <button type="button" class="kb-search-item" data-sutra="${escapeHtml(g.sutra_id)}" data-fascicle="${f}">
-          <div class="kb-search-meta">${escapeHtml(g.term)}｜${escapeHtml(g.sutra_title)}（卷${f}）</div>
-          <div class="kb-search-snippet">${escapeHtml(g.explanation)}</div>
+          <div class="kb-search-meta">${buildDisplayGlyphHtml(g.term)}｜${buildDisplayGlyphHtml(g.sutra_title)}（卷${f}）</div>
+          <div class="kb-search-snippet">${buildDisplayGlyphHtml(g.explanation)}</div>
         </button>`;
     });
   }
@@ -5912,7 +6584,7 @@ function renderKbSearchDropdown(data) {
       html += `
         <button type="button" class="kb-search-item" data-sutra="${escapeHtml(t.sutra_id)}" data-fascicle="${t.fascicle}" data-sid="${escapeHtml(t.sentence_id)}">
           <div class="kb-search-meta">${escapeHtml(t.sutra_title)} 卷${t.fascicle}｜${escapeHtml(t.provider)}</div>
-          <div class="kb-search-snippet">${escapeHtml(t.source_text)} → ${escapeHtml((t.colloquial_translation || "").slice(0, 65))}</div>
+          <div class="kb-search-snippet">${buildDisplayGlyphHtml(t.source_text)} → ${buildDisplayGlyphHtml(Array.from(t.colloquial_translation || "").slice(0, 65).join(""))}</div>
         </button>`;
     });
   }
@@ -5923,7 +6595,7 @@ function renderKbSearchDropdown(data) {
       html += `
         <button type="button" class="kb-search-item" data-sutra="${escapeHtml(s.sutra_id)}" data-fascicle="${s.fascicle}" data-sid="${escapeHtml(s.sentence_id)}">
           <div class="kb-search-meta">${escapeHtml(s.sutra_title)} 卷${s.fascicle} 第${s.para_index}段</div>
-          <div class="kb-search-snippet">${escapeHtml(s.text)}</div>
+          <div class="kb-search-snippet">${buildDisplayGlyphHtml(s.text)}</div>
         </button>`;
     });
   }
@@ -6207,8 +6879,8 @@ function extractTranslationEntriesMap(data) {
 }
 
 function normalizeSutraMatchText(text) {
-  const raw = String(text || "")
-    .replace(/\[\*\]|\[＊\]/g, "")
+   const raw = applyGlyphMapForMatch(text)
+.replace(/\[\*\]|\[＊\]/g, "")
     .replace(/\[[^\]]+\]/g, "")
     .replace(/\s+/g, "");
   const stripped = raw.replace(/[，、。；？！：「」『』（）()《》〈〉【】〔〕—…·\-"'`~\d]/g, "");
@@ -6436,7 +7108,7 @@ function renderGuideBodyHtml(body) {
   return String(body || "")
     .split(/\n{2,}/)
     .map((para) => {
-      const html = escapeHtml(para.trim())
+      const html = buildDisplayGlyphHtml(para.trim())
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/\n/g, "<br>");
       return html ? `<p>${html}</p>` : "";
@@ -6460,7 +7132,7 @@ function buildPreloadedGuideHtml(sid, withBar) {
     : "";
   return `
       ${barHtml}
-      <div class="section-block"><h4>${UICO.book}段導讀（${kind}）｜${escapeHtml(guide.title || "段導讀")}</h4>${renderGuideBodyHtml(guide.body)}</div>
+      <div class="section-block"><h4>${UICO.book}段導讀（${kind}）｜${buildDisplayGlyphHtml(guide.title || "段導讀")}</h4>${renderGuideBodyHtml(guide.body)}</div>
     `;
 }
 
@@ -6608,7 +7280,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
 
   if (bundle.fetched_from_cbeta) {
     showCbetaToast(
-      `✓ 已自動從 CBETA 下載「${bundle.sutra.sutra_title}」第 ${fascicle} 卷，並永久存入本地知識庫！`,
+      `✓ 已自動從 CBETA 下載「${normalizeDisplayGlyphs(bundle.sutra.sutra_title)}」第 ${fascicle} 卷，並永久存入本地知識庫！`,
       5
     );
   }
@@ -6641,7 +7313,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
   }
 
   const mobileBrandSutra = document.getElementById("mobileBrandSutraTitle");
-  if (mobileBrandSutra) mobileBrandSutra.textContent = bundle.sutra?.sutra_title || "大正新脩大藏經";
+  if (mobileBrandSutra) mobileBrandSutra.textContent = normalizeDisplayGlyphs(bundle.sutra?.sutra_title || "大正新脩大藏經");
 
   renderFascicleSwitcher();
   updateKbStats();
@@ -6724,7 +7396,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     els.nextCommJuanBtn.disabled = true;
     els.commFullBody.innerHTML = `
       <div class="empty-state" style="padding:24px;">
-        <p class="empty-title" style="font-size:14px;">《${escapeHtml(sutraTitleStr)}》尚未預錄古大德註疏</p>
+        <p class="empty-title" style="font-size:14px;">《${buildDisplayGlyphHtml(sutraTitleStr)}》尚未預錄古大德註疏</p>
         <p class="empty-desc" style="font-size:12.5px;margin:0 0 12px;">可點擊下方按鈕即時向 CBETA 檢索相關古大德註疏並直接載入閱讀；左側經文、朗讀與 AI 白話翻譯均可正常使用。</p>
         <button id="searchCbetaCommBtn" type="button" class="primary-btn">${UICO.search}向 CBETA 搜尋相關古大德註疏</button>
         <div id="cbetaDynamicMastersList" style="margin-top:12px;text-align:left;"></div>
@@ -6750,7 +7422,7 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
   try {
     const found = await findDynamicCommentariesForSutra(sutraId, sutraTitle);
     if (!found.length) {
-      listEl.innerHTML = `<p style="font-size:12.5px;color:#766a59;text-align:center;">CBETA 全藏註疏索引（999 部）中未查獲《${escapeHtml(sutraTitle)}》專屬註疏，您仍可直接點選左側經句使用 AI 白話翻譯與法義解析。</p>`;
+      listEl.innerHTML = `<p style="font-size:12.5px;color:#766a59;text-align:center;">CBETA 全藏註疏索引（999 部）中未查獲《${buildDisplayGlyphHtml(sutraTitle)}》專屬註疏，您仍可直接點選左側經句使用 AI 白話翻譯與法義解析。</p>`;
       return;
     }
 
@@ -6764,7 +7436,7 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
       itemBtn.style.background = "#fffdf8";
       itemBtn.innerHTML = `
         <div class="master-popup-row1">
-          <span>${escapeHtml(dynMaster.dynasty ? `${dynMaster.dynasty}・` : "")}${escapeHtml(dynMaster.name)} ${escapeHtml(dynMaster.work_title)}</span>
+          <span>${escapeHtml(dynMaster.dynasty ? `${dynMaster.dynasty}・` : "")}${buildDisplayGlyphHtml(dynMaster.name)} ${buildDisplayGlyphHtml(dynMaster.work_title)}</span>
           <span class="chip-tag">${escapeHtml(dynMaster.cbeta_id)}・${escapeHtml(dynMaster.total_juans)}卷</span>
         </div>`;
       itemBtn.addEventListener("click", () => {
@@ -7027,8 +7699,20 @@ function extractJuanFromXmlP5aClient(xmlText, targetJuan, workCode) {
       if (child.nodeType === 3) {
         parts.push(child.nodeValue || "");
       } else if (child.nodeType === 1) {
-        const lt = child.localName || child.nodeName.split(":").pop();
-        if (SKIP_TAGS.has(lt)) continue;
+         const lt = child.localName || child.nodeName.split(":").pop();
+if (SKIP_TAGS.has(lt)) continue;
+// Ver1.93：CBETA 缺字 <g ref="#CBxxxxx"/> 本身無文字內容，舊解析會直接丟字；
+// 已知對照者還原對應字，未知者以 ◈ 標示缺字位置（比對正規化會濾除 ◈，不影響對齊）。
+// 梵文悉曇 <g ref="#SD-…"/> 維持略過（非漢文附註）。
+if (lt === "g") {
+const ref = child.getAttribute("ref") || "";
+const cbm = ref.match(/#(CB\d+)/);
+if (cbm) {
+const fallback = String(child.textContent || "").trim();
+parts.push(CB_GAIJI_MAP[cbm[1]] || fallback || "◈");
+}
+continue;
+}
         // 跳過 CBETA 雙語對照中的非漢文附註（例如 <cb:t xml:lang="sa-Latn">subhūti</cb:t> 或 place="foot"）
         if (lt === "t") {
           const lang = (child.getAttribute("xml:lang") || child.getAttribute("lang") || "").toLowerCase();
@@ -7333,7 +8017,8 @@ function renderCommFullBody() {
 
     const textDiv = document.createElement("div");
     textDiv.className = "comm-para-text";
-    textDiv.textContent = p.text;
+    textDiv.innerHTML = buildDisplayGlyphHtml(p.text);
+ textDiv.dataset.rawText = p.text;
     div.appendChild(textDiv);
 
     if (guideRec) {
@@ -7344,7 +8029,7 @@ function renderCommFullBody() {
           <span>${UICO.sparkle}祖師法義導讀</span>
           <span style="font-size:11px;color:#766a59;">${guideRec.from_kb ? "本地存檔" : "AI 新譯"}（${escapeHtml(guideRec.provider || "Gemini")}）</span>
         </div>
-        <div class="comm-guide-content">${escapeHtml(guideRec.plain_guide || "")}</div>
+        <div class="comm-guide-content">${buildDisplayGlyphHtml(guideRec.plain_guide || "")}</div>
       `;
       div.appendChild(guideBox);
     }
@@ -7358,8 +8043,8 @@ function renderCommFullBody() {
 
 // ---------- 註疏順向定位演算法 ----------
 function extractSearchPhrases(sentenceText) {
-  const clean = sentenceText
-    .replace(/[，、。；？！：「」『』\s\(\)（）—…]/g, "")
+   const clean = applyGlyphMapForMatch(sentenceText)
+.replace(/[，、。；？！：「」『』\s\(\)（）—…]/g, "")
     .trim();
   if (clean.length < 2) return [];
 
@@ -7375,7 +8060,7 @@ function extractSearchPhrases(sentenceText) {
 
 const _commNormCache = new WeakMap();
 function normalizeCommMatchText(text) {
-  return String(text || "").replace(/[，、。；？！：「」『』《》〈〉【】\s\(\)（）—…·]/g, "");
+  return applyGlyphMapForMatch(text).replace(/[，、。；？！：「」『』《》〈〉【】\s\(\)（）—…·]/g, "");
 }
 function getNormalizedCommParas(paras) {
   let norm = _commNormCache.get(paras);
@@ -7852,24 +8537,30 @@ function highlightAndScrollCommentary(paraIdx, matchedPhrase = null) {
   targetEl.classList.add("aligned");
 
   if (matchedPhrase) {
-    const textDiv = targetEl.querySelector(".comm-para-text");
-    if (textDiv) {
-      const raw = textDiv.textContent;
-      // matchedPhrase 為去標點正規化詞組；原文引文常跨標點，以容許標點插入的正規式標色
-      const esc = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const pattern = matchedPhrase.split("").map(esc).join("[，、。；？！：「」『』《》〈〉【】\\s]*");
-      const re = new RegExp(pattern);
-      const m = raw.match(re);
-      if (m) {
-        textDiv.innerHTML =
-          escapeHtml(raw.slice(0, m.index)) +
-          `<span class="comm-phrase-hit">${escapeHtml(m[0])}</span>` +
-          escapeHtml(raw.slice(m.index + m[0].length));
-      }
-    }
-  }
+const textDiv = targetEl.querySelector(".comm-para-text");
+if (textDiv) {
+// Ver1.93：matchedPhrase 為缺字正規化後詞組；先在顯示座標命中，再回映原文區間標色，
+// 使代字虛線標註與引文標色可並存（原文引文常跨標點，容許標點與 ◈ 插入）。
+const orig = textDiv.dataset.rawText || textDiv.textContent || "";
+const idx = buildGlyphDisplayIndex(orig);
+const esc = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const pattern = Array.from(matchedPhrase).map(esc).join("[，、。；？！：「」『』《》〈〉\\s◈]*");
+const re = new RegExp(pattern, "u");
+const m = idx.displayText.match(re);
+if (m) {
+const dStart = Array.from(idx.displayText.slice(0, m.index)).length;
+const dEnd = dStart + Array.from(m[0]).length;
+const oStart = idx.map[dStart]?.origStart?? 0;
+const oEnd = idx.map[dEnd - 1]?.origEnd?? idx.origChars.length;
+textDiv.innerHTML =
+buildDisplayGlyphHtml(idx.origChars.slice(0, oStart).join("")) +
+`<span class="comm-phrase-hit">${buildDisplayGlyphHtml(idx.origChars.slice(oStart, oEnd).join(""))}</span>` +
+buildDisplayGlyphHtml(idx.origChars.slice(oEnd).join(""));
+}
+}
+}
 
-  targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 // ---------- 渲染經文全文 ----------
@@ -7900,7 +8591,7 @@ function renderSutraContent() {
       if (bopomofoState.mode !== "off" && bopomofoState.dict && p.type === "prose") {
         span.innerHTML = buildBopomofoRubyHtml(sent.text, bopomofoState.mode);
       } else {
-        span.textContent = sent.text;
+        span.innerHTML = buildDisplayGlyphHtml(sent.text);
       }
 
       span.addEventListener("mouseenter", () => handleSentenceHover(sent.sentence_id));
@@ -7915,11 +8606,12 @@ function renderSutraContent() {
 }
 
 function highlightSearchInSutra(query) {
-  document.querySelectorAll(".sentence").forEach((el) => {
-    const raw = el.dataset.rawText || el.textContent || "";
-    const hit = query && raw.includes(query);
-    el.classList.toggle("search-hit", Boolean(hit));
-  });
+const qn = query? normalizeDisplayGlyphs(query): "";
+document.querySelectorAll(".sentence").forEach((el) => {
+const raw = el.dataset.rawText || el.textContent || "";
+const hit = query && (raw.includes(query) || (qn && normalizeDisplayGlyphs(raw).includes(qn)));
+el.classList.toggle("search-hit", Boolean(hit));
+});
 }
 
 function syncSentenceHighlight() {
@@ -9865,7 +10557,7 @@ function renderAnalysisPanel(errorMsg = null) {
     const termsHtml = (c.terms || [])
       .map(
         (t) =>
-          `<div class="term-item"><strong>${escapeHtml(t.term)}</strong>：${escapeHtml(t.explanation)}</div>`
+          `<div class="term-item"><strong>${buildDisplayGlyphHtml(t.term)}</strong>：${buildDisplayGlyphHtml(t.explanation)}</div>`
       )
       .join("");
 
@@ -9873,15 +10565,15 @@ function renderAnalysisPanel(errorMsg = null) {
     const reasoningHtml = reasoningRec
       ? `<details class="ai-reasoning" id="aiReasoningDetails"${aiReasoningOpen ? " open" : ""}>
           <summary>🧠 AI 思考過程 <span class="ai-reasoning-note">（${reasoningRec.text.length.toLocaleString()} 字${reasoningRec.batchSize > 1 ? `・本批 ${reasoningRec.batchSize} 句共用` : ""}・僅本次顯示，不存檔）</span></summary>
-          <pre class="ai-reasoning-body">${escapeHtml(reasoningRec.text)}</pre>
+          <pre class="ai-reasoning-body">${buildDisplayGlyphHtml(reasoningRec.text)}</pre>
         </details>`
       : "";
 
     aiBodyHtml = `
       ${sourceBarHtml}
-      <div class="section-block"><h4>白話直譯</h4><p>${escapeHtml(c.literal_translation)}</p></div>
-      <div class="section-block"><h4>白話口語化新譯</h4><p>${escapeHtml(c.colloquial_translation)}</p></div>
-      <div class="section-block"><h4>法義解析</h4><p>${escapeHtml(c.dharma_analysis)}</p></div>
+      <div class="section-block"><h4>白話直譯</h4><p>${buildDisplayGlyphHtml(c.literal_translation)}</p></div>
+      <div class="section-block"><h4>白話口語化新譯</h4><p>${buildDisplayGlyphHtml(c.colloquial_translation)}</p></div>
+      <div class="section-block"><h4>法義解析</h4><p>${buildDisplayGlyphHtml(c.dharma_analysis)}</p></div>
       ${termsHtml ? `<div class="section-block"><h4>名相註解</h4>${termsHtml}</div>` : ""}
       ${buildPreloadedGuideHtml(sid, false)}
       ${reasoningHtml}
@@ -9932,7 +10624,7 @@ function renderAnalysisPanel(errorMsg = null) {
   }
 
   els.analysisPanel.innerHTML = `
-    <div class="source-quote has-back-btn"><span>${escapeHtml(sourceText)}</span><button type="button" id="backToSutraBtn" class="back-to-sutra-btn" title="返回左側經文中此句所在之處">↩ 回經文</button></div>
+    <div class="source-quote has-back-btn"><span>${buildDisplayGlyphHtml(sourceText)}</span><button type="button" id="backToSutraBtn" class="back-to-sutra-btn" title="返回左側經文中此句所在之處">↩ 回經文</button></div>
     ${aiBodyHtml}
     ${errorMsg ? `<div class="error-box">⚠️ ${escapeHtml(errorMsg)}</div>` : ""}
   `;
@@ -10497,7 +11189,7 @@ function runPrayerRitual() {
     prayerState.intensity = 1.2;
     content.innerHTML =
       `<div class="prayer-card">` +
-      `<div class="prayer-card-head">佛 陀 開 示 · 《${escapeHtml(stick.sutra_name)}》</div>` +
+      `<div class="prayer-card-head">佛 陀 開 示 · 《${buildDisplayGlyphHtml(stick.sutra_name)}》</div>` +
       `<div class="prayer-verse" id="prayerVerse"></div>` +
       `<div class="prayer-gloss" id="prayerGloss"></div>` +
       `<div class="prayer-ded" id="prayerDed">願此一句，解你今日之惑；願你依教奉行，早證菩提。</div>` +
@@ -10505,8 +11197,9 @@ function runPrayerRitual() {
     const verse = homeEl("prayerVerse");
     const gloss = homeEl("prayerGloss");
     const ded = homeEl("prayerDed");
-    const finish = () => {
-      if (gloss) { gloss.textContent = stick.hint; gloss.style.opacity = "1"; }
+     const finish = () => {
+if (verse) verse.innerHTML = buildDisplayGlyphHtml(stick.source_text);
+if (gloss) { gloss.innerHTML = buildDisplayGlyphHtml(stick.hint); gloss.style.opacity = "1"; }
       prayerLater(() => {
         if (ded) ded.style.opacity = "1";
         go.textContent = "再祈請一句";
@@ -10520,11 +11213,11 @@ function runPrayerRitual() {
       }, reduced ? 0 : 900);
     };
     if (reduced || !verse) {
-      if (verse) verse.textContent = stick.source_text;
+      if (verse) verse.innerHTML = buildDisplayGlyphHtml(stick.source_text);
       finish();
       return;
     }
-    const chars = Array.from(stick.source_text);
+    const chars = Array.from(normalizeDisplayGlyphs(stick.source_text));
     let n = 0;
     const iv = setInterval(() => {
       n += 1;
@@ -10655,9 +11348,9 @@ function renderHome() {
   const dq = homeEl("homeDailyQuote");
   if (dq) {
     if (frame1) {
-      dq.textContent = frame1.source_text;
-      homeEl("homeDailyPlain").textContent = frame1.hint || "";
-      homeEl("homeDailySrc").textContent = `《${frame1.sutra_name}》・點句進該經閱讀`;
+       dq.innerHTML = buildDisplayGlyphHtml(frame1.source_text);
+ homeEl("homeDailyPlain").innerHTML = buildDisplayGlyphHtml(frame1.hint || "");
+ homeEl("homeDailySrc").textContent = `《${normalizeDisplayGlyphs(frame1.sutra_name)}》・點句進該經閱讀`;
     } else {
       dq.textContent = "每日一句載入中…";
       homeEl("homeDailyPlain").textContent = "";
@@ -10675,7 +11368,7 @@ function renderHome() {
       const pct =
         rec.sentence_total > 0 ? Math.round(((rec.sentence_index || 0) / rec.sentence_total) * 100) : 0;
       homeEl("homeResumeWhere").innerHTML =
-        `<b>繼續閱讀</b><br>《${escapeHtml(homeSutraDisplayName(rec.sutra_id))}》卷${rec.fascicle}` +
+        `<b>繼續閱讀</b><br>《${buildDisplayGlyphHtml(homeSutraDisplayName(rec.sutra_id))}》卷${rec.fascicle}` +
         (rec.sentence_index ? `・第 ${rec.sentence_index} 句` : "") +
         (rec.sentence_total ? `<div class="home-resume-bar"><i style="width:${pct}%"></i></div><span style="font-size:12px;color:var(--text-muted);">本卷已讀 ${pct}%</span>` : "");
     }
@@ -10696,9 +11389,9 @@ function renderHome() {
       btn.type = "button";
       btn.className = "home-sutra-card";
       btn.innerHTML =
-        `<div class="home-sutra-name">${escapeHtml(card.name)}</div>` +
-        `<div class="home-sutra-meta">${escapeHtml(card.translator)}・${fascCount} 卷・${Number(sentCount).toLocaleString("zh-Hant")} 句</div>` +
-        `<div class="home-sutra-intro">${escapeHtml(card.intro)}</div>` +
+         `<div class="home-sutra-name">${buildDisplayGlyphHtml(card.name)}</div>` +
+ `<div class="home-sutra-meta">${buildDisplayGlyphHtml(card.translator)}・${fascCount} 卷・${Number(sentCount).toLocaleString("zh-Hant")} 句</div>` +
+ `<div class="home-sutra-intro">${buildDisplayGlyphHtml(card.intro)}</div>` +
         `<span class="home-tag ${escapeHtml(card.tag_class || "mid")}">${escapeHtml(card.tag || "")}</span>`;
       btn.addEventListener("click", () => openSutraFromHome(card.sutra_id, 1));
       grid.appendChild(btn);
@@ -10739,7 +11432,7 @@ function renderHomeCatalog() {
   for (const div of divisions) {
     if (homeState.catalogDiv !== "全部" && div.name !== homeState.catalogDiv) continue;
     for (const s of div.sutras || []) {
-      if (q && !(s.title || "").toLowerCase().includes(q) && !(s.sutra_id || "").toLowerCase().includes(q)) continue;
+      if (q && !(s.title || "").toLowerCase().includes(q) && !normalizeDisplayGlyphs(s.title || "").toLowerCase().includes(normalizeDisplayGlyphs(q)) && !(s.sutra_id || "").toLowerCase().includes(q)) continue;
       matches.push(s);
     }
   }
@@ -10751,13 +11444,13 @@ function renderHomeCatalog() {
     row.type = "button";
     row.className = "home-catalog-row";
     row.innerHTML =
-      `<span><span class="home-catalog-name">${escapeHtml(s.title)}</span>` +
-      `<div class="home-catalog-meta">${escapeHtml(s.sutra_id)}・${escapeHtml(s.translator || "")}・${s.fascicle_count || 1} 卷</div></span>` +
+       `<span><span class="home-catalog-name">${buildDisplayGlyphHtml(s.title)}</span>` +
+ `<div class="home-catalog-meta">${escapeHtml(s.sutra_id)}・${buildDisplayGlyphHtml(s.translator || "")}・${s.fascicle_count || 1} 卷</div></span>` +
       `<span class="home-tag ${isTranslated ? "start" : "cloud"}">${isTranslated ? "已譯" : "雲端原文"}</span>`;
     row.addEventListener("click", () => {
       openSutraFromHome(s.sutra_id, 1);
       if (!isTranslated) {
-        showCbetaToast(`《${s.title}》尚未翻譯，正在載入 CBETA 雲端原文；可用自己的 API 金鑰逐句譯經（見進階功能說明）。`, 6);
+        showCbetaToast(`《${normalizeDisplayGlyphs(s.title)}》尚未翻譯，正在載入 CBETA 雲端原文；可用自己的 API 金鑰逐句譯經（見進階功能說明）。`, 6);
       }
     });
     rowsWrap.appendChild(row);
@@ -10809,7 +11502,7 @@ const READER_GUIDE_STEPS = [
   },
   {
     title: "第 4 步：聽朗讀",
-    body: "點「從此句朗讀」或「朗讀」，從你選的句子開始唸，不用從頭聽。引導到此完成，之後點右上角「？」可重看。",
+    body: "點「從此句朗讀」或「朗讀」，從你選的句子開始唸，不用從頭聽。引導到此完成，之後點右上角法輪說明選單可重看。",
     target: () => {
       if (isMobileViewport()) {
         const bar = homeEl("mobileSentenceBar");
@@ -10871,7 +11564,7 @@ function advanceReaderGuide() {
   guideState.step += 1;
   if (guideState.step >= READER_GUIDE_STEPS.length) {
     finishReaderGuide(true);
-    showCbetaToast("✅ 引導完成！之後點任何一句都能看譯文與註疏；想重看引導點右上角「？」。", 5);
+    showCbetaToast("✅ 引導完成！之後點任何一句都能看譯文與註疏；想重看引導點右上角法輪說明選單。", 5);
     return;
   }
   renderReaderGuideStep();
