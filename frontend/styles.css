@@ -1795,9 +1795,63 @@ mark.comm-hit {
   color: var(--text-muted);
 }
 
-/* 本機資料管理（譯文版本勾選刪除） */
+/* 本機資料管理（譯文版本勾選刪除＋快取清除＋全部清除，單一整合區） */
 .local-data-section {
   margin-top: 16px;
+}
+
+.local-data-recon {
+  font-size: 12px;
+  color: #6b5a33;
+  background: #f6efdc;
+  border: 1px solid #e4dccb;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.local-data-subsection {
+  margin-top: 14px;
+}
+
+.local-data-subsection h5 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--accent-dark);
+}
+
+.local-data-cache-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #e4dccb;
+  border-radius: 8px;
+  background: #faf6ec;
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+
+.local-data-cache-row button {
+  flex: 0 0 auto;
+}
+
+.local-data-danger-zone {
+  border: 1px solid #e0b4ac;
+  border-radius: 8px;
+  background: #fdf1ee;
+  padding: 10px;
+}
+
+.local-data-danger-zone h5 {
+  color: #9c3a2b;
+}
+
+.local-data-badge.empty {
+  background: #e3e3e3;
+  color: #666;
 }
 
 .local-data-actions {
