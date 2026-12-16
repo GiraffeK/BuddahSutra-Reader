@@ -4064,6 +4064,24 @@ mark.comm-hit {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
+/* Ver1.83：佛像載入/解碼完成前微光佔位（圓光漸暈），就緒後淡出，避免純黑畫面 */
+.prayer-view::before {
+  content: "";
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,201,138,0.5), rgba(232,201,138,0.12) 55%, rgba(232,201,138,0) 72%);
+  -webkit-animation: prayerHalo 2.6s ease forwards;
+  animation: prayerHalo 2.6s ease forwards;
+  pointer-events: none;
+}
+.prayer-view.prayer-bg-ready::before {
+  display: none;
+}
 .prayer-bg {
   position: absolute;
   top: 0;
@@ -4152,6 +4170,12 @@ mark.comm-hit {
 .prayer-chant-line {
   -webkit-animation: prayerFadeUp 0.9s ease;
   animation: prayerFadeUp 0.9s ease;
+  /* Ver1.83：半透明底襯，佛號在佛像下半部清晰可讀 */
+  width: fit-content;
+  margin: 6px auto;
+  padding: 2px 20px;
+  border-radius: 999px;
+  background: rgba(10,8,18,0.5);
 }
 .prayer-card {
   width: 100%;
@@ -4235,6 +4259,19 @@ mark.comm-hit {
   background: rgba(14,11,24,0.7);
   color: #f3e9d2;
   font-size: 14px;
+  cursor: pointer;
+}
+/* Ver1.83：開站第一頁出口（小字、標記今日完成後進首頁） */
+.prayer-skip {
+  min-height: 40px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: #cdbd97;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 .prayer-list-view {
