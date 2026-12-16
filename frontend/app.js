@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.75";
+const APP_VERSION = "Ver1.76";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -4455,6 +4455,9 @@ function hideNvidiaStatus() {
 function initByokModal() {
   const verBadge = document.getElementById("appVersionBadge");
   if (verBadge) verBadge.textContent = APP_VERSION;
+  // Ver1.76：頂欄版本徽章與設定徽章同一來源（APP_VERSION），首頁頂欄也看得到版本
+  const topVerBadge = document.getElementById("topbarVersionBadge");
+  if (topVerBadge) topVerBadge.textContent = APP_VERSION;
   syncTranslateGroupModeSelectors();
   els.translateGroupModeSelect?.addEventListener("change", () => {
     setTranslateGroupMode(els.translateGroupModeSelect.value);
@@ -6470,6 +6473,9 @@ function hideCbetaToast() {
 function showCbetaToast(baseMsg, seconds = 5) {
   hideCbetaToast();
   if (!els.cbetaToast) return;
+  // Ver1.76：toast 須在 body 層才看得見——若節點不在 body（例如被搬回 #appShell 內），
+  // 首頁時 appShell display:none 會連提示一併藏掉（首頁分享無回饋的根因），顯示前先搬回 body。
+  if (els.cbetaToast.parentElement !== document.body) document.body.appendChild(els.cbetaToast);
   els.cbetaToast.textContent = baseMsg;
   els.cbetaToast.style.display = "block";
   if (seconds && seconds > 0) {

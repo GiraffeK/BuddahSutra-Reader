@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=Ver1.75" />
+  <link rel="stylesheet" href="./styles.css?v=Ver1.76" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -19,6 +19,7 @@
       <span class="brand-icon">🪷</span>
       <span class="brand-title">大正新脩大藏經・AI 翻譯與古大德註疏</span>
       <span id="mobileBrandSutraTitle" class="mobile-brand-sutra">大正新脩大藏經</span>
+      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.76</span>
       <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
       <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫">⚙️</button>
       <button id="homeNavBtn" type="button" class="home-nav-btn" aria-label="回首頁" title="回首頁">⌂</button>
@@ -193,7 +194,6 @@
             <button id="bopomofoToggleBtn" type="button" class="fasc-nav-btn bopomofo-btn" title="切換經文注音顯示：關 → 難字與破音 → 全字注音（不影響朗讀與複製）">注:關</button>
           </div>
         </div>
-        <div id="cbetaToast" class="cbeta-toast" style="display:none;"></div>
       </div>
 
       <!-- 雙欄對照區：左欄（漢文原文獨立捲動）｜右欄（AI翻譯 + 古大德全文獨立捲動） -->
@@ -311,7 +311,7 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.75</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.76</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
@@ -513,7 +513,7 @@
         <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
           <div id="settingsHelpMount">
           <div id="helpContentShared">
-          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.75）</h4>
+          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.76）</h4>
           <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
             點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
           </p>
@@ -784,6 +784,10 @@
     </div>
   </div>
 
-  <script src="./app.js?v=Ver1.75"></script>
+  <!-- 全站提示 toast（Ver1.76：住 body 層 fixed 顯示；原在 #appShell 內，
+       首頁時 appShell display:none 連提示一併消失，首頁分享複製成功卻看不見提示） -->
+  <div id="cbetaToast" class="cbeta-toast" style="display:none;" role="status" aria-live="polite"></div>
+
+  <script src="./app.js?v=Ver1.76"></script>
 </body>
 </html>
