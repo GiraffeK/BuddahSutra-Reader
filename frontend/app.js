@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.77";
+const APP_VERSION = "Ver1.78";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -1405,7 +1405,7 @@ async function probeSingleGeminiModelDirect(apiKey, model) {
     let status = "error";
     if (res.status === 429 || /quota|rate.?limit/.test(low)) status = "quota";
     else if (res.status === 404 || low.includes("not found")) status = "not_found";
-    else if ((res.status === 400 || res.status === 401) && (low.includes("api key") || low.includes("api_key_invalid"))) status = "auth_error";
+    else if (res.status === 401 || (res.status === 400 && (low.includes("api key") || low.includes("api_key_invalid") || low.includes("invalid api key")))) status = "auth_error";
     else if (res.status === 403) status = low.includes("api key") ? "auth_error" : "forbidden";
     return { model, ok: false, status, http_status: res.status, latency_ms, message: rawMsg };
   } catch (err) {
@@ -1657,7 +1657,7 @@ async function probeSingleNvidiaModel(model, apiKeyOverride = "") {
     let status = "error";
     if (res.status === 429 || /rate.?limit|quota/.test(low)) status = "quota";
     else if (res.status === 404 || low.includes("not found")) status = "not_found";
-    else if (res.status === 401 || low.includes("unauthorized") || low.includes("invalid api key")) status = "auth_error";
+    else if (res.status === 401 || (res.status === 400 && (low.includes("api key") || low.includes("invalid api key") || low.includes("unauthorized"))) || low.includes("unauthorized") || low.includes("invalid api key")) status = "auth_error";
     else if (res.status === 403) status = "forbidden";
     return { model, ok: false, status, http_status: res.status, latency_ms, message: rawMsg };
   } catch (err) {
@@ -9216,16 +9216,22 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
       if (chosenProvider === "nvidia") {
         if (!state.nvidiaApiKey) {
           for (const sid of uniqueIds) state.translatingSet.delete(sid);
-          // Ver1.77：無金鑰點句譯經 → 開四步金鑰導引（取代直接開設定頁），設定完自動譯此句
-          openApiKeyGuide("nvidia", state.activeSentenceId);
+          // Ver1.77：無金鑰點句譯經 → 開四步金鑰導引；Ver1.78：已選只讀原文者不自動彈導引，只留譯文區入口
+          const readOnlyChosen = hasChosenReadOnlyForSutra(reqSutraId);
+          if (shouldAutoOpenApiKeyGuideForTranslation(reqSutraId, { fromBatch: Boolean(externalSignal || deferMissing) })) {
+            openApiKeyGuide("nvidia", state.activeSentenceId);
+          }
           renderAnalysisPanel();
-          return { ok: false, authMissing: true, translatedCount: 0, failedIds: uniqueIds };
+          return { ok: false, authMissing: true, readOnlyChosen, translatedCount: 0, failedIds: uniqueIds };
         }
       } else if (!state.userApiKey) {
         for (const sid of uniqueIds) state.translatingSet.delete(sid);
-        openApiKeyGuide("gemini", state.activeSentenceId);
+        const readOnlyChosen = hasChosenReadOnlyForSutra(reqSutraId);
+        if (shouldAutoOpenApiKeyGuideForTranslation(reqSutraId, { fromBatch: Boolean(externalSignal || deferMissing) })) {
+          openApiKeyGuide("gemini", state.activeSentenceId);
+        }
         renderAnalysisPanel();
-        return { ok: false, authMissing: true, translatedCount: 0, failedIds: uniqueIds };
+        return { ok: false, authMissing: true, readOnlyChosen, translatedCount: 0, failedIds: uniqueIds };
       }
 
       if (uniqueIds.length === 1) {
@@ -9791,7 +9797,11 @@ function renderAnalysisPanel(errorMsg = null) {
     const engName = getRetranslateEngineLabel();
     // Ver1.77：無可用金鑰 → 譯文區保留「設定金鑰後可譯此句」入口；金鑰失效（401/429）→ 重新設定入口
     const keyProblem = classifyApiKeyProblem(errorMsg) || apiKeyGuideState.keyProblem;
-    const noUsableKey = !hasUsableApiKey();
+    const chosenProvider = els.providerSelect?.value || "gemini";
+    const chosenProviderMissingKey =
+      !state.isBackendAvailable &&
+      ((chosenProvider === "nvidia" && !state.nvidiaApiKey) || (chosenProvider !== "nvidia" && !state.userApiKey));
+    const noUsableKey = !hasUsableApiKey() || chosenProviderMissingKey;
     let actionHint;
     if (noUsableKey) {
       actionHint =
@@ -10445,24 +10455,113 @@ const apiKeyGuideState = {
 
 const APIKEY_GUIDE_PROVIDERS = {
   gemini: {
+    providerName: "Gemini",
     applyUrl: "https://aistudio.google.com/app/apikey",
     applyLabel: "開啟 Google AI Studio ↗",
     step1Text: "點下方按鈕開啟 Google AI Studio，用 Google 帳號登入（免費、不用信用卡）。",
     step2Text: "在 AI Studio 點「Create API key」，複製 AIzaSy 開頭的那串金鑰。",
     placeholder: "貼上 AIzaSy 開頭的金鑰…",
     keyPrefix: "AIzaSy",
-    prefixHint: "Gemini 金鑰通常以 AIzaSy 開頭，請確認複製完整。",
+    minKeyLength: 30,
   },
   nvidia: {
+    providerName: "NVIDIA",
     applyUrl: "https://build.nvidia.com/settings/api-keys",
     applyLabel: "開啟 NVIDIA Build ↗",
     step1Text: "點下方按鈕開啟 NVIDIA Build，註冊/登入 NVIDIA 帳號（免費額度，不用信用卡）。",
     step2Text: "在 API Keys 頁點「Generate API Key」，複製 nvapi- 開頭的那串金鑰。",
     placeholder: "貼上 nvapi- 開頭的金鑰…",
     keyPrefix: "nvapi-",
-    prefixHint: "NVIDIA 金鑰通常以 nvapi- 開頭，請確認複製完整。",
+    minKeyLength: 30,
   },
 };
+
+// Ver1.78：金鑰驗證失敗文案分流——先分格式（前綴/長度），通過格式才看伺服器結果（400/401 無效、連線問題）。
+function validateGuideApiKeyFormat(provider, key) {
+  const cfg = APIKEY_GUIDE_PROVIDERS[provider] || APIKEY_GUIDE_PROVIDERS.gemini;
+  const value = String(key || "").trim();
+  if (!value) {
+    return { ok: false, kind: "length", message: "❌ 尚未貼上金鑰，請先貼上完整金鑰。" };
+  }
+  if (/\s/.test(value)) {
+    return {
+      ok: false,
+      kind: "format",
+      message: `❌ 金鑰格式不符：${cfg.providerName} 金鑰中間不應有空白，請確認只複製金鑰本身。`,
+    };
+  }
+  if (!value.startsWith(cfg.keyPrefix)) {
+    if (cfg.keyPrefix.startsWith(value)) {
+      return {
+        ok: false,
+        kind: "length",
+        message: `❌ 金鑰長度不足：目前只貼上前綴的一部分，${cfg.providerName} 金鑰應以 ${cfg.keyPrefix} 開頭，請確認已完整複製。`,
+      };
+    }
+    return {
+      ok: false,
+      kind: "prefix",
+      message: `❌ 金鑰格式不符：${cfg.providerName} 金鑰應以 ${cfg.keyPrefix} 開頭，請確認複製的是 ${cfg.providerName} 金鑰。`,
+    };
+  }
+  if (value.length < cfg.minKeyLength) {
+    return {
+      ok: false,
+      kind: "length",
+      message: `❌ 金鑰長度不足：目前只有 ${value.length} 個字元，${cfg.providerName} 金鑰通常至少 ${cfg.minKeyLength} 個字元，請確認已完整複製。`,
+    };
+  }
+  return { ok: true, kind: "ok", message: "" };
+}
+
+function guideApiKeyFailureMessage(provider, res) {
+  const cfg = APIKEY_GUIDE_PROVIDERS[provider] || APIKEY_GUIDE_PROVIDERS.gemini;
+  const status = res?.status || "error";
+  const httpStatus = res?.http_status || null;
+  const rawMsg = String(res?.message || "").trim();
+  const httpText = httpStatus ? `（HTTP ${httpStatus}）` : "";
+
+  if (status === "auth_error" || httpStatus === 400 || httpStatus === 401) {
+    return `❌ 金鑰無效：${cfg.providerName} 伺服器拒絕這把金鑰${httpText}，請確認金鑰是否正確，或重新申請一把再貼上。`;
+  }
+  if (status === "forbidden" || httpStatus === 403) {
+    return `❌ 金鑰無存取權限${httpText}：伺服器拒絕此金鑰存取，請確認金鑰權限，或重新申請一把再貼上。`;
+  }
+  if (status === "timeout") {
+    return `❌ 連線逾時：無法連到 ${cfg.providerName} 驗證服務，請檢查網路後按「重新驗證」。`;
+  }
+  if (
+    status === "cors" ||
+    status === "backend_unavailable" ||
+    (status === "error" && !httpStatus) ||
+    /network|failed to fetch|load failed|連線|網路|逾時|timeout/i.test(rawMsg)
+  ) {
+    const detail = rawMsg && !/failed to fetch|networkerror|load failed/i.test(rawMsg) ? `（${rawMsg}）` : "";
+    return `❌ 連線失敗：無法連到 ${cfg.providerName} 驗證服務，請檢查網路後按「重新驗證」。${detail}`;
+  }
+  if (status === "not_found" || httpStatus === 404) {
+    return "❌ 模型不可用（404）：金鑰格式已通過，但預設模型目前不可用，請按「重新驗證」或到設定頁切換模型。";
+  }
+  if (httpStatus && httpStatus >= 500) {
+    return `❌ 驗證服務暫時無法回應${httpText}，請稍後按「重新驗證」。`;
+  }
+  return `❌ 驗證失敗：${rawMsg || status || "未知錯誤"}。請確認金鑰後重試。`;
+}
+
+function hasChosenReadOnlyForSutra(sutraId = state.currentSutraId) {
+  return Boolean(sutraId && apiKeyGuideState.dismissedSutras.has(sutraId));
+}
+
+function chooseReadOnlyForCurrentSutra() {
+  if (state.currentSutraId) apiKeyGuideState.dismissedSutras.add(state.currentSutraId);
+  hideApiKeyNotice();
+}
+
+// Ver1.78：已選「只讀原文」的經，點句譯經不再自動彈導引；只留譯文區入口供使用者主動開啟。
+function shouldAutoOpenApiKeyGuideForTranslation(sutraId, options = {}) {
+  if (options.fromBatch) return true;
+  return !hasChosenReadOnlyForSutra(sutraId);
+}
 
 function apiKeyGuideDone() {
   return safeLocalGet(APIKEY_GUIDE_DONE_KEY) === "1";
@@ -10613,10 +10712,10 @@ async function validateGuideApiKey() {
   const input = homeEl("apiKeyGuideInput");
   const key = (input?.value || "").trim();
   const provider = apiKeyGuideState.provider;
-  const cfg = APIKEY_GUIDE_PROVIDERS[provider];
   const retryBtn = homeEl("apiKeyGuideRetryBtn");
-  if (key.length < 8) {
-    setApiKeyGuideStatus("金鑰太短，請確認已完整貼上。", "err");
+  const formatCheck = validateGuideApiKeyFormat(provider, key);
+  if (!formatCheck.ok) {
+    setApiKeyGuideStatus(formatCheck.message, "err");
     if (retryBtn) retryBtn.style.display = "inline-block";
     return;
   }
@@ -10652,20 +10751,8 @@ async function validateGuideApiKey() {
     return;
   }
 
-  // 失敗：給具體原因＋重試，不卡死（欄位保持可編輯）
-  let reason;
-  if (res.status === "auth_error") {
-    reason = `❌ 金鑰無效：${cfg.prefixHint}`;
-  } else if (res.status === "forbidden") {
-    reason = "❌ 金鑰無存取權限（403）：請確認該金鑰已啟用對應 API，或重新建立一把。";
-  } else if (res.status === "timeout") {
-    reason = "❌ 連線逾時：網路可能不穩，請按「重新驗證」再試一次。";
-  } else if (res.status === "not_found") {
-    reason = "❌ 預設模型不可用（404）：金鑰可能有效，請按「重新驗證」，或到設定頁切換模型。";
-  } else {
-    reason = `❌ 驗證失敗：${res.message || res.status || "未知錯誤"}。請確認金鑰後重試。`;
-  }
-  setApiKeyGuideStatus(reason, "err");
+  // 失敗：依格式/伺服器/連線分流給具體原因＋重試，不卡死（欄位保持可編輯）
+  setApiKeyGuideStatus(guideApiKeyFailureMessage(provider, res), "err");
   if (retryBtn) retryBtn.style.display = "inline-block";
 }
 
@@ -10680,8 +10767,7 @@ function classifyApiKeyProblem(errorMsg) {
 function initApiKeyGuide() {
   homeEl("apiKeyNoticeSetupBtn")?.addEventListener("click", () => openApiKeyGuide());
   homeEl("apiKeyNoticeReadOnlyBtn")?.addEventListener("click", () => {
-    if (state.currentSutraId) apiKeyGuideState.dismissedSutras.add(state.currentSutraId);
-    hideApiKeyNotice();
+    chooseReadOnlyForCurrentSutra();
   });
   homeEl("apiKeyGuideCloseBtn")?.addEventListener("click", () => {
     closeApiKeyGuide();
@@ -10689,7 +10775,8 @@ function initApiKeyGuide() {
   });
   homeEl("apiKeyGuideSkipBtn")?.addEventListener("click", () => {
     closeApiKeyGuide();
-    maybeShowApiKeyNotice();
+    chooseReadOnlyForCurrentSutra();
+    renderAnalysisPanel();
   });
   homeEl("apiKeyGuideModal")?.addEventListener("click", (e) => {
     if (e.target === e.currentTarget) {
@@ -10715,8 +10802,12 @@ function initApiKeyGuide() {
     }
     if (apiKeyGuideState.validateTimer) clearTimeout(apiKeyGuideState.validateTimer);
     const v = (homeEl("apiKeyGuideInput")?.value || "").trim();
-    if (v.length >= 8) {
-      apiKeyGuideState.validateTimer = setTimeout(() => validateGuideApiKey(), 400);
+    if (v.length > 0) {
+      apiKeyGuideState.validateTimer = setTimeout(() => validateGuideApiKey(), 600);
+    } else {
+      setApiKeyGuideStatus("");
+      const retryBtn = homeEl("apiKeyGuideRetryBtn");
+      if (retryBtn) retryBtn.style.display = "none";
     }
   });
   homeEl("apiKeyGuideRetryBtn")?.addEventListener("click", () => validateGuideApiKey());

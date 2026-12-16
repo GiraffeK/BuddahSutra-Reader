@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=Ver1.77" />
+  <link rel="stylesheet" href="./styles.css?v=Ver1.78" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -19,11 +19,10 @@
       <span class="brand-icon">🪷</span>
       <span class="brand-title">大正新脩大藏經・AI 翻譯與古大德註疏</span>
       <span id="mobileBrandSutraTitle" class="mobile-brand-sutra">大正新脩大藏經</span>
-      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.77</span>
+      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.78</span>
       <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
       <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫">⚙️</button>
       <button id="homeNavBtn" type="button" class="home-nav-btn" aria-label="回首頁" title="回首頁">⌂</button>
-      <button id="guideReplayBtn" type="button" class="home-nav-btn" aria-label="重看讀經引導" title="重看讀經引導">？</button>
       <button id="shareSiteBtn" type="button" class="home-nav-btn share-nav-btn" aria-label="分享這個讀經網站" title="分享這個讀經網站"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       <div class="search-box-wrap" id="searchBoxWrap">
         <input
@@ -37,10 +36,6 @@
     </div>
 
     <div class="topbar-right">
-      <span
-        class="topbar-hint"
-        title="知識庫優先（Cache-First）：游標指向經句，即時顯示本地分卷譯文（translation_kb/canons/）與歷代古大德註疏；尚無譯文時，點擊經句或開啟「游標停留自動翻譯」，由所選 LLM 參酌註疏翻譯並永久存庫；點擊經句可鎖定。"
-      >💡 <b>知識庫優先</b>：指句即查譯文與註疏；無譯文則點句或開自動翻譯，AI 譯後存庫；點句可鎖定</span>
       <label class="toggle-auto" title="游標停留在未翻譯句子 0.5 秒後自動呼叫 AI 翻譯並存入本地知識庫">
         <input type="checkbox" id="autoHoverTranslate" />
         <span>游標停留自動 AI 翻譯</span>
@@ -56,6 +51,7 @@
         </select>
         <button id="llmStatusBadge" type="button" class="status-pill status-checking status-btn" title="點擊設定 API Key、切換模型與管理本機知識庫">⚙️ 設定</button>
       </div>
+      <button id="guideReplayBtn" type="button" class="home-nav-btn" aria-label="重看讀經引導" title="重看讀經引導">？</button>
     </div>
   </header>
 
@@ -311,7 +307,7 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.77</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.78</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
@@ -513,7 +509,7 @@
         <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
           <div id="settingsHelpMount">
           <div id="helpContentShared">
-          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.77）</h4>
+          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.78）</h4>
           <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
             點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
           </p>
@@ -528,6 +524,7 @@
                 <li><strong>iPhone：</strong>Safari 開啟網址 → 點下方「分享（□↑）」→ 選「加入主畫面」。</li>
                 <li><strong>Android：</strong>Chrome 開啟網址 → 點右上「⋮」→ 選「加到主畫面」。</li>
                 <li><strong>金色底線：</strong>經句底下有金色底線代表已譯好存庫，點一下 0 秒秒開，不耗額度。</li>
+                <li><strong>指句預覽與鎖定：</strong>電腦版把游標移到經句上，右側即時顯示該句譯文與古大德註疏；點一下經句可鎖定，譯文與註疏固定停在該句。尚無譯文的句子，點句或開啟頂欄「游標停留自動 AI 翻譯」即可翻譯，譯後自動存入本機知識庫。</li>
                 <li><strong>捲動原文凍結：</strong>點開 AI 翻譯往下滑讀解說時，上方原文會自動固定在頂部方便對照。</li>
                 <li><strong>內建 4 部預載經典第 1 卷：</strong>《大方廣佛華嚴經（八十華嚴）》《楞嚴經》《金剛般若波羅蜜經》《般若波羅蜜多心經》之第 1 卷已預載於網站內，開啟即秒讀且<strong>無法真正刪除</strong>（僅可於本機隱藏）；第 2 卷起與其餘經典則是在點選後自動從 CBETA 下載存於您自己的瀏覽器中（並自動對上預置 AI 翻譯），可隨時清除。</li>
                 <li><strong>雙搜尋分工：</strong>目錄框內搜「經名／部別」；頂部 🔍 搜「本卷內文」並用 ▲▼ 跳轉。</li>
@@ -840,6 +837,6 @@
        首頁時 appShell display:none 連提示一併消失，首頁分享複製成功卻看不見提示） -->
   <div id="cbetaToast" class="cbeta-toast" style="display:none;" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=Ver1.77"></script>
+  <script src="./app.js?v=Ver1.78"></script>
 </body>
 </html>
