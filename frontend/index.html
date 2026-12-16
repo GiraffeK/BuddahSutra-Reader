@@ -9,20 +9,19 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=Ver1.80" />
+  <link rel="stylesheet" href="./styles.css?v=Ver1.81" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
   <header class="topbar">
     <div class="topbar-left">
-      <button id="mobileMenuBtn" type="button" class="mobile-only-btn mobile-menu-btn" aria-label="開啟大藏經目錄">☰</button>
+      <button id="mobileMenuBtn" type="button" class="mobile-only-btn mobile-menu-btn" aria-label="開啟大藏經目錄"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.6" rx="1.3"/><rect x="3" y="10.7" width="18" height="2.6" rx="1.3"/><rect x="3" y="16.4" width="18" height="2.6" rx="1.3"/></svg></button>
       <span class="brand-icon">🪷</span>
       <span class="brand-title">大正新脩大藏經・AI 翻譯與古大德註疏</span>
       <span id="mobileBrandSutraTitle" class="mobile-brand-sutra">大正新脩大藏經</span>
-      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.80</span>
-      <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
-      <button id="homeNavBtn" type="button" class="home-capsule-btn" aria-label="回首頁" title="回首頁"><span aria-hidden="true">⌂</span> 首頁</button>
-      <button id="shareSiteBtn" type="button" class="home-nav-btn share-nav-btn" aria-label="分享這個讀經網站" title="分享這個讀經網站"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7a1.8 1.8 0 0 0 2.5-2.5l-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg></button>
+      <button id="homeNavBtn" type="button" class="home-capsule-btn" aria-label="回首頁" title="回首頁"><svg class="uico uico-home" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-2.5v9h-13v-9H3l9-8zm-3.5 14h7v-6h-7v6z"/></svg>首頁</button>
+      <button id="shareSiteBtn" type="button" class="home-nav-btn share-nav-btn" aria-label="分享這個讀經網站" title="分享這個讀經網站"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4.5 4.5-1.4 1.4L13 6.8V15h-2V6.8L8.9 8.9 7.5 7.5 12 3zM5 13h2v6h10v-6h2v8H5v-8z"/></svg></button>
       <div class="search-box-wrap" id="searchBoxWrap">
         <input
           id="searchInput"
@@ -41,7 +40,7 @@
       </label>
 
       <button id="advancedNavBtn" type="button" class="advanced-nav-btn" title="進階功能說明：放桌面、API 金鑰、鎖屏、備份">進階功能說明</button>
-      <button id="guideReplayBtn" type="button" class="home-nav-btn" aria-label="重看讀經引導" title="重看讀經引導">？</button>
+      <button id="guideReplayBtn" type="button" class="home-nav-btn" aria-label="重看讀經引導" title="重看讀經引導"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 15.6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm1.4-5.1c-.6.4-.9.7-.9 1.5h-2c0-1.6.7-2.3 1.5-2.9.6-.4 1-.7 1-1.3a1.4 1.4 0 1 0-2.8 0h-2a3.4 3.4 0 1 1 6.8 0c0 1.3-.7 2-1.6 2.7z"/></svg></button>
       <div class="llm-picker">
         <label for="providerSelect">LLM 引擎：</label>
         <select id="providerSelect">
@@ -49,10 +48,12 @@
           <option value="nvidia">NVIDIA NIM</option>
           <option value="ollama">Ollama 本機</option>
         </select>
-        <button id="llmStatusBadge" type="button" class="status-pill status-checking status-btn" title="點擊設定 API Key、切換模型與管理本機知識庫">⚙️ 設定</button>
+        <button id="llmStatusBadge" type="button" class="status-pill status-checking status-btn" title="點擊設定 API Key、切換模型與管理本機知識庫"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>設定</button>
       </div>
-      <!-- Ver1.80：設定鈕移至頂欄最右（手機版 ⚙️ 在右群末位，？在其左；桌機 ⚙️設定 為右群末位） -->
-      <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫">⚙️</button>
+      <!-- Ver1.80：設定鈕移至頂欄右群；Ver1.81 徽章再移至最右，⚙ 退一位 -->
+      <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg></button>
+      <!-- Ver1.81：版本徽章移至頂欄最右（⚙ 退一位；使用者 2026-12-16 指定） -->
+      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.81</span>
     </div>
   </header>
 
@@ -66,21 +67,26 @@
       autocomplete="off"
     />
     <span id="mobileInTextCount" class="mobile-intext-count"></span>
-    <button id="mobileInTextPrevBtn" type="button" class="mini-btn" aria-label="上一筆">▲</button>
-    <button id="mobileInTextNextBtn" type="button" class="mini-btn" aria-label="下一筆">▼</button>
-    <button id="mobileInTextCloseBtn" type="button" class="mini-btn" aria-label="關閉搜尋">✕</button>
+    <button id="mobileInTextPrevBtn" type="button" class="mini-btn" aria-label="上一筆"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></button>
+    <button id="mobileInTextNextBtn" type="button" class="mini-btn" aria-label="下一筆"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button>
+    <button id="mobileInTextCloseBtn" type="button" class="mini-btn" aria-label="關閉搜尋"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
   </div>
 
   <!-- 首頁（Ver1.74 混合式：第一次來落首頁，讀過的人回上次位置） -->
   <section id="homeView" class="home-view" style="display:none;">
     <div class="home-inner">
       <div class="home-card">
-        <div class="home-sec">每日一句</div>
+        <div class="home-sec">祈請開示</div>
+        <div class="home-prayer-today-label">今日一句</div>
         <button type="button" id="homeDailyBtn" class="home-daily-btn" title="點此進該經該句閱讀">
           <div class="home-daily-quote" id="homeDailyQuote"></div>
           <div class="home-daily-plain" id="homeDailyPlain"></div>
           <div class="home-daily-src" id="homeDailySrc"></div>
         </button>
+        <div class="home-prayer-row">
+          <button type="button" id="homePrayerBtn" class="home-prayer-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c1.3 1.9 2 3.9 2 5.9 0 2.5-.8 4.8-2 6.8-1.2-2-2-4.3-2-6.8C10 7.9 10.7 5.9 12 4zm-7.2 3.2c2.2.6 4 1.7 5.3 3.3 1.5 1.9 2.3 4.1 2.5 6.5-2.3-.3-4.4-1.2-6-2.8C5.1 12.7 4.3 10.2 4.8 7.2zm14.4 0c.5 3-.3 5.5-1.8 7-1.6 1.6-3.7 2.5-6 2.8.2-2.4 1-4.6 2.5-6.5 1.3-1.6 3.1-2.7 5.3-3.3zM4 18.5c2.5 1.2 5.2 1.8 8 1.8s5.5-.6 8-1.8c-.8 1.6-2 2.7-3.6 3.4-1.3.5-2.8.8-4.4.8s-3.1-.3-4.4-.8C6 21.2 4.8 20.1 4 18.5z"/></svg>合掌祈請</button>
+          <button type="button" id="homePrayerListBtn" class="home-prayer-list-btn">已受持 <span id="homePrayerCount">0</span> 句・查看</button>
+        </div>
       </div>
       <div class="home-card" id="homeGuideCard">
         <div class="home-sec">第一次讀經？三步就好</div>
@@ -99,7 +105,7 @@
       <div class="home-grid" id="homeSutraGrid"></div>
       <div class="home-sec home-sec-lg" id="homeCatalogTitle">大藏經目錄</div>
       <div class="home-card">
-        <input id="homeCatalogSearch" class="home-search" type="text" placeholder="🔍 搜尋經名或經號，例如：阿彌陀、T12" autocomplete="off" />
+        <input id="homeCatalogSearch" class="home-search" type="text" placeholder="搜尋經名或經號，例如：阿彌陀、T12" autocomplete="off" />
         <div class="home-chips" id="homeCatalogChips"></div>
         <div id="homeCatalogRows"></div>
         <button type="button" id="homeCatalogMoreBtn" class="home-more-btn">開啟完整目錄 →</button>
@@ -118,7 +124,7 @@
       </div>
       <div id="advancedHelpMount"></div>
       <div class="home-card">
-        <h4 class="home-privacy-title">ℹ️ 系統與隱私說明</h4>
+        <h4 class="home-privacy-title"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>系統與隱私說明</h4>
         <p class="home-privacy-body">本站為純前端讀經工具；Gemini 與 NVIDIA NIM 各自使用獨立的 API Key，所有個人金鑰與翻譯記錄僅儲存於您本機瀏覽器（LocalStorage / IndexedDB），絕不上傳至第三方伺服器。</p>
       </div>
     </div>
@@ -137,12 +143,12 @@
             id="mobileSearchInput"
             class="mobile-search-input"
             type="search"
-            placeholder="🔍 搜尋佛經、部別..."
+            placeholder="搜尋佛經、部別..."
             autocomplete="off"
           />
-          <button id="mobileSearchClearBtn" type="button" class="mobile-search-clear" style="display:none;" aria-label="清除搜尋">✕</button>
+          <button id="mobileSearchClearBtn" type="button" class="mobile-search-clear" style="display:none;" aria-label="清除搜尋"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
         </div>
-        <button id="mobileSidebarCloseBtn" type="button" class="mobile-only-btn mobile-drawer-close" aria-label="關閉目錄">✕</button>
+        <button id="mobileSidebarCloseBtn" type="button" class="mobile-only-btn mobile-drawer-close" aria-label="關閉目錄"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
       </div>
       <div id="catalogTree" class="catalog-tree"></div>
     </aside>
@@ -153,15 +159,15 @@
         <div class="sutra-toolbar-row">
           <!-- 卷次快速切換器（移至左側原經名位置） -->
           <div class="fascicle-switcher">
-            <button id="prevFascicleBtn" class="fasc-nav-btn" title="上一卷">◀ 上一卷</button>
+            <button id="prevFascicleBtn" class="fasc-nav-btn" title="上一卷"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>上一卷</button>
             <select id="fascicleSelect" class="fasc-select" title="選擇卷次（未入庫卷次將自動從 CBETA 抓取並存於本地知識庫）"></select>
-            <button id="nextFascicleBtn" class="fasc-nav-btn" title="下一卷">下一卷 ▶</button>
+            <button id="nextFascicleBtn" class="fasc-nav-btn" title="下一卷">下一卷<svg class="uico uico-after" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
           </div>
           <!-- 佛經原文朗讀控制列：左側朗讀控制群組（朗讀/語速/循環/聲紋）＋右側經文輔助（正音/注音） -->
           <div class="tts-bar" id="ttsBar">
             <span class="tts-play-group" id="ttsPlayGroup">
-              <button id="ttsPlayBtn" type="button" class="fasc-nav-btn tts-play-btn" title="從目前選中句（或卷首）開始朗讀佛經原文"><span class="tts-ico">🔊</span>朗讀</button>
-              <button id="ttsStopBtn" type="button" class="fasc-nav-btn tts-stop-btn" style="display:none;" title="停止朗讀"><span class="tts-ico">⏹</span></button>
+              <button id="ttsPlayBtn" type="button" class="fasc-nav-btn tts-play-btn" title="從目前選中句（或卷首）開始朗讀佛經原文"><span class="tts-ico"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4zm12.5-.8a4.6 4.6 0 0 1 0 7.6l-1.3-1.5a2.8 2.8 0 0 0 0-4.6l1.3-1.5zm2.5-2.7a8.4 8.4 0 0 1 0 13l-1.3-1.5a6.6 6.6 0 0 0 0-10L19 5.5z"/></svg></span>朗讀</button>
+              <button id="ttsStopBtn" type="button" class="fasc-nav-btn tts-stop-btn" style="display:none;" title="停止朗讀"><span class="tts-ico"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></span></button>
             </span>
             <span class="tts-select-pill tts-compact-pill" title="朗讀語速">
               <span class="tts-select-pill-label" id="ttsRateLabel">1.0x</span>
@@ -208,18 +214,18 @@
                   <input type="checkbox" id="followTtsTransChk" checked />
                   <span>隨讀看翻譯</span>
                 </label>
-                <button id="readFromSentenceBtn" class="badge-lock" type="button" style="display:none;" title="從目前顯示的這一句開始朗讀">▶ 從此句朗讀</button>
+                <button id="readFromSentenceBtn" class="badge-lock" type="button" style="display:none;" title="從目前顯示的這一句開始朗讀"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>從此句朗讀</button>
               </div>
               <div class="ai-panel-header-actions">
-                <button id="desktopBatchTranslateBtn" type="button" class="mini-btn batch-header-btn" title="從目前所在經句開始，於背景自動連續翻譯至本卷結束">🔄 連續譯經</button>
+                <button id="desktopBatchTranslateBtn" type="button" class="mini-btn batch-header-btn" title="從目前所在經句開始，於背景自動連續翻譯至本卷結束"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>連續譯經</button>
                 <button id="toggleAiCollapseBtn" class="mini-btn">收合</button>
               </div>
             </div>
             <div id="batchTranslateBanner" class="batch-translate-banner" style="display:none;">
               <span id="batchTranslateBannerText" class="batch-translate-text">🔄 AI 背景連續譯經中...</span>
               <div class="batch-banner-actions">
-                <button id="batchTranslateSkipBtn" type="button" class="mini-btn batch-skip-btn" title="略過目前這句，立即翻譯下一句">⏭️ 略過</button>
-                <button id="batchTranslateStopBtn" type="button" class="mini-btn batch-stop-btn">⏹ 停止</button>
+                <button id="batchTranslateSkipBtn" type="button" class="mini-btn batch-skip-btn" title="略過目前這句，立即翻譯下一句"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8.5 6L6 18V6zm9.5 0H18v12h-2.5z"/></svg>略過</button>
+                <button id="batchTranslateStopBtn" type="button" class="mini-btn batch-stop-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>停止</button>
               </div>
             </div>
             <div class="ai-panel-body" id="analysisPanel">
@@ -249,9 +255,9 @@
                 <span id="commAlignBadge" class="align-badge">尚未定位</span>
               </div>
               <div class="comm-juan-controls">
-                <button id="prevCommJuanBtn" class="mini-btn" title="註疏上一卷">◀</button>
+                <button id="prevCommJuanBtn" class="mini-btn" title="註疏上一卷"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
                 <select id="commJuanSelect" class="mini-select" title="切換此古大德註疏卷次"></select>
-                <button id="nextCommJuanBtn" class="mini-btn" title="註疏下一卷">▶</button>
+                <button id="nextCommJuanBtn" class="mini-btn" title="註疏下一卷"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg></button>
               </div>
             </div>
             <div class="comm-full-body" id="commFullBody">
@@ -273,32 +279,32 @@
     <div id="mobileSentenceBar" class="mobile-sentence-bar" style="display:none;">
       <div class="mobile-sentence-bar-top">
         <span id="mobileSentencePreview" class="mobile-sentence-preview"></span>
-        <button id="mobileSentenceCloseBtn" type="button" class="mobile-sentence-close" aria-label="關閉提示">✕</button>
+        <button id="mobileSentenceCloseBtn" type="button" class="mobile-sentence-close" aria-label="關閉提示"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
       </div>
       <div class="mobile-sentence-bar-actions">
-        <button id="mobileReadFromBtn" type="button" class="mobile-quick-btn primary">▶ 從此句朗讀</button>
-        <button id="mobileGoAiBtn" type="button" class="mobile-quick-btn primary">✨ AI 翻譯</button>
-        <button id="mobileBatchTranslateBtn" type="button" class="mobile-quick-btn batch-btn">🔄 連續譯經</button>
-        <button id="mobileGoCommBtn" type="button" class="mobile-quick-btn">📜 古大德註疏</button>
+        <button id="mobileReadFromBtn" type="button" class="mobile-quick-btn primary"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>從此句朗讀</button>
+        <button id="mobileGoAiBtn" type="button" class="mobile-quick-btn primary"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>AI 翻譯</button>
+        <button id="mobileBatchTranslateBtn" type="button" class="mobile-quick-btn batch-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>連續譯經</button>
+        <button id="mobileGoCommBtn" type="button" class="mobile-quick-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>古大德註疏</button>
       </div>
     </div>
 
     <!-- 手機版底部導覽分頁列 -->
     <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="手機閱讀分頁">
       <button type="button" class="mobile-nav-btn active" data-mobile-tab="sutra">
-        <span class="mobile-nav-icon">📖</span>
+        <span class="mobile-nav-icon"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg></span>
         <span>經文</span>
       </button>
       <button type="button" class="mobile-nav-btn" data-mobile-tab="ai">
-        <span class="mobile-nav-icon">✨</span>
+        <span class="mobile-nav-icon"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg></span>
         <span>AI 翻譯</span>
       </button>
       <button type="button" class="mobile-nav-btn" data-mobile-tab="comm">
-        <span class="mobile-nav-icon">📜</span>
+        <span class="mobile-nav-icon"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></span>
         <span>註疏</span>
       </button>
       <button type="button" class="mobile-nav-btn" id="mobileNavMenuBtn">
-        <span class="mobile-nav-icon">☰</span>
+        <span class="mobile-nav-icon"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2.6" rx="1.3"/><rect x="3" y="10.7" width="18" height="2.6" rx="1.3"/><rect x="3" y="16.4" width="18" height="2.6" rx="1.3"/></svg></span>
         <span>目錄</span>
       </button>
     </nav>
@@ -308,15 +314,15 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.80</span></h3>
-        <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
+        <h3><svg class="uico uico-head" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.81</span></h3>
+        <button id="closeByokModalBtn" class="modal-close-btn" aria-label="關閉"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
-        <button type="button" class="settings-main-tab active" data-settings-tab="ai">🤖 引擎</button>
-        <button type="button" class="settings-main-tab" data-settings-tab="kb">📦 知識庫</button>
-        <button type="button" class="settings-main-tab" data-settings-tab="lockscreen">📱 鎖屏</button>
+        <button type="button" class="settings-main-tab active" data-settings-tab="ai"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11 2h2v2.6h-2zM5 5.6h14a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7.6a2 2 0 0 1 2-2zm3.2 7.9a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zm7.6 0a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM8.4 15.6h7.2v1.7H8.4z"/></svg>引擎</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="kb"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1 0-1.99.9-1.99 2L2 8c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 4H4V4h16v2zM4 22h16c1.1 0 2-.9 2-2v-8H2v8c0 1.1.9 2 2 2zm6-8h4v2h-4v-2z"/></svg>知識庫</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="lockscreen"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg>鎖屏</button>
         <button type="button" class="settings-main-tab" data-settings-tab="help">❓ 幫助</button>
-        <button type="button" class="settings-main-tab" data-settings-tab="about">ℹ️ 關於</button>
+        <button type="button" class="settings-main-tab" data-settings-tab="about"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>關於</button>
       </div>
       <div class="modal-body">
         <!-- 分頁 1：AI 引擎 -->
@@ -344,8 +350,8 @@
           </div>
 
           <div class="api-provider-tabs">
-            <button id="tabGeminiBtn" type="button" class="api-tab-btn active">✨ Gemini API</button>
-            <button id="tabNvidiaBtn" type="button" class="api-tab-btn">🟢 NVIDIA NIM</button>
+            <button id="tabGeminiBtn" type="button" class="api-tab-btn active"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>Gemini API</button>
+            <button id="tabNvidiaBtn" type="button" class="api-tab-btn"><span class="dot-green" aria-hidden="true"></span>NVIDIA NIM</button>
           </div>
 
         <!-- Gemini 設定分頁 -->
@@ -387,7 +393,7 @@
             />
             <div id="modelProbeBar" class="model-probe-bar">
               <span id="modelProbeSummary" class="model-probe-summary">進入網頁時將自動在背景逐一檢測模型連線狀態</span>
-              <button id="reprobeModelsBtn" type="button" class="mini-btn">🔄 重新檢測全部</button>
+              <button id="reprobeModelsBtn" type="button" class="mini-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>重新檢測全部</button>
             </div>
             <small class="form-hint">
               若所選模型達免費層每日配額（429），系統將自動切換至其他可用備援模型完成翻譯。
@@ -444,7 +450,7 @@
             />
             <div id="nvidiaProbeBar" class="model-probe-bar">
               <span id="nvidiaProbeSummary" class="model-probe-summary">設定 NVIDIA 金鑰後將自動在背景逐一檢測模型連線狀態</span>
-              <button id="reprobeNvidiaModelsBtn" type="button" class="mini-btn">🔄 重新檢測全部</button>
+              <button id="reprobeNvidiaModelsBtn" type="button" class="mini-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>重新檢測全部</button>
             </div>
             <small class="form-hint">
               提示：NVIDIA NIM 端點（<code>integrate.api.nvidia.com</code>）若在純前端雲端瀏覽器遇 CORS 限制，建議於本機執行 <code>python run_app.py</code> 使用後端代理呼叫。
@@ -468,7 +474,7 @@
               您翻譯的經句、法義解析與關鍵名相，皆保存在此瀏覽器本機知識庫。您可以隨時匯出為 JSON 檔保存，或匯入至其他裝置。
             </p>
             <div class="modal-action-row">
-              <button id="exportKbBtn" class="secondary-btn">📥 匯出個人知識庫備份 (JSON)</button>
+              <button id="exportKbBtn" class="secondary-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>匯出個人知識庫備份 (JSON)</button>
               <label class="file-upload-btn secondary-btn">
                 📤 匯入知識庫備份 (JSON)
                 <input type="file" id="importKbInput" accept=".json" style="display:none;" />
@@ -510,7 +516,7 @@
         <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
           <div id="settingsHelpMount">
           <div id="helpContentShared">
-          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.80）</h4>
+          <h4 style="margin-top:0;"><svg class="uico uico-head" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>使用說明書與實戰技巧（Ver1.81）</h4>
           <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
             點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
           </p>
@@ -567,7 +573,7 @@
           </details>
 
           <details class="help-acc">
-            <summary>📱 四、聽經朗讀、注音、正音與「手機鎖屏 6 種模式」</summary>
+            <summary><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg>四、聽經朗讀、注音、正音與「手機鎖屏 6 種模式」</summary>
             <div class="help-acc-body">
               <ul>
                 <li><strong>🔊 朗讀與注音：</strong>點「朗讀原文」自選取句（未選句則跳過序文從正經）開讀，點任一句即刻跳轉；點「注音:關」切換「關 → 難字 → 全字」（《楞嚴經》10 卷已依 CH380 注音版校訂）。</li>
@@ -657,8 +663,8 @@
   <div id="ttsDictModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>📖 佛經朗讀正音詞典</h3>
-        <button id="closeTtsDictModalBtn" class="modal-close-btn">&times;</button>
+        <h3><svg class="uico uico-head" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>佛經朗讀正音詞典</h3>
+        <button id="closeTtsDictModalBtn" class="modal-close-btn" aria-label="關閉"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
       </div>
       <div class="modal-body">
         <p class="modal-desc" style="margin-bottom:12px;">
@@ -671,7 +677,7 @@
         </div>
         <div class="modal-action-row" style="margin-top:8px;">
           <button id="ttsDictAddBtn" type="button" class="primary-btn">＋ 新增正音</button>
-          <button id="ttsDictTestBtn" type="button" class="secondary-btn">🔊 試聽讀音</button>
+          <button id="ttsDictTestBtn" type="button" class="secondary-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4zm12.5-.8a4.6 4.6 0 0 1 0 7.6l-1.3-1.5a2.8 2.8 0 0 0 0-4.6l1.3-1.5zm2.5-2.7a8.4 8.4 0 0 1 0 13l-1.3-1.5a6.6 6.6 0 0 0 0-10L19 5.5z"/></svg>試聽讀音</button>
         </div>
         <div id="ttsDictStatusMsg" class="byok-status-msg" style="display:none;"></div>
 
@@ -684,7 +690,7 @@
 
         <hr style="border:none; border-top:1px solid #e6dcc8; margin:14px 0 12px;" />
         <div class="form-group" style="margin-bottom:0;">
-          <label for="ttsCloudUrlInput" style="font-weight:600;">☁️ 手機鎖屏不斷音 MP3 語音服務（Hugging Face Spaces，選填）：</label>
+          <label for="ttsCloudUrlInput" style="font-weight:600;"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>手機鎖屏不斷音 MP3 語音服務（Hugging Face Spaces，選填）：</label>
           <input
             id="ttsCloudUrlInput"
             type="url"
@@ -693,7 +699,7 @@
           />
           <div class="modal-action-row" style="margin-top:8px;">
             <button id="saveTtsCloudUrlBtn" type="button" class="primary-btn">儲存網址</button>
-            <button id="testTtsCloudUrlBtn" type="button" class="secondary-btn">🔊 測試 MP3</button>
+            <button id="testTtsCloudUrlBtn" type="button" class="secondary-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4zm12.5-.8a4.6 4.6 0 0 1 0 7.6l-1.3-1.5a2.8 2.8 0 0 0 0-4.6l1.3-1.5zm2.5-2.7a8.4 8.4 0 0 1 0 13l-1.3-1.5a6.6 6.6 0 0 0 0-10L19 5.5z"/></svg>測試 MP3</button>
             <button id="clearTtsCloudUrlBtn" type="button" class="mini-btn">清除</button>
           </div>
           <div id="ttsCloudStatusMsg" class="byok-status-msg" style="display:none; margin-top:6px;"></div>
@@ -710,7 +716,7 @@
     <div class="modal-card" style="max-width:440px;">
       <div class="modal-header">
         <h3>🔄 AI 背景連續譯經</h3>
-        <button id="closeBatchModalBtn" class="modal-close-btn">&times;</button>
+        <button id="closeBatchModalBtn" class="modal-close-btn" aria-label="關閉"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
       </div>
       <div class="modal-body">
         <p id="batchModalDesc" class="modal-desc" style="margin-bottom:10px;"></p>
@@ -725,8 +731,8 @@
         </div>
         <p id="batchModalModelHint" class="form-hint" style="margin:0 0 14px;"></p>
         <div class="batch-modal-actions">
-          <button id="batchStartSkipBtn" type="button" class="primary-btn">⏭️ 略過已翻譯，僅譯未譯句</button>
-          <button id="batchStartRetranslateBtn" type="button" class="secondary-btn">🔁 遇到已譯也全部重譯</button>
+          <button id="batchStartSkipBtn" type="button" class="primary-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8.5 6L6 18V6zm9.5 0H18v12h-2.5z"/></svg>略過已翻譯，僅譯未譯句</button>
+          <button id="batchStartRetranslateBtn" type="button" class="secondary-btn"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>遇到已譯也全部重譯</button>
           <button id="batchCancelBtn" type="button" class="mini-btn" style="padding:7px 12px;">取消</button>
         </div>
       </div>
@@ -784,13 +790,13 @@
     <div class="modal-card apikey-guide-card" role="dialog" aria-label="設定 AI 金鑰導引">
       <div class="modal-header">
         <h3>🔑 設定 AI 金鑰（免費，約 2 分鐘）</h3>
-        <button type="button" id="apiKeyGuideCloseBtn" class="modal-close-btn" aria-label="關閉">✕</button>
+        <button type="button" id="apiKeyGuideCloseBtn" class="modal-close-btn" aria-label="關閉"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
       </div>
       <div class="modal-body">
         <p class="modal-desc">金鑰只存在你這台裝置的瀏覽器裡，不會上傳。設定完成後，未譯的經也能點一句譯一句。</p>
         <div class="apikey-provider-row">
-          <button type="button" id="apiKeyGuideTabGemini" class="apikey-provider-btn active">✨ Gemini（推薦）</button>
-          <button type="button" id="apiKeyGuideTabNvidia" class="apikey-provider-btn">🟢 NVIDIA NIM</button>
+          <button type="button" id="apiKeyGuideTabGemini" class="apikey-provider-btn active"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>Gemini（推薦）</button>
+          <button type="button" id="apiKeyGuideTabNvidia" class="apikey-provider-btn"><span class="dot-green" aria-hidden="true"></span>NVIDIA NIM</button>
         </div>
         <div class="apikey-steps">
           <div class="apikey-step" id="apiKeyStep1">
@@ -834,10 +840,27 @@
     </div>
   </div>
 
+  <!-- 祈請開示（Ver1.81：佛像完整入畫、淡煙氛圍、三稱佛號、逐字開示、受持收藏） -->
+  <div id="prayerView" class="prayer-view" style="display:none;" role="dialog" aria-label="祈請開示">
+    <img id="prayerBg" class="prayer-bg" alt="" />
+    <div class="prayer-mask"></div>
+    <canvas id="prayerSmoke" class="prayer-smoke"></canvas>
+    <button type="button" id="prayerCloseBtn" class="prayer-close" aria-label="離開祈請"><svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>返回</button>
+    <div class="prayer-main">
+      <div id="prayerContent" class="prayer-content"></div>
+      <div class="prayer-actions">
+        <button type="button" id="prayerGoBtn" class="prayer-go">合掌祈請</button>
+        <button type="button" id="prayerKeepBtn" class="prayer-keep" style="display:none;">受持此句</button>
+        <button type="button" id="prayerListBtn" class="prayer-list-btn">受持清單（<span id="prayerCount">0</span>）</button>
+      </div>
+      <div id="prayerListView" class="prayer-list-view" style="display:none;"></div>
+    </div>
+  </div>
+
   <!-- 全站提示 toast（Ver1.76：住 body 層 fixed 顯示；原在 #appShell 內，
        首頁時 appShell display:none 連提示一併消失，首頁分享複製成功卻看不見提示） -->
   <div id="cbetaToast" class="cbeta-toast" style="display:none;" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=Ver1.80"></script>
+  <script src="./app.js?v=Ver1.81"></script>
 </body>
 </html>

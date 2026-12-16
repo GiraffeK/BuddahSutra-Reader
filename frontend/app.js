@@ -1,6 +1,25 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.80";
+const APP_VERSION = "Ver1.81";
+// Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
+const UICO = {
+  gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
+  speaker: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.5v-15L8 9H4zm12.5-.8a4.6 4.6 0 0 1 0 7.6l-1.3-1.5a2.8 2.8 0 0 0 0-4.6l1.3-1.5zm2.5-2.7a8.4 8.4 0 0 1 0 13l-1.3-1.5a6.6 6.6 0 0 0 0-10L19 5.5z"/></svg>',
+  play: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  stop: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>',
+  refresh: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>',
+  skip: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8.5 6L6 18V6zm9.5 0H18v12h-2.5z"/></svg>',
+  repeat: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',
+  search: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7a1.8 1.8 0 0 0 2.5-2.5l-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>',
+  trash: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>',
+  key: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>',
+  sparkle: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
+  book: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>',
+  lotus: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c1.3 1.9 2 3.9 2 5.9 0 2.5-.8 4.8-2 6.8-1.2-2-2-4.3-2-6.8C10 7.9 10.7 5.9 12 4zm-7.2 3.2c2.2.6 4 1.7 5.3 3.3 1.5 1.9 2.3 4.1 2.5 6.5-2.3-.3-4.4-1.2-6-2.8C5.1 12.7 4.3 10.2 4.8 7.2zm14.4 0c.5 3-.3 5.5-1.8 7-1.6 1.6-3.7 2.5-6 2.8.2-2.4 1-4.6 2.5-6.5 1.3-1.6 3.1-2.7 5.3-3.3zM4 18.5c2.5 1.2 5.2 1.8 8 1.8s5.5-.6 8-1.8c-.8 1.6-2 2.7-3.6 3.4-1.3.5-2.8.8-4.4.8s-3.1-.3-4.4-.8C6 21.2 4.8 20.1 4 18.5z"/></svg>',
+  article: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
+};
+
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -2432,15 +2451,15 @@ function syncTtsLoopModeLabel() {
 function updateTtsButtons() {
   if (!els.ttsPlayBtn || !els.ttsStopBtn) return;
   if (!ttsState.playing) {
-    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">🔊</span>朗讀';
+    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">' + UICO.speaker + '</span>朗讀';
     els.ttsPlayBtn.classList.remove("active");
     els.ttsStopBtn.style.display = "none";
   } else if (ttsState.paused) {
-    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">▶</span>繼續';
+    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">' + UICO.play + '</span>繼續';
     els.ttsPlayBtn.classList.add("active");
     els.ttsStopBtn.style.display = "inline-flex";
   } else {
-    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">⏸</span>暫停';
+    els.ttsPlayBtn.innerHTML = '<span class="tts-ico">' + UICO.pause + '</span>暫停';
     els.ttsPlayBtn.classList.add("active");
     els.ttsStopBtn.style.display = "inline-flex";
   }
@@ -3761,10 +3780,10 @@ function updateMobileSentenceBar() {
 
   if (els.mobileBatchTranslateBtn) {
     if (batchTranslateState.running) {
-      els.mobileBatchTranslateBtn.textContent = `⏹ 停止 ${batchTranslateState.done}/${batchTranslateState.total}`;
+      els.mobileBatchTranslateBtn.innerHTML = UICO.stop + `停止 ${batchTranslateState.done}/${batchTranslateState.total}`;
       els.mobileBatchTranslateBtn.classList.add("is-translating");
     } else {
-      els.mobileBatchTranslateBtn.textContent = "🔄 連續譯經";
+      els.mobileBatchTranslateBtn.innerHTML = UICO.refresh + "連續譯經";
       els.mobileBatchTranslateBtn.classList.remove("is-translating");
     }
   }
@@ -3784,11 +3803,11 @@ function updateMobileSentenceBar() {
   const isTranslating = state.translatingSet.has(sid);
   const hasTrans = Boolean(state.bundle?.translations?.[sid]);
   if (els.mobileGoAiBtn) {
-    els.mobileGoAiBtn.textContent = isTranslating
-      ? "⏳ 翻譯中"
+    els.mobileGoAiBtn.innerHTML = isTranslating
+      ? "翻譯中…"
       : hasTrans
-        ? "✨ 譯文就緒"
-        : "✨ AI 翻譯";
+        ? UICO.sparkle + "譯文就緒"
+        : UICO.sparkle + "AI 翻譯";
     els.mobileGoAiBtn.classList.toggle("is-translating", isTranslating);
   }
   els.mobileSentenceBar.style.display = "flex";
@@ -4908,7 +4927,7 @@ async function updateKbModalStats() {
       `<div class="storage-row"><span>📁 <code>translation_kb/canons/</code>（${d.canons.files} 檔）</span><strong>${formatBytes(d.canons.bytes)}</strong></div>`
     );
     rows.push(
-      `<div class="storage-row"><span>📜 <code>translation_kb/commentary_fulltext/</code>（${d.commentary_fulltext.files} 檔）</span><strong>${formatBytes(d.commentary_fulltext.bytes)}</strong></div>`
+      `<div class="storage-row"><span>${UICO.article} <code>translation_kb/commentary_fulltext/</code>（${d.commentary_fulltext.files} 檔）</span><strong>${formatBytes(d.commentary_fulltext.bytes)}</strong></div>`
     );
     rows.push(
       `<div class="storage-row"><span>🔎 <code>translation_kb/.index/</code>（SQLite 索引，${d.index.files} 檔）</span><strong>${formatBytes(d.index.bytes)}</strong></div>`
@@ -5023,7 +5042,7 @@ async function renderLocalDataManager() {
     <div class="modal-action-row local-data-actions">
       <button type="button" class="secondary-btn" id="localDataSelectAiOldBtn">全選 AI 舊版預譯</button>
       <button type="button" class="secondary-btn" id="localDataClearSelBtn">清除勾選</button>
-      <button type="button" class="danger-btn" id="localDataDeleteBtn">🗑️ 刪除所選</button>
+      <button type="button" class="danger-btn" id="localDataDeleteBtn">${UICO.trash}刪除所選</button>
     </div>
     <div class="local-data-list">${rows}</div>
     <div class="local-data-note">大小為 JSON 序列化估算，實際占用以瀏覽器壓縮後為準。自譯為您自己的譯文，刪除前會額外警示；建議刪除前先用本頁上方「匯出個人知識庫備份」保存。</div>`;
@@ -5049,7 +5068,7 @@ async function renderLocalDataManager() {
     <div class="local-data-subsection local-data-danger-zone">
       <h5>全部清除（最後手段）</h5>
       <p class="modal-desc" style="font-size:12.5px;">刪除全部本機 IndexedDB 資料：譯文紀錄（含自譯）、雲端入庫經文快取與 AI 導讀快取。API 金鑰與自訂正音表存於 localStorage，不受影響。建議先匯出備份再清除。</p>
-      <button type="button" class="danger-btn" id="clearAllIdbBtn">🗑️ 清除全部本機資料</button>
+      <button type="button" class="danger-btn" id="clearAllIdbBtn">${UICO.trash}清除全部本機資料</button>
     </div>`;
   document.getElementById("localDataSelectAiOldBtn")?.addEventListener("click", () => {
     box.querySelectorAll('.local-data-check[data-ai-old="1"]').forEach((cb) => {
@@ -5246,7 +5265,7 @@ function getRetranslateEngineLabel() {
 function syncConfiguredModelInfo() {
   const btn = document.getElementById("retranslateBtn");
   if (btn) {
-    btn.textContent = `🔄 改用 ${getRetranslateEngineLabel()} 重譯此句`;
+    btn.innerHTML = UICO.refresh + `改用 ${getRetranslateEngineLabel()} 重譯此句`;
   }
 }
 
@@ -5270,12 +5289,12 @@ function updateLlmBadge() {
       .pop();
     const configured = Boolean(state.nvidiaApiKey) || (state.isBackendAvailable && state.llmStatus?.nvidia?.configured);
     if (configured) {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `NVIDIA NIM 就緒（${shortNvModel}），點擊管理 API 金鑰、切換模型與知識庫`;
       syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "尚未設定 NVIDIA API Key，點擊開啟設定";
       syncMobileSettings(false, els.llmStatusBadge.title);
@@ -5285,19 +5304,19 @@ function updateLlmBadge() {
 
   if (!state.isBackendAvailable) {
     if (p === "ollama") {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "雲端純前端模式無法連線本機 Ollama，點擊可設定 Gemini 或 NVIDIA 金鑰";
       syncMobileSettings(false, els.llmStatusBadge.title);
       return;
     }
     if (state.userApiKey) {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `Gemini 就緒（${state.userModel}・BYOK），點擊管理金鑰、切換模型或備份知識庫`;
       syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "尚未設定 Gemini API Key，點擊開啟設定";
       syncMobileSettings(false, els.llmStatusBadge.title);
@@ -5310,12 +5329,12 @@ function updateLlmBadge() {
     const configured = state.llmStatus.gemini.configured || Boolean(state.userApiKey);
     if (configured) {
       const m = state.userModel || state.llmStatus.gemini.model;
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `Gemini 就緒（${m}），點擊管理 API Key、切換模型與備份知識庫`;
       syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "尚未設定 Gemini API Key，點擊開啟設定";
       syncMobileSettings(false, els.llmStatusBadge.title);
@@ -5323,12 +5342,12 @@ function updateLlmBadge() {
   } else {
     if (state.llmStatus.ollama.reachable) {
       const m = state.llmStatus.ollama.available_models[0] || state.llmStatus.ollama.default_model;
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-ok status-btn";
       els.llmStatusBadge.title = `Ollama 就緒（${m}），點擊管理 API 設定與本機知識庫`;
       syncMobileSettings(true, els.llmStatusBadge.title);
     } else {
-      els.llmStatusBadge.textContent = "⚙️ 設定";
+      els.llmStatusBadge.innerHTML = UICO.gear + "設定";
       els.llmStatusBadge.className = "status-pill status-warn status-btn";
       els.llmStatusBadge.title = "本機 Ollama 未啟動，點擊可改設定 Gemini / NVIDIA API Key";
       syncMobileSettings(false, els.llmStatusBadge.title);
@@ -5636,7 +5655,7 @@ function createSutraNodeEl(sutra) {
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "sutra-del-btn";
-    delBtn.textContent = "🗑";
+    delBtn.innerHTML = UICO.trash;
     delBtn.title = "刪除此經本機原文與 AI 翻譯，退回雲端";
     delBtn.setAttribute("aria-label", `刪除 ${sutra.title} 並退回雲端`);
     delBtn.addEventListener("click", (e) => {
@@ -6428,11 +6447,11 @@ function buildPreloadedGuideHtml(sid, withBar) {
   const paraNum = parseInt(m[1].slice(1), 10);
   const kind = paraNum < 100 ? "契嵩贊" : "附錄";
   const barHtml = withBar
-    ? `<div class="ai-source-bar"><span class="ai-source-meta">📖 導讀（${kind}）</span></div>`
+    ? `<div class="ai-source-bar"><span class="ai-source-meta">${UICO.book}導讀（${kind}）</span></div>`
     : "";
   return `
       ${barHtml}
-      <div class="section-block"><h4>📖 段導讀（${kind}）｜${escapeHtml(guide.title || "段導讀")}</h4>${renderGuideBodyHtml(guide.body)}</div>
+      <div class="section-block"><h4>${UICO.book}段導讀（${kind}）｜${escapeHtml(guide.title || "段導讀")}</h4>${renderGuideBodyHtml(guide.body)}</div>
     `;
 }
 
@@ -6690,7 +6709,7 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
       <div class="empty-state" style="padding:24px;">
         <p class="empty-title" style="font-size:14px;">《${escapeHtml(sutraTitleStr)}》尚未預錄古大德註疏</p>
         <p class="empty-desc" style="font-size:12.5px;margin:0 0 12px;">可點擊下方按鈕即時向 CBETA 檢索相關古大德註疏並直接載入閱讀；左側經文、朗讀與 AI 白話翻譯均可正常使用。</p>
-        <button id="searchCbetaCommBtn" type="button" class="primary-btn">🔍 向 CBETA 搜尋相關古大德註疏</button>
+        <button id="searchCbetaCommBtn" type="button" class="primary-btn">${UICO.search}向 CBETA 搜尋相關古大德註疏</button>
         <div id="cbetaDynamicMastersList" style="margin-top:12px;text-align:left;"></div>
       </div>`;
     document.getElementById("searchCbetaCommBtn")?.addEventListener("click", () => {
@@ -6747,7 +6766,7 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
   } finally {
     if (btn) {
       btn.disabled = false;
-      btn.textContent = "🔍 重新搜尋 CBETA 註疏";
+      btn.innerHTML = UICO.search + "重新搜尋 CBETA 註疏";
     }
   }
 }
@@ -7216,7 +7235,7 @@ function renderCommFullBody() {
     const guideBtn = document.createElement("button");
     guideBtn.type = "button";
     guideBtn.className = "comm-guide-btn";
-    guideBtn.innerHTML = guideRec ? `<span>🔄 重新生成導讀</span>` : `<span>✨ AI 白話導讀</span>`;
+    guideBtn.innerHTML = guideRec ? `<span>${UICO.refresh}重新生成導讀</span>` : `<span>${UICO.sparkle}AI 白話導讀</span>`;
     guideBtn.addEventListener("click", () => triggerTranslateCommentaryPara(p, guideBtn, Boolean(guideRec)));
     head.appendChild(guideBtn);
     div.appendChild(head);
@@ -7231,7 +7250,7 @@ function renderCommFullBody() {
       guideBox.className = "comm-guide-box";
       guideBox.innerHTML = `
         <div class="comm-guide-title">
-          <span>✨ 祖師法義導讀</span>
+          <span>${UICO.sparkle}祖師法義導讀</span>
           <span style="font-size:11px;color:#766a59;">${guideRec.from_kb ? "本地存檔" : "AI 新譯"}（${escapeHtml(guideRec.provider || "Gemini")}）</span>
         </div>
         <div class="comm-guide-content">${escapeHtml(guideRec.plain_guide || "")}</div>
@@ -8445,10 +8464,10 @@ function renderBatchBannerText() {
 function updateBatchTranslateUi() {
   if (els.desktopBatchTranslateBtn) {
     if (batchTranslateState.running) {
-      els.desktopBatchTranslateBtn.textContent = `⏹ 停止 ${batchTranslateState.done}/${batchTranslateState.total}`;
+      els.desktopBatchTranslateBtn.innerHTML = UICO.stop + `停止 ${batchTranslateState.done}/${batchTranslateState.total}`;
       els.desktopBatchTranslateBtn.classList.add("is-translating");
     } else {
-      els.desktopBatchTranslateBtn.textContent = "🔄 連續譯經";
+      els.desktopBatchTranslateBtn.innerHTML = UICO.refresh + "連續譯經";
       els.desktopBatchTranslateBtn.classList.remove("is-translating");
     }
   }
@@ -8529,18 +8548,18 @@ function refreshBatchTranslateModalInfo() {
   }
   if (els.batchStartSkipBtn) {
     els.batchStartSkipBtn.disabled = todoCount === 0;
-    els.batchStartSkipBtn.textContent =
+    els.batchStartSkipBtn.innerHTML =
       todoCount === 0
-        ? "⏭️ 本句之後皆已翻譯（無未譯句）"
+        ? UICO.skip + "本句之後皆已翻譯（無未譯句）"
         : groupMode === "single"
-          ? `⏭️ 略過已翻譯（僅譯未譯 ${todoCount} 句）`
-          : `⏭️ 略過已翻譯（僅譯未譯 ${todoCount} 句・共 ${skipBatchCount} 批）`;
+          ? UICO.skip + `略過已翻譯（僅譯未譯 ${todoCount} 句）`
+          : UICO.skip + `略過已翻譯（僅譯未譯 ${todoCount} 句・共 ${skipBatchCount} 批）`;
   }
   if (els.batchStartRetranslateBtn) {
-    els.batchStartRetranslateBtn.textContent =
+    els.batchStartRetranslateBtn.innerHTML =
       groupMode === "single"
-        ? `🔁 遇到已譯也重譯（共 ${queue.length} 句）`
-        : `🔁 遇到已譯也重譯（共 ${queue.length} 句・共 ${allBatchCount} 批）`;
+        ? UICO.repeat + `遇到已譯也重譯（共 ${queue.length} 句）`
+        : UICO.repeat + `遇到已譯也重譯（共 ${queue.length} 句・共 ${allBatchCount} 批）`;
   }
 }
 
@@ -9420,7 +9439,7 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
     } catch {}
   }, COMMENTARY_GUIDE_TIMEOUT_MS);
   btnEl._guideAbort = controller;
-  btnEl.textContent = "⏹ 導讀生成中…（點此取消）";
+  btnEl.innerHTML = UICO.stop + "導讀生成中…（點此取消）";
 
   const chosenProvider = els.providerSelect.value;
   try {
@@ -9457,12 +9476,12 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
       // 純前端 BYOK 模式（支援 Gemini 與 NVIDIA NIM 獨立金鑰）
       const isNv = chosenProvider === "nvidia";
       if (isNv && !state.nvidiaApiKey) {
-        btnEl.textContent = "✨ AI 白話導讀";
+        btnEl.innerHTML = UICO.sparkle + "AI 白話導讀";
         openApiKeyGuide("nvidia");
         return;
       }
       if (!isNv && !state.userApiKey) {
-        btnEl.textContent = "✨ AI 白話導讀";
+        btnEl.innerHTML = UICO.sparkle + "AI 白話導讀";
         openApiKeyGuide("gemini");
         return;
       }
@@ -9509,7 +9528,7 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
     } else {
       alert(`古大德註疏白話導讀失敗：${err.message}`);
     }
-    btnEl.textContent = "✨ AI 白話導讀";
+    btnEl.innerHTML = UICO.sparkle + "AI 白話導讀";
   } finally {
     clearTimeout(guideTimer);
     btnEl._guideAbort = null;
@@ -9753,7 +9772,7 @@ function renderAnalysisPanel(errorMsg = null) {
       <p style="color:#766a59;font-size:13.5px;margin:0;">正在結合前後文與古大德法義翻譯，完成後自動存入 <code>${escapeHtml(transPath)}</code>...</p>
     `;
     if (manualTranslateAborts.has(sid)) {
-      aiBodyHtml += `<div class="action-row"><button class="secondary-btn" id="cancelTranslateBtn" title="中斷等待中的 AI 請求（最長 ${Math.round(MANUAL_TRANSLATE_TIMEOUT_MS / 1000)} 秒自動逾時）">⏹ 取消翻譯</button></div>`;
+      aiBodyHtml += `<div class="action-row"><button class="secondary-btn" id="cancelTranslateBtn" title="中斷等待中的 AI 請求（最長 ${Math.round(MANUAL_TRANSLATE_TIMEOUT_MS / 1000)} 秒自動逾時）">${UICO.stop}取消翻譯</button></div>`;
     }
   } else if (entry) {
     const activeVer =
@@ -9789,7 +9808,7 @@ function renderAnalysisPanel(errorMsg = null) {
       ${buildPreloadedGuideHtml(sid, false)}
       ${reasoningHtml}
       <div class="action-row">
-        <button class="secondary-btn" id="retranslateBtn">🔄 改用 ${escapeHtml(getRetranslateEngineLabel())} 重譯此句</button>
+        <button class="secondary-btn" id="retranslateBtn">${UICO.refresh}改用 ${escapeHtml(getRetranslateEngineLabel())} 重譯此句</button>
       </div>
       <div class="storage-path-note">存放位置：<code>${escapeHtml(storageLabel)}</code></div>
     `;
@@ -9807,12 +9826,12 @@ function renderAnalysisPanel(errorMsg = null) {
       actionHint =
         keyProblem === "quota"
           ? `目前金鑰免費配額已滿（429），配額重置後即可譯經，或重新設定金鑰。` +
-            `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">🔑 重新設定金鑰</button>`
+            `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">${UICO.key}重新設定金鑰</button>`
           : keyProblem === "auth"
             ? `目前金鑰似乎失效（401/403），請重新設定後再譯此句。` +
-              `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">🔑 重新設定金鑰</button>`
+              `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">${UICO.key}重新設定金鑰</button>`
             : `設定你自己的免費 AI 金鑰後，就能點一句譯一句（約 2 分鐘）。` +
-              `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">🔑 設定金鑰後可譯此句</button>`;
+              `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">${UICO.key}設定金鑰後可譯此句</button>`;
     } else {
       actionHint = els.autoHoverTranslate.checked
         ? `游標停留 0.5 秒將自動由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫。`
@@ -9964,6 +9983,7 @@ const READER_GUIDE_DONE_KEY = "buddhasutra_reader_guide_done";
 const homeState = {
   homeData: null,
   builtinStats: null,
+  fortunePool: null,
   catalogDiv: "全部",
   viewBeforeAdvanced: "home",
   currentView: "reader",
@@ -9977,12 +9997,14 @@ function homeEl(id) {
 
 async function loadHomeData() {
   try {
-    const [homeRes, statsRes] = await Promise.all([
+    const [homeRes, statsRes, poolRes] = await Promise.all([
       fetch(`./data/home_sutras.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" }),
       fetch(`./data/builtin_stats.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" }),
+      fetch(`./data/fortune_pool.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" }),
     ]);
     if (homeRes.ok) homeState.homeData = await homeRes.json();
     if (statsRes.ok) homeState.builtinStats = await statsRes.json();
+    if (poolRes.ok) homeState.fortunePool = await poolRes.json();
   } catch (e) {
     console.warn("home data load failed:", e);
   }
@@ -10150,12 +10172,386 @@ function dailyHash(str) {
   return h;
 }
 
+function fortuneSticks() {
+  return homeState.fortunePool?.sticks || [];
+}
+
+function stickToDaily(stick) {
+  return {
+    source_text: stick.source_text,
+    plain: stick.hint,
+    source_label: `《${stick.sutra_name}》`,
+    sutra_id: stick.sutra_id,
+    fascicle: stick.fascicle,
+    sentence_id: stick.sentence_id,
+    stick_no: stick.stick_no,
+  };
+}
+
+// Ver1.81：今日一句改由日期種子從 346 支籤池定支（籤池未載入時退回舊 18 支）
 function pickDailySentence() {
-  const list = homeState.homeData?.daily_sentences || [];
-  if (!list.length) return null;
   const d = new Date();
   const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const sticks = fortuneSticks();
+  if (sticks.length) return stickToDaily(sticks[dailyHash(key) % sticks.length]);
+  const list = homeState.homeData?.daily_sentences || [];
+  if (!list.length) return null;
   return list[dailyHash(key) % list.length];
+}
+
+// ---------- Ver1.81 祈請開示 ----------
+const PRAYER_KEPT_KEY = "buddhasutra_prayer_kept";
+const PRAYER_GRADE_WEIGHTS = [
+  { grade: "中籤", weight: 0.5 },
+  { grade: "上籤", weight: 0.35 },
+  { grade: "上上籤", weight: 0.15 },
+];
+const prayerState = {
+  open: false,
+  busy: false,
+  timers: [],
+  lastStickNo: null,
+  current: null,
+  bgLoaded: false,
+  smokeRaf: 0,
+  particles: [],
+  intensity: 1,
+  listOpen: false,
+};
+
+function prayerReducedMotion() {
+  return typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function readPrayerKept() {
+  try {
+    const raw = localStorage.getItem(PRAYER_KEPT_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writePrayerKept(arr) {
+  try {
+    localStorage.setItem(PRAYER_KEPT_KEY, JSON.stringify(arr));
+  } catch (e) { /* 本機儲存不可用時靜默略過 */ }
+}
+
+function prayerKeptCount() {
+  return readPrayerKept().length;
+}
+
+function isPrayerKept(stickNo) {
+  return readPrayerKept().some((k) => k && k.stick_no === stickNo);
+}
+
+function keepPrayerStick(stick) {
+  const arr = readPrayerKept();
+  if (arr.some((k) => k && k.stick_no === stick.stick_no)) return arr;
+  const d = new Date();
+  const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  arr.push({ stick_no: stick.stick_no, date });
+  writePrayerKept(arr);
+  return arr;
+}
+
+function updatePrayerCounts() {
+  const n = prayerKeptCount();
+  const hc = homeEl("homePrayerCount");
+  if (hc) hc.textContent = String(n);
+  const pc = homeEl("prayerCount");
+  if (pc) pc.textContent = String(n);
+}
+
+// 籤等加權抽籤：中籤 50% / 上籤 35% / 上上籤 15%，同籤等內隨機，不連續重複
+function drawPrayerStick() {
+  const sticks = fortuneSticks();
+  if (!sticks.length) return null;
+  const byGrade = {};
+  for (const s of sticks) {
+    if (!byGrade[s.grade]) byGrade[s.grade] = [];
+    byGrade[s.grade].push(s);
+  }
+  let r = Math.random();
+  let grade = PRAYER_GRADE_WEIGHTS[PRAYER_GRADE_WEIGHTS.length - 1].grade;
+  for (const gw of PRAYER_GRADE_WEIGHTS) {
+    if (r < gw.weight) { grade = gw.grade; break; }
+    r -= gw.weight;
+  }
+  let pool = byGrade[grade] && byGrade[grade].length ? byGrade[grade] : sticks;
+  let pick = pool[Math.floor(Math.random() * pool.length)];
+  let guard = 0;
+  while (pick && pick.stick_no === prayerState.lastStickNo && pool.length > 1 && guard < 8) {
+    pick = pool[Math.floor(Math.random() * pool.length)];
+    guard += 1;
+  }
+  if (pick) prayerState.lastStickNo = pick.stick_no;
+  return pick;
+}
+
+function prayerLater(fn, ms) {
+  prayerState.timers.push(setTimeout(fn, ms));
+}
+
+function clearPrayerTimers() {
+  for (const t of prayerState.timers) {
+    clearTimeout(t);
+    clearInterval(t);
+  }
+  prayerState.timers = [];
+}
+
+async function loadPrayerBg() {
+  if (prayerState.bgLoaded) return;
+  const img = homeEl("prayerBg");
+  if (!img) return;
+  try {
+    const res = await fetch(`./assets/buddha-prayer.b64.txt?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" });
+    if (res.ok) {
+      const b64 = (await res.text()).trim();
+      if (b64) {
+        img.src = `data:image/jpeg;base64,${b64}`;
+        prayerState.bgLoaded = true;
+        return;
+      }
+    }
+  } catch (e) { /* 落到直接檔案退回路徑 */ }
+  img.src = `./assets/buddha-prayer.jpg?v=${encodeURIComponent(APP_VERSION)}`;
+  prayerState.bgLoaded = true;
+}
+
+function prayerIdleHtml() {
+  return `<div class="prayer-idle-text">放下萬緣，靜心片刻。<br>心中默念你的困惑，祈請佛陀開示一句。</div>` +
+    `<div class="prayer-idle-sub">誠 心 所 感 · 句 句 是 藥</div>`;
+}
+
+function renderPrayerIdle() {
+  const c = homeEl("prayerContent");
+  if (c) c.innerHTML = prayerIdleHtml();
+  const bg = homeEl("prayerBg");
+  if (bg) bg.style.opacity = "0.92";
+  prayerState.intensity = 1;
+  const go = homeEl("prayerGoBtn");
+  if (go) { go.textContent = "合掌祈請"; go.disabled = false; }
+  const keep = homeEl("prayerKeepBtn");
+  if (keep) keep.style.display = "none";
+  prayerState.busy = false;
+}
+
+function openPrayer(showList = false) {
+  const view = homeEl("prayerView");
+  if (!view) return;
+  view.style.display = "block";
+  prayerState.open = true;
+  loadPrayerBg();
+  renderPrayerIdle();
+  updatePrayerCounts();
+  if (showList) togglePrayerList(true);
+  startPrayerSmoke();
+}
+
+function closePrayer() {
+  const view = homeEl("prayerView");
+  if (view) view.style.display = "none";
+  prayerState.open = false;
+  clearPrayerTimers();
+  stopPrayerSmoke();
+  prayerState.busy = false;
+}
+
+function runPrayerRitual() {
+  if (prayerState.busy) return;
+  const stick = drawPrayerStick();
+  const content = homeEl("prayerContent");
+  const go = homeEl("prayerGoBtn");
+  const keep = homeEl("prayerKeepBtn");
+  if (!content || !go) return;
+  if (!stick) {
+    content.innerHTML = `<div class="prayer-idle-text">籤池載入中，請稍候再祈請。</div>`;
+    return;
+  }
+  prayerState.busy = true;
+  prayerState.current = stick;
+  clearPrayerTimers();
+  go.disabled = true;
+  if (keep) keep.style.display = "none";
+  const bg = homeEl("prayerBg");
+  if (bg) bg.style.opacity = "1";
+  prayerState.intensity = 1.8;
+  const reduced = prayerReducedMotion();
+  const showCard = () => {
+    prayerState.intensity = 1.2;
+    content.innerHTML =
+      `<div class="prayer-card">` +
+      `<div class="prayer-card-head">佛 陀 開 示 · 《${escapeHtml(stick.sutra_name)}》</div>` +
+      `<div class="prayer-verse" id="prayerVerse"></div>` +
+      `<div class="prayer-gloss" id="prayerGloss"></div>` +
+      `<div class="prayer-ded" id="prayerDed">願此一句，解你今日之惑；願你依教奉行，早證菩提。</div>` +
+      `</div>`;
+    const verse = homeEl("prayerVerse");
+    const gloss = homeEl("prayerGloss");
+    const ded = homeEl("prayerDed");
+    const finish = () => {
+      if (gloss) { gloss.textContent = stick.hint; gloss.style.opacity = "1"; }
+      prayerLater(() => {
+        if (ded) ded.style.opacity = "1";
+        go.textContent = "再祈請一句";
+        go.disabled = false;
+        prayerState.busy = false;
+        if (keep) {
+          keep.style.display = "";
+          const already = isPrayerKept(stick.stick_no);
+          keep.disabled = already;
+          keep.innerHTML = already ? UICO.lotus + "已受持" : "受持此句";
+        }
+      }, reduced ? 0 : 900);
+    };
+    if (reduced || !verse) {
+      if (verse) verse.textContent = stick.source_text;
+      finish();
+      return;
+    }
+    const chars = Array.from(stick.source_text);
+    let n = 0;
+    const iv = setInterval(() => {
+      n += 1;
+      verse.textContent = chars.slice(0, n).join("");
+      if (n >= chars.length) {
+        clearInterval(iv);
+        finish();
+      }
+    }, 90);
+    prayerState.timers.push(iv);
+  };
+  if (reduced) {
+    showCard();
+    return;
+  }
+  content.innerHTML = `<div class="prayer-chant" id="prayerChant"></div>`;
+  const chant = homeEl("prayerChant");
+  ["南無本師釋迦牟尼佛", "南無本師釋迦牟尼佛", "南無本師釋迦牟尼佛"].forEach((line, i) => {
+    prayerLater(() => {
+      if (!chant) return;
+      const d = document.createElement("div");
+      d.className = "prayer-chant-line";
+      d.textContent = line;
+      chant.appendChild(d);
+    }, 600 + i * 1100);
+  });
+  prayerLater(showCard, 4300);
+}
+
+function togglePrayerList(forceOpen) {
+  const lv = homeEl("prayerListView");
+  if (!lv) return;
+  prayerState.listOpen = typeof forceOpen === "boolean" ? forceOpen : !prayerState.listOpen;
+  lv.style.display = prayerState.listOpen ? "block" : "none";
+  if (!prayerState.listOpen) return;
+  const kept = readPrayerKept();
+  const byNo = {};
+  for (const s of fortuneSticks()) byNo[s.stick_no] = s;
+  if (!kept.length) {
+    lv.innerHTML = `<div class="prayer-list-empty">尚無受持的句子。<br>祈請一句，覺得受用就按「受持此句」收進來。</div>`;
+    return;
+  }
+  lv.innerHTML = "";
+  const sorted = kept.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+  for (const k of sorted) {
+    const s = byNo[k.stick_no];
+    if (!s) continue;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "prayer-list-item";
+    btn.innerHTML =
+      `<div class="prayer-list-verse">${escapeHtml(s.source_text)}</div>` +
+      `<div class="prayer-list-meta">《${escapeHtml(s.sutra_name)}》・${escapeHtml(k.date || "")} 受持・點此進該經閱讀</div>`;
+    btn.addEventListener("click", () => {
+      closePrayer();
+      openSutraFromHome(s.sutra_id, s.fascicle, s.sentence_id);
+    });
+    lv.appendChild(btn);
+  }
+}
+
+// ---------- 祈請淡煙（canvas 粒子，畫面下方緩升的氛圍薄煙） ----------
+function prayerSmokeLayout() {
+  const cv = homeEl("prayerSmoke");
+  if (!cv) return null;
+  const rect = cv.getBoundingClientRect();
+  const w = Math.max(200, Math.round(rect.width));
+  const h = Math.max(200, Math.round(rect.height));
+  if (cv.width !== w || cv.height !== h) {
+    cv.width = w;
+    cv.height = h;
+  }
+  return { w, h };
+}
+
+function startPrayerSmoke() {
+  stopPrayerSmoke();
+  if (prayerReducedMotion()) return;
+  const cv = homeEl("prayerSmoke");
+  if (!cv || typeof cv.getContext !== "function") return;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  prayerSmokeLayout();
+  const tick = () => {
+    if (!prayerState.open) return;
+    const size = prayerSmokeLayout();
+    if (!size) return;
+    const { w, h } = size;
+    ctx.clearRect(0, 0, w, h);
+    const want = Math.floor(16 * prayerState.intensity);
+    if (prayerState.particles.length < want && Math.random() < 0.5) {
+      prayerState.particles.push({
+        x: w * (0.25 + Math.random() * 0.5),
+        y: h + 6,
+        r: 6 + Math.random() * 8,
+        vy: -(0.25 + Math.random() * 0.3),
+        phase: Math.random() * Math.PI * 2,
+        life: 0,
+        max: 420 + Math.random() * 240,
+        drift: (Math.random() - 0.5) * 0.12,
+      });
+    }
+    for (let i = prayerState.particles.length - 1; i >= 0; i--) {
+      const p = prayerState.particles[i];
+      p.life += 1;
+      const t = p.life / p.max;
+      if (t >= 1) {
+        prayerState.particles.splice(i, 1);
+        continue;
+      }
+      p.y += p.vy;
+      p.phase += 0.008;
+      p.x += Math.sin(p.phase) * 0.4 + p.drift;
+      p.r += 0.05;
+      const a = Math.sin(Math.PI * Math.min(1, t * 1.2)) * 0.1;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.4);
+      g.addColorStop(0, `rgba(238,233,222,${a})`);
+      g.addColorStop(1, "rgba(238,233,222,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * 3.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    prayerState.smokeRaf = requestAnimationFrame(tick);
+  };
+  prayerState.smokeRaf = requestAnimationFrame(tick);
+}
+
+function stopPrayerSmoke() {
+  if (prayerState.smokeRaf) cancelAnimationFrame(prayerState.smokeRaf);
+  prayerState.smokeRaf = 0;
+  prayerState.particles = [];
+  const cv = homeEl("prayerSmoke");
+  if (cv && typeof cv.getContext === "function") {
+    const ctx = cv.getContext("2d");
+    if (ctx) ctx.clearRect(0, 0, cv.width, cv.height);
+  }
 }
 
 function translatedSutraIds() {
@@ -10186,6 +10582,7 @@ function renderHome() {
       homeEl("homeDailySrc").textContent = "";
     }
   }
+  updatePrayerCounts();
   // 三步導覽 / 繼續閱讀卡（二擇一）
   const rec = readLastRead();
   const guideCard = homeEl("homeGuideCard");
@@ -10883,6 +11280,23 @@ function initHomeUi() {
   homeEl("homeDailyBtn")?.addEventListener("click", () => {
     const daily = pickDailySentence();
     if (daily) openSutraFromHome(daily.sutra_id, daily.fascicle, daily.sentence_id);
+  });
+  homeEl("homePrayerBtn")?.addEventListener("click", () => openPrayer());
+  homeEl("homePrayerListBtn")?.addEventListener("click", () => openPrayer(true));
+  homeEl("prayerCloseBtn")?.addEventListener("click", () => closePrayer());
+  homeEl("prayerGoBtn")?.addEventListener("click", () => runPrayerRitual());
+  homeEl("prayerListBtn")?.addEventListener("click", () => togglePrayerList());
+  homeEl("prayerKeepBtn")?.addEventListener("click", () => {
+    const stick = prayerState.current;
+    if (!stick) return;
+    keepPrayerStick(stick);
+    updatePrayerCounts();
+    const keep = homeEl("prayerKeepBtn");
+    if (keep) {
+      keep.disabled = true;
+      keep.innerHTML = UICO.lotus + "已受持";
+    }
+    if (prayerState.listOpen) togglePrayerList(true);
   });
   homeEl("homeResumeBtn")?.addEventListener("click", () => {
     const rec = readLastRead();
