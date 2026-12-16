@@ -3643,41 +3643,20 @@ mark.comm-hit {
   letter-spacing: 0.04em;
 }
 .home-sec-lg { margin-top: 16px; font-size: 14px; }
-.home-daily-btn {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: var(--text-main);
+.home-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
-.home-daily-quote {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  line-height: 1.7;
-}
-.home-daily-plain {
-  font-size: 13.5px;
-  color: var(--text-muted);
-  margin-top: 4px;
-  line-height: 1.6;
-}
-.home-daily-src {
-  font-size: 12px;
-  color: var(--accent);
-  margin-top: 6px;
-}
-.home-steps { display: flex; gap: 8px; }
 .home-step {
-  flex: 1;
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--bg-card-border);
   border-radius: 10px;
   padding: 9px 8px;
   font-size: 12.5px;
   line-height: 1.55;
+  overflow-wrap: break-word;
 }
 .home-step b { display: block; font-size: 13px; margin-bottom: 2px; }
 /* 進階功能說明連結：扁框（使用者 2026-12-16 指定上下內距小） */
@@ -3726,11 +3705,18 @@ mark.comm-hit {
 .home-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row;
   gap: 8px;
 }
 @media (max-width: 560px) {
-  .home-grid { grid-template-columns: 1fr; }
-  .home-steps { flex-direction: column; }
+  /* Ver1.86：窄版面維持三欄橫排與兩欄列優先，僅縮字級/內距不溢出 */
+  .home-steps { gap: 6px; }
+  .home-step { padding: 8px 6px; font-size: 11.5px; line-height: 1.5; }
+  .home-step b { font-size: 12px; }
+  .home-grid { gap: 6px; }
+  .home-sutra-card { padding: 8px; }
+  .home-sutra-name { font-size: 14.5px; }
+  .home-sutra-intro { font-size: 11.5px; }
 }
 .home-sutra-card {
   background: var(--bg-surface);
@@ -3740,6 +3726,8 @@ mark.comm-hit {
   cursor: pointer;
   text-align: left;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
   color: var(--text-main);
 }
 .home-sutra-card:hover { border-color: var(--accent); }
@@ -4019,12 +4007,6 @@ mark.comm-hit {
 }
 
 /* ---------- Ver1.81 祈請開示 ---------- */
-.home-prayer-today-label {
-  font-size: 12px;
-  color: var(--text-muted);
-  letter-spacing: 0.12em;
-  margin-bottom: 2px;
-}
 .home-prayer-row {
   display: flex;
   gap: 8px;
@@ -4040,83 +4022,6 @@ mark.comm-hit {
   color: #fff;
   font-size: 16px;
   font-weight: 700;
-  cursor: pointer;
-}
-.home-prayer-list-btn {
-  min-height: 44px;
-  padding: 0 14px;
-  border: 1px solid #c9a24b;
-  border-radius: 10px;
-  background: var(--bg-surface, #fffdf8);
-  color: var(--text-main);
-  font-size: 14px;
-  cursor: pointer;
-}
-/* Ver1.84：首頁受持區 */
-.home-kept-section {
-  margin-top: 14px;
-  border-top: 1px dashed #d5be92;
-  padding-top: 10px;
-}
-.home-kept-title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent, #8c5a2b);
-  margin-bottom: 8px;
-}
-.home-kept-item {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 10px 8px;
-  border-radius: 10px;
-}
-.home-kept-item + .home-kept-item {
-  border-top: 1px solid rgba(213, 190, 146, 0.45);
-}
-.home-kept-item-new {
-  animation: home-kept-flash 2.4s ease;
-}
-@keyframes home-kept-flash {
-  0% { background: rgba(201, 162, 75, 0.38); }
-  100% { background: rgba(201, 162, 75, 0); }
-}
-.home-kept-main {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-  border: none;
-  background: none;
-  padding: 0;
-  cursor: pointer;
-  color: inherit;
-}
-.home-kept-verse {
-  font-size: 16px;
-  line-height: 1.75;
-  font-weight: 600;
-}
-.home-kept-gloss {
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-.home-kept-meta {
-  font-size: 12px;
-  color: var(--accent, #8c5a2b);
-  margin-top: 3px;
-}
-.home-kept-del {
-  flex: 0 0 auto;
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid #d5be92;
-  border-radius: 8px;
-  background: var(--bg-surface, #fffdf8);
-  color: var(--text-muted);
-  font-size: 13px;
   cursor: pointer;
 }
 .prayer-view {
@@ -4318,16 +4223,6 @@ mark.comm-hit {
   cursor: pointer;
 }
 .prayer-keep:disabled { opacity: 0.7; cursor: default; }
-.prayer-list-btn {
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid rgba(232,201,138,0.55);
-  border-radius: 10px;
-  background: rgba(14,11,24,0.7);
-  color: #f3e9d2;
-  font-size: 14px;
-  cursor: pointer;
-}
 /* Ver1.83：開站第一頁出口（小字、標記今日完成後進首頁） */
 .prayer-skip {
   min-height: 40px;
@@ -4340,49 +4235,6 @@ mark.comm-hit {
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
-}
-.prayer-list-view {
-  width: 100%;
-  max-width: 460px;
-  margin-top: 14px;
-  max-height: 42vh;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  border: 1px solid rgba(232,201,138,0.4);
-  border-radius: 12px;
-  background: rgba(14,11,24,0.85);
-  padding: 8px;
-  box-sizing: border-box;
-  text-align: left;
-}
-.prayer-list-empty {
-  font-size: 13.5px;
-  color: #d9cba6;
-  line-height: 1.8;
-  padding: 10px;
-  text-align: center;
-}
-.prayer-list-item {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  border-bottom: 1px dashed rgba(232,201,138,0.25);
-  padding: 10px 8px;
-  color: #f3e9d2;
-  cursor: pointer;
-}
-.prayer-list-item:last-child { border-bottom: none; }
-.prayer-list-verse {
-  font-family: var(--font-serif);
-  font-size: 16px;
-  line-height: 1.7;
-}
-.prayer-list-meta {
-  font-size: 12px;
-  color: #c9a24b;
-  margin-top: 3px;
 }
 @-webkit-keyframes prayerFadeUp {
   from { opacity: 0; -webkit-transform: translateY(10px); transform: translateY(10px); }
