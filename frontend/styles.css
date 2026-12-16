@@ -134,6 +134,19 @@ body {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
+/* Ver1.76：頂欄版本徽章（首頁與讀經畫面共用頂欄，版本由 APP_VERSION 注入） */
+.topbar-version-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8c5a2b;
+  background: #f4ebd6;
+  border: 1px solid #d5be92;
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .search-box-wrap {
   position: relative;
 }
@@ -575,15 +588,26 @@ body {
   cursor: pointer;
 }
 
+/* Ver1.76：toast 改 body 層 fixed 浮動顯示——原住在 #appShell 內以一般區塊呈現，
+   首頁時 appShell display:none，連 position:fixed 以外的提示也一併消失
+   （首頁分享複製成功卻看不見「連結已複製」）。浮在所有畫面之上，z-index 高於 modal。 */
 .cbeta-toast {
-  margin-top: 8px;
-  padding: 8px 12px;
-  border-radius: 7px;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 1200;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 9px 14px;
+  border-radius: 10px;
   background: var(--green-kb-bg);
   border: 1px solid #b7dfc7;
   color: var(--green-kb);
   font-size: 12.5px;
   font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(60, 42, 20, 0.22);
 }
 
 .sutra-title-row h1 {
@@ -3788,4 +3812,6 @@ mark.comm-hit {
 }
 @media (max-width: 768px) {
   .reader-guide { bottom: 72px; }
+  /* Ver1.76：手機 toast 抬高避開底部導覽列 */
+  .cbeta-toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
