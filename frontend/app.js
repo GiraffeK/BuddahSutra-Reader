@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.73";
+const APP_VERSION = "Ver1.74";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -11,6 +11,18 @@ function safeLocalGet(key) {
   } catch {
     return "";
   }
+}
+
+function safeLocalSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {}
+}
+
+function safeLocalRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {}
 }
 
 const state = {
@@ -2436,6 +2448,8 @@ function updateTtsButtons() {
 
 function syncSpeakingHighlight(sentenceId) {
   ttsState.speakingSentenceId = sentenceId;
+  // Ver1.74：朗讀推進即記錄閱讀位置（節流寫入）
+  if (sentenceId) saveLastRead(sentenceId);
   document.querySelectorAll(".sentence.speaking").forEach((el) => el.classList.remove("speaking"));
   if (!sentenceId) return;
   const el = document.querySelector(`.sentence[data-sentence-id="${sentenceId}"]`);
@@ -4190,20 +4204,28 @@ async function init() {
   safe(loadBuiltinPronunciationDict);
   safe(initBopomofoUi);
   safe(initMobileUi);
+  safe(initHomeUi);
   // 非同步步驟各自防護：任一步驟在舊瀏覽器失敗時顯示該區塊的錯誤即可，
   // 不讓 init 整體 reject 而誤報「載入逾時」。
   await checkBackendAvailability().catch((e) => console.warn("backend check failed:", e));
-  await Promise.allSettled([loadLlmStatus(), loadCatalog()]);
+  await Promise.allSettled([loadLlmStatus(), loadCatalog(), loadHomeData()]);
   // 背景逐一確認已設定金鑰之 Gemini / NVIDIA 模型連線狀態（不阻塞經文載入）
   probeAllGeminiModelsInBackground().catch(() => {});
   probeAllNvidiaModelsInBackground().catch(() => {});
-  try {
-    await loadFascicle(state.currentSutraId, state.currentFascicle);
-  } catch (e) {
-    console.warn("initial fascicle load failed:", e);
-    if (els.sutraContent) {
-      els.sutraContent.innerHTML = `<div class="error-box">⚠️ 載入經文失敗：${escapeHtml(e?.message || String(e))}</div>`;
+  // Ver1.74 混合式落點：有閱讀紀錄 → 回上次經/卷/句；無紀錄或壞紀錄 → 首頁
+  const lastRead = readLastRead();
+  let resumed = false;
+  if (lastRead) {
+    try {
+      resumed = await resumeLastRead(lastRead);
+    } catch (e) {
+      console.warn("resume last read failed:", e);
+      resumed = false;
     }
+    if (!resumed) clearLastRead();
+  }
+  if (!resumed) {
+    showHome();
   }
 }
 
@@ -4682,6 +4704,9 @@ function switchSettingsMainTab(tabName = "ai") {
   if (valid === "kb") {
     updateKbModalStats();
     renderLocalDataManager();
+  }
+  if (valid === "help") {
+    mountHelpContent("settings");
   }
 }
 
@@ -6420,6 +6445,9 @@ function showCbetaToast(baseMsg, seconds = 5) {
 
 // ---------- 載入經卷 ----------
 async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options = {}) {
+  // Ver1.74：載入經文即回到閱讀畫面；引導進行中切卷/切經 → 中止引導並標完成（不卡死）
+  ensureReaderVisible();
+  if (guideState.active) finishReaderGuide(true);
   if (!options.keepAudioAliveForAutoNext) {
     stopSutraTts();
   }
@@ -6627,6 +6655,9 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
       searchDynamicCbetaCommentaries(sutraId, sutraTitleStr);
     });
   }
+
+  // Ver1.74：記錄閱讀位置（切卷時機）並在首次進閱讀畫面啟動引導
+  onFascicleLoadedForHome(sutraId, fascicle);
 }
 
 async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
@@ -7798,6 +7829,9 @@ function handleSentenceClick(sentenceId) {
   renderAnalysisPanel();
   alignCommentaryToSentence(sentenceId);
   updateMobileSentenceBar();
+  // Ver1.74：選句即記錄閱讀位置；引導第 1 步完成
+  if (state.lockedSentenceId === sentenceId) saveLastRead(sentenceId);
+  guideNotify("sentence");
 
   if (clickToTranslate && state.lockedSentenceId === sentenceId && isUntranslated) {
     triggerTranslateSentence(sentenceId, false);
@@ -9855,4 +9889,503 @@ function markAppBooted() {
     box.style.display = "none";
   }
 }
+// ==================== Ver1.74 首頁混合式改版 ====================
+const LAST_READ_KEY = "buddhasutra_last_read";
+const READER_GUIDE_DONE_KEY = "buddhasutra_reader_guide_done";
+
+const homeState = {
+  homeData: null,
+  builtinStats: null,
+  catalogDiv: "全部",
+  viewBeforeAdvanced: "home",
+  currentView: "reader",
+};
+
+const guideState = { active: false, step: 0, pendingStart: false };
+
+function homeEl(id) {
+  return document.getElementById(id);
+}
+
+async function loadHomeData() {
+  try {
+    const [homeRes, statsRes] = await Promise.all([
+      fetch(`./data/home_sutras.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" }),
+      fetch(`./data/builtin_stats.json?v=${encodeURIComponent(APP_VERSION)}`, { cache: "no-cache" }),
+    ]);
+    if (homeRes.ok) homeState.homeData = await homeRes.json();
+    if (statsRes.ok) homeState.builtinStats = await statsRes.json();
+  } catch (e) {
+    console.warn("home data load failed:", e);
+  }
+}
+
+// ---------- 閱讀位置保存 ----------
+let _lastReadSaveTimer = null;
+let _lastReadPendingId = null;
+
+function sentenceIndexInFascicle(sentenceId) {
+  let idx = 0;
+  let total = 0;
+  for (const p of state.bundle?.sutra?.paragraphs || []) {
+    for (const s of p.sentences || []) {
+      total += 1;
+      if (s.sentence_id === sentenceId) idx = total;
+    }
+  }
+  return { index: idx, total };
+}
+
+function saveLastRead(sentenceId, immediate = false) {
+  if (!sentenceId || !state.currentSutraId) return;
+  // 句必須真的存在於目前載入的卷中，避免壞紀錄寫入
+  if (!findSentenceText(sentenceId)) return;
+  _lastReadPendingId = sentenceId;
+  const flush = () => {
+    _lastReadSaveTimer = null;
+    const sid = _lastReadPendingId;
+    if (!sid || !findSentenceText(sid)) return;
+    const pos = sentenceIndexInFascicle(sid);
+    safeLocalSet(
+      LAST_READ_KEY,
+      JSON.stringify({
+        sutra_id: state.currentSutraId,
+        fascicle: state.currentFascicle,
+        sentence_id: sid,
+        sentence_index: pos.index,
+        sentence_total: pos.total,
+        updated_at: new Date().toISOString(),
+      })
+    );
+  };
+  if (immediate) {
+    if (_lastReadSaveTimer) clearTimeout(_lastReadSaveTimer);
+    flush();
+    return;
+  }
+  if (_lastReadSaveTimer) return;
+  _lastReadSaveTimer = setTimeout(flush, 500);
+}
+
+function readLastRead() {
+  try {
+    const raw = safeLocalGet(LAST_READ_KEY);
+    if (!raw) return null;
+    const rec = JSON.parse(raw);
+    if (!rec || typeof rec !== "object") return null;
+    if (!/^[A-Z]+\d+n\d+[A-Za-z]?$/.test(rec.sutra_id || "")) return null;
+    if (!Number.isInteger(rec.fascicle) || rec.fascicle < 1) return null;
+    if (typeof rec.sentence_id !== "string" || !rec.sentence_id) return null;
+    return rec;
+  } catch {
+    return null;
+  }
+}
+
+function clearLastRead() {
+  safeLocalRemove(LAST_READ_KEY);
+}
+
+async function resumeLastRead(rec) {
+  if (!findCatalogSutraMeta(rec.sutra_id)) return false;
+  await loadFascicle(rec.sutra_id, rec.fascicle, rec.sentence_id);
+  if (state.currentSutraId !== rec.sutra_id || state.currentFascicle !== rec.fascicle) return false;
+  const el = document.querySelector(`.sentence[data-sentence-id="${CSS.escape(rec.sentence_id)}"]`);
+  return Boolean(el && findSentenceText(rec.sentence_id));
+}
+
+function onFascicleLoadedForHome(sutraId, fascicle) {
+  if (state.activeSentenceId) saveLastRead(state.activeSentenceId, true);
+  maybeStartReaderGuide();
+}
+
+// ---------- 檢視切換 ----------
+function showHome() {
+  homeState.currentView = "home";
+  hideReaderGuide();
+  const home = homeEl("homeView");
+  const adv = homeEl("advancedView");
+  const shell = homeEl("appShell");
+  if (home) home.style.display = "block";
+  if (adv) adv.style.display = "none";
+  if (shell) shell.style.display = "none";
+  renderHome();
+  if (home) home.scrollTop = 0;
+}
+
+function showReader() {
+  homeState.currentView = "reader";
+  const home = homeEl("homeView");
+  const adv = homeEl("advancedView");
+  const shell = homeEl("appShell");
+  if (home) home.style.display = "none";
+  if (adv) adv.style.display = "none";
+  if (shell) shell.style.display = "";
+}
+
+function ensureReaderVisible() {
+  if (homeState.currentView !== "reader") showReader();
+}
+
+function mountHelpContent(target) {
+  const shared = homeEl("helpContentShared");
+  if (!shared) return;
+  const mount = target === "advanced" ? homeEl("advancedHelpMount") : homeEl("settingsHelpMount");
+  if (mount && shared.parentElement !== mount) mount.appendChild(shared);
+}
+
+function openAdvanced(openApiSection = false) {
+  homeState.viewBeforeAdvanced = homeState.currentView === "advanced" ? "home" : homeState.currentView;
+  homeState.currentView = "advanced";
+  hideReaderGuide();
+  mountHelpContent("advanced");
+  const home = homeEl("homeView");
+  const adv = homeEl("advancedView");
+  const shell = homeEl("appShell");
+  if (home) home.style.display = "none";
+  if (shell) shell.style.display = "none";
+  if (adv) {
+    adv.style.display = "block";
+    adv.scrollTop = 0;
+  }
+  if (openApiSection) {
+    const accs = document.querySelectorAll("#advancedHelpMount .help-acc");
+    if (accs[1]) {
+      accs[1].open = true;
+      accs[1].scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
+function closeAdvanced() {
+  if (homeState.viewBeforeAdvanced === "reader") {
+    showReader();
+  } else {
+    showHome();
+  }
+}
+
+// ---------- 首頁渲染 ----------
+function dailyHash(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  }
+  return h;
+}
+
+function pickDailySentence() {
+  const list = homeState.homeData?.daily_sentences || [];
+  if (!list.length) return null;
+  const d = new Date();
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return list[dailyHash(key) % list.length];
+}
+
+function translatedSutraIds() {
+  return new Set(Object.keys(homeState.builtinStats?.by_sutra || {}));
+}
+
+function homeSutraDisplayName(sutraId) {
+  const card = (homeState.homeData?.sutras || []).find((s) => s.sutra_id === sutraId);
+  if (card) return card.name;
+  const meta = findCatalogSutraMeta(sutraId);
+  return meta?.title || sutraId;
+}
+
+function renderHome() {
+  const data = homeState.homeData;
+  const stats = homeState.builtinStats;
+  // 每日一句
+  const daily = pickDailySentence();
+  const dq = homeEl("homeDailyQuote");
+  if (dq) {
+    if (daily) {
+      dq.textContent = daily.source_text;
+      homeEl("homeDailyPlain").textContent = daily.plain;
+      homeEl("homeDailySrc").textContent = `${daily.source_label}・點句進該經閱讀`;
+    } else {
+      dq.textContent = "每日一句載入中…";
+      homeEl("homeDailyPlain").textContent = "";
+      homeEl("homeDailySrc").textContent = "";
+    }
+  }
+  // 三步導覽 / 繼續閱讀卡（二擇一）
+  const rec = readLastRead();
+  const guideCard = homeEl("homeGuideCard");
+  const resumeCard = homeEl("homeResumeCard");
+  if (guideCard) guideCard.style.display = rec ? "none" : "block";
+  if (resumeCard) {
+    resumeCard.style.display = rec ? "flex" : "none";
+    if (rec) {
+      const pct =
+        rec.sentence_total > 0 ? Math.round(((rec.sentence_index || 0) / rec.sentence_total) * 100) : 0;
+      homeEl("homeResumeWhere").innerHTML =
+        `<b>繼續閱讀</b><br>《${escapeHtml(homeSutraDisplayName(rec.sutra_id))}》卷${rec.fascicle}` +
+        (rec.sentence_index ? `・第 ${rec.sentence_index} 句` : "") +
+        (rec.sentence_total ? `<div class="home-resume-bar"><i style="width:${pct}%"></i></div><span style="font-size:12px;color:var(--text-muted);">本卷已讀 ${pct}%</span>` : "");
+    }
+  }
+  // 已譯經典卡片
+  const title = homeEl("homeSutrasTitle");
+  if (title && stats) {
+    title.textContent = `已譯經典（${stats.sutra_count || 0} 部・${Number(stats.translation_count || 0).toLocaleString("zh-Hant")} 句）`;
+  }
+  const grid = homeEl("homeSutraGrid");
+  if (grid) {
+    grid.innerHTML = "";
+    for (const card of data?.sutras || []) {
+      const meta = findCatalogSutraMeta(card.sutra_id);
+      const fascCount = meta?.fascicle_count || 1;
+      const sentCount = stats?.by_sutra?.[card.sutra_id]?.translations || 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "home-sutra-card";
+      btn.innerHTML =
+        `<div class="home-sutra-name">${escapeHtml(card.name)}</div>` +
+        `<div class="home-sutra-meta">${escapeHtml(card.translator)}・${fascCount} 卷・${Number(sentCount).toLocaleString("zh-Hant")} 句</div>` +
+        `<div class="home-sutra-intro">${escapeHtml(card.intro)}</div>` +
+        `<span class="home-tag ${escapeHtml(card.tag_class || "mid")}">${escapeHtml(card.tag || "")}</span>`;
+      btn.addEventListener("click", () => openSutraFromHome(card.sutra_id, 1));
+      grid.appendChild(btn);
+    }
+    if (!(data?.sutras || []).length) {
+      grid.innerHTML = `<div class="home-hint">經典清單載入失敗，請重新整理頁面。</div>`;
+    }
+  }
+  renderHomeCatalog();
+}
+
+function renderHomeCatalog() {
+  const catTitle = homeEl("homeCatalogTitle");
+  const chipsWrap = homeEl("homeCatalogChips");
+  const rowsWrap = homeEl("homeCatalogRows");
+  if (!chipsWrap || !rowsWrap) return;
+  const divisions = state.catalog?.divisions || [];
+  const total = divisions.reduce((n, d) => n + (d.sutras?.length || 0), 0);
+  if (catTitle) catTitle.textContent = `大藏經目錄（${divisions.length} 部・${total.toLocaleString("zh-Hant")} 部經）`;
+  // 部別 chips
+  chipsWrap.innerHTML = "";
+  const chipNames = ["全部", ...divisions.map((d) => d.name)];
+  for (const name of chipNames) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "home-chip" + (homeState.catalogDiv === name ? " on" : "");
+    chip.textContent = name;
+    chip.addEventListener("click", () => {
+      homeState.catalogDiv = name;
+      renderHomeCatalog();
+    });
+    chipsWrap.appendChild(chip);
+  }
+  // 經目清單
+  const q = (homeEl("homeCatalogSearch")?.value || "").trim().toLowerCase();
+  const translated = translatedSutraIds();
+  const matches = [];
+  for (const div of divisions) {
+    if (homeState.catalogDiv !== "全部" && div.name !== homeState.catalogDiv) continue;
+    for (const s of div.sutras || []) {
+      if (q && !(s.title || "").toLowerCase().includes(q) && !(s.sutra_id || "").toLowerCase().includes(q)) continue;
+      matches.push(s);
+    }
+  }
+  rowsWrap.innerHTML = "";
+  const CAP = 30;
+  for (const s of matches.slice(0, CAP)) {
+    const isTranslated = translated.has(s.sutra_id);
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "home-catalog-row";
+    row.innerHTML =
+      `<span><span class="home-catalog-name">${escapeHtml(s.title)}</span>` +
+      `<div class="home-catalog-meta">${escapeHtml(s.sutra_id)}・${escapeHtml(s.translator || "")}・${s.fascicle_count || 1} 卷</div></span>` +
+      `<span class="home-tag ${isTranslated ? "start" : "cloud"}">${isTranslated ? "已譯" : "雲端原文"}</span>`;
+    row.addEventListener("click", () => {
+      openSutraFromHome(s.sutra_id, 1);
+      if (!isTranslated) {
+        showCbetaToast(`《${s.title}》尚未翻譯，正在載入 CBETA 雲端原文；可用自己的 API 金鑰逐句譯經（見進階功能說明）。`, 6);
+      }
+    });
+    rowsWrap.appendChild(row);
+  }
+  if (!matches.length) {
+    rowsWrap.innerHTML = `<div class="home-hint">查無符合的經，請換個關鍵字或部別。</div>`;
+  } else if (matches.length > CAP) {
+    const note = document.createElement("div");
+    note.className = "home-hint";
+    note.textContent = `共 ${matches.length.toLocaleString("zh-Hant")} 部，顯示前 ${CAP} 部；請用搜尋縮小範圍，或開啟完整目錄。`;
+    rowsWrap.appendChild(note);
+  }
+}
+
+function openSutraFromHome(sutraId, fascicle, sentenceId = null) {
+  showReader();
+  loadFascicle(sutraId, fascicle, sentenceId);
+}
+
+function openFullCatalogFromHome() {
+  showReader();
+  if (isMobileViewport()) {
+    toggleMobileDrawer(true);
+  } else if (els.searchInput) {
+    els.searchInput.focus();
+  }
+}
+
+// ---------- 讀經畫面首次引導 ----------
+const READER_GUIDE_STEPS = [
+  {
+    title: "第 1 步：點一句經文",
+    body: "經文每一句都可以點。試著點亮起來的這一句，右側就會出現譯文。",
+    target: () =>
+      (state.activeSentenceId &&
+        document.querySelector(`.sentence[data-sentence-id="${CSS.escape(state.activeSentenceId)}"]`)) ||
+      document.querySelector(".sentence"),
+  },
+  {
+    title: "第 2 步：看譯文",
+    body: "譯文區在這裡：白話直譯、白話口語化新譯、法義解析、名相註解，往下滑慢慢看。點一下譯文區或按「下一步」繼續。",
+    target: () => els.analysisPanel?.querySelector(".section-block") || els.analysisPanel,
+  },
+  {
+    title: "第 3 步：看古大德註疏",
+    body: "下方註疏已自動對齊你選的這一句。點註疏的大師名，可以換其他古大德的註疏來看。",
+    target: () =>
+      isMobileViewport() ? document.querySelector('[data-mobile-tab="comm"]') : els.masterPickerBtn,
+  },
+  {
+    title: "第 4 步：聽朗讀",
+    body: "點「從此句朗讀」或「朗讀」，從你選的句子開始唸，不用從頭聽。引導到此完成，之後點右上角「？」可重看。",
+    target: () => {
+      if (isMobileViewport()) {
+        const bar = homeEl("mobileSentenceBar");
+        if (bar && bar.style.display !== "none" && homeEl("mobileReadFromBtn")) return homeEl("mobileReadFromBtn");
+        return els.ttsPlayBtn;
+      }
+      if (els.readFromSentenceBtn && els.readFromSentenceBtn.style.display !== "none") return els.readFromSentenceBtn;
+      return els.ttsPlayBtn;
+    },
+  },
+];
+
+function readerGuideDone() {
+  return safeLocalGet(READER_GUIDE_DONE_KEY) === "1";
+}
+
+function clearGuideSpots() {
+  document.querySelectorAll(".guide-spot").forEach((el) => el.classList.remove("guide-spot"));
+}
+
+function hideReaderGuide() {
+  guideState.active = false;
+  clearGuideSpots();
+  const card = homeEl("readerGuide");
+  if (card) card.style.display = "none";
+}
+
+function finishReaderGuide(markDone) {
+  hideReaderGuide();
+  guideState.pendingStart = false;
+  if (markDone) safeLocalSet(READER_GUIDE_DONE_KEY, "1");
+}
+
+function renderReaderGuideStep() {
+  clearGuideSpots();
+  const step = READER_GUIDE_STEPS[guideState.step];
+  const card = homeEl("readerGuide");
+  if (!step || !card) return;
+  card.style.display = "block";
+  homeEl("readerGuideTitle").textContent = step.title;
+  homeEl("readerGuideBody").textContent = step.body;
+  const dots = homeEl("readerGuideDots");
+  dots.innerHTML = "";
+  READER_GUIDE_STEPS.forEach((_, i) => {
+    const s = document.createElement("span");
+    if (i === guideState.step) s.className = "on";
+    dots.appendChild(s);
+  });
+  const target = step.target();
+  if (target) {
+    target.classList.add("guide-spot");
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function advanceReaderGuide() {
+  guideState.step += 1;
+  if (guideState.step >= READER_GUIDE_STEPS.length) {
+    finishReaderGuide(true);
+    showCbetaToast("✅ 引導完成！之後點任何一句都能看譯文與註疏；想重看引導點右上角「？」。", 5);
+    return;
+  }
+  renderReaderGuideStep();
+}
+
+function guideNotify(kind) {
+  if (!guideState.active) return;
+  if (guideState.step === 0 && kind === "sentence") advanceReaderGuide();
+  else if (guideState.step === 1 && kind === "panel") advanceReaderGuide();
+  else if (guideState.step === 2 && kind === "comm") advanceReaderGuide();
+  else if (guideState.step === 3 && kind === "read") advanceReaderGuide();
+}
+
+function startReaderGuide() {
+  guideState.active = true;
+  guideState.step = 0;
+  guideState.pendingStart = false;
+  renderReaderGuideStep();
+}
+
+function maybeStartReaderGuide() {
+  if (homeState.currentView !== "reader") return;
+  if (guideState.pendingStart) {
+    startReaderGuide();
+    return;
+  }
+  if (!readerGuideDone() && !guideState.active) startReaderGuide();
+}
+
+function replayReaderGuide() {
+  if (homeState.currentView === "reader" && state.bundle) {
+    startReaderGuide();
+    return;
+  }
+  guideState.pendingStart = true;
+  const rec = readLastRead();
+  if (rec) {
+    openSutraFromHome(rec.sutra_id, rec.fascicle, rec.sentence_id);
+  } else {
+    openSutraFromHome("T08n0251", 1);
+  }
+}
+
+// ---------- 首頁 UI 綁定 ----------
+function initHomeUi() {
+  homeEl("homeNavBtn")?.addEventListener("click", () => showHome());
+  homeEl("guideReplayBtn")?.addEventListener("click", () => replayReaderGuide());
+  homeEl("advancedNavBtn")?.addEventListener("click", () => openAdvanced());
+  homeEl("homeAdvLink")?.addEventListener("click", () => openAdvanced());
+  homeEl("homeAdvApiLink")?.addEventListener("click", () => openAdvanced(true));
+  homeEl("advancedBackBtn")?.addEventListener("click", () => closeAdvanced());
+  homeEl("homeDailyBtn")?.addEventListener("click", () => {
+    const daily = pickDailySentence();
+    if (daily) openSutraFromHome(daily.sutra_id, daily.fascicle, daily.sentence_id);
+  });
+  homeEl("homeResumeBtn")?.addEventListener("click", () => {
+    const rec = readLastRead();
+    if (rec) openSutraFromHome(rec.sutra_id, rec.fascicle, rec.sentence_id);
+  });
+  homeEl("homeCatalogSearch")?.addEventListener("input", () => renderHomeCatalog());
+  homeEl("homeCatalogMoreBtn")?.addEventListener("click", () => openFullCatalogFromHome());
+  homeEl("readerGuideSkipBtn")?.addEventListener("click", () => finishReaderGuide(true));
+  homeEl("readerGuideNextBtn")?.addEventListener("click", () => advanceReaderGuide());
+  // 引導推進掛鉤（與既有 handler 並存，互不干擾）
+  els.analysisPanel?.addEventListener("click", () => guideNotify("panel"));
+  els.masterPickerBtn?.addEventListener("click", () => guideNotify("comm"));
+  document.querySelector('[data-mobile-tab="comm"]')?.addEventListener("click", () => guideNotify("comm"));
+  els.readFromSentenceBtn?.addEventListener("click", () => guideNotify("read"));
+  els.ttsPlayBtn?.addEventListener("click", () => guideNotify("read"));
+  homeEl("mobileReadFromBtn")?.addEventListener("click", () => guideNotify("read"));
+}
+
 init().then(markAppBooted).catch((e) => { console.warn("init failed:", e); markAppBooted(); });
