@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.86";
+const APP_VERSION = "Ver1.87";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -10186,8 +10186,10 @@ function fortuneSticks() {
 }
 
 // ---------- Ver1.81 祈請開示 ----------
-// Ver1.86：受持不再記錄/顯示清單——受持後直接進入該句讀經頁；舊受持收藏於首次載入一次性清除（見 init）
+// Ver1.87：受持後回首頁，框1 以每日一句風格顯示今日受持句（不做清單/筆數/歷史；僅存今日受持句供同日顯示，跨日失效）
+// Ver1.86 舊受持收藏於首次載入一次性清除（見 init），勿回寫清單式記錄
 const PRAYER_GATE_KEY = "buddhasutra_prayer_gate_date";
+const PRAYER_TODAY_KEPT_KEY = "buddhasutra_today_kept";
 // Ver1.83：祈請頁為開站第一頁——每天第一次開站先祈請，受持或「直接進入讀經」後標記今日完成
 function prayerTodayKey() {
   const d = new Date();
@@ -10203,6 +10205,35 @@ function prayerTodayStick() {
   const sticks = fortuneSticks();
   if (!sticks.length) return null;
   return sticks[dailyHash(prayerTodayKey()) % sticks.length];
+}
+function readTodayKeptStick() {
+  try {
+    const obj = JSON.parse(safeLocalGet(PRAYER_TODAY_KEPT_KEY) || "null");
+    if (!obj || obj.date !== prayerTodayKey()) return null; // 隔日重置回今日一句
+    if (!obj.sutra_id || !obj.sentence_id || !obj.source_text) return null;
+    return obj;
+  } catch {
+    return null;
+  }
+}
+function saveTodayKeptStick(stick) {
+  safeLocalSet(
+    PRAYER_TODAY_KEPT_KEY,
+    JSON.stringify({
+      date: prayerTodayKey(),
+      stick_no: stick.stick_no,
+      sutra_id: stick.sutra_id,
+      sutra_name: stick.sutra_name,
+      fascicle: stick.fascicle,
+      sentence_id: stick.sentence_id,
+      source_text: stick.source_text,
+      hint: stick.hint,
+    })
+  );
+}
+// 框1 顯示句：今日已受持→受持句；尚未受持→今日一句（日期定支）
+function frame1Stick() {
+  return readTodayKeptStick() || prayerTodayStick();
 }
 const PRAYER_GRADE_WEIGHTS = [
   { grade: "中籤", weight: 0.5 },
@@ -10548,8 +10579,24 @@ function homeSutraDisplayName(sutraId) {
 function renderHome() {
   const data = homeState.homeData;
   const stats = homeState.builtinStats;
-  // Ver1.86：首頁不再主動顯示今日一句與受持經句，祈請卡只留「合掌祈請」入口
-  // 三步導覽 / 繼續閱讀卡（二擇一）
+  // Ver1.87：框1 以原本每日一句風格顯示——今日尚未受持顯示今日一句，受持後顯示今日受持句（隔日重置）
+  const kept = readTodayKeptStick();
+  const frame1 = kept || prayerTodayStick();
+  const frame1Label = homeEl("homeFrame1Label");
+  if (frame1Label) frame1Label.textContent = kept ? "今日受持" : "今日一句";
+  const dq = homeEl("homeDailyQuote");
+  if (dq) {
+    if (frame1) {
+      dq.textContent = frame1.source_text;
+      homeEl("homeDailyPlain").textContent = frame1.hint || "";
+      homeEl("homeDailySrc").textContent = `《${frame1.sutra_name}》・點句進該經閱讀`;
+    } else {
+      dq.textContent = "每日一句載入中…";
+      homeEl("homeDailyPlain").textContent = "";
+      homeEl("homeDailySrc").textContent = "";
+    }
+  }
+  // 三步導覽 / 繼續閱讀卡（二擇一）：導引僅第一次（無進度）顯示（使用者 2026-12-16 19:08 拍板維持）
   const rec = readLastRead();
   const guideCard = homeEl("homeGuideCard");
   const resumeCard = homeEl("homeResumeCard");
@@ -11244,16 +11291,21 @@ function initHomeUi() {
   homeEl("homeAdvApiLink")?.addEventListener("click", () => openAdvanced(true));
   homeEl("advancedBackBtn")?.addEventListener("click", () => closeAdvanced());
   homeEl("homePrayerBtn")?.addEventListener("click", () => openPrayer());
+  homeEl("homeDailyBtn")?.addEventListener("click", () => {
+    const s = frame1Stick();
+    if (s) openSutraFromHome(s.sutra_id, s.fascicle, s.sentence_id);
+  });
   homeEl("prayerCloseBtn")?.addEventListener("click", () => closePrayer());
   homeEl("prayerGoBtn")?.addEventListener("click", () => runPrayerRitual());
   homeEl("prayerKeepBtn")?.addEventListener("click", () => {
     const stick = prayerState.current;
     if (!stick) return;
-    // Ver1.86：受持不記錄、不顯示清單——標記今日 gate 後直接進入該句讀經頁（進句即是回應，不打擾閱讀）
+    // Ver1.87：受持後回首頁——標記今日 gate、存今日受持句，框1 以每日一句風格顯示該句（不跳讀經頁、不做清單）
     markPrayerGateDone();
+    saveTodayKeptStick(stick);
     prayerState.gateMode = false;
     closePrayer();
-    openSutraFromHome(stick.sutra_id, stick.fascicle, stick.sentence_id);
+    showHome();
   });
   homeEl("prayerSkipBtn")?.addEventListener("click", () => finishPrayerGate());
   homeEl("homeResumeBtn")?.addEventListener("click", () => {
