@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=Ver1.76" />
+  <link rel="stylesheet" href="./styles.css?v=Ver1.77" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -19,7 +19,7 @@
       <span class="brand-icon">🪷</span>
       <span class="brand-title">大正新脩大藏經・AI 翻譯與古大德註疏</span>
       <span id="mobileBrandSutraTitle" class="mobile-brand-sutra">大正新脩大藏經</span>
-      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.76</span>
+      <span id="topbarVersionBadge" class="topbar-version-badge" title="目前版本">Ver1.77</span>
       <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
       <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫">⚙️</button>
       <button id="homeNavBtn" type="button" class="home-nav-btn" aria-label="回首頁" title="回首頁">⌂</button>
@@ -311,7 +311,7 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.76</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.77</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
@@ -513,7 +513,7 @@
         <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
           <div id="settingsHelpMount">
           <div id="helpContentShared">
-          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.76）</h4>
+          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.77）</h4>
           <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
             點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
           </p>
@@ -771,6 +771,58 @@
     }, 8000);
   </script>
   <div id="bootErrorBox" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;white-space:pre-wrap;box-shadow:0 4px 18px rgba(0,0,0,.35);"></div>
+  <!-- 未譯經 API 金鑰導引（Ver1.77：開啟未譯經且無可用金鑰時，原文下方說明卡＋四步導引。
+       與 readerGuide/toast 同住 body 層 fixed，避免被 #appShell 隱藏狀態連帶藏掉） -->
+  <div id="apiKeyNoticeCard" class="apikey-notice" style="display:none;" role="dialog" aria-label="未譯經說明">
+    <div class="apikey-notice-title">這部經還沒有譯文</div>
+    <div class="apikey-notice-body">你可以只讀原文；想看白話與法義，需要用你自己的免費 AI 金鑰逐句譯經（約 2 分鐘設定，之後點哪句譯哪句）。已譯好的 9 部經典不用金鑰就能看。</div>
+    <div class="apikey-notice-row">
+      <button type="button" id="apiKeyNoticeSetupBtn" class="apikey-btn-primary">設定我的 AI 金鑰 →</button>
+      <button type="button" id="apiKeyNoticeReadOnlyBtn" class="apikey-btn-ghost">先只讀原文</button>
+    </div>
+  </div>
+
+  <div id="apiKeyGuideModal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card apikey-guide-card" role="dialog" aria-label="設定 AI 金鑰導引">
+      <div class="modal-header">
+        <h3>🔑 設定 AI 金鑰（免費，約 2 分鐘）</h3>
+        <button type="button" id="apiKeyGuideCloseBtn" class="modal-close-btn" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">金鑰只存在你這台裝置的瀏覽器裡，不會上傳。設定完成後，未譯的經也能點一句譯一句。</p>
+        <div class="apikey-provider-row">
+          <button type="button" id="apiKeyGuideTabGemini" class="apikey-provider-btn active">✨ Gemini（推薦）</button>
+          <button type="button" id="apiKeyGuideTabNvidia" class="apikey-provider-btn">🟢 NVIDIA NIM</button>
+        </div>
+        <div class="apikey-steps">
+          <div class="apikey-step" id="apiKeyStep1">
+            <b>第 1 步：前往申請</b>
+            <span id="apiKeyStep1Text">點下方按鈕開啟 Google AI Studio，用 Google 帳號登入（免費、不用信用卡）。</span>
+            <div class="apikey-step-act"><a id="apiKeyGuideApplyLink" class="apikey-btn-primary apikey-link-btn" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">開啟 Google AI Studio ↗</a></div>
+          </div>
+          <div class="apikey-step" id="apiKeyStep2">
+            <b>第 2 步：建立金鑰</b>
+            <span id="apiKeyStep2Text">在 AI Studio 點「Create API key」，複製 AIzaSy 開頭的那串金鑰。</span>
+            <div class="apikey-step-act"><button type="button" id="apiKeyGuideCopiedBtn" class="apikey-btn-primary" style="display:none;">我複製好了，下一步</button></div>
+          </div>
+          <div class="apikey-step" id="apiKeyStep3">
+            <b>第 3 步：貼回這裡</b>
+            <span>把金鑰貼進下方欄位，系統會自動驗證。</span>
+            <input id="apiKeyGuideInput" class="apikey-guide-input" type="text" autocomplete="off" spellcheck="false" placeholder="貼上 AIzaSy 開頭的金鑰…" />
+            <div id="apiKeyGuideStatus" class="apikey-guide-status" style="display:none;"></div>
+            <div class="apikey-step-act"><button type="button" id="apiKeyGuideRetryBtn" class="apikey-btn-primary" style="display:none;">重新驗證</button></div>
+          </div>
+          <div class="apikey-step" id="apiKeyStep4">
+            <b>第 4 步：開始譯經</b>
+            <span id="apiKeyStep4Text">驗證通過後，點任何一句就能看 AI 譯文。</span>
+            <div class="apikey-step-act"><button type="button" id="apiKeyGuideDoneBtn" class="apikey-btn-primary" style="display:none;">開始譯經</button></div>
+          </div>
+        </div>
+        <div class="apikey-guide-skiprow"><button type="button" id="apiKeyGuideSkipBtn" class="apikey-guide-skip">先不要，我只讀原文</button></div>
+      </div>
+    </div>
+  </div>
+
   <!-- 讀經畫面首次引導（Ver1.74：四步做中學，可跳過，右上角「？」重看） -->
   <div id="readerGuide" class="reader-guide" style="display:none;" role="dialog" aria-label="讀經引導">
     <div class="reader-guide-title" id="readerGuideTitle"></div>
@@ -788,6 +840,6 @@
        首頁時 appShell display:none 連提示一併消失，首頁分享複製成功卻看不見提示） -->
   <div id="cbetaToast" class="cbeta-toast" style="display:none;" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=Ver1.76"></script>
+  <script src="./app.js?v=Ver1.77"></script>
 </body>
 </html>

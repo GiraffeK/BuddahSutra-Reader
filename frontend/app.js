@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.76";
+const APP_VERSION = "Ver1.77";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -8555,13 +8555,11 @@ function openBatchTranslateModal() {
   if (!state.isBackendAvailable) {
     const chosenProvider = els.providerSelect?.value || "gemini";
     if (chosenProvider === "nvidia" && !state.nvidiaApiKey) {
-      openByokModal("nvidia");
-      showNvidiaStatus("請先輸入您的個人 NVIDIA API Key（nvapi-...）即可啟動 AI 連續譯經！", "err");
+      openApiKeyGuide("nvidia");
       return;
     }
     if (chosenProvider !== "nvidia" && !state.userApiKey) {
-      openByokModal("gemini");
-      showByokStatus("請先輸入您的個人 Gemini API Key 即可啟動 AI 連續譯經！", "err");
+      openApiKeyGuide("gemini");
       return;
     }
   }
@@ -9218,15 +9216,14 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
       if (chosenProvider === "nvidia") {
         if (!state.nvidiaApiKey) {
           for (const sid of uniqueIds) state.translatingSet.delete(sid);
-          openByokModal("nvidia");
-          showNvidiaStatus("請先輸入您的個人 NVIDIA API Key（nvapi-...）即可開啟白話翻譯！", "err");
+          // Ver1.77：無金鑰點句譯經 → 開四步金鑰導引（取代直接開設定頁），設定完自動譯此句
+          openApiKeyGuide("nvidia", state.activeSentenceId);
           renderAnalysisPanel();
           return { ok: false, authMissing: true, translatedCount: 0, failedIds: uniqueIds };
         }
       } else if (!state.userApiKey) {
         for (const sid of uniqueIds) state.translatingSet.delete(sid);
-        openByokModal("gemini");
-        showByokStatus("請先輸入您的個人 Gemini API Key 即可開啟白話翻譯！", "err");
+        openApiKeyGuide("gemini", state.activeSentenceId);
         renderAnalysisPanel();
         return { ok: false, authMissing: true, translatedCount: 0, failedIds: uniqueIds };
       }
@@ -9347,6 +9344,7 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
 
     updateKbStats();
     syncSentenceHighlight();
+    apiKeyGuideState.keyProblem = "";
   } catch (err) {
     if ((err?.name === "AbortError" || signal?.aborted) && !ownTimedOut) {
       wasAborted = true;
@@ -9355,6 +9353,8 @@ async function triggerTranslateSentenceGroup(sentenceIds, forceRefresh = false, 
       errorMsg = ownTimedOut
         ? `AI 回應逾時（等待超過 ${Math.round(MANUAL_TRANSLATE_TIMEOUT_MS / 1000)} 秒），已中斷本次請求；可再點擊經句重試，或改用較快的模型。`
         : err?.message || String(err);
+      // Ver1.77：金鑰失效（401/429）分類記錄，譯文區顯示重新設定入口
+      apiKeyGuideState.keyProblem = classifyApiKeyProblem(errorMsg);
       failedIds = uniqueIds.filter((sid) => !savedIds.includes(sid));
     }
   } finally {
@@ -9452,14 +9452,12 @@ async function triggerTranslateCommentaryPara(para, btnEl, forceRefresh = false)
       const isNv = chosenProvider === "nvidia";
       if (isNv && !state.nvidiaApiKey) {
         btnEl.textContent = "✨ AI 白話導讀";
-        openByokModal("nvidia");
-        showNvidiaStatus("請先輸入您的個人 NVIDIA API Key（nvapi-...）即可開啟註疏導讀！", "err");
+        openApiKeyGuide("nvidia");
         return;
       }
       if (!isNv && !state.userApiKey) {
         btnEl.textContent = "✨ AI 白話導讀";
-        openByokModal("gemini");
-        showByokStatus("請先輸入您的個人 Gemini API Key 即可開啟註疏導讀！", "err");
+        openApiKeyGuide("gemini");
         return;
       }
 
@@ -9791,9 +9789,25 @@ function renderAnalysisPanel(errorMsg = null) {
     `;
   } else {
     const engName = getRetranslateEngineLabel();
-    const actionHint = els.autoHoverTranslate.checked
-      ? `游標停留 0.5 秒將自動由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫。`
-      : `請直接<strong>點擊左側經句</strong>，即由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫（或勾選頂部「游標停留自動 AI 翻譯」）。`;
+    // Ver1.77：無可用金鑰 → 譯文區保留「設定金鑰後可譯此句」入口；金鑰失效（401/429）→ 重新設定入口
+    const keyProblem = classifyApiKeyProblem(errorMsg) || apiKeyGuideState.keyProblem;
+    const noUsableKey = !hasUsableApiKey();
+    let actionHint;
+    if (noUsableKey) {
+      actionHint =
+        keyProblem === "quota"
+          ? `目前金鑰免費配額已滿（429），配額重置後即可譯經，或重新設定金鑰。` +
+            `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">🔑 重新設定金鑰</button>`
+          : keyProblem === "auth"
+            ? `目前金鑰似乎失效（401/403），請重新設定後再譯此句。` +
+              `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">🔑 重新設定金鑰</button>`
+            : `設定你自己的免費 AI 金鑰後，就能點一句譯一句（約 2 分鐘）。` +
+              `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">🔑 設定金鑰後可譯此句</button>`;
+    } else {
+      actionHint = els.autoHoverTranslate.checked
+        ? `游標停留 0.5 秒將自動由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫。`
+        : `請直接<strong>點擊左側經句</strong>，即由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫（或勾選頂部「游標停留自動 AI 翻譯」）。`;
+    }
     const guideHtml = buildPreloadedGuideHtml(sid, true);
     if (guideHtml) {
       aiBodyHtml = `
@@ -9831,6 +9845,8 @@ function renderAnalysisPanel(errorMsg = null) {
   if (retranslateBtn) {
     retranslateBtn.addEventListener("click", () => triggerTranslateSentence(sid, true));
   }
+  // Ver1.77：譯文區金鑰入口 → 開四步導引（設定完成後自動譯此句）
+  document.getElementById("apiKeyGuideEntryBtn")?.addEventListener("click", () => openApiKeyGuide(null, sid));
   document.getElementById("aiReasoningDetails")?.addEventListener("toggle", (ev) => {
     aiReasoningOpen = ev.currentTarget.open;
   });
@@ -10039,12 +10055,16 @@ async function resumeLastRead(rec) {
 function onFascicleLoadedForHome(sutraId, fascicle) {
   if (state.activeSentenceId) saveLastRead(state.activeSentenceId, true);
   maybeStartReaderGuide();
+  // Ver1.77：未譯經且無可用金鑰 → 說明卡（讀經引導進行中則由 finishReaderGuide 補顯示）
+  maybeShowApiKeyNotice();
 }
 
 // ---------- 檢視切換 ----------
 function showHome() {
   homeState.currentView = "home";
   hideReaderGuide();
+  hideApiKeyNotice();
+  closeApiKeyGuide();
   toggleMobileDrawer(false);
   const home = homeEl("homeView");
   const adv = homeEl("advancedView");
@@ -10081,6 +10101,8 @@ function openAdvanced(openApiSection = false) {
   homeState.viewBeforeAdvanced = homeState.currentView === "advanced" ? "home" : homeState.currentView;
   homeState.currentView = "advanced";
   hideReaderGuide();
+  hideApiKeyNotice();
+  closeApiKeyGuide();
   toggleMobileDrawer(false);
   mountHelpContent("advanced");
   const home = homeEl("homeView");
@@ -10331,6 +10353,8 @@ function finishReaderGuide(markDone) {
   hideReaderGuide();
   guideState.pendingStart = false;
   if (markDone) safeLocalSet(READER_GUIDE_DONE_KEY, "1");
+  // Ver1.77：讀經引導結束後，若為未譯經且無金鑰，接著顯示金鑰說明卡
+  maybeShowApiKeyNotice();
 }
 
 function renderReaderGuideStep() {
@@ -10401,6 +10425,302 @@ function replayReaderGuide() {
   } else {
     openSutraFromHome("T08n0251", 1);
   }
+}
+
+// ---------- 未譯經 API 金鑰導引（Ver1.77） ----------
+// 開啟未譯經（雲端原文）且本機無可用金鑰 → 原文下方說明卡；
+// 導引四步：前往申請 → 建立金鑰 → 貼回自動驗證（沿用既有模型檢測）→ 開始譯經。
+// 金鑰只存本機（既有 byok 儲存 buddhasutra_gemini_api_key / buddhasutra_nvidia_api_key），不上傳。
+const APIKEY_GUIDE_DONE_KEY = "buddhasutra_apikey_guide_done";
+
+const apiKeyGuideState = {
+  step: 1,
+  provider: "gemini",
+  validating: false,
+  validateTimer: null,
+  pendingSentenceId: null,
+  keyProblem: "", // "" | "auth" | "quota"（譯經錯誤分類，供譯文區重新設定入口）
+  dismissedSutras: new Set(), // 本次開啟期間選「只讀原文」的經（換經再提示）
+};
+
+const APIKEY_GUIDE_PROVIDERS = {
+  gemini: {
+    applyUrl: "https://aistudio.google.com/app/apikey",
+    applyLabel: "開啟 Google AI Studio ↗",
+    step1Text: "點下方按鈕開啟 Google AI Studio，用 Google 帳號登入（免費、不用信用卡）。",
+    step2Text: "在 AI Studio 點「Create API key」，複製 AIzaSy 開頭的那串金鑰。",
+    placeholder: "貼上 AIzaSy 開頭的金鑰…",
+    keyPrefix: "AIzaSy",
+    prefixHint: "Gemini 金鑰通常以 AIzaSy 開頭，請確認複製完整。",
+  },
+  nvidia: {
+    applyUrl: "https://build.nvidia.com/settings/api-keys",
+    applyLabel: "開啟 NVIDIA Build ↗",
+    step1Text: "點下方按鈕開啟 NVIDIA Build，註冊/登入 NVIDIA 帳號（免費額度，不用信用卡）。",
+    step2Text: "在 API Keys 頁點「Generate API Key」，複製 nvapi- 開頭的那串金鑰。",
+    placeholder: "貼上 nvapi- 開頭的金鑰…",
+    keyPrefix: "nvapi-",
+    prefixHint: "NVIDIA 金鑰通常以 nvapi- 開頭，請確認複製完整。",
+  },
+};
+
+function apiKeyGuideDone() {
+  return safeLocalGet(APIKEY_GUIDE_DONE_KEY) === "1";
+}
+
+// 探測結果全為 auth_error → 金鑰視為無效（未探測過則不下結論）
+function probeResultsAllAuthError(results) {
+  const vals = Object.values(results || {}).filter((r) => r && r.status && r.status !== "checking");
+  return vals.length > 0 && vals.every((r) => r.status === "auth_error");
+}
+
+function hasUsableApiKey() {
+  if (state.isBackendAvailable && (state.llmStatus?.gemini?.configured || state.llmStatus?.nvidia?.configured)) {
+    return true;
+  }
+  if (state.userApiKey && !probeResultsAllAuthError(state.modelProbeResults)) return true;
+  if (state.nvidiaApiKey && !probeResultsAllAuthError(state.nvidiaProbeResults)) return true;
+  return false;
+}
+
+function isUntranslatedSutra(sutraId) {
+  if (!sutraId) return false;
+  if (PRELOADED_CANON_TRANSLATION_DIRS[sutraId]) return false;
+  if (translatedSutraIds().has(sutraId)) return false;
+  return true;
+}
+
+function hideApiKeyNotice() {
+  const card = homeEl("apiKeyNoticeCard");
+  if (card) card.style.display = "none";
+}
+
+function closeApiKeyGuide() {
+  const modal = homeEl("apiKeyGuideModal");
+  if (modal) modal.style.display = "none";
+  if (apiKeyGuideState.validateTimer) {
+    clearTimeout(apiKeyGuideState.validateTimer);
+    apiKeyGuideState.validateTimer = null;
+  }
+}
+
+// 未譯經 + 無可用金鑰 → 說明卡（讀經引導進行中先讓路，引導結束後再顯示）
+function maybeShowApiKeyNotice() {
+  if (homeState.currentView !== "reader") return;
+  if (guideState.active) return;
+  const modal = homeEl("apiKeyGuideModal");
+  if (modal && modal.style.display !== "none") return;
+  if (!isUntranslatedSutra(state.currentSutraId)) return;
+  if (hasUsableApiKey()) return;
+  if (apiKeyGuideState.dismissedSutras.has(state.currentSutraId)) return;
+  const card = homeEl("apiKeyNoticeCard");
+  if (card) card.style.display = "block";
+}
+
+function setApiKeyGuideProvider(provider) {
+  apiKeyGuideState.provider = provider === "nvidia" ? "nvidia" : "gemini";
+  const cfg = APIKEY_GUIDE_PROVIDERS[apiKeyGuideState.provider];
+  homeEl("apiKeyGuideTabGemini")?.classList.toggle("active", apiKeyGuideState.provider === "gemini");
+  homeEl("apiKeyGuideTabNvidia")?.classList.toggle("active", apiKeyGuideState.provider === "nvidia");
+  const link = homeEl("apiKeyGuideApplyLink");
+  if (link) {
+    link.href = cfg.applyUrl;
+    link.textContent = cfg.applyLabel;
+  }
+  const s1 = homeEl("apiKeyStep1Text");
+  if (s1) s1.textContent = cfg.step1Text;
+  const s2 = homeEl("apiKeyStep2Text");
+  if (s2) s2.textContent = cfg.step2Text;
+  const input = homeEl("apiKeyGuideInput");
+  if (input) input.placeholder = cfg.placeholder;
+}
+
+function renderApiKeyGuideStep() {
+  for (let i = 1; i <= 4; i++) {
+    const el = homeEl(`apiKeyStep${i}`);
+    if (!el) continue;
+    el.classList.toggle("active", i === apiKeyGuideState.step);
+    el.classList.toggle("done", i < apiKeyGuideState.step);
+  }
+  const copiedBtn = homeEl("apiKeyGuideCopiedBtn");
+  if (copiedBtn) copiedBtn.style.display = apiKeyGuideState.step >= 2 ? "inline-block" : "none";
+  const input = homeEl("apiKeyGuideInput");
+  if (input) input.classList.toggle("guide-spot", apiKeyGuideState.step === 3);
+}
+
+function setApiKeyGuideStatus(msg, tone = "") {
+  const el = homeEl("apiKeyGuideStatus");
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `apikey-guide-status ${tone}`.trim();
+  el.style.display = msg ? "block" : "none";
+}
+
+function openApiKeyGuide(provider = null, pendingSentenceId = null) {
+  const modal = homeEl("apiKeyGuideModal");
+  if (!modal) {
+    openByokModal(provider === "nvidia" ? "nvidia" : "gemini");
+    return;
+  }
+  hideApiKeyNotice();
+  apiKeyGuideState.pendingSentenceId = pendingSentenceId || state.activeSentenceId || null;
+  apiKeyGuideState.step = 1;
+  apiKeyGuideState.validating = false;
+  setApiKeyGuideProvider(provider || (els.providerSelect?.value === "nvidia" ? "nvidia" : "gemini"));
+  const input = homeEl("apiKeyGuideInput");
+  if (input) input.value = "";
+  setApiKeyGuideStatus("");
+  const retryBtn = homeEl("apiKeyGuideRetryBtn");
+  if (retryBtn) retryBtn.style.display = "none";
+  const doneBtn = homeEl("apiKeyGuideDoneBtn");
+  if (doneBtn) doneBtn.style.display = "none";
+  modal.style.display = "flex";
+  renderApiKeyGuideStep();
+}
+
+function persistGuideApiKey(provider, key) {
+  // 寫入既有設定儲存（與設定頁儲存按鈕同一路徑），並同步設定頁欄位
+  if (provider === "nvidia") {
+    state.nvidiaApiKey = key;
+    safeLocalSet("buddhasutra_nvidia_api_key", key);
+    if (els.nvidiaApiKeyInput) els.nvidiaApiKeyInput.value = key;
+    probeAllNvidiaModelsInBackground({ force: true }).catch(() => {});
+  } else {
+    state.userApiKey = key;
+    safeLocalSet("buddhasutra_gemini_api_key", key);
+    if (els.byokApiKeyInput) els.byokApiKeyInput.value = key;
+    probeAllGeminiModelsInBackground({ force: true }).catch(() => {});
+  }
+  apiKeyGuideState.keyProblem = "";
+  updateLlmBadge();
+}
+
+function finishApiKeyGuide() {
+  safeLocalSet(APIKEY_GUIDE_DONE_KEY, "1");
+  closeApiKeyGuide();
+  hideApiKeyNotice();
+  renderAnalysisPanel();
+  showCbetaToast("✅ 金鑰設定完成！點任何一句就能看 AI 譯文。", 5);
+  const pending = apiKeyGuideState.pendingSentenceId;
+  apiKeyGuideState.pendingSentenceId = null;
+  if (pending && pending === state.activeSentenceId && !state.bundle?.translations?.[pending]) {
+    triggerTranslateSentence(pending, false);
+  }
+}
+
+async function validateGuideApiKey() {
+  if (apiKeyGuideState.validating) return;
+  const input = homeEl("apiKeyGuideInput");
+  const key = (input?.value || "").trim();
+  const provider = apiKeyGuideState.provider;
+  const cfg = APIKEY_GUIDE_PROVIDERS[provider];
+  const retryBtn = homeEl("apiKeyGuideRetryBtn");
+  if (key.length < 8) {
+    setApiKeyGuideStatus("金鑰太短，請確認已完整貼上。", "err");
+    if (retryBtn) retryBtn.style.display = "inline-block";
+    return;
+  }
+  apiKeyGuideState.validating = true;
+  setApiKeyGuideStatus("⏳ 驗證金鑰中…", "");
+  if (retryBtn) retryBtn.style.display = "none";
+  let res;
+  try {
+    res =
+      provider === "nvidia"
+        ? await probeSingleNvidiaModel(state.nvidiaModel, key)
+        : await probeSingleGeminiModel(state.userModel, key);
+  } catch (err) {
+    res = { ok: false, status: "error", message: err?.message || String(err) };
+  }
+  apiKeyGuideState.validating = false;
+
+  if (res.ok || res.status === "quota") {
+    // quota = 金鑰有效但免費配額已滿：照樣存金鑰完成導引，文案提醒
+    persistGuideApiKey(provider, key);
+    apiKeyGuideState.step = 4;
+    renderApiKeyGuideStep();
+    const s4 = homeEl("apiKeyStep4Text");
+    if (s4) {
+      s4.textContent =
+        res.status === "quota"
+          ? "金鑰有效！但目前免費配額已滿（429），配額重置後即可譯經；也可稍後在設定切換模型。"
+          : "驗證通過！點任何一句就能看 AI 譯文。";
+    }
+    setApiKeyGuideStatus(res.status === "quota" ? "✅ 金鑰有效（配額已滿，稍後可譯）" : "✅ 金鑰驗證通過，模型可用", "ok");
+    const doneBtn = homeEl("apiKeyGuideDoneBtn");
+    if (doneBtn) doneBtn.style.display = "inline-block";
+    return;
+  }
+
+  // 失敗：給具體原因＋重試，不卡死（欄位保持可編輯）
+  let reason;
+  if (res.status === "auth_error") {
+    reason = `❌ 金鑰無效：${cfg.prefixHint}`;
+  } else if (res.status === "forbidden") {
+    reason = "❌ 金鑰無存取權限（403）：請確認該金鑰已啟用對應 API，或重新建立一把。";
+  } else if (res.status === "timeout") {
+    reason = "❌ 連線逾時：網路可能不穩，請按「重新驗證」再試一次。";
+  } else if (res.status === "not_found") {
+    reason = "❌ 預設模型不可用（404）：金鑰可能有效，請按「重新驗證」，或到設定頁切換模型。";
+  } else {
+    reason = `❌ 驗證失敗：${res.message || res.status || "未知錯誤"}。請確認金鑰後重試。`;
+  }
+  setApiKeyGuideStatus(reason, "err");
+  if (retryBtn) retryBtn.style.display = "inline-block";
+}
+
+// 譯經錯誤分類（401/429 等）：譯文區顯示重新設定入口
+function classifyApiKeyProblem(errorMsg) {
+  const msg = String(errorMsg || "");
+  if (/429|quota|配額|rate.?limit/i.test(msg)) return "quota";
+  if (/401|403|api key|api_key_invalid|金鑰無效|無存取權限|尚未設定/i.test(msg)) return "auth";
+  return "";
+}
+
+function initApiKeyGuide() {
+  homeEl("apiKeyNoticeSetupBtn")?.addEventListener("click", () => openApiKeyGuide());
+  homeEl("apiKeyNoticeReadOnlyBtn")?.addEventListener("click", () => {
+    if (state.currentSutraId) apiKeyGuideState.dismissedSutras.add(state.currentSutraId);
+    hideApiKeyNotice();
+  });
+  homeEl("apiKeyGuideCloseBtn")?.addEventListener("click", () => {
+    closeApiKeyGuide();
+    maybeShowApiKeyNotice();
+  });
+  homeEl("apiKeyGuideSkipBtn")?.addEventListener("click", () => {
+    closeApiKeyGuide();
+    maybeShowApiKeyNotice();
+  });
+  homeEl("apiKeyGuideModal")?.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) {
+      closeApiKeyGuide();
+      maybeShowApiKeyNotice();
+    }
+  });
+  homeEl("apiKeyGuideTabGemini")?.addEventListener("click", () => setApiKeyGuideProvider("gemini"));
+  homeEl("apiKeyGuideTabNvidia")?.addEventListener("click", () => setApiKeyGuideProvider("nvidia"));
+  homeEl("apiKeyGuideApplyLink")?.addEventListener("click", () => {
+    apiKeyGuideState.step = 2;
+    renderApiKeyGuideStep();
+  });
+  homeEl("apiKeyGuideCopiedBtn")?.addEventListener("click", () => {
+    apiKeyGuideState.step = 3;
+    renderApiKeyGuideStep();
+    homeEl("apiKeyGuideInput")?.focus();
+  });
+  homeEl("apiKeyGuideInput")?.addEventListener("input", () => {
+    if (apiKeyGuideState.step < 3) {
+      apiKeyGuideState.step = 3;
+      renderApiKeyGuideStep();
+    }
+    if (apiKeyGuideState.validateTimer) clearTimeout(apiKeyGuideState.validateTimer);
+    const v = (homeEl("apiKeyGuideInput")?.value || "").trim();
+    if (v.length >= 8) {
+      apiKeyGuideState.validateTimer = setTimeout(() => validateGuideApiKey(), 400);
+    }
+  });
+  homeEl("apiKeyGuideRetryBtn")?.addEventListener("click", () => validateGuideApiKey());
+  homeEl("apiKeyGuideDoneBtn")?.addEventListener("click", () => finishApiKeyGuide());
 }
 
 // ---------- 分享網站（Ver1.75） ----------
@@ -10481,6 +10801,7 @@ function initHomeUi() {
   homeEl("homeCatalogMoreBtn")?.addEventListener("click", () => openFullCatalogFromHome());
   homeEl("readerGuideSkipBtn")?.addEventListener("click", () => finishReaderGuide(true));
   homeEl("readerGuideNextBtn")?.addEventListener("click", () => advanceReaderGuide());
+  initApiKeyGuide();
   // 引導推進掛鉤（與既有 handler 並存，互不干擾）
   els.analysisPanel?.addEventListener("click", () => guideNotify("panel"));
   els.masterPickerBtn?.addEventListener("click", () => guideNotify("comm"));
