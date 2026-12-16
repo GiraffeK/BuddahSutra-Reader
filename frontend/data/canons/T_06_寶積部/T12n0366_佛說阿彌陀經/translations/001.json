@@ -1,0 +1,4386 @@
+{
+  "schema_version": "1.0",
+  "sutra_id": "T12n0366",
+  "fascicle": 1,
+  "entries": {
+    "T12n0366_001_p0001_s001": {
+      "sentence_id": "T12n0366_001_p0001_s001",
+      "source_text": "佛說阿彌陀經",
+      "source_hash": "sha256:4ddc776a6968",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這部經，是佛所說的、關於阿彌陀佛的經。",
+            "colloquial_translation": "這是釋迦牟尼佛親口講的一部經，主題是阿彌陀佛和他的極樂世界，以及人怎樣能去到那裡。",
+            "dharma_analysis": "經題以能說與所說立名：說法的是此土教主釋迦牟尼佛，所說的是彼土導師阿彌陀佛以四十八願接引信願念佛者的事。五門總綱先立全經骨架——釋名明題意，辨體指一切大乘經同以實相為體，實相即現前一念心之自性，離相而即一切法；明宗立信願持名為修行樞機；明力用說往生者得四種不退；教相判此經屬大乘菩薩藏、無問自說，為末法多障者徑登不退的直路。讀者先把握這一綱，後文依正莊嚴、正因勸修、六方護念皆可安放：先啟信、次發願、再持名，一部經就是一條由心性實相直通不退的路。",
+            "terms": [
+              {
+                "term": "阿彌陀",
+                "explanation": "梵語音譯，意為無量壽、無量光；指西方極樂世界的教主，其壽命與光明都不可量度，功德智慧、說法化度亦一一無量，壽與光只是舉例的開端。"
+              },
+              {
+                "term": "實相",
+                "explanation": "指萬法本來的真實面目，就是現前一念心的自性；它不在內外中間、不落過去現在未來，找它找不到卻不能說它沒有，能生起一切境界卻不能說它實有，與日常所見的相狀不同。"
+              },
+              {
+                "term": "信願持名",
+                "explanation": "本經修行的三個要領：深信自心與佛願不虛、發願厭離娑婆欣求極樂、執持阿彌陀佛名號至一心不亂；三者缺一不可，是往生淨土的正因。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0002_s001": {
+      "sentence_id": "T12n0366_001_p0002_s001",
+      "source_text": "姚秦龜茲三藏鳩摩羅什譯",
+      "source_hash": "sha256:683a4a032c8b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這部經，是姚秦時代、龜茲國的三藏法師鳩摩羅什所翻譯的。",
+            "colloquial_translation": "這部經在姚秦時期，由來自龜茲國、通達經律論三藏的鳩摩羅什法師譯成漢文。",
+            "dharma_analysis": "題署交代譯者與譯本的地位。鳩摩羅什是中國譯經史上最具影響的譯者之一，他譯的《阿彌陀經》文辭簡潔流暢，成為漢傳淨土信仰最通行的本子；唐代玄奘另有異譯《稱讚淨土佛攝受經》，文句較繁、六方作十方，兩譯對勘可見文有詳略而義無增減。疏鈔釋此署：姚秦標時代、三藏顯德行、羅什出名字，一字『譯』結成能翻之人。後文判釋皆依此本展開。宋元明本『龜茲三藏』作『三藏法師』、流布本『什』下多『奉詔』，此為版本異文，今依大正本譯，不影響義理。",
+            "terms": [
+              {
+                "term": "三藏",
+                "explanation": "指經、律、論三類佛典的總稱；能通達三藏並兼善梵漢兩種語言的譯者，稱為三藏法師，是譯經者的最高稱號。"
+              },
+              {
+                "term": "鳩摩羅什",
+                "explanation": "龜茲國高僧，梵名意為童壽；姚秦時來華譯經，所譯《金剛經》《法華經》與本經等流傳最廣，譯風以達意流暢著稱。"
+              },
+              {
+                "term": "龜茲",
+                "explanation": "古代西域大國，在今新疆庫車一帶，是絲路北道佛教重鎮，鳩摩羅什的出生地。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0003_s001": {
+      "sentence_id": "T12n0366_001_p0003_s001",
+      "source_text": "如是我聞：",
+      "source_hash": "sha256:37e23269047f",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這是我親耳聽佛這樣說的：",
+            "colloquial_translation": "阿難說：下面這些話，是我親自從佛那裡聽來的。",
+            "dharma_analysis": "通序的開端，先立信順與師承。要解判：『如是』標信順，實相妙理古今不變叫如，依實相念佛求生淨土、決定無非叫是；『我聞』標師承，阿難了知實相非我非無我，不壞假名仍稱我，耳根親聆佛的圓音如空印空。疏鈔補三義：斷疑（免疑佛重起、阿難成佛、他方佛來）、息諍（非臆見自作）、揀邪（異於外道）。此句看似套語，實是全經的信源保證：所說不是阿難的創作，而是佛的親口教導，讀者由此放下猜疑，以信順心進入後文的淨土圖景。",
+            "terms": [
+              {
+                "term": "如是",
+                "explanation": "佛經開頭的證信語：一指所說之法如實不變、古今如此，二指聽者信順接受、決定無非；與外道自創之說相區別。"
+              },
+              {
+                "term": "我聞",
+                "explanation": "結集者阿難自述親耳聽聞；此『我』是隨順世間假名，並非執著有一個實在的自我，與凡夫的我執不同。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0004_s001": {
+      "sentence_id": "T12n0366_001_p0004_s001",
+      "source_text": "一時，佛在舍衛國祇樹給孤獨園，與大比丘僧千二百五十人俱，皆是大阿羅漢，眾所知識。",
+      "source_hash": "sha256:1fb93ff43836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "就在那個時候，佛住在舍衛國的祇樹給孤獨園裡，身邊有一千二百五十位大比丘僧眾在一起，他們全都是大阿羅漢，是大眾所熟知敬重的人。",
+            "colloquial_translation": "有一次，佛在舍衛國的祇園精舍，隨行有一千二百五十位出家弟子，個個都是證果的聖者，在僧團中德望很高。",
+            "dharma_analysis": "通序標明法會的時處與大眾。『一時』標機感：師資道合、一會說聽周足便稱一時；舍衛國是中印度大國、波斯匿王都城，祇樹給孤獨園由給孤獨長者布金買地、祇陀太子感施餘地而並存二名。千二百五十人是三迦葉兄弟、舍利弗目連、耶舍等先得度者的常隨眾，皆是大阿羅漢——應供、殺賊、無生三義具足，又實是法身大士示作聲聞。要解明大眾分三：聲聞居初表出世相，菩薩居中表中道，天人列後為外護。宋元明本『俱』作『拘』，此為版本異文，今依大正本譯。",
+            "terms": [
+              {
+                "term": "舍衛國",
+                "explanation": "中印度的大國，意譯聞物，是波斯匿王的都城，佛陀在此居住說法多年，祇園精舍即在城南。"
+              },
+              {
+                "term": "祇樹給孤獨園",
+                "explanation": "佛陀在舍衛國的精舍，簡稱祇園；由給孤獨長者出資買地、祇陀太子捐出餘地建成，故以兩人名並稱。"
+              },
+              {
+                "term": "比丘",
+                "explanation": "受具足戒的出家男子，梵語含乞士、破惡、怖魔三義：托缽乞食資身、修慧破除煩惱惡、受戒時令魔怖畏，與在家居士不同。"
+              },
+              {
+                "term": "阿羅漢",
+                "explanation": "聲聞修行的最高果位，意為應供、殺賊、無生：堪受人天供養、已殺盡煩惱賊、了脫生死不再受生；此處的大阿羅漢更指實為法身大士、示現聲聞相者。"
+              },
+              {
+                "term": "眾所知識",
+                "explanation": "為大眾所熟知、敬重親近的意思，指這些聖者隨佛轉法輪、廣利人天，故名望為眾人所知。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0004_s002": {
+      "sentence_id": "T12n0366_001_p0004_s002",
+      "source_text": "長老舍利弗、摩訶目乾連、摩訶迦葉、摩訶迦栴延、摩訶拘絺羅、離婆多、周梨槃陀迦、難陀、阿難陀、羅睺羅、憍梵波提、賓頭盧頗羅墮、迦留陀夷、摩訶劫賓那、薄俱羅、阿㝹樓馱，如是等諸大弟子，并諸菩薩摩訶薩——文殊師利法王子、阿逸多菩薩、乾陀訶提菩薩、常精進菩薩——與如是等諸大菩薩，及釋提桓因等無量諸天大眾俱。",
+      "source_hash": "sha256:f454555ae56b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "在場的上首長老有舍利弗、摩訶目乾連、摩訶迦葉、摩訶迦栴延、摩訶拘絺羅、離婆多、周梨槃陀迦、難陀、阿難陀、羅睺羅、憍梵波提、賓頭盧頗羅墮、迦留陀夷、摩訶劫賓那、薄俱羅、阿㝹樓馱，像這樣的大弟子一共十六位；另外還有諸位菩薩摩訶薩——文殊師利法王子、阿逸多菩薩、乾陀訶提菩薩、常精進菩薩——與像這樣的諸大菩薩，以及釋提桓因等無量諸天大眾，全都聚集在一起。",
+            "colloquial_translation": "出席的還有十六位最受敬重的長老弟子，以舍利弗、目連、迦葉為首；又有文殊、彌勒等大菩薩，和以帝釋天為首的無數天眾，全部到場聽法。",
+            "dharma_analysis": "列上首名，是序分引大眾同聞的收束。要解逐名釋德：舍利弗智慧第一、目連神通第一、迦葉頭陀第一……十六位各表一德，合起來是聲聞眾的德行全圖；他們本是法身大士示作聲聞，既為影響眾，於此會同聞淨土攝受，又成當機眾。菩薩眾以文殊居首，因非勇猛實智不能證解淨土法門；阿逸多即彌勒，現居等覺、正以嚴淨佛國為要務；深位菩薩尚且求生淨土，為的是不離見佛聞法親近眾僧、速滿菩提。天眾以釋提桓因為首，表外護侍從。如此三眾齊集，淨土法門普攝三根的格局先在序分立定。宋元明本『周梨槃陀迦』作『周利槃陀伽』等，皆音譯異寫，此為版本異文，今依大正本譯。",
+            "terms": [
+              {
+                "term": "長老",
+                "explanation": "德行深厚、戒臘資深的出家者尊稱；德與臘兼備者最尊，此處十六位上首皆以德為重，故通稱長老。"
+              },
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀十大弟子之一，意譯鶖鷺子，聲聞眾中智慧第一；本經佛陀特向他開示淨土法門，因非第一智慧不能直下無疑。"
+              },
+              {
+                "term": "摩訶目乾連",
+                "explanation": "佛陀弟子，意譯大采菽氏，神通第一，與舍利弗同為佛陀左右手；宋元明本『乾』作『犍』，音譯異寫。"
+              },
+              {
+                "term": "摩訶迦葉",
+                "explanation": "佛陀弟子，意譯大飲光，身有金色光明，頭陀苦行第一，傳佛心印為西天禪宗初祖。"
+              },
+              {
+                "term": "摩訶迦栴延",
+                "explanation": "佛陀弟子，意譯大文飾，南天竺婆羅門種姓，論議第一；宋元明本『栴』作『㫋』，音譯異寫。"
+              },
+              {
+                "term": "摩訶拘絺羅",
+                "explanation": "佛陀弟子，意譯大膝，是舍利弗的舅父，答問第一；宋元明本『拘』作『俱』。"
+              },
+              {
+                "term": "離婆多",
+                "explanation": "佛陀弟子，意譯星宿，修行無倒亂第一。"
+              },
+              {
+                "term": "周梨槃陀迦",
+                "explanation": "佛陀弟子，意譯繼道；根機雖鈍，靠調息入定悟道，僅持一偈便辯才無盡，義持第一；宋元明本作『周利槃陀伽』。"
+              },
+              {
+                "term": "難陀",
+                "explanation": "佛陀的親弟弟，意譯喜，儀容端正第一。"
+              },
+              {
+                "term": "阿難陀",
+                "explanation": "佛陀的堂弟，意譯慶喜，為佛侍者，多聞第一，佛滅後由他誦出經藏。"
+              },
+              {
+                "term": "羅睺羅",
+                "explanation": "佛陀出家前的兒子，意譯覆障，密行第一。"
+              },
+              {
+                "term": "憍梵波提",
+                "explanation": "佛陀弟子，意譯牛呞，因宿世口業餘報而常作牛嚼狀，受天人供養第一。"
+              },
+              {
+                "term": "賓頭盧頗羅墮",
+                "explanation": "佛陀弟子，賓頭盧意為不動、頗羅墮意為利根，久住世間應末世供養，福田第一。"
+              },
+              {
+                "term": "迦留陀夷",
+                "explanation": "佛陀弟子，意譯黑光，常為佛使者往來教化，教化第一。"
+              },
+              {
+                "term": "摩訶劫賓那",
+                "explanation": "佛陀弟子，意譯房宿，通曉星宿第一；明本此處缺『劫』字，今依大正本。"
+              },
+              {
+                "term": "薄俱羅",
+                "explanation": "佛陀弟子，意譯善容，壽命第一。"
+              },
+              {
+                "term": "阿㝹樓馱",
+                "explanation": "佛陀堂弟，又譯阿那律陀，意為無貧、無滅、如意，天眼第一。"
+              },
+              {
+                "term": "菩薩摩訶薩",
+                "explanation": "發大菩提心、悲智雙運的大菩薩，意譯大道心成就有情，自利利他兼備，與只求自了的聲聞不同。"
+              },
+              {
+                "term": "文殊師利",
+                "explanation": "大菩薩，意譯妙吉祥、妙德，菩薩眾中智慧第一；紹承佛的法王家業，故稱法王子，居菩薩眾之首。"
+              },
+              {
+                "term": "阿逸多",
+                "explanation": "彌勒菩薩的本名，意譯無能勝；現居等覺位，當來下生成佛，正以究竟嚴淨佛國為要務。"
+              },
+              {
+                "term": "乾陀訶提",
+                "explanation": "大菩薩，意譯不休息，指曠劫修行從不暫停。"
+              },
+              {
+                "term": "常精進",
+                "explanation": "大菩薩之名，指自利利他永不疲倦。"
+              },
+              {
+                "term": "釋提桓因",
+                "explanation": "忉利天之主，意譯能為主，即民間所稱的帝釋天，統領四天下，為天眾之首。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0005_s001": {
+      "sentence_id": "T12n0366_001_p0005_s001",
+      "source_text": "爾時，佛告長老舍利弗：",
+      "source_hash": "sha256:a8e56aea1c26",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "就在這個時候，佛對長老舍利弗說：",
+            "colloquial_translation": "這時，佛開口對舍利弗說話了：",
+            "dharma_analysis": "別序發起，全經的轉折點。淨土妙門甚深不可思議、無人能問，佛不待請問便自唱彼土依正名字而為發起；要解指出佛智鑒機無謬，故無問自說。疏鈔補：救世最急，如惡瘍命在呼吸、現有成藥入口即活，有仁心者應速與，不待禮聘慇懃——末世眾生根鈍障深，解脫禪定難得，佛以大悲出此橫截生死一門。特呼舍利弗，是因法門甚深難信，非第一智慧不能直下無疑。讀者由此明白：本經不是答問錄，而是佛主動遞到面前的一劑救命藥。",
+            "terms": [
+              {
+                "term": "爾時",
+                "explanation": "指法會六種成就具足、將要說經的那個時刻；承上文大眾齊集而言，不是泛指過去。"
+              },
+              {
+                "term": "發起序",
+                "explanation": "經文序分的一種，指無人請問、由佛主動發起說法的緣起；與因問而答的發起不同，本經正是無問自說。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s001": {
+      "sentence_id": "T12n0366_001_p0006_s001",
+      "source_text": "「從是西方過十萬億佛土，有世界名曰極樂。",
+      "source_hash": "sha256:3c6ebe6e3237",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「從我們這個世界往西邊走，越過十萬億個佛土，有一個世界，名字叫做極樂。",
+            "colloquial_translation": "佛說：從娑婆世界一直向西，經過十萬億個佛國那麼遠，有個世界叫極樂世界。",
+            "dharma_analysis": "別序先標依報國土之名。『從是』指此娑婆世界，『西方』橫亙直西標所示現之處；一佛土是一個三千大千世界，過十萬億如此佛土之西即是極樂。要解先堵住戲論：若極樂在東，人又問何故在東；況自娑婆視之在西，自十一萬億佛土視之又在東，方位本是相對標示。疏鈔補理：就事言十萬億在華藏世界海中並不算遠，就理言淨業若成、臨終在定之心即是淨土受生之心，更何嘗遠。次第上，序分先立依報名、正報名，後文正宗才廣陳莊嚴以啟信。",
+            "terms": [
+              {
+                "term": "佛土",
+                "explanation": "一位佛所教化的國土範圍，以一個三千大千世界為一佛土；十萬億佛土是極言距離之遠的計量。"
+              },
+              {
+                "term": "極樂",
+                "explanation": "梵語須摩提的意譯，又譯安養、安樂、清泰；指永離眾苦、第一安隱的淨土，是諸國苦樂四種中無苦純樂的一種，與娑婆苦樂相雜不同。"
+              },
+              {
+                "term": "十萬億",
+                "explanation": "億以千萬計，再積至十萬億，極言路程之遠；就事相是遠之遠，就心性理體則不出眾生現前一念之外。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s002": {
+      "sentence_id": "T12n0366_001_p0006_s002",
+      "source_text": "其土有佛，號阿彌陀，今現在說法。",
+      "source_hash": "sha256:e779415cea2b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個國土裡有一位佛，名號叫做阿彌陀，現在正在那裡說法。」",
+            "colloquial_translation": "那個世界有一位佛，叫阿彌陀佛，他此刻正在那裡講經說法。",
+            "dharma_analysis": "序正報教主之名，與上句依報相對。要解判：佛是通名、阿彌陀是別名，意為無量壽、無量光；佛有法身、報身、化身三身，名分單複而實非一非三，此處正指同居土中示生化身，仍即報即法，故聞名必得不退。『今現在說法』簡別過去已滅、未來未成，正爾說法度生，故應發願往生親覲。有世界有佛現在是勸信序，世界名極樂是勸願序，佛號阿彌陀是勸持名妙行序；佛法僧同一實相是序體，信願行是序宗，往生見佛聞法是序用——一句之中全經綱領已備。",
+            "terms": [
+              {
+                "term": "阿彌陀",
+                "explanation": "西方極樂世界教主的名號，意為無量壽、無量光；法身壽命無始無終、報身有始無終、應身普照十方，故以壽光二事立名，實際功德一一無量。"
+              },
+              {
+                "term": "現在說法",
+                "explanation": "指阿彌陀佛不是過去佛也不是未來佛，而是此刻正在極樂世界講法度生；與娑婆的釋迦牟尼佛同時說法，往生者即可親聞。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s003": {
+      "sentence_id": "T12n0366_001_p0006_s003",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，聽我說：",
+            "dharma_analysis": "正宗分開始前的呼告，佛再次點名當機者。要解科判：正宗分先廣陳彼土依正妙果以啟信，次正勸發願持名以成因；呼告之後即以自問自答總標極樂名義。淨土法門甚深難信，佛特呼大智慧者而與之言，非第一智慧不能直下無疑——呼告不是裝飾，而是把聽者的注意力從序分的法會場景，轉向正宗的淨土實相。讀者每逢此呼告，都應自省：我是否也以舍利弗的智慧與信順在聽？下文『何故名為極樂』的徵問，正由這一聲呼喚提起。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老，本經的當機者；佛屢屢呼他的名字開示，表示此法門須以大智慧直下承當、無疑領受。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s004": {
+      "sentence_id": "T12n0366_001_p0006_s004",
+      "source_text": "彼土何故名為極樂？",
+      "source_hash": "sha256:d7a0aaf8105d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個國土為什麼叫做極樂呢？",
+            "colloquial_translation": "那個世界為什麼取名字叫『極樂』？",
+            "dharma_analysis": "正宗分依報段的總標名義，先徵後釋。佛自問『何故』，是要把『極樂』從一個好聽的名字，落實為可檢驗的事實：其國眾生無有眾苦、但受諸樂。要解先立對照：娑婆苦樂相雜，苦逼身心是苦苦，樂不久住是壞苦，不苦不樂性遷流是行苦；彼土永離三苦，不同此土對苦之樂，乃名極樂。次第上，先總標名義、後別釋莊嚴，讀者先知道極樂『極』在何處，再看欄楯池樓等莊嚴才不致只當景觀欣賞。修行落點：自問此土之樂哪一樣不是壞苦，厭離心由此生起。",
+            "terms": [
+              {
+                "term": "極樂",
+                "explanation": "指至極之樂、無苦純樂的境界，非人天一切諸樂可比；娑婆的樂是對苦而立、樂壞即苦，極樂則永離苦苦、壞苦、行苦三苦。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s005": {
+      "sentence_id": "T12n0366_001_p0006_s005",
+      "source_text": "其國眾生無有眾苦，但受諸樂，故名極樂。",
+      "source_hash": "sha256:b48eac35226e",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個國土的眾生沒有種種苦惱，只承受種種快樂，所以叫做極樂。",
+            "colloquial_translation": "住在那個世界的人完全沒有痛苦，只有快樂，因此那個世界叫極樂。",
+            "dharma_analysis": "總釋極樂名義，是全經啟信的總綱。要解以四土分釋：同居淨土五濁輕，故無分段八苦，但受不病不死、自在遊行、天食天衣、上善聚會等樂；方便土無沈空滯寂之苦，實報土無隔別不融之苦，寂光土受稱性圓滿究竟樂。疏鈔以八苦逐一對銷：蓮華化生無生苦、寒暑不遷無老苦、壽命無量無死苦、上善同會無怨憎會苦……『無有眾苦』不是空話，而是每一種苦都有對治的樂事。次第上，總標之後才別釋莊嚴，下文欄楯、池樓、樂雨、法音都是『諸樂』的展開。修行落點：把娑婆的八苦逐項對照，欣求心便有著落。",
+            "terms": [
+              {
+                "term": "眾苦",
+                "explanation": "種種逼惱身心的苦事的總稱，開有三苦、八苦、十苦乃至百一十苦；彼國皆無，故稱無有眾苦，與娑婆苦樂相雜不同。"
+              },
+              {
+                "term": "三苦",
+                "explanation": "苦苦、壞苦、行苦的合稱：苦事逼身心為苦苦，樂事壞滅生憂為壞苦，不苦不樂念念遷流為行苦；極樂永離三苦。"
+              },
+              {
+                "term": "八苦",
+                "explanation": "生、老、病、死、愛別離、怨憎會、求不得、五陰熾盛八種苦；彼國蓮華化生、壽命無量、上善同會，故八苦皆無。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s006": {
+      "sentence_id": "T12n0366_001_p0006_s006",
+      "source_text": "又舍利弗！",
+      "source_hash": "sha256:2245292f38de",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "還有，舍利弗啊！",
+            "colloquial_translation": "舍利弗，再聽我往下說：",
+            "dharma_analysis": "呼告轉入別釋莊嚴的第一段——地樹莊嚴。要解科判別釋分四：地樹、池樓華色、樂雨、法音，次第由外而內、由境而音，層層把『諸樂』具體化。呼告在此起分段作用：總標名義已立，現在要逐項驗證極樂之樂不是空談。讀者讀莊嚴文若只作景物描寫便辜負佛意；每一莊嚴都對銷娑婆一種苦、表顯一種道品。帶著這個眼光往下讀，欄楯羅網行樹才會從裝飾變成修行的鏡子。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此處的呼告是段落轉換的標記，提示下文由總標名義轉入逐項別釋莊嚴。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0006_s007": {
+      "sentence_id": "T12n0366_001_p0006_s007",
+      "source_text": "極樂國土，七重欄楯、七重羅網、七重行樹，皆是四寶周匝圍繞，是故彼國名曰極樂。",
+      "source_hash": "sha256:e18fba27b9eb",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "極樂國土有七重欄杆、七重羅網、七重成行的大樹，全都是用四種寶物造成的，環繞著整個國土，所以那個國土叫做極樂。",
+            "colloquial_translation": "極樂世界有七層寶石欄杆、七層寶網、七排寶樹，都是四寶合成，遍布全國，這也是它叫極樂的原因。",
+            "dharma_analysis": "地樹莊嚴。要解判表法：欄楯嚴際畔、羅網嚴空界、行樹嚴露地；七重表七科道品，四寶表常樂我淨四德；周匝圍繞因彼土佛菩薩聲聞無量、住處無量，故莊嚴處處不可窮盡。四土莊嚴體性不同——同居土是增上善業所感的微妙五塵，寂光土是稱性五塵——然一一無非因緣生法、一一即空假中。疏鈔補事相：欄楯羅網行樹此方亦有而質唯木石，彼純以寶。外境莊嚴是內心功德的投影，念佛者當知淨土莊嚴即自心莊嚴的感召。",
+            "terms": [
+              {
+                "term": "欄楯",
+                "explanation": "圍護園林的欄杆，橫木為欄、直木為楯；在極樂以寶合成，用以莊嚴邊際，與此方木石欄杆不同。"
+              },
+              {
+                "term": "羅網",
+                "explanation": "覆蓋於樹上空中的寶網，柔軟如兜羅綿，綴以寶鈴；用以莊嚴空界，非世間雕琢之物可比。"
+              },
+              {
+                "term": "行樹",
+                "explanation": "成行排列的寶樹，次第整齊無錯亂；樹高八千由旬，華葉作異寶色，樹中能現諸佛淨國莊嚴。"
+              },
+              {
+                "term": "四寶",
+                "explanation": "金、銀、琉璃、頗梨四種寶物；要解判其表常、樂、我、淨四種涅槃德行，不只是貴重材料的列舉。"
+              },
+              {
+                "term": "七重",
+                "explanation": "欄楯、羅網、行樹各有七層重疊相間；表七科道品，且非謂一國只七重，而是七七相重、重重無盡。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s001": {
+      "sentence_id": "T12n0366_001_p0007_s001",
+      "source_text": "「又舍利弗！",
+      "source_hash": "sha256:02a7be76410f",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「還有，舍利弗啊！",
+            "colloquial_translation": "舍利弗，我再告訴你：",
+            "dharma_analysis": "呼告轉入別釋莊嚴第二段——池樓華色莊嚴。要解科判四段莊嚴至此由地樹進到水與華：地樹莊嚴大地與空界，池樓華色莊嚴水池、樓閣與蓮華，樂音與法音則莊嚴耳根所聞。次第由粗至細、由色入聲，正是引導讀者把注意力從外境收攝到心識的安排。呼告在此提醒：下文七寶池、八功德水、車輪蓮華，每一項都對銷此土的一種污濁與枯竭，不是單純的園林描寫。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌莊嚴別釋由地樹一段轉入池樓華色一段。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s002": {
+      "sentence_id": "T12n0366_001_p0007_s002",
+      "source_text": "極樂國土有七寶池，八功德水充滿其中，池底純以金沙布地。",
+      "source_hash": "sha256:7b12124d0983",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "極樂國土有七寶造成的池子，八功德水充滿在池中，池底完全用金沙鋪地。",
+            "colloquial_translation": "極樂世界有七寶砌成的池塘，池裡滿是具有八種功德的水，池底鋪滿金沙。",
+            "dharma_analysis": "池樓華色莊嚴之首。要解釋：七寶池是金銀等七寶所成之池，不同此方土石所成；八功德水具澄淨、清冷、甘美、輕軟、潤澤、安和、除饑渴、長養諸根八德；充滿其中不同此方或枯竭或汎濫，池底純布金沙不同此方惟是污泥。次第上，水是眾生日常最切身的受用，先說池水清淨，正對治娑婆的渴乏與污穢；八功德中『長養諸根』更點出此水不只是解渴，而是滋養修行根器。修行落點：讀者當觀此土水之濁與身之渴，生起對清淨受用的欣求，並知淨土之水是阿彌陀佛大願功德的感召。",
+            "terms": [
+              {
+                "term": "七寶池",
+                "explanation": "以金、銀、琉璃、頗梨、車𤦲、赤珠、馬瑙七寶造成的池塘；與此方土石所成的池塘不同，是功德莊嚴的依報。"
+              },
+              {
+                "term": "八功德水",
+                "explanation": "具足八種功德的水：一澄淨、二清冷、三甘美、四輕軟、五潤澤、六安和、七除饑渴、八長養諸根；不只解渴，更能滋養修行根器。"
+              },
+              {
+                "term": "金沙",
+                "explanation": "池底所鋪的金色細沙；彼土池底純以金沙布地，不同此方池底的污泥，表清淨無染。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s003": {
+      "sentence_id": "T12n0366_001_p0007_s003",
+      "source_text": "四邊階道，金、銀、琉璃、頗梨合成；",
+      "source_hash": "sha256:a84d95ed6077",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "池子四邊的台階和道路，是用金、銀、琉璃、頗梨合成的；",
+            "colloquial_translation": "池邊四周的台階和步道，都是金、銀、琉璃、頗梨四寶拼成的。",
+            "dharma_analysis": "池樓莊嚴的續文，說池邊階道。要解釋：陛級名階、坦途名道，池邊階道四寶合成，不同此方惟是磚石。疏鈔以《大本》補：佛講堂、阿羅漢舍宅各各內七寶池、外七寶樹，階道是往來池邊的通路，莊嚴及於日常行止之處。次第上，由池水而階道、而樓閣、而蓮華，莊嚴從中心向四周、由下而上展開，顯示淨土無一處不是功德所成。修行落點：連腳下踏的台階都是四寶，提醒行者淨土的每一步都安穩清淨，不似娑婆步步荊棘。宋元明本『頗梨』作『玻瓈』，此為版本異文，今依大正本譯，指同一寶物。",
+            "terms": [
+              {
+                "term": "階道",
+                "explanation": "台階與道路的合稱，陛級為階、坦途為道；在極樂以金銀琉璃頗梨四寶合成，不同此方的磚石階道。"
+              },
+              {
+                "term": "頗梨",
+                "explanation": "七寶之一，即水晶一類的透明寶石；宋元明本作『玻瓈』，是同一寶物的異寫，今依大正本作頗梨。"
+              },
+              {
+                "term": "琉璃",
+                "explanation": "七寶之一，青色寶石，光明清淨；在極樂的莊嚴中與金銀並列，表清淨無染。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s004": {
+      "sentence_id": "T12n0366_001_p0007_s004",
+      "source_text": "上有樓閣，亦以金、銀、琉璃、頗梨、車𤦲、赤珠、馬瑙而嚴飾之。",
+      "source_hash": "sha256:17429474fa5e",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "池子上面有樓閣，也用金、銀、琉璃、頗梨、車𤦲、赤珠、馬瑙來莊嚴裝飾。",
+            "colloquial_translation": "池塘上方還有樓閣，同樣用金、銀、琉璃、頗梨、車𤦲、赤珠、馬瑙七寶裝飾。",
+            "dharma_analysis": "池樓莊嚴說樓閣。要解釋：重屋名樓、岑樓名閣，亦以七寶嚴飾，不同此方惟是土木丹青。七寶至此全列：金銀琉璃頗梨加車𤦲赤珠馬瑙，正與七寶池呼應。次第上，池在下、樓在上、華在中，依報莊嚴的立體格局完成；樓閣是聖眾居處，莊嚴及於住所，顯示淨土受用無缺。修行落點：娑婆的居處有成住壞空，淨土樓閣是稱性功德所成、常然不壞；行者欣求的不是豪宅，而是離苦的安穩。宋元明本『車𤦲』作『硨磲』、『馬瑙』作『碼碯』，此為版本異文，今依大正本譯，皆同一寶物異寫。",
+            "terms": [
+              {
+                "term": "樓閣",
+                "explanation": "重屋為樓、岑樓為閣，指多層的居處建築；在極樂以七寶嚴飾，不同此方的土木丹青。"
+              },
+              {
+                "term": "車𤦲",
+                "explanation": "七寶之一，白色貝殼類寶物；宋元明本作『硨磲』，同一寶物的異寫，今依大正本。"
+              },
+              {
+                "term": "赤珠",
+                "explanation": "七寶之一，紅色的寶珠；與金銀等同為莊嚴樓閣的材料。"
+              },
+              {
+                "term": "馬瑙",
+                "explanation": "七寶之一，紋理美麗的寶石；宋元明本作『碼碯』，同一寶物的異寫，今依大正本。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s005": {
+      "sentence_id": "T12n0366_001_p0007_s005",
+      "source_text": "池中蓮花，大如車輪，青色青光，黃色黃光，赤色赤光，白色白光，微妙香潔。",
+      "source_hash": "sha256:65011e0dfb78",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "池中的蓮花大得像車輪一樣，青色的放青光，黃色的放黃光，紅色的放紅光，白色的放白光，微妙、芳香、潔淨。",
+            "colloquial_translation": "池裡的蓮花大如車輪，青蓮放青光、黃蓮放黃光、紅蓮放紅光、白蓮放白光，又香又潔淨，美妙無比。",
+            "dharma_analysis": "池樓華色莊嚴的結段，說蓮華。要解釋：蓮華大如車輪，輪王金輪大四十里，且舉華之最小者言，據《觀經》大小品類實不可量；青色名優鉢羅、黃色名拘勿頭、赤色名鉢頭摩、白色名芬陀利；色必有光，蓋由淨業所感，不同此方之華有色無光；微妙香潔是略歎蓮華四德。蓮華在淨土不只是景物：往生者蓮華化生，華開見佛，蓮華即是行者的托生之處、品位之表。修行落點：此土蓮華出淤泥而不染，彼土蓮華色光相映、香潔微妙，行者當知念佛清淨心所感的華，正是自己將來托質之處。",
+            "terms": [
+              {
+                "term": "蓮花",
+                "explanation": "池中盛開的蓮華，大如車輪；往生者於蓮華中化生，華開見佛，故蓮華是淨土托生與品位的表徵，與此方僅供觀賞的蓮花不同。"
+              },
+              {
+                "term": "青色青光",
+                "explanation": "青蓮放青光、黃蓮放黃光等四色四光；色必有光是淨業所感，不同此方花朵有色無光，四色名優鉢羅、拘勿頭、鉢頭摩、芬陀利。"
+              },
+              {
+                "term": "微妙香潔",
+                "explanation": "讚歎蓮華的四種德行：精微、美妙、芳香、潔淨；表淨土華色離垢無染。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s006": {
+      "sentence_id": "T12n0366_001_p0007_s006",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "結歎前的呼告。要解科判：池樓華色一段至此說完，佛呼舍利弗作結歎『成就如是功德莊嚴』。呼告在此把讀者的注意力從逐項莊嚴收回總義：池、樓、華的種種美好，不是自然景觀的偶然，而是阿彌陀佛大願大行稱性功德之所成就。重重結歎的目的，要解明言是欲令聞者深信而不疑。讀者讀到此處，應把前面七寶池、八功德水、車輪蓮華的印象，收束成一句：這一切都是功德成就的，故可信、可求。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出對池樓華色莊嚴的結歎，把逐項莊嚴收束回功德成就的總義。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0007_s007": {
+      "sentence_id": "T12n0366_001_p0007_s007",
+      "source_text": "極樂國土成就如是功德莊嚴。",
+      "source_hash": "sha256:45eaaa51f96d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "極樂國土的種種美好，都是這樣由功德成就出來的莊嚴。",
+            "colloquial_translation": "極樂世界的一切美好，都是阿彌陀佛的功德所成就的莊嚴。",
+            "dharma_analysis": "池樓華色莊嚴的結歎。要解釋結語：上來所說種種莊嚴，皆是阿彌陀佛大願大行稱性功德之所成就，故能普遍莊嚴四種淨土、普攝十方三世一切凡聖令往生。『成就』二字是關鍵：莊嚴不是裝飾上去的，而是功德自然成就的，猶如樹成蔭、華成香。次第上，此結歎在依報四段中反覆出現，每結一次，信根深一層；讀者當知極樂之樂有其來源——佛的願行與眾生的淨業感召，不是無因的幻想。修行落點：既知莊嚴由功德成，行者便知自己持名念佛正是與此功德相應的因。",
+            "terms": [
+              {
+                "term": "功德莊嚴",
+                "explanation": "指依報國土的種種美好皆由阿彌陀佛大願大行的功德所成就、莊嚴而成；不是外加的裝飾，而是功德自然顯現的相狀。"
+              },
+              {
+                "term": "成就",
+                "explanation": "圓滿成就、自然具足之意；莊嚴由功德感召而成就，故能普遍莊嚴四種淨土、攝受一切凡聖往生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0008_s001": {
+      "sentence_id": "T12n0366_001_p0008_s001",
+      "source_text": "「又舍利弗！",
+      "source_hash": "sha256:02a7be76410f",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「還有，舍利弗啊！",
+            "colloquial_translation": "舍利弗，我再說給你聽：",
+            "dharma_analysis": "呼告轉入別釋莊嚴第三段——天樂華雨莊嚴。要解科判四段至此由色境進到聲境與動境：地樹、池樓屬眼根所見，樂雨屬耳根所聞與身根所受。次第上，莊嚴由靜態的景觀進到動態的生活：常作天樂、華雨紛飛、眾生晨起供佛。呼告提醒讀者：下文說的不只是環境，而是淨土居民的日常，樂事落實為生活本身，極樂之名至此從『無苦』進到『有樂』的實證。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌莊嚴別釋由池樓華色轉入天樂華雨一段。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0008_s002": {
+      "sentence_id": "T12n0366_001_p0008_s002",
+      "source_text": "彼佛國土，常作天樂，黃金為地，晝夜六時，天雨曼陀羅華。",
+      "source_hash": "sha256:5187de2cc886",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的國土，常常演奏天上的音樂，大地是黃金做的，晝夜六個時段裡，天上落下曼陀羅華雨。",
+            "colloquial_translation": "阿彌陀佛的國土裡，隨時有天樂演奏，地面是黃金的，一天六個時段都有曼陀羅花從天上飄落。",
+            "dharma_analysis": "天樂華雨莊嚴之首。要解釋：諸天所作微妙樂音恒無間斷故云常作天樂；七寶所嚴清淨地界體是黃金故云黃金為地；晝三時夜三時合為六時，然彼土眾生各有身光、常明不闇，或以華開鳥鳴為晝、華合鳥棲為夜。曼陀羅是天華名，意為適意、白華，從空而下故名為雨。天樂莊嚴耳根、黃金地莊嚴身根、華雨莊嚴眼根，六根受用漸次圓滿。修行落點：此土音樂有作有止、地面土石荊棘，彼土樂音無間、地是黃金，淨土之樂是恒常受用，不是偶一享樂。宋元明本『天雨』作『雨天』，此為版本異文，今依大正本譯。",
+            "terms": [
+              {
+                "term": "天樂",
+                "explanation": "諸天所作的微妙樂音，恒常無間斷地演奏；不同此方音樂有作有止，是淨土耳根的清淨受用。"
+              },
+              {
+                "term": "晝夜六時",
+                "explanation": "一天分為晝三時、夜三時共六個時段；彼土本無晝夜，或以華開鳥鳴為晝、華合鳥棲為夜，是順此方習俗的假說。"
+              },
+              {
+                "term": "曼陀羅華",
+                "explanation": "天上花的名字，意譯適意、白華；從空飄落如雨，是淨土眾生供養諸佛的花資。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0008_s003": {
+      "sentence_id": "T12n0366_001_p0008_s003",
+      "source_text": "其國眾生，常以清旦，各以衣裓盛眾妙華，供養他方十萬億佛；",
+      "source_hash": "sha256:cc5ab14a7415",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個國土的眾生，常常在清晨，各自用衣裓盛著種種美妙的花，去供養他方十萬億佛；",
+            "colloquial_translation": "極樂世界的居民，每天清晨各自用衣襟兜著美妙的花，去供養其他世界十萬億尊佛。",
+            "dharma_analysis": "天樂華雨莊嚴續文，說眾生供佛。要解釋：衣裓是盛華之器；眾妙華即所雨天華，非止曼陀羅一種，應如《法華經》四華表住行向地四因位；供養他方佛表真因會趨極果、果德無所不遍；僅言十萬億，且據極樂去娑婆十萬億土，意顯得生極樂已，欲還供釋迦彌勒皆不難。次第上，莊嚴由環境進到行為：淨土眾生不是坐享其樂，而是晨起供佛、廣修供養，樂中仍進修。修行落點：供養是淨土的日常，行者在此土隨分供養、禮敬諸佛。元明本『國』作『土』，此為版本異文，今依大正本譯。",
+            "terms": [
+              {
+                "term": "清旦",
+                "explanation": "清晨、黎明時分；淨土眾生常以清旦供佛，表一日之始即以供養諸佛為先。"
+              },
+              {
+                "term": "衣裓",
+                "explanation": "盛花的器具，指衣襟兜起的花器；眾生以衣裓盛眾妙華供佛，是淨土的供養之儀。"
+              },
+              {
+                "term": "供養他方十萬億佛",
+                "explanation": "往生者清晨遍供他方十萬億佛；表真因會趨極果、果德遍及十方，也顯得生極樂後往來諸佛國土自在無礙。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0008_s004": {
+      "sentence_id": "T12n0366_001_p0008_s004",
+      "source_text": "即以食時，還到本國，飯食經行。",
+      "source_hash": "sha256:29fee7dfe3da",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "到了吃飯的時候，就回到本國，進食之後散步經行。",
+            "colloquial_translation": "到了用餐時間，他們就回到極樂世界，吃完飯後散步修行。",
+            "dharma_analysis": "天樂華雨莊嚴結段，說還國飯食經行。要解釋：即以食時還到本國，明其神足自在不假逾時——十萬億佛土的供養，一個清晨往返完成；飯食經行，念食則食自至、不俟造作安排，食畢鉢自去、不勞洗拭收舉，故但經行寶地任運進修而已。次第上，供佛與經行構成淨土居民的一日：供養是福、經行是慧，福慧雙修即是生活。修行落點：娑婆眾生為衣食奔波、耗時費力，彼土食自至、鉢自去，省下的一切時間都用於進修；行者當知往生之樂不在放逸，而在無礙進修。",
+            "terms": [
+              {
+                "term": "食時",
+                "explanation": "用餐的時刻；淨土眾生供佛後即以食時還國，表神足自在、往返不假逾時。"
+              },
+              {
+                "term": "經行",
+                "explanation": "飯食之後在寶地上散步、徐步修行；淨土食自至、鉢自去，眾生但經行任運進修，不為衣食勞役。"
+              },
+              {
+                "term": "飯食",
+                "explanation": "進食；彼土念食則食自至、不須造作安排，食畢食器自去，表受用自在無勞役之苦。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0008_s005": {
+      "sentence_id": "T12n0366_001_p0008_s005",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "結歎前的呼告。要解科判：天樂華雨一段至此說完，佛呼舍利弗作結歎。呼告把讀者從天樂、華雨、供佛、經行的生活圖景收回總義：這一切恒常受用與自在進修，同樣是功德成就的莊嚴。要解歎：凡聖同居淨土其樂已自如此，況即於彼土又可橫超方便、實報、寂光，其樂又當何如。讀者至此應明白，結歎不是套語，而是每段莊嚴後的一次信根加固：樂事愈具體，成就之因愈不可疑。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出對天樂華雨莊嚴的結歎，把淨土的生活圖景收束回功德成就的總義。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0008_s006": {
+      "sentence_id": "T12n0366_001_p0008_s006",
+      "source_text": "極樂國土成就如是功德莊嚴。",
+      "source_hash": "sha256:45eaaa51f96d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "極樂國土的種種受用，都是這樣由功德成就出來的莊嚴。",
+            "colloquial_translation": "極樂世界的一切受用，都是這樣由功德成就的莊嚴。",
+            "dharma_analysis": "天樂華雨莊嚴的結歎。與池樓段的結歎同文而義進一層：前結靜態莊嚴，此結動態受用——天樂無間、華雨時降、供佛自在、經行進修，都是阿彌陀佛大願大行稱性功德之所成就。要解明結歎的用意是重重結歎、欲令聞者深信而不疑；每結一次，讀者的信便由景觀信進到生活信。次第上，依報四段已說其三，下一段法音莊嚴將由受用進到說法，莊嚴的功能從悅樂六根提升為增長道業。修行落點：淨土之樂與修行不相妨礙，樂即是進修的助緣，這正是娑婆苦樂相雜所不及之處。",
+            "terms": [
+              {
+                "term": "功德莊嚴",
+                "explanation": "指天樂、華雨、供佛、經行等種種受用，皆由阿彌陀佛大願大行的功德所成就；樂事與進修不相妨礙，是淨土莊嚴的特色。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s001": {
+      "sentence_id": "T12n0366_001_p0009_s001",
+      "source_text": "「復次舍利弗！",
+      "source_hash": "sha256:51fd382a491d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「再說，舍利弗啊！",
+            "colloquial_translation": "舍利弗，還有一件事：",
+            "dharma_analysis": "呼告轉入別釋莊嚴第四段——法音莊嚴。要解科判：法音分化鳥音與風樹音二種，先正明法利、後徵釋伏疑，末結歎功德成就。次第上，依報莊嚴由色、聲、受用進到說法：前三段莊嚴六根的受用，此段莊嚴直接增長道業，鳥鳴風聲皆演道品。呼告『復次』提示讀者：淨土的莊嚴至此達到功能的高峰，環境本身就是道場，聞者自然念佛念法念僧。帶著這個認識往下讀，眾鳥的出現才不會被誤解為畜生道的罪報。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；『復次』的呼告標誌莊嚴別釋轉入法音莊嚴一段。"
+              },
+              {
+                "term": "法音",
+                "explanation": "宣說佛法的音聲；淨土的鳥鳴與風樹之聲皆能演暢道品，令聞者念佛念法念僧，故稱法音莊嚴。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s002": {
+      "sentence_id": "T12n0366_001_p0009_s002",
+      "source_text": "彼國常有種種奇妙雜色之鳥——白鵠、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。",
+      "source_hash": "sha256:6c9ab440d282",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個國土常常有種種奇妙、雜色的鳥——白鵠、孔雀、鸚鵡、舍利、迦陵頻伽、共命之鳥。",
+            "colloquial_translation": "極樂世界常常有各種奇妙美麗的鳥：白鵠、孔雀、鸚鵡、舍利鳥、迦陵頻伽鳥和共命鳥。",
+            "dharma_analysis": "法音莊嚴正明法利之首，列眾鳥。要解釋：種種奇妙雜色言其多且美，且寄此間所愛賞者以言其似；舍利即鶖鷺，與白鶴、孔雀、鸚鵡四種皆此地所有、人所共珍；迦陵頻伽意為妙音，未出殼時已有音聲超眾鳥，此地所無；共命鳥一身兩頭、識別報同，此地所無；次第上，先列鳥名、後明其音演法、再釋非罪報所生，層層解除『淨土何有畜生』之疑。佛以眾生所喜愛的鳥類為說法之媒，順情而化，方便無處不在。宋元明本『鵠』作『鶴』，此為版本異文，今依大正本。",
+            "terms": [
+              {
+                "term": "白鵠",
+                "explanation": "白色的大型水鳥，即白天鵝一類；宋元明本作『鶴』，今依大正本作鵠，皆為人所珍愛的白色鳥。"
+              },
+              {
+                "term": "舍利",
+                "explanation": "鳥名，即鶖鷺一類的水鳥；與舍利弗之名同源，皆取鶖鷺為喻，是此地所有、人所共珍的鳥。"
+              },
+              {
+                "term": "迦陵頻伽",
+                "explanation": "意譯妙音鳥，未出殼時音聲已超眾鳥；此地所無，雪山有之，是極樂眾鳥中音聲最妙者。"
+              },
+              {
+                "term": "共命之鳥",
+                "explanation": "一身兩頭、兩個神識共一身體的鳥；此地所無，是極樂奇妙眾鳥之一。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s003": {
+      "sentence_id": "T12n0366_001_p0009_s003",
+      "source_text": "是諸眾鳥，晝夜六時出和雅音，其音演暢五根、五力、七菩提分、八聖道分如是等法。",
+      "source_hash": "sha256:4e4eb58c4a39",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這些眾鳥，晝夜六個時段裡發出和雅的音聲，那音聲暢演五根、五力、七菩提分、八聖道分等法門。",
+            "colloquial_translation": "這些鳥兒一天六個時段都發出柔和雅正的聲音，聲音裡宣說著五根、五力、七覺支、八正道等修行法門。",
+            "dharma_analysis": "法音莊嚴的正文，說鳥音演法。要解釋三十七道品：五根是信、進、念、定、慧五種生起善法的根；五力是五根增長、能破疑惑懈怠的力量；七菩提分是擇法、精進、喜、除、捨、定、念七種覺悟的成分；八聖道分即八正道；經文略去四念處、四正勤、四如意足，結云如是等法，實包一切法門。道品通於藏通別圓四教，隨根機而說。要解點睛：隨所欲聞無不演暢，故能令聞者皆生念佛念法念僧之心。修行落點：淨土的鳥鳴即是道場，行者在此土聞法須待師資，彼土則六時法音不斷。",
+            "terms": [
+              {
+                "term": "五根",
+                "explanation": "信、精進、念、定、慧五種能生起一切善法的根：信正道、勤行不息、念不忘失、攝心不散、觀照四諦，是修行的根基。"
+              },
+              {
+                "term": "五力",
+                "explanation": "五根增長而成的力量：信力破疑惑、精進力破懈怠、念力破邪念、定力破亂想、慧力遮諸惑；與五根同體而力用更強。"
+              },
+              {
+                "term": "七菩提分",
+                "explanation": "又名七覺分，覺悟的七種成分：擇法、精進、喜、除、捨、定、念；能調和定慧，使心不沈不浮而趨向覺悟。"
+              },
+              {
+                "term": "八聖道分",
+                "explanation": "即八正道：正見、正思惟、正語、正業、正命、正精進、正念、正定；是聖者趣向涅槃的八條正路，與凡夫的邪道相對。"
+              },
+              {
+                "term": "和雅音",
+                "explanation": "柔和雅正的音聲；眾鳥之音和雅而不喧鬧，能演暢道品，令聞者生念佛念法念僧之心。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s004": {
+      "sentence_id": "T12n0366_001_p0009_s004",
+      "source_text": "其土眾生聞是音已，皆悉念佛、念法、念僧。",
+      "source_hash": "sha256:a7118e773b1b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個國土的眾生聽了這音聲之後，全都念佛、念法、念僧。",
+            "colloquial_translation": "極樂世界的居民聽到鳥兒的法音，心裡自然都生起念佛、念法、念僧的念頭。",
+            "dharma_analysis": "法音莊嚴正明法利的結句，說聞音之益。要解釋：鳥音隨所欲聞無不演暢，故能令聞者皆生念佛念法念僧之心；所念三寶亦有別相一體乃至四教義意之不同。次第上，前句說鳥音演道品，此句說聞者得三念，法利落實到聽者的心上；下一段徵釋伏疑將解除『鳥是罪報』的誤解。修行落點：三念是淨土眾生聽法後的自然反應，不待強作；行者在此土以念佛念法念僧為日常，正是預習彼土的心行，念念相應則念念與淨土相應。",
+            "terms": [
+              {
+                "term": "念佛",
+                "explanation": "憶念佛的功德與名號；淨土眾生聞鳥音演法，自然生起憶念阿彌陀佛之心，是三念之首。"
+              },
+              {
+                "term": "念法",
+                "explanation": "憶念佛法真理；聞法音而念法，指心不離道品所詮的真理。"
+              },
+              {
+                "term": "念僧",
+                "explanation": "憶念清淨僧眾的德行；聞法音而念僧，指心向聖眾、與上善人同修。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s005": {
+      "sentence_id": "T12n0366_001_p0009_s005",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你要注意：",
+            "dharma_analysis": "徵釋伏疑前的呼告。要解科判：法音段先正明法利，次徵釋伏疑——恐有疑曰既是淨土何有眾鳥，故佛呼舍利弗預先釋疑。呼告在此是警策：下文『汝勿謂此鳥實是罪報所生』是佛對誤解的預先糾正。讀者讀到眾鳥時若生『畜生道』之想，正是佛所料到的疑情；呼告提醒我們把疑情放下，聽佛的解釋。次第上，正明之後必釋疑，法門才圓滿無礙。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出徵釋伏疑一段，佛預先糾正『眾鳥是罪報所生』的誤解。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s006": {
+      "sentence_id": "T12n0366_001_p0009_s006",
+      "source_text": "汝勿謂此鳥實是罪報所生。",
+      "source_hash": "sha256:162bd9b05856",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "你不要以為這些鳥真的是罪業果報所生的。",
+            "colloquial_translation": "你不要誤會，以為這些鳥是造了罪業、墮入畜生道才變成的。",
+            "dharma_analysis": "徵釋伏疑的第一句，破誤解。要解釋：恐有疑曰既是淨土何有眾鳥，故今釋曰非罪報所生，乃彌陀欲令法音宣流故變化作此諸鳥耳。『汝勿謂』是佛預先堵住錯誤的推論：見鳥便想畜生道，是以娑婆的經驗量度淨土。次第上，先破誤解、次徵問所以、再明無三惡趣、後顯變化所作，疑情層層剝落。修行落點：行者讀經最忌以凡情量聖境；見不可思議處先放下成見，佛的解釋才進得來，這正是信順的功夫。",
+            "terms": [
+              {
+                "term": "罪報所生",
+                "explanation": "因造罪業而感得的果報身，如墮畜生道；佛明言淨土眾鳥不是罪報所生，而是阿彌陀佛變化所作，與娑婆的畜生不同。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s007": {
+      "sentence_id": "T12n0366_001_p0009_s007",
+      "source_text": "所以者何？",
+      "source_hash": "sha256:44e1f92edcc6",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這是為什麼呢？",
+            "colloquial_translation": "為什麼這麼說呢？",
+            "dharma_analysis": "徵釋伏疑的徵問句。佛自問『所以者何』，引出下文『彼佛國土無三惡趣』的理由。要解科判此段為徵釋：先徵起、後釋明，疑情的解除須有理由，不能只靠權威壓服。次第上，徵問承上『勿謂罪報』，啟下『無三惡趣』與『尚無惡道之名』，最後歸結『變化所作』。修行落點：佛的說法方式是給理由、明因果，行者學佛也應如此——信不是盲從，而是明白道理後的決定，這正是信自、信因的功夫。",
+            "terms": [
+              {
+                "term": "所以者何",
+                "explanation": "徵問的套語，意為『為什麼呢』；佛自問自答，引出下文無三惡趣的理由，使釋疑有據。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s008": {
+      "sentence_id": "T12n0366_001_p0009_s008",
+      "source_text": "彼佛國土無三惡趣。",
+      "source_hash": "sha256:695633cbc003",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的國土裡沒有三惡趣。",
+            "colloquial_translation": "阿彌陀佛的國土裡，根本沒有地獄、餓鬼、畜生這三種惡道。",
+            "dharma_analysis": "徵釋伏疑的理由之一。要解釋：彼佛國土無三惡道，故眾鳥不可能是罪報所生；圓中鈔補無三途、八難等諸苦，對娑婆極苦言之故云極樂。次第上，先明無三惡趣（無實），下句更進一層明尚無惡道之名（無名），名實俱無，疑情徹底瓦解。修行落點：娑婆眾生在三惡趣中輪迴不休，淨土則連惡趣的條件都不存在；行者欣求淨土，正是求一個永離惡趣的安穩修行環境。宋元明本『趣』作『道』，此為版本異文，今依大正本作趣，義同。",
+            "terms": [
+              {
+                "term": "三惡趣",
+                "explanation": "地獄、餓鬼、畜生三種惡劣的生存去向，造惡業者死後墮入受苦；淨土無三惡趣，故眾鳥不是罪報所生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s009": {
+      "sentence_id": "T12n0366_001_p0009_s009",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，再聽：",
+            "dharma_analysis": "徵釋伏疑中段的呼告。要解科判：前句明無三惡趣之實，呼告之後更進一層明尚無惡道之名。呼告在此起加強作用：佛把論證推向極致——不但沒有惡趣的實事，連惡道的名號都不存在。讀者當體會佛釋疑的徹底：疑情若只解一半，『鳥名豈非畜生名』的追問還會再來；呼告之後的『何況有實』正是堵住最後的追問。修行落點：佛的教導不留死角，行者領受時也應求徹底明白，不半信半疑。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告加強釋疑的論證，由無三惡趣之實進到無惡道之名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s010": {
+      "sentence_id": "T12n0366_001_p0009_s010",
+      "source_text": "其佛國土尚無三惡道之名，何況有實？",
+      "source_hash": "sha256:a25b36af90d2",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的國土裡連三惡道的名字都沒有，何況會有真實的惡道呢？",
+            "colloquial_translation": "阿彌陀佛的國土裡，連『地獄、餓鬼、畜生』這些名字都聽不到，更不用說真的有這些惡道了。",
+            "dharma_analysis": "徵釋伏疑的極致論證：名實俱無。要解設問：既云無惡道名，則白鶴孔雀等獨非畜生道名耶？答：既非罪報所生，則一一名字皆詮如來究竟功德，所謂究竟白鶴、究竟孔雀，無非性德美稱，豈更名惡道哉。次第上，無實、無名、後顯變化所作，疑情三重瓦解。修行落點：名字隨體性而轉——同是『鳥』名，在娑婆是罪報，在淨土是功德的表顯；行者當知佛法不執名相，關鍵在體性是染是淨。疏鈔引《大本》彼國不聞苦名、何況實苦，正與此句互證。",
+            "terms": [
+              {
+                "term": "三惡道之名",
+                "explanation": "地獄、餓鬼、畜生的名號；淨土連惡道的名號都不存在，何況有實事，表名實俱無、徹底清淨。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s011": {
+      "sentence_id": "T12n0366_001_p0009_s011",
+      "source_text": "是諸眾鳥，皆是阿彌陀佛欲令法音宣流，變化所作。",
+      "source_hash": "sha256:e243529839f6",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這些眾鳥，全都是阿彌陀佛為了讓法音宣流而變化出來的。",
+            "colloquial_translation": "這些鳥兒，全是阿彌陀佛為了宣揚佛法而變化出來的。",
+            "dharma_analysis": "徵釋伏疑的歸結。要解釋：眾鳥非罪報所生，乃彌陀欲令法音宣流故變化作此諸鳥。佛何必化作眾鳥？要解以四悉檀答：一凡情喜此諸鳥、順情而化令歡喜；二鳥尚說法、令聞之生善；三鳥能說法、不於眾鳥起下劣想、對治分別心；四鳥即彌陀化作、不異彌陀法身、令悟法身平等無所不具。次第上，疑情解除後，眾鳥的身份由『罪報』翻轉為『佛的化作』，法音莊嚴的意義至此圓滿。修行落點：佛的方便順眾生之情而設，行者見淨土的每一莊嚴，都應知是佛願力的化現，歡喜領受、善用其法。",
+            "terms": [
+              {
+                "term": "法音宣流",
+                "explanation": "佛法的音聲廣泛宣揚流通；阿彌陀佛變化眾鳥演法，使法音晝夜不斷、遍滿國土。"
+              },
+              {
+                "term": "變化所作",
+                "explanation": "由佛的神通願力變化顯現的；眾鳥是彌陀化作、不異彌陀法身，與罪業感召的畜生身完全不同。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s012": {
+      "sentence_id": "T12n0366_001_p0009_s012",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "風樹音前的呼告。要解科判：法音分二，化鳥音已說，呼告之後轉入風樹音。次第上，鳥音是有情聲、風樹音是無情聲，情與無情同宣妙法，法音莊嚴至此遍滿有情無情。呼告提醒讀者：下文的寶樹羅網之聲不是自然風聲的偶然，而是與鳥音同等重要的說法之聲。讀者當把注意力從『誰在說法』轉到『法遍一切』：淨土的每一聲響都在演法，這正是依報莊嚴的極致。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌法音莊嚴由化鳥音轉入風樹音。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s013": {
+      "sentence_id": "T12n0366_001_p0009_s013",
+      "source_text": "彼佛國土微風吹動，諸寶行樹及寶羅網出微妙音，譬如百千種樂同時俱作，聞是音者，皆自然生念佛、念法、念僧之心。",
+      "source_hash": "sha256:f50364706331",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的國土裡，微風吹動，諸寶行樹和寶羅網發出微妙的音聲，好像百千種樂器同時演奏一樣，聽到這音聲的人，都自然生起念佛、念法、念僧的心。",
+            "colloquial_translation": "阿彌陀佛的國土裡，微風吹過寶樹和寶網，發出美妙的聲音，像千百種樂器同時演奏，聽到的人心裡自然生起念佛、念法、念僧的念頭。",
+            "dharma_analysis": "風樹音的正文。要解判：眾鳥法音是化作有情聲，風樹法音是化作無情聲，情與無情同宣妙法，皆是阿彌陀佛願力所成、種智所現，皆是吾人淨業所感、唯識所變。『自然生』三字最要緊：聞者不待造作、三念任運而生。次第上，風樹音與鳥音前後呼應，依報莊嚴的法音段圓滿。修行落點：行者在此土聞風聲雨聲亦可作法音想，心念三寶，則娑婆的每一聲響也成修行的助緣。宋元明本『皆自然』作『自然皆』，此為版本異文，今依大正本譯。",
+            "terms": [
+              {
+                "term": "寶行樹",
+                "explanation": "以寶造成的成行大樹；微風吹動時與寶羅網同出微妙音，是無情說法的莊嚴。"
+              },
+              {
+                "term": "寶羅網",
+                "explanation": "覆於寶樹上空的寶網；與行樹同受微風吹動而出妙音，情與無情同宣妙法。"
+              },
+              {
+                "term": "自然生念佛念法念僧之心",
+                "explanation": "聞法音者不待造作、心任運生起憶念三寶之心；表淨土法音與眾生心性直接相應，與強作的憶念不同。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s014": {
+      "sentence_id": "T12n0366_001_p0009_s014",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "法音段結歎前的呼告。要解科判：法音二種說完，呼告之後作結歎『成就如是功德莊嚴』，依報莊嚴至此全部說完。呼告把讀者從鳥音、風樹音的細節收回總義：有情聲、無情聲同宣妙法，都是功德成就的莊嚴。次第上，此結歎是依報四段的總結，下文轉入正報主伴妙，佛將由國土說到教主與眷屬。讀者應在此稍作停頓：依報之信已立，正報之信將繼之，信根由境入人，愈來愈切身。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出法音莊嚴的結歎，也是依報莊嚴全部說完的標記。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0009_s015": {
+      "sentence_id": "T12n0366_001_p0009_s015",
+      "source_text": "其佛國土成就如是功德莊嚴。",
+      "source_hash": "sha256:06bfb8380c32",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的國土所成就的，就是這樣的功德莊嚴。",
+            "colloquial_translation": "阿彌陀佛的國土所成就的，就是這樣的功德莊嚴。",
+            "dharma_analysis": "法音莊嚴的結歎，亦是依報國土妙的總結。要解釋：重重結歎，欲令聞者深信而不疑。與前兩次結歎同文，義則層層加深：池樓段結色境、樂雨段結受用、此處結法音——依報莊嚴從悅樂六根進到增長道業，功德成就的義理至此圓滿。次第上，依報說完，正報將說；信的對象由國土轉向佛與聖眾，欣求的對象由環境轉向主伴。修行落點：行者讀依報莊嚴至此，當知淨土的一切——色、聲、受用、法音——無一不是佛功德的成就，信由此堅固，願由此發起。",
+            "terms": [
+              {
+                "term": "功德莊嚴",
+                "explanation": "指法音等種種莊嚴皆由阿彌陀佛大願大行的功德所成就；依報四段至此總結，表國土的一切皆是功德的顯現。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s001": {
+      "sentence_id": "T12n0366_001_p0010_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "正報段開始的呼告。要解科判：依報國土妙說完，轉入正報主伴妙，先明教主妙、次明眷屬妙；教主妙先總徵『彼佛何故號阿彌陀』。呼告在此是全經的大轉折：信的對象由國土轉向佛身，讀者的心由『彼土如何』轉向『彼佛是誰』。次第上，先依後正，是因依報易信、正報難信，先以莊嚴啟信、再以名號釋義，信根漸深。讀者應帶著依報已立的信，進入阿彌陀名義的開示。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌經文由依報莊嚴轉入正報主伴的開示。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s002": {
+      "sentence_id": "T12n0366_001_p0010_s002",
+      "source_text": "於汝意云何？",
+      "source_hash": "sha256:cc9d40ae1f11",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "依你心裡的想法，怎麼樣呢？",
+            "colloquial_translation": "你心裡怎麼想呢？",
+            "dharma_analysis": "教主妙總徵的第一句，佛先徵問舍利弗的意想。要解科判此為總徵：『於汝意云何』是佛引導聽者自省的徵問，把下文的釋名變成聽者自己想知道的答案。次第上，徵問之後即問『彼佛何故號阿彌陀』，再分約光明、約壽命二釋。修行落點：佛不直接灌輸，而是先問『你怎麼想』，行者學佛也應先自問：我對阿彌陀佛的名號究竟理解多少？帶著問題聽法，答案才入心。",
+            "terms": [
+              {
+                "term": "於汝意云何",
+                "explanation": "佛徵問聽者心意的套語，意為『依你看怎麼樣』；用以引導聽者自省、帶著問題領受下文的開示。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s003": {
+      "sentence_id": "T12n0366_001_p0010_s003",
+      "source_text": "彼佛何故號阿彌陀？",
+      "source_hash": "sha256:f2a0364ce507",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛為什麼名號叫做阿彌陀呢？",
+            "colloquial_translation": "那位佛為什麼叫做阿彌陀呢？",
+            "dharma_analysis": "教主妙的總徵正問。要解科判：總徵之後別釋分二，約光明釋與約壽命釋。問『何故號阿彌陀』，是要把名號從音譯的符號，落實為無量光、無量壽的實義；名號的實義明白，持名的信心才有根。次第上，正報段先釋教主名義、後說眷屬與不退，讀者先知佛是誰，再知生彼者如何。修行落點：行者每日稱念阿彌陀佛，若不知名號所詮的無量光壽，持名便成口頭禪；此問正是提醒持名者先明名義。",
+            "terms": [
+              {
+                "term": "阿彌陀",
+                "explanation": "西方教主的名號，意為無量壽、無量光；下文分約光明與壽命二義釋明其所以然，名號所詮的功德一一無量。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s004": {
+      "sentence_id": "T12n0366_001_p0010_s004",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "約光明釋前的呼告。要解科判：別釋分二，先約光明釋。呼告之後佛答『彼佛光明無量』，徵問至此落實。次第上，光明與壽命二釋，前者屬照、後者屬寂，合起來正是心性寂照不二的寫照。讀者應注意：佛答名號之義不是講語源，而是講心性的實證——光明無量是徹證心性無量之體的結果。呼告提醒我們以智慧領受這一層深義，不停留在名相的表面。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出約光明釋阿彌陀名義的正文。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s005": {
+      "sentence_id": "T12n0366_001_p0010_s005",
+      "source_text": "彼佛光明無量，照十方國無所障礙，是故號為阿彌陀。",
+      "source_hash": "sha256:cfee27dd3537",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的光明無量無邊，照遍十方國土沒有任何障礙，所以名號叫做阿彌陀。",
+            "colloquial_translation": "阿彌陀佛的光明無限，照遍十方世界毫無阻礙，因此叫做阿彌陀，意思是無量光。",
+            "dharma_analysis": "約光明釋名義。要解判：心性寂而常照故為光明，今徹證心性無量之體，故光明無量；十方三世諸佛皆徹證心性全體、皆照十方無礙、皆可名無量光，而由因中願力不同各立別名——法藏比丘四十八願曾有光明恒照十方之願，故果成如願。法身光明竪窮橫遍、報身稱真法性，此佛佛道同；應身光明或照一由旬至千世界，惟彌陀普照十方無量世界，故別名無量光。光明屬照用，下文壽命屬寂體，寂照合明名號。修行落點：念佛者稱無量光之名，即是稱自心本具的照用。",
+            "terms": [
+              {
+                "term": "光明無量",
+                "explanation": "佛的光明無有限量、照十方國無所障礙；源於徹證心性無量之體，心性寂而常照故為光明，與有礙的世間光不同。"
+              },
+              {
+                "term": "無量光",
+                "explanation": "阿彌陀的意譯之一；諸佛應身光明有照一由旬至千世界之別，惟彌陀普照十方無量世界，故以無量光立別名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s006": {
+      "sentence_id": "T12n0366_001_p0010_s006",
+      "source_text": "又舍利弗！",
+      "source_hash": "sha256:2245292f38de",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "還有，舍利弗啊！",
+            "colloquial_translation": "舍利弗，再聽：",
+            "dharma_analysis": "約壽命釋前的呼告。要解科判：別釋第二，約壽命釋，又分正明主伴壽皆無量與兼示成道十劫。呼告轉換釋名的角度：由光明轉壽命，由照用轉寂體。次第上，光明釋說佛的德用遍十方，壽命釋說佛與人民的壽命無量無邊，名義由佛身擴及國土人民。讀者應注意：壽命釋不只釋佛名，更釋往生者的壽命，名號的利益至此落到行者身上。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌阿彌陀名義由約光明釋轉入約壽命釋。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s007": {
+      "sentence_id": "T12n0366_001_p0010_s007",
+      "source_text": "彼佛壽命及其人民，無量無邊阿僧祇劫，故名阿彌陀。",
+      "source_hash": "sha256:a1d26552527b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的壽命以及他國土的人民，壽命都無量無邊、長達不可數的阿僧祇劫，所以名號叫做阿彌陀。",
+            "colloquial_translation": "阿彌陀佛和他國土人民的壽命，都長到無量無邊、不可計算的劫數，因此叫做阿彌陀，意思是無量壽。",
+            "dharma_analysis": "約壽命釋名義。要解判：此是倒文，猶云彼佛及其人民壽命皆無量無邊阿僧祇劫；心性照而常寂故為壽命，徹證心性無量之體故壽命無量；法身壽命無始無終、報身有始無終，佛佛道同皆可名無量壽，應身隨願延促，今以法藏四十八願有佛壽無量及人民壽命亦無量之願，故別名無量壽。人民壽命何得亦無量？要解答：佛本願力不思議、信願持名功德不思議，信願持名是正因緣、佛本願力是增上緣。修行落點：往生者的壽命與佛同等無量，是本願與持名共同成就的，行者稱名即是與無量壽相應。",
+            "terms": [
+              {
+                "term": "無量壽",
+                "explanation": "阿彌陀的意譯之一；法身壽命無始無終、報身有始無終，彌陀因中發願佛壽無量、人民壽命亦無量，故以無量壽立別名。"
+              },
+              {
+                "term": "阿僧祇劫",
+                "explanation": "不可數的大劫，極言時間之長；佛與人民的壽命無量無邊阿僧祇劫，非算數所能計量。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s008": {
+      "sentence_id": "T12n0366_001_p0010_s008",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "兼示成道十劫前的呼告。要解科判：壽命釋分二，正明主伴壽無量已說，呼告之後兼示成道已經十劫。次第上，前文已明彌陀現在說法、未來壽命無量，今更明過去成佛十劫，三世俱明，佛的現在義徹底成立。呼告提醒讀者：下文的『十劫』不是要把佛的壽命限量化，而是就示現的迹象立言，法身本無成與不成。帶著這個理解往下讀，才不致以有限的劫數誤解無量壽。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出兼示阿彌陀佛成道十劫的正文。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s009": {
+      "sentence_id": "T12n0366_001_p0010_s009",
+      "source_text": "阿彌陀佛成佛已來，於今十劫。",
+      "source_hash": "sha256:2ac6359b3463",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "阿彌陀佛成佛以來，到現在已經十劫了。",
+            "colloquial_translation": "阿彌陀佛成佛到現在，已經過了十個大劫。",
+            "dharma_analysis": "兼示成道十劫。要解判：前文明現在說法、未來壽命無量，今明過去成佛十劫，三世對照而立；然法身本無成與不成不應論劫，報身因圓果滿名成、應身為物示生名成，皆可論劫；諸佛成道各有本迹，本地不可測，且約西方極樂示成之迹則成佛十劫。唯識論云過去未來非實有，要解答：過去未來非現非常，不可執為實有亦不可執為定無，時劫無性故三世當體全空，而無性非斷滅，故差別宛爾。修行落點：十劫是示現的迹、無量是實證的體，稱名所感的是現在說法的佛，不必在劫數上起分別。",
+            "terms": [
+              {
+                "term": "成佛已來於今十劫",
+                "explanation": "阿彌陀佛就西方極樂示現成佛的迹象而言，至今已經十個大劫；法身本無成與不成，十劫是約示成之迹立言，非限量佛壽。"
+              },
+              {
+                "term": "劫",
+                "explanation": "極長的時間單位；十劫是示現成佛以來的時間，與佛壽命無量無邊阿僧祇劫相對照，三世俱明。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s010": {
+      "sentence_id": "T12n0366_001_p0010_s010",
+      "source_text": "又舍利弗！",
+      "source_hash": "sha256:2245292f38de",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "還有，舍利弗啊！",
+            "colloquial_translation": "舍利弗，再聽：",
+            "dharma_analysis": "眷屬妙前的呼告。要解科判：教主妙說完，轉入眷屬妙，分聲聞菩薩妙與生者不退妙。呼告轉換正報的對象：由教主一人轉向無量眷屬。次第上，先明教主的光壽，再明眷屬的無量，後明生者不退，正報莊嚴由主而伴、由伴而生者，層層落到行者自身。讀者應注意：眷屬的無量是教主功德的證據，也是下文『與諸上善人俱會一處』的伏筆。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌正報開示由教主妙轉入眷屬妙。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s011": {
+      "sentence_id": "T12n0366_001_p0010_s011",
+      "source_text": "彼佛有無量無邊聲聞弟子，皆阿羅漢，非是算數之所能知；",
+      "source_hash": "sha256:9269f24593fc",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛有無量無邊的聲聞弟子，全都是阿羅漢，不是算數所能知道的；",
+            "colloquial_translation": "阿彌陀佛有無數的聲聞弟子，個個都是阿羅漢，數目多到無法計算。",
+            "dharma_analysis": "眷屬妙之聲聞菩薩妙。要解設問：《往生論》云二乘種不生，何故彼佛仍有聲聞弟子？答：定性二乘不迴向菩提不發大願則不得生；先習小行、臨終迴向發願則得生，雖證小果旋即向大，不終滯於小；此土藏教聲聞須俟法華開會方入圓，彼土聲聞既聞彌陀名號信願往生，總屬別圓二教所攝。次第上，聲聞無量先立，下句菩薩亦復如是，主伴莊嚴至此具足。修行落點：連聲聞在彼土都不滯小果、旋即向大，行者往生後進修的方向只有向上，不退的保證由此可見。",
+            "terms": [
+              {
+                "term": "聲聞弟子",
+                "explanation": "聞佛聲教而證果的弟子，修四諦法門；彼土聲聞皆是迴向大乘者，證果後旋即向大，與定性二乘不同。"
+              },
+              {
+                "term": "阿羅漢",
+                "explanation": "聲聞最高果位，應供、殺賊、無生三義具足；彼土聲聞皆阿羅漢而數不可算，是彌陀大願大行所致。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s012": {
+      "sentence_id": "T12n0366_001_p0010_s012",
+      "source_text": "諸菩薩，亦復如是。",
+      "source_hash": "sha256:031a3b6c8307",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "諸位菩薩，也是這樣。",
+            "colloquial_translation": "菩薩們也是這樣，數目無量無邊。",
+            "dharma_analysis": "眷屬妙的續句，說菩薩亦無量。要解判：聲聞菩薩不可算數，並是彌陀因中大願大行所致，故下文結云成就如是功德莊嚴。『亦復如是』四字承上：菩薩眾與聲聞眾同樣無量無邊、同樣非算數所能知。次第上，聲聞與菩薩並列，正報的主伴格局完成；菩薩是往生者將來同修的伴侶，下文『諸上善人』正指此等聖眾。修行落點：行者往生後與無量菩薩同修，不愁無伴、無師，進修的環境至此具足。宋元明本『薩』下多『眾』字，此為版本異文，今依大正本譯，義同。",
+            "terms": [
+              {
+                "term": "菩薩",
+                "explanation": "發菩提心、修六度萬行、求成佛道的有情；彼土菩薩眾與聲聞眾同樣無量無邊，是往生者同修的伴侶。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s013": {
+      "sentence_id": "T12n0366_001_p0010_s013",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "正報段結歎前的呼告。要解科判：聲聞菩薩妙說完，呼告之後作結歎『彼佛國土成就如是功德莊嚴』。呼告把讀者從教主光壽、眷屬無量的開示收回總義：正報的種種莊嚴同樣是功德成就。次第上，依報結歎與正報結歎前後呼應，依正妙果至此廣陳完畢，下文生者不退妙將把妙果落到行者身上。讀者應體會：結歎每出現一次，信的對象便具體一分，欣求的對象便切身一分。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告引出正報主伴莊嚴的結歎。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0010_s014": {
+      "sentence_id": "T12n0366_001_p0010_s014",
+      "source_text": "彼佛國土成就如是功德莊嚴。",
+      "source_hash": "sha256:9fd72a7aaaf8",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那位佛的國土所成就的，就是這樣的功德莊嚴。",
+            "colloquial_translation": "阿彌陀佛的國土所成就的，就是這樣的功德莊嚴。",
+            "dharma_analysis": "正報主伴莊嚴的結歎。要解釋：聲聞菩薩不可算數，並是彌陀因中大願大行所致，故云成就如是功德莊嚴。與依報三次結歎同文，義則由境而人：依報結國土之莊嚴，正報結主伴之莊嚴，依正妙果至此廣陳完畢。要解科判正宗分前半是廣陳依正妙果以啟信，後半是正勸發願持名以成因；結歎之後生者不退妙是妙果的最後一層——果落到生者身上。修行落點：佛與聖眾的無量是功德成就的證據，行者的信由此從『國土可信』進到『主伴可信』，為下文發願鋪路。",
+            "terms": [
+              {
+                "term": "功德莊嚴",
+                "explanation": "指教主光壽、眷屬無量等正報莊嚴，皆由阿彌陀佛因中大願大行的功德所成就；與依報莊嚴同是功德的顯現。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s001": {
+      "sentence_id": "T12n0366_001_p0011_s001",
+      "source_text": "「又舍利弗！",
+      "source_hash": "sha256:02a7be76410f",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「還有，舍利弗啊！",
+            "colloquial_translation": "舍利弗，我再告訴你：",
+            "dharma_analysis": "生者不退妙前的呼告。要解科判：眷屬妙分二，聲聞菩薩妙已說，呼告之後轉入生者不退妙——依正妙果的最後一層，也是與行者最切身的一層。次第上，依報、正報的莊嚴說到底，都是為了說明『生者皆得不退』這個利益；呼告提醒讀者把注意力從佛與聖眾的莊嚴，轉到自己往生後的果位。讀者應帶著切身的關切往下讀：不退是往生最核心的利益，也是下文勸發願的理由。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌正報開示由聲聞菩薩妙轉入生者不退妙。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s002": {
+      "sentence_id": "T12n0366_001_p0011_s002",
+      "source_text": "極樂國土眾生生者，皆是阿鞞跋致。",
+      "source_hash": "sha256:f951cb682799",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "極樂國土的眾生，凡是往生到那裡的，全都是阿鞞跋致。",
+            "colloquial_translation": "凡是往生到極樂世界的眾生，個個都得到不退轉的果位。",
+            "dharma_analysis": "生者不退妙的正文，是全經力用的核心。要解釋：阿鞞跋致意為不退，有三義——位不退證入聖流不墮凡地，行不退恒欲度生不墮二乘地，念不退心心流入薩婆若；若約此土，位不退須藏初果、通見地、別七信、圓初信，行不退須通菩薩、別十行、圓十信，念不退須別初地、圓初住；今淨土中雖五逆十惡、十念成就帶業往生居下下品者，例皆得三不退，以淨土無退緣故。次第上，依正妙果至此落到生者，力用『往生不退』具體化。修行落點：娑婆修行進進退退，淨土一生即三不退俱得，這是往生最切實的利益。",
+            "terms": [
+              {
+                "term": "阿鞞跋致",
+                "explanation": "梵語音譯，意為不退轉；指往生者證入聖流不墮凡地、恒欲度生不墮二乘、心心流入一切智海，三種不退一時俱得，與此土須逐級證得不同。"
+              },
+              {
+                "term": "不退",
+                "explanation": "修行不再退轉的狀態，分位不退、行不退、念不退三種；淨土無退緣，故帶業往生者亦皆得三不退。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s003": {
+      "sentence_id": "T12n0366_001_p0011_s003",
+      "source_text": "其中多有一生補處，其數甚多，非是算數所能知之，但可以無量無邊阿僧祇劫說。",
+      "source_hash": "sha256:ffae6c35516f",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "其中有許多是一生補處，他們的數目非常多，不是算數所能知道的，只能用無量無邊阿僧祇劫來稱說。",
+            "colloquial_translation": "往生的人當中，有很多是只剩一生就能成佛的候補佛，數目多到無法計算，只能用無量無邊的劫數來形容。",
+            "dharma_analysis": "生者不退妙的續文，說一生補處之多。要解釋：淨土中一生則皆壽命無量，任運進修直至一生補處，觀彼十方世界何處無佛何處機熟，便往示現成佛，故一生補處甚多、非算數所能知。次第上，前句說生者皆不退，此句說不退者中多至一生補處，妙果的利益層層加深：不退是保底，一生補處是進程。修行落點：往生不是終點而是成佛的直路，行者發願往生，即是發願一生補處、究竟成佛，願心至此應放大到成佛的格局。宋元明本『說』作『讚』，此為版本異文，今依大正本作說，義同。",
+            "terms": [
+              {
+                "term": "一生補處",
+                "explanation": "只剩一生便可補佛位、成佛的菩薩，即等覺菩薩；往生者壽命無量、任運進修，多至一生補處，觀機熟處便往示現成佛。"
+              },
+              {
+                "term": "無量無邊阿僧祇劫",
+                "explanation": "不可數的大劫；一生補處之數非算數所能知，只能以無量無邊阿僧祇劫稱說，極言其多。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s004": {
+      "sentence_id": "T12n0366_001_p0011_s004",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "勸發願前的呼告。要解科判：廣陳依正妙果以啟信至此完畢，轉入正勸發願持名以成因，分勸發願、勸立行、總結勸三段；呼告之後即勸『眾生聞者應當發願』。次第上，信已啟、果已明，現在要把信轉成願——信願是慧行、持名是行行，如目足並運。呼告是全經由『信』入『願』的轉折點，讀者應在此自問：我聽了依正妙果，願心生起了嗎？",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌經文由廣陳妙果啟信轉入正勸發願持名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s005": {
+      "sentence_id": "T12n0366_001_p0011_s005",
+      "source_text": "眾生聞者，應當發願，願生彼國。",
+      "source_hash": "sha256:019d24375830",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "眾生聽了這法門，應當發願，願意生到那個國土去。",
+            "colloquial_translation": "聽到這個法門的人，應該發願，希望往生到極樂世界去。",
+            "dharma_analysis": "勸發願的正文。要解判：前既舉彼土依正妙果以勸深信，今更勸聞而信者隨應發願以求往生，信願二種即是往生淨土之要領；不聞極樂依正之名、或聞而不肯信，則不得名為聞；今既得聞便屬別圓二教初機，故教之以發菩提願——既不求人天福報又不求聲聞緣覺，非是菩提大願而何。若信願堅固，縱使臨終十念一念亦決得生；若無信願，縱使持名至風吹不入雨打不濕，亦萬無一得生淨土之理。次第上，願由信生、行由願導，此句是信願行的樞紐。修行落點：聽法之後立刻發願。",
+            "terms": [
+              {
+                "term": "發願",
+                "explanation": "發起往生極樂的願心；此願不求人天福報、不求二乘寂滅，屬菩提大願，是信的落實、行的前導。"
+              },
+              {
+                "term": "願生彼國",
+                "explanation": "願意生到極樂國土；厭離娑婆之穢、欣求極樂之淨，取捨分明，是往生淨土的要領之一。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s006": {
+      "sentence_id": "T12n0366_001_p0011_s006",
+      "source_text": "所以者何？",
+      "source_hash": "sha256:44e1f92edcc6",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這是為什麼呢？",
+            "colloquial_translation": "為什麼要發願呢？",
+            "dharma_analysis": "勸發願的徵問句。佛自問『所以者何』，引出下文『得與如是諸上善人俱會一處』的理由。要解判：所以者何下徵釋應當發願往生之故——發願不是無理由的勸誘，而有具體的利益作答。次第上，徵問承上勸願、啟下釋願，願心的生起須有理由支撐，理由即是與上善人同會。修行落點：佛的勸願給理由，行者的發願也應明白理由：為與上善人同修、為不退成佛，願心才堅固不退。",
+            "terms": [
+              {
+                "term": "所以者何",
+                "explanation": "徵問的套語，意為『為什麼呢』；佛自問自答，引出發願往生的理由——得與諸上善人俱會一處。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0011_s007": {
+      "sentence_id": "T12n0366_001_p0011_s007",
+      "source_text": "得與如是諸上善人俱會一處。",
+      "source_hash": "sha256:3c003eceddf9",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "因為能和像這樣的諸位上善人，聚集在同一個地方。",
+            "colloquial_translation": "因為往生之後，能和那些大菩薩、大阿羅漢等上善人聚在一起修行。",
+            "dharma_analysis": "勸發願的理由。要解釋：得與如是諸上善人俱會一處，指前文所說無數阿羅漢、無數諸菩薩乃至無數一生補處人；苟無大信大願，何得與此諸上善人會一處。次第上，理由呼應正報段的眷屬無量：彼土的主伴莊嚴，正是行者將來的同修環境；願的理由由環境落到同伴，欣求愈切身。修行落點：娑婆修行常苦無伴、惡友牽引，淨土則上善聚會、互相提攜；行者發願往生，也是發願選擇一個永不退轉的修行環境與同伴。",
+            "terms": [
+              {
+                "term": "諸上善人",
+                "explanation": "極樂國土的無數阿羅漢、諸菩薩與一生補處等聖眾；往生者得與他們俱會一處同修，是發願往生的理由。"
+              },
+              {
+                "term": "俱會一處",
+                "explanation": "聚集在同一個地方共同修行；淨土上善聚會、互相提攜，與娑婆惡友牽引、修行孤單不同。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s001": {
+      "sentence_id": "T12n0366_001_p0012_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "「舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "勸立行前的呼告。要解科判：勸發願已說，轉入勸立行，先破『少善根福德可生』的僥倖，次示執持名號一心不亂的正行。呼告是願行轉換的標記：願已發，行須立，信願為慧行、持名為行行，如目足並運，缺一不可。讀者應在此把願心落實為行動的決心：下文的執持名號，正是願的具體實踐。次第上，此呼告之後是全經修行方法的總示，經眼所在，須格外留心。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌經文由勸發願轉入勸立行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s002": {
+      "sentence_id": "T12n0366_001_p0012_s002",
+      "source_text": "不可以少善根福德因緣得生彼國。",
+      "source_hash": "sha256:cb7930f5f0c5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "不可以憑著少少的善根、福德、因緣，就生到那個國土去。",
+            "colloquial_translation": "善根福德太少的人，是不能往生到極樂世界的。",
+            "dharma_analysis": "勸立行的破僥倖句。要解判：生淨土者即得不退、又與諸上善人俱會一處，如此不可思議橫超法門，非善根福德尠少者所能生；菩提正道名為善根是親因，種種助道施戒禪等名為福德是助緣；聲聞獨覺菩提名少善根，人天有漏福業名少功德，皆不可生淨土；唯以信願執持名號，則一一聲中皆悉具多善根福德，縱令散心稱名善根福德亦不可量，況一心不亂。次第上，先破少善根之想，下句才示多善根的正行——執持名號。不要以小善自滿，也不要因善根少而自棄，持名一聲即具多善根福德。",
+            "terms": [
+              {
+                "term": "善根",
+                "explanation": "菩提正道、成佛的根本善因；聲聞獨覺的菩提是少善根，信願持名一一聲中具多善根，是往生的親因。"
+              },
+              {
+                "term": "福德",
+                "explanation": "布施、持戒、禪定等助道善業所成的福報功德；人天有漏福業是少福德，持名所具的福德不可量，是往生的助緣。"
+              },
+              {
+                "term": "因緣",
+                "explanation": "親因與助緣的合稱；善根是親因、福德是助緣，二者俱多方能感生淨土，少者不可生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s003": {
+      "sentence_id": "T12n0366_001_p0012_s003",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "正行正文前的呼告。要解科判：破僥倖之後，呼告引出執持名號一心不亂的正行正文——全經修行方法的核心。呼告在此起鄭重提示作用：下文是經眼，聞說、執持、一心不亂三步即是往生的全部方法。讀者應在此收攝心神，把下文當作自己修行的處方來讀：一日到七日的剋期、一心不亂的標準，都是可以照著做的。次第上，願已發、僥倖已破，行至此正式立起。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告鄭重引出執持名號一心不亂的正行正文。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s004": {
+      "sentence_id": "T12n0366_001_p0012_s004",
+      "source_text": "若有善男子、善女人，聞說阿彌陀佛，執持名號，若一日、若二日、若三日、若四日、若五日、若六日、若七日，一心不亂。",
+      "source_hash": "sha256:c4589ec1e713",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "如果有善男子、善女人，聽說阿彌陀佛，執持他的名號，經過一天、兩天、三天、四天、五天、六天、七天，心能專一不亂。",
+            "colloquial_translation": "如果有人聽聞阿彌陀佛，專心執持佛號，從一天到七天，心能專一而不散亂。",
+            "dharma_analysis": "正行正文，全經經眼。要解判：聞說阿彌陀佛即聞慧，執持名號即思慧，一心不亂即修慧；阿彌陀佛是萬德洪名，以名召德罄無不盡，故即以執持名號而為正行，不必更涉觀想參究，至簡易至直捷。事持是信有西方彌陀、如子憶母無時暫忘；理持是信彌陀是我心具是我心造、以自心洪名繫心。事一心伏除煩惱見思先盡，理一心心開見本性佛。一日至七日是剋期辨事，利根一日不亂、鈍根七日方得。善男子善女人不揀在家出家、不論貴賤老少，但得聞佛名者即是多劫善根成熟。修行落點：照此剋期七日、專持名號，信願行三於一一聲中圓具。",
+            "terms": [
+              {
+                "term": "善男子、善女人",
+                "explanation": "聽聞佛法而起信願的男女；不揀在家出家、不論貴賤老少，但得聞佛名者即是多劫善根成熟，連五逆十惡聞名信願亦得稱善男女。"
+              },
+              {
+                "term": "執持名號",
+                "explanation": "執持阿彌陀佛名號而不暫忘；以名召德、名號功德不可思議，故持名即是正行，分事持與理持二種。"
+              },
+              {
+                "term": "一心不亂",
+                "explanation": "持名至心專一不散亂；事一心伏除煩惱不為見思所亂，理一心心開見性不為二邊所亂，是往生四土的關鍵。"
+              },
+              {
+                "term": "聞說阿彌陀佛",
+                "explanation": "聽聞阿彌陀佛的名號與功德而起信願，即聞慧；不信不願者與不聞等，聞而信、信而願乃肯執持。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s005": {
+      "sentence_id": "T12n0366_001_p0012_s005",
+      "source_text": "其人臨命終時，阿彌陀佛與諸聖眾，現在其前。",
+      "source_hash": "sha256:d650b2e0482b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這個人臨命終的時候，阿彌陀佛與諸位聖眾，現在他的面前。",
+            "colloquial_translation": "這個人臨終的時候，阿彌陀佛和諸位聖眾會現在他的面前接引他。",
+            "dharma_analysis": "正行的感應果。要解判：信願持名一一聲中具多善根福德，故使感應道交、文成印壞，彌陀聖眾不來而來親承接引，行人心識不往而往托質寶蓮。事一心不亂者感變化身佛及諸聖眾現在其前，理一心者感受用身佛。問臨終佛現寧保非魔，要解答：修心人不作佛觀而佛忽現是非本所期故名魔事，念佛見佛已是相應，況臨終非致魔時，何須疑慮。次第上，前句立行、此句明感應、下句明往生，因果相續。修行落點：臨終佛現不是偶然的瑞相，而是平日七日工夫的感應。",
+            "terms": [
+              {
+                "term": "臨命終時",
+                "explanation": "生命即將結束的時刻；平日持名一心不亂者，臨終感佛與聖眾現前接引，是感應道交的結果。"
+              },
+              {
+                "term": "諸聖眾",
+                "explanation": "阿彌陀佛國土的菩薩、聲聞等聖眾；臨終與佛同來接引行者，表主伴俱來、攝受圓滿。"
+              },
+              {
+                "term": "現在其前",
+                "explanation": "顯現在行者面前；事一心感變化身佛、理一心感受用身佛，皆是平日持名功德的感應，非魔事。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s006": {
+      "sentence_id": "T12n0366_001_p0012_s006",
+      "source_text": "是人終時，心不顛倒，即得往生阿彌陀佛極樂國土。",
+      "source_hash": "sha256:2e1dbc7560f4",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這個人臨終的時候，心不顛倒，就能往生到阿彌陀佛的極樂國土。",
+            "colloquial_translation": "這個人臨終時心不顛倒混亂，就能往生到阿彌陀佛的極樂世界。",
+            "dharma_analysis": "正行的往生果。要解判：事一心不為見思所亂，故臨終心不復起娑婆界中三有顛倒，即得往生同居、方便二種極樂世界；理一心不為二邊所亂，故心不復起生死涅槃二見顛倒，即得往生實報、寂光二種極樂世界。『即得』二字明往生不待中陰遷流、當下成就；十萬億土不出我現前一念心性之外，心性本無外故，又仗佛力接引，何難即生。次第上，立行、感應、往生三句構成往生正因的完整鏈條。修行落點：心不顛倒是臨終的關鍵，而臨終不顛倒靠平日一心不亂的工夫。",
+            "terms": [
+              {
+                "term": "心不顛倒",
+                "explanation": "臨終時心不混亂、不起顛倒想；事一心者不復起三有顛倒，理一心者不復起生死涅槃二見顛倒，是往生的關鍵。"
+              },
+              {
+                "term": "往生",
+                "explanation": "捨此娑婆身、往生極樂國土；十萬億土不出眾生一念心性之外，又仗佛力接引，故臨終即得往生，不待遷流。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s007": {
+      "sentence_id": "T12n0366_001_p0012_s007",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "舍利弗，你聽：",
+            "dharma_analysis": "總結勸前的呼告。要解科判：勸立行說完，轉入總結勸，佛以『我見是利故說此言』總結全經的勸修。呼告在此把讀者從正行的因果鏈收回佛的本懷：佛說此經不是為了顯示知識，而是親見往生之利而殷勤勸說。次第上，總結勸之後是流通分，六方諸佛將共同證明此法門；呼告是正宗分收束的標記。讀者應體會佛的用心：所說的一切莊嚴與正行，都是為了『是利』二字。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀弟子中智慧第一的長老；此呼告標誌經文由勸立行轉入總結勸。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s008": {
+      "sentence_id": "T12n0366_001_p0012_s008",
+      "source_text": "我見是利，故說此言。",
+      "source_hash": "sha256:c14edd7f675b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "我親見這樣的利益，所以說這些話。",
+            "colloquial_translation": "我親眼見到往生的利益，才說這番話勸你們。",
+            "dharma_analysis": "總結勸的第一句，佛自述說經的理由。要解判：佛眼所見究盡明了，以信願而執持名號，的確是多善根福德，以此善根福德因緣，的確能感佛及聖眾來迎，的確能生四種極樂世界，是為不可思議功德之利，故殷勤再勸發願往生。『我見』二字是佛以親證的智慧作保證，不是推測、不是傳聞；『是利』指往生不退、與上善人同會的利益。次第上，正宗分至此收束，流通分將以六方諸佛的證明把此利推向一切眾生。修行落點：佛親見而說，行者應以佛的親證為信根，不以自己的分別量度法門的利益。",
+            "terms": [
+              {
+                "term": "我見是利",
+                "explanation": "佛以佛眼親見往生不退的利益；以信願執持名號的確是多善根福德、的確能感佛來迎生四土，是佛親證的保證，非推測之言。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0012_s009": {
+      "sentence_id": "T12n0366_001_p0012_s009",
+      "source_text": "若有眾生聞是說者，應當發願生彼國土。",
+      "source_hash": "sha256:dd17c33408e3",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "如果有眾生聽了這番說法，應當發願生到那個國土去。",
+            "colloquial_translation": "聽到這番話的人，應該發願往生到極樂世界去。",
+            "dharma_analysis": "總結勸的結句，正宗分的收束。要解判：佛殷勤再勸發願往生，以信願執持名號為多善根福德，的確能感佛聖來迎、能生四土；願者信之券、行之樞，願無虛發必剋果。次第上，全經正宗由廣陳妙果啟信、正勸發願持名成因，至此以一句勸願作結，信願行三具足；下文流通分將以六方護念把此勸推向十方眾生。修行落點：讀經至此不要停留在理解，應當下發願——願心一起，信願行的樞機便轉動，往生的正因至此具足一半，另一半在日常持名。",
+            "terms": [
+              {
+                "term": "聞是說者",
+                "explanation": "聽聞佛所說往生之利的人；聞而信、信而願，是發願往生的前提，不信不願者與不聞等。"
+              },
+              {
+                "term": "發願生彼國土",
+                "explanation": "發願往生極樂國土；願是信的憑券、行的樞紐，依信所發之願無虛發，必剋往生之果。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0013_s001": {
+      "sentence_id": "T12n0366_001_p0013_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：佛陀先自述讚歎，再引東方諸佛為證，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。下一句的自讚與東方諸佛的同讚連成一氣，構成『本佛讚、他佛證』的雙重憑據，讀者不可只當作開場套語輕輕放過。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀十大弟子之一，智慧第一。佛陀在本經中屢屢呼喚他，是因為這部經所說的淨土法門深廣難信，正需要以智慧來承接與抉擇。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0013_s002": {
+      "sentence_id": "T12n0366_001_p0013_s002",
+      "source_text": "如我今者，讚歎阿彌陀佛不可思議功德；",
+      "source_hash": "sha256:ffeedee819a5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "就像我現在這樣，稱揚讚歎阿彌陀佛那深廣到思議不及的功德與利益；",
+            "colloquial_translation": "佛陀說：我現在正在讚歎阿彌陀佛那種無法想像、無法言說的廣大功德，這種讚歎不是我一個人的看法。",
+            "dharma_analysis": "此句是六方同讚的總起：釋迦牟尼佛先表明自己正在讚歎阿彌陀佛，隨後引六方諸佛作證。《要解》說，正宗分已廣讚阿彌陀佛依正莊嚴，勸人信願持名徑登不退，這份出世間的大利益在一切功德之中尤為不可思議，所以不只釋迦一佛讚歎，六方諸佛無不異口同音。修行落點：先放下『這只是釋迦的勸說』的輕慢，一佛讚歎已足重，況且下文諸佛同讚。異文註記：宋、元、明三本「功德」下多「之利」二字，今依大正本譯，義無增減。",
+            "terms": [
+              {
+                "term": "不可思議",
+                "explanation": "深廣到心思量度不到、言語描摹不盡。《要解》舉五意：橫超三界不必先斷惑、西方一土橫具四土不必漸證、但持名號不必假借禪觀等方便、一七日為期不必多劫多生、持一佛名即蒙諸佛護念。"
+              },
+              {
+                "term": "功德",
+                "explanation": "修行所成就的真實利益，分事福與出世功德：事福是世間善報，出世功德是能出離生死、趣向菩提的利益。此處的功德指持名往生、不退成佛的出世大利，與世間福報不同。"
+              },
+              {
+                "term": "讚歎",
+                "explanation": "讚是稱揚讚美，歎是感激歎息：讚美彼佛功德廣大令人歸信，感歎此法希有難逢令人悲喜——喜的是今生得聞，悲的是聞得太晚。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0013_s003": {
+      "sentence_id": "T12n0366_001_p0013_s003",
+      "source_text": "東方亦有阿閦鞞佛、須彌相佛、大須彌佛、須彌光佛、妙音佛，如是等恒河沙數諸佛，各於其國出廣長舌相，遍覆三千大千世界，說誠實言：『汝等眾生，當信是稱讚不可思議功德一切諸佛所護念經。』",
+      "source_hash": "sha256:1cd58d3432a5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "在東邊的世界裡，也住著阿閦鞞佛、須彌相佛、大須彌佛、須彌光佛、妙音佛，像這樣多如恒河沙數的諸佛，每一位都在自己的國土裡伸出寬廣修長的舌頭，現出此相把三千大千世界整個覆蓋住，說出真誠實在的話：『你們這些眾生，應當相信這部稱讚不可思議功德、蒙一切諸佛護念的經典。』",
+            "colloquial_translation": "東方也有無數的佛，他們每一位都現出廣長舌相，覆蓋整個大千世界，用最真誠的話勸眾生：要相信這部經，相信持名往生這件事是真的。",
+            "dharma_analysis": "東方諸佛先出廣長舌相、後說誠實言，是以果報相為證據：三世不妄語的人舌可至鼻，佛久劫不妄語，舌相遍覆大千，表明所言決非虛謬。《要解》說，東方虛空不可盡，世界不可盡，諸佛亦不可盡，經中只略舉五名來代表恒河沙數諸佛；諸佛如此勸信，眾生若仍不生信，便是頑冥至極。修行落點：諸佛以舌相作保，行者當以誠實心回應——口稱佛名時不雜妄念妄語，讓自己的舌根也漸成誠實之器。",
+            "terms": [
+              {
+                "term": "阿閦鞞佛",
+                "explanation": "阿閦鞞意譯無動、不動：法身常住、沒有遷變。東方阿閦佛國以不動搖著稱，名號表法身不生不滅、如如不動的德行。"
+              },
+              {
+                "term": "須彌相佛",
+                "explanation": "須彌是妙高山，佛相好無盡、高大莊嚴如同須彌山王高出眾山；名號以山的高大比喻佛相的圓滿殊勝。"
+              },
+              {
+                "term": "大須彌佛",
+                "explanation": "佛德高大如須彌盧，超過一切眾山；與須彌相佛側重相好不同，此名專就佛德的廣大高勝立名。"
+              },
+              {
+                "term": "須彌光佛",
+                "explanation": "佛的光明如須彌山般高廣，映蔽眾山之光；名號表佛光遍照、破除眾生無明黑暗的德行。"
+              },
+              {
+                "term": "妙音佛",
+                "explanation": "佛的音聲美妙清淨，說法恰合眾生根機，聞者心悅而得解；名號表佛以音聲教化、應機施教的德行。"
+              },
+              {
+                "term": "恒河沙數",
+                "explanation": "用印度恒河裡的沙粒來比喻數量多到無法計算；佛經借它說諸佛與世界無量無邊，不是真要人去數沙。"
+              },
+              {
+                "term": "廣長舌相",
+                "explanation": "佛三十二相之一：舌頭寬廣修長，伸出可覆蓋面部乃至大千世界。古德說這是久遠劫來不說妄語所感得的果報相，用來證明所說的話真實可信。"
+              },
+              {
+                "term": "三千大千世界",
+                "explanation": "一個大千世界由一千個中千世界組成，中千又由一千個小千世界組成，小千含一千個日月世界；三個千數相乘，所以叫三千大千世界，大約就是一位佛所教化的範圍。"
+              },
+              {
+                "term": "誠實言",
+                "explanation": "真誠而實在的話：心裡真懇沒有虛偽，說出的內容審實沒有虛假。諸佛現廣長舌相說誠實言，是以佛的果報相為所說的話作保證。"
+              },
+              {
+                "term": "稱讚不可思議功德一切諸佛所護念經",
+                "explanation": "這部經的完整原名：前半說經中所讚歎的阿彌陀佛功德深廣到思議不及，後半說凡受持此經與佛名的人，都被一切諸佛保護憶念。鳩摩羅什譯本簡稱《佛說阿彌陀經》。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0014_s001": {
+      "sentence_id": "T12n0366_001_p0014_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：東方說完，轉向南方，方位轉換而勸信的話不變，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。六方逐一列舉不是重複鋪陳，而是把「諸佛同讚」從一個方向擴展到遍法界，讓人體會這份見證無邊無際。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "六方",
+                "explanation": "東、南、西、北、下、上六個方向。玄奘的譯本作十方，《要解》說這是文有詳略、義無增減：六方已足以代表遍法界諸佛同讚。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0014_s002": {
+      "sentence_id": "T12n0366_001_p0014_s002",
+      "source_text": "南方世界有日月燈佛、名聞光佛、大焰肩佛、須彌燈佛、無量精進佛，如是等恒河沙數諸佛，各於其國出廣長舌相，遍覆三千大千世界，說誠實言：『汝等眾生，當信是稱讚不可思議功德一切諸佛所護念經。』",
+      "source_hash": "sha256:15d98184a14b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "南邊的世界裡住著日月燈佛、名聞光佛、大焰肩佛、須彌燈佛、無量精進佛，像這樣多如恒河沙數的諸佛，每一位都在自己的國土裡伸出寬廣修長的舌頭，現出此相把三千大千世界整個覆蓋住，說出真誠實在的話：『你們這些眾生，應當相信這部稱讚不可思議功德、蒙一切諸佛護念的經典。』",
+            "colloquial_translation": "南方同樣有無數的佛，他們也現出廣長舌相，說著同樣真誠的話，勸眾生相信這部經。",
+            "dharma_analysis": "南方諸佛的名號多取光明之義：日月燈表佛的三智光明，名聞光表佛名如光遍照十方。《要解》在南方一節不另作長釋，正顯六方判釋一貫——方位雖換，諸佛同讚護念的旨意不換。《圓中鈔》逐名釋義，說明佛名皆是隨機立名，或取因、或取果、或取性、或取相，每一名都詮顯一分佛德。修行落點：念佛時可隨名號觀想佛光普照，讓自己昏沉散亂的心被佛智之燈照亮，信根由此漸深。",
+            "terms": [
+              {
+                "term": "日月燈佛",
+                "explanation": "日、月、燈三種光表佛的三智：日表大圓鏡智，月表平等性智，燈表妙觀察智與成所作智；名號以三光比喻佛智無所不照。"
+              },
+              {
+                "term": "名聞光佛",
+                "explanation": "佛的名聲傳遍十方，如光普遍照耀；名號表佛德遠聞、令聞者生向慕之心的德行。"
+              },
+              {
+                "term": "大焰肩佛",
+                "explanation": "雙肩發出大火焰之光，表佛以智慧雙照真俗二諦：既照真諦的空寂，又照俗諦的萬象，如肩上火焰照亮上下。"
+              },
+              {
+                "term": "須彌燈佛",
+                "explanation": "須彌高出眾山，燈有照亮他人的作用；名號表佛德高勝而又能以智燈照破眾生愚暗、引導出離。"
+              },
+              {
+                "term": "無量精進佛",
+                "explanation": "佛方便度生從未休息，眾生無量，佛的悲智精進也無量；名號表佛度生無有疲厭、恒常精進的德行。"
+              },
+              {
+                "term": "恒河沙數",
+                "explanation": "用印度恒河裡的沙粒來比喻數量多到無法計算；佛經借它說諸佛與世界無量無邊，不是真要人去數沙。"
+              },
+              {
+                "term": "廣長舌相",
+                "explanation": "佛三十二相之一：舌頭寬廣修長，伸出可覆蓋面部乃至大千世界。古德說這是久遠劫來不說妄語所感得的果報相，用來證明所說的話真實可信。"
+              },
+              {
+                "term": "誠實言",
+                "explanation": "真誠而實在的話：心裡真懇沒有虛偽，說出的內容審實沒有虛假。諸佛現廣長舌相說誠實言，是以佛的果報相為所說的話作保證。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0015_s001": {
+      "sentence_id": "T12n0366_001_p0015_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：轉到西方——正是極樂世界所在的方向，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。西方諸佛中出現無量壽佛之名，聽者自然生起疑問，佛陀的安排是要人在疑問中更深地體會諸佛同名的妙義。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "西方",
+                "explanation": "極樂世界所在的方向。經中說從娑婆世界往西，經過十萬億佛土，有世界名極樂，阿彌陀佛正在那裡說法。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0015_s002": {
+      "sentence_id": "T12n0366_001_p0015_s002",
+      "source_text": "西方世界有無量壽佛、無量相佛、無量幢佛、大光佛、大明佛、寶相佛、淨光佛，如是等恒河沙數諸佛，各於其國出廣長舌相，遍覆三千大千世界，說誠實言：『汝等眾生，當信是稱讚不可思議功德一切諸佛所護念經。』",
+      "source_hash": "sha256:f12935fc7711",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "西邊的世界裡住著無量壽佛、無量相佛、無量幢佛、大光佛、大明佛、寶相佛、淨光佛，像這樣多如恒河沙數的諸佛，每一位都在自己的國土裡伸出寬廣修長的舌頭，現出此相把三千大千世界整個覆蓋住，說出真誠實在的話：『你們這些眾生，應當相信這部稱讚不可思議功德、蒙一切諸佛護念的經典。』",
+            "colloquial_translation": "西方也有無數的佛，其中一位也叫無量壽佛。他們同樣現廣長舌相，說同樣真誠的話勸眾生信受這部經。",
+            "dharma_analysis": "西方列名中最引人注意的是無量壽佛：他與極樂世界教主同名。《要解》答問說，即是亦可、不是亦可——即是亦可，因為佛無我相，為度眾生不妨自讚；不是亦可，因為十方同名諸佛無量，不止一位佛名無量壽。《疏鈔》兼取二說，謂前說防人拘執一偏，後說防人昧於佛的神用，二說兼成，理固無礙。修行落點：不必在同名問題上鑽牛角尖，佛名所詮的無量壽德才是所應歸信的，稱名時直下承當這一念無量光壽的心。",
+            "terms": [
+              {
+                "term": "無量壽佛",
+                "explanation": "壽命無量之佛。西方列名中的無量壽佛與極樂教主同名，古德有二說：或謂十方同名諸佛甚多，未必是法藏所成之佛；或謂縱是彌陀自讚，於理無妨，因是稱讚法門令生深信。"
+              },
+              {
+                "term": "無量相佛",
+                "explanation": "相好無量之佛：佛的相好莊嚴不可數計，名號表佛身相圓滿、隨類現相應機度生的德行。"
+              },
+              {
+                "term": "無量幢佛",
+                "explanation": "幢是高懸的旗幟，佛功德無量、超勝如幢高出群有；名號表佛德高顯、為眾生作歸依標幟的德行。"
+              },
+              {
+                "term": "大光佛",
+                "explanation": "廣大光明映蔽一切之佛；名號表佛光無邊、破盡眾生無明黑暗的德行。"
+              },
+              {
+                "term": "大明佛",
+                "explanation": "佛智大明、無惑不破之佛；與大光佛側重光照不同，大明側重智慧明了、照見諸法實相。"
+              },
+              {
+                "term": "寶相佛",
+                "explanation": "相好殊特、如寶可貴之佛；名號表佛相莊嚴珍貴、令見者生恭敬向慕之心的德行。"
+              },
+              {
+                "term": "淨光佛",
+                "explanation": "淨表法身清淨無染，光表報身應身的放光攝化；名號合表佛體用不二、清淨而能遍照的德行。"
+              },
+              {
+                "term": "恒河沙數",
+                "explanation": "用印度恒河裡的沙粒來比喻數量多到無法計算；佛經借它說諸佛與世界無量無邊，不是真要人去數沙。"
+              },
+              {
+                "term": "護念",
+                "explanation": "包含兩層意思：諸佛以佛力保護念佛的人，使他安穩、少受障礙；又以佛心憶念他，使他精進、不退墮。與單純的保護不同，護念是保護與憶念同時發生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0016_s001": {
+      "sentence_id": "T12n0366_001_p0016_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：西方之後轉向北方，六方已過半，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。諸佛的勸信之言一句不改地重複，正是要讓聽者明白：這不是某一位佛的私見，而是遍法界諸佛共同的證詞。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "諸佛同讚",
+                "explanation": "六方諸佛異口同音讚歎同一部經、同一法門。釋迦一佛讚歎已可信，諸佛同讚更顯此法是諸佛共同印證的真實之道。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0016_s002": {
+      "sentence_id": "T12n0366_001_p0016_s002",
+      "source_text": "北方世界有焰肩佛、最勝音佛、難沮佛、日生佛、網明佛，如是等恒河沙數諸佛，各於其國出廣長舌相，遍覆三千大千世界，說誠實言：『汝等眾生，當信是稱讚不可思議功德一切諸佛所護念經。』",
+      "source_hash": "sha256:ffd67449cced",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "北邊的世界裡住著焰肩佛、最勝音佛、難沮佛、日生佛、網明佛，像這樣多如恒河沙數的諸佛，每一位都在自己的國土裡伸出寬廣修長的舌頭，現出此相把三千大千世界整個覆蓋住，說出真誠實在的話：『你們這些眾生，應當相信這部稱讚不可思議功德、蒙一切諸佛護念的經典。』",
+            "colloquial_translation": "北方同樣有無數的佛，他們也現廣長舌相，說同樣真誠的話，勸眾生相信這部經。",
+            "dharma_analysis": "北方諸佛名號多表堅固不壞之德：難沮是法身堅固、不可沮壞，焰肩是雙照真俗如肩發焰。《圓中鈔》逐名釋義，顯示佛名雖各取一隅，所詮的都是圓滿佛德。六方至此已列四方，諸佛勸信之言始終如一，表明持名往生之法不是權宜方便，而是諸佛共同守護的正道。修行落點：學佛難沮的堅固——信願一發，不因外境順逆而動搖，把名號持得如金剛般不可沮壞。異文註記：元、明二本「國」作「土」，宋本「沮」作「爼」，宋元明三本「說」作「讚」、「功德」下多「之利」，今依大正本譯。",
+            "terms": [
+              {
+                "term": "焰肩佛",
+                "explanation": "雙肩發出火焰之光，表佛以智慧雙照真諦與俗諦，如肩上火焰同時照亮上下；與大焰肩佛同義而略其大字。"
+              },
+              {
+                "term": "最勝音佛",
+                "explanation": "佛的梵音深妙、超勝一切音聲；名號表佛說法音聲最為殊勝、能令一切眾生聞而得解的德行。"
+              },
+              {
+                "term": "難沮佛",
+                "explanation": "沮是沮壞、敗壞。佛的法身堅固，不可沮壞；名號表佛德如金剛不可摧折、眾魔外道不能壞的德行。"
+              },
+              {
+                "term": "日生佛",
+                "explanation": "如太陽初升、無幽不燭；名號表佛智如日初出，照破一切幽暗，令眾生破迷啟悟的德行。"
+              },
+              {
+                "term": "網明佛",
+                "explanation": "佛的智慧明亮如羅網，遍覆十法界無所遺漏；名號表佛智周遍、照見一切眾生根機而應機施教的德行。"
+              },
+              {
+                "term": "恒河沙數",
+                "explanation": "用印度恒河裡的沙粒來比喻數量多到無法計算；佛經借它說諸佛與世界無量無邊，不是真要人去數沙。"
+              },
+              {
+                "term": "三千大千世界",
+                "explanation": "一個大千世界由一千個中千世界組成，中千又由一千個小千世界組成，小千含一千個日月世界；三個千數相乘，所以叫三千大千世界，大約就是一位佛所教化的範圍。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0017_s001": {
+      "sentence_id": "T12n0366_001_p0017_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：四方說完，轉到下方，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。下方不是虛無：此界水輪、金輪、風輪之下復有下界，重重無盡，諸佛同讚的範圍因此擴展到上下十方。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "下方",
+                "explanation": "此界水輪、金輪、風輪之下，復有下界非非想天等，重重無盡。經中列下方諸佛，顯示諸佛同讚遍及上下，無有邊際。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0017_s002": {
+      "sentence_id": "T12n0366_001_p0017_s002",
+      "source_text": "下方世界有師子佛、名聞佛、名光佛、達摩佛、法幢佛、持法佛，如是等恒河沙數諸佛，各於其國出廣長舌相，遍覆三千大千世界，說誠實言：『汝等眾生，當信是稱讚不可思議功德一切諸佛所護念經。』",
+      "source_hash": "sha256:a2593f9f2593",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "下邊的世界裡住著師子佛、名聞佛、名光佛、達摩佛、法幢佛、持法佛，像這樣多如恒河沙數的諸佛，每一位都在自己的國土裡伸出寬廣修長的舌頭，現出此相把三千大千世界整個覆蓋住，說出真誠實在的話：『你們這些眾生，應當相信這部稱讚不可思議功德、蒙一切諸佛護念的經典。』",
+            "colloquial_translation": "下方也有無數的佛，他們同樣現廣長舌相，說同樣真誠的話勸眾生信受這部經。",
+            "dharma_analysis": "下方諸佛名號多表摧伏與護持正法之德。《疏鈔》釋師子有二義：師子為獸中之王、遊行無畏，如佛凡聖獨尊、出入三界自在無礙；師子一吼百獸畏懼，如佛說法天魔外道皆信服。《要解》說達磨即法，下方諸佛以法立名，正與本經以法勸信相應。修行落點：念佛當如師子吼般具足信心——不是聲量大，而是信得真、願得切，煩惱與外緣在正念佛號前自然退伏。",
+            "terms": [
+              {
+                "term": "師子佛",
+                "explanation": "師子即獅子，獸中之王。佛如師子王摧伏群獸：遊行無畏、凡聖獨尊，一吼而天魔外道信服；名號表佛無畏說法、降伏一切邪見的德行。"
+              },
+              {
+                "term": "名聞佛",
+                "explanation": "佛的名聲遠聞十方，令聞者生向慕歸信之心；與名聞光佛同德而略光字，名是德、光是喻。"
+              },
+              {
+                "term": "名光佛",
+                "explanation": "佛的名號如日光遍照一切；名號表佛名所到之處，眾生聞名即得光明攝受的德行。"
+              },
+              {
+                "term": "達摩佛",
+                "explanation": "達摩意譯為法，佛所證的法身軌持萬化、為一切法則的本源；名號表佛即法身、法即佛身的德行。"
+              },
+              {
+                "term": "法幢佛",
+                "explanation": "法性如幢高出群有，佛以正法為幢幟高懸於世；名號表佛建立正法、為眾生作歸依標幟的德行。"
+              },
+              {
+                "term": "持法佛",
+                "explanation": "佛以中道實智持二邊之法，不偏空不偏有；名號表佛護持正法、令法久住世間的德行。"
+              },
+              {
+                "term": "恒河沙數",
+                "explanation": "用印度恒河裡的沙粒來比喻數量多到無法計算；佛經借它說諸佛與世界無量無邊，不是真要人去數沙。"
+              },
+              {
+                "term": "誠實言",
+                "explanation": "真誠而實在的話：心裡真懇沒有虛偽，說出的內容審實沒有虛假。諸佛現廣長舌相說誠實言，是以佛的果報相為所說的話作保證。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0018_s001": {
+      "sentence_id": "T12n0366_001_p0018_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：最後轉到上方，六方將圓滿，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。上方列名最長，十位佛名一一點出，把諸佛同讚推向極致，隨即引出『既有諸佛淨土，何故偏讚西方』的關鍵疑問。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "上方",
+                "explanation": "此界非非想天之上，復有上界風輪、銀輪及三界等，重重無盡。經中列上方諸佛，六方至此圓滿，顯示諸佛同讚遍法界。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0018_s002": {
+      "sentence_id": "T12n0366_001_p0018_s002",
+      "source_text": "上方世界有梵音佛、宿王佛、香上佛、香光佛、大焰肩佛、雜色寶華嚴身佛、娑羅樹王佛、寶華德佛、見一切義佛、如須彌山佛，如是等恒河沙數諸佛，各於其國出廣長舌相，遍覆三千大千世界，說誠實言：『汝等眾生，當信是稱讚不可思議功德一切諸佛所護念經。』",
+      "source_hash": "sha256:4dcd20b4bece",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "上邊的世界裡住著梵音佛、宿王佛、香上佛、香光佛、大焰肩佛、雜色寶華嚴身佛、娑羅樹王佛、寶華德佛、見一切義佛、如須彌山佛，像這樣多如恒河沙數的諸佛，每一位都在自己的國土裡伸出寬廣修長的舌頭，現出此相把三千大千世界整個覆蓋住，說出真誠實在的話：『你們這些眾生，應當相信這部稱讚不可思議功德、蒙一切諸佛護念的經典。』",
+            "colloquial_translation": "上方同樣有無數的佛，他們也現廣長舌相，說同樣真誠的話，勸眾生相信這部經。六方諸佛至此全部列舉完畢。",
+            "dharma_analysis": "上方列名十位，為六方之最，諸佛同讚至此圓滿。《疏鈔》釋梵音：佛音清淨無雜染，因佛唯以一乘法化導群生，純一不雜，具足清白梵行之相。《要解》隨即設問：既六方各有諸佛、各有淨土，何故偏讚西方？此問正逼出下文護念不退與三時發願的關鍵——西方淨土與娑婆眾生因緣最深，持名一法最契此土根機。修行落點：諸佛淨土雖多，行者當專一歸向阿彌陀佛，不可東張西望、朝三暮四，專一才是往生的要訣。",
+            "terms": [
+              {
+                "term": "梵音佛",
+                "explanation": "梵是清淨，佛的法音清淨美妙、無雜染，聞者心悅而得解；佛唯以一乘法化導眾生，純一不雜，故名梵音。"
+              },
+              {
+                "term": "宿王佛",
+                "explanation": "宿是星宿，佛如月亮照夜、為星宿中之王；名號表佛德如月王高居眾聖之上、光明遍照的德行。"
+              },
+              {
+                "term": "香上佛",
+                "explanation": "佛的眾德如香超勝諸因位菩薩之德；名號表佛德圓滿超勝、香氣遍熏法界的德行。"
+              },
+              {
+                "term": "香光佛",
+                "explanation": "佛具五分法身之香，又如光破除眾生不淨之暗；名號合表佛德香遍照、破暗生明的德行。"
+              },
+              {
+                "term": "大焰肩佛",
+                "explanation": "雙肩發出大火焰之光，表佛以智慧雙照真俗二諦，如肩上火焰照亮上下；與北方焰肩佛同義而加表廣大。"
+              },
+              {
+                "term": "雜色寶華嚴身佛",
+                "explanation": "佛以萬行因華莊嚴法身：因地所修的種種萬行如雜色寶華，莊嚴成就佛身；名號表佛果身由萬行莊嚴而成的德行。"
+              },
+              {
+                "term": "娑羅樹王佛",
+                "explanation": "娑羅意譯堅固，佛如娑羅樹王堅固不壞；名號喻佛法身無變易、堅固常住的德行。"
+              },
+              {
+                "term": "寶華德佛",
+                "explanation": "佛的功德如寶華般珍貴莊嚴；名號表佛德圓滿、如寶華開敷令見者歡喜的德行。"
+              },
+              {
+                "term": "見一切義佛",
+                "explanation": "佛洞達諸法甚深義趣，十法界、三諦之義無不究竟照見；惟佛與佛乃能究盡諸法實相，故名見一切義。"
+              },
+              {
+                "term": "如須彌山佛",
+                "explanation": "佛如妙高須彌山，眾聖中尊、高出群有；名號表佛德高勝、為一切眾生所歸依的德行。"
+              },
+              {
+                "term": "恒河沙數",
+                "explanation": "用印度恒河裡的沙粒來比喻數量多到無法計算；佛經借它說諸佛與世界無量無邊，不是真要人去數沙。"
+              },
+              {
+                "term": "護念",
+                "explanation": "包含兩層意思：諸佛以佛力保護念佛的人，使他安穩、少受障礙；又以佛心憶念他，使他精進、不退墮。與單純的保護不同，護念是保護與憶念同時發生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s001": {
+      "sentence_id": "T12n0366_001_p0019_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：六方同讚之後，佛陀重提經名，要親自解釋護念之義，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。從勸信轉入釋名，是把六方諸佛的見證落實到行者身上的轉折：諸佛為何護念、護念有何利益，下文一一揭曉。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "護念",
+                "explanation": "包含兩層意思：諸佛以佛力保護念佛的人，使他安穩、少受障礙；又以佛心憶念他，使他精進、不退墮。與單純的保護不同，護念是保護與憶念同時發生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s002": {
+      "sentence_id": "T12n0366_001_p0019_s002",
+      "source_text": "於汝意云何？",
+      "source_hash": "sha256:cc9d40ae1f11",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "你心裡覺得怎麼樣呢？",
+            "colloquial_translation": "佛陀問舍利弗：你想想看，這是什麼道理呢？",
+            "dharma_analysis": "這句是徵問之辭：佛陀先問舍利弗的意解如何，再自問自答解釋經名。《疏鈔》說，名必有義，彰闡其義，方克奉行而無疑——先把護念的道理講明，信心才固。六方諸佛已同讚勸信，此處轉入重牒名解釋勸信流通，把「當信是經」的勸告深化為「義明然後信固」。修行落點：信佛語不是盲從，佛陀親自設問釋疑，正教人以智慧抉擇而生真信；遇有疑問當如舍利弗般靜聽佛釋，不自生退怯。",
+            "terms": [
+              {
+                "term": "於汝意云何",
+                "explanation": "佛經中常見的徵問句式，意思是問聽者的意解如何。佛陀先徵問、後自答，是引導聽者先動腦思考、再領受佛釋的教學方式。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s003": {
+      "sentence_id": "T12n0366_001_p0019_s003",
+      "source_text": "何故名為『一切諸佛所護念經』？",
+      "source_hash": "sha256:5c21a0afe8f2",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "為什麼這部經要叫作『一切諸佛所護念經』呢？",
+            "colloquial_translation": "佛陀接著問：為什麼這部經的名字裡，要說它是被一切諸佛護念的經呢？",
+            "dharma_analysis": "經名十六字中，佛陀只徵問後八字的護念之義。《疏鈔》說，不可思議是釋迦所讚，其義已明；他方諸佛讚歎時增此八字，故須徵明雲何佛護、雲何佛念。《圓中鈔》說這是佛自徵起，下文自釋。護念之名不是裝飾，而是本經的核心承諾：受持此經與佛名的人，蒙一切諸佛保護憶念。修行落點：讀經先明經名，知道這部經許諾什麼、要求什麼，持名時便能把「諸佛護念我」這份信心提起來，不再孤軍奮戰。",
+            "terms": [
+              {
+                "term": "護念",
+                "explanation": "包含兩層意思：諸佛以佛力保護念佛的人，使他安穩、少受障礙；又以佛心憶念他，使他精進、不退墮。與單純的保護不同，護念是保護與憶念同時發生。"
+              },
+              {
+                "term": "一切諸佛所護念經",
+                "explanation": "經名後半八字：說此經與受持此經的人，被一切諸佛保護憶念。與前半的稱讚不可思議功德合起來，構成這部經的完整原名。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s004": {
+      "sentence_id": "T12n0366_001_p0019_s004",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀又呼喚舍利弗，準備說出護念的道理。",
+            "dharma_analysis": "佛陀自問之後再呼舍利弗，隨即自答：若有人聞經受持、聞諸佛名，便蒙諸佛護念而得不退。呼告在此是轉入正釋的標記，把聽者的心從疑問拉回專注。《要解》判此段為重牒名解釋勸信流通，護念不退是全經流通的樞紐。修行落點：疑問生起時不要停在疑問裡，要像舍利弗一樣繼續聽下去，讓佛的解釋把疑問化成信心。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀十大弟子之一，智慧第一。佛陀在此再呼其名，是要他專注承接護念不退的正釋。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s005": {
+      "sentence_id": "T12n0366_001_p0019_s005",
+      "source_text": "若有善男子、善女人，聞是經受持者，及聞諸佛名者；",
+      "source_hash": "sha256:1af1ab28c50b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "如果有善男子、善女人，聽聞這部經而受持的人，以及聽聞諸佛名號的人；",
+            "colloquial_translation": "佛陀說：只要有人聽了這部經、把經義領受持守，或者聽聞到諸佛的名號，這樣的人就是下文所說的對象。",
+            "dharma_analysis": "此句列出蒙護念的兩類人：聞經受持者與聞諸佛名者。《疏鈔》說，聞是經是聞上文依正信願、持名往生之教；受持即三慧、三資糧——聞即聞慧與信義，受即思慧與願義，持即修慧與行義。《要解》說，此經獨詮簡易直捷圓頓心要，諸佛名字皆詮無上圓滿究竟萬德，故聞名亦得護念。修行落點：聞經要落實為受持——聽懂了要領受、領受了要持守，信願行三者在一句佛號中同時具足。異文註記：流布本此處作『諸佛所說名及經』，今依大正本譯。",
+            "terms": [
+              {
+                "term": "善男子、善女人",
+                "explanation": "指具足善根、堪受佛法教化的男女眾生。佛經以此稱呼聽法修行的人，不論出家在家，只要有善根能信受佛法，皆在其中。"
+              },
+              {
+                "term": "受持",
+                "explanation": "領受而持守：聽聞經義後領納於心、持守不失。古德分作三層：聞是聞慧與信，受是思慧與願，持是修慧與行，三者具足才是真受持。"
+              },
+              {
+                "term": "聞諸佛名",
+                "explanation": "聽聞諸佛的名號。佛名詮顯佛的無上萬德，聞名即與佛德結緣，故與聞經受持同蒙護念。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s006": {
+      "sentence_id": "T12n0366_001_p0019_s006",
+      "source_text": "是諸善男子、善女人，皆為一切諸佛共所護念，皆得不退轉於阿耨多羅三藐三菩提。",
+      "source_hash": "sha256:d4bf738aae63",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這些善男子、善女人，全都被一切諸佛共同保護憶念，全都得到不退轉，趣向無上正等正覺。",
+            "colloquial_translation": "這樣的人，都會被一切諸佛保護憶念，而且在成佛的路上永遠不會退轉。",
+            "dharma_analysis": "此句是護念之名的正釋：諸佛護念的結果是不退轉於阿耨多羅三藐三菩提。《要解》說，阿耨多羅是無上，三藐三菩提是正等正覺，即大乘果覺；聞經受持與聞佛名者，皆為諸佛護念、皆得不退大菩提。《疏鈔》引唐譯說，必為十方十殑伽沙諸佛所攝受，可見護念不限六方、不限一恒沙。修行落點：不退是淨土法門最殊勝的利益——凡夫一入佛力攝受，便如乘船順流，不必擔心半途退墮，行者只需把信願行守住。異文註記：宋、元、明三本「共」作「之」，今依大正本譯。",
+            "terms": [
+              {
+                "term": "護念",
+                "explanation": "包含兩層意思：諸佛以佛力保護念佛的人，使他安穩、少受障礙；又以佛心憶念他，使他精進、不退墮。與單純的保護不同，護念是保護與憶念同時發生。"
+              },
+              {
+                "term": "不退轉",
+                "explanation": "在修行路上只進不退、永不退墮。淨土法門說往生者蒙佛護念，即得不退轉於無上菩提；與靠自力漸修、時進時退不同，這是佛力攝受的殊勝利益。"
+              },
+              {
+                "term": "阿耨多羅三藐三菩提",
+                "explanation": "梵語音譯：阿耨多羅是無上，三藐三菩提是正等正覺，合起來是無上正等正覺，即佛所證的圓滿覺悟，是大乘修行的究竟果位。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s007": {
+      "sentence_id": "T12n0366_001_p0019_s007",
+      "source_text": "是故舍利弗！",
+      "source_hash": "sha256:d81a0984f637",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "所以說，舍利弗啊！",
+            "colloquial_translation": "佛陀總結前面的道理，再次呼喚舍利弗，要他聽好接下來的勸告。",
+            "dharma_analysis": "「是故」二字是承上起下的樞紐：上文明護念不退的利益，下文隨即勸人信受。《疏鈔》判此為第三重勸：前文只說持名得生，未明退與不退，今言不但得生、必於無上菩提永不退轉，願心因此更切。呼告在此把道理收束成勸告。修行落點：聽懂道理之後要立即轉成行動的決心，不要把護念不退只當知識記下，要讓它成為自己發願的理由。",
+            "terms": [
+              {
+                "term": "是故",
+                "explanation": "承上起下的連接詞，意思是因此、所以。經中以此二字把前面的道理收束起來，轉入下文的勸告。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0019_s008": {
+      "sentence_id": "T12n0366_001_p0019_s008",
+      "source_text": "汝等皆當信受我語及諸佛所說。",
+      "source_hash": "sha256:80649c8d3ee2",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "你們全都應當相信領受我的話，以及諸佛所說的話。",
+            "colloquial_translation": "佛陀勸大家：你們都要相信我所說的話，也要相信諸佛所說的話，把這份信心領受下來。",
+            "dharma_analysis": "此句是第三重勸的核心：勸信。《疏鈔》說，信願行三不可一缺，前文勸願，今復勸信；不願由於不信，不信則起行無由，故佛於此經重重勸信。信的對象有二：釋迦親宣之語與諸佛同讚之說——一佛親宣已當諦信，諸佛同讚更復何疑。《圓中鈔》說這是叮嚀告誡，勉令生信我及十方諸佛所說。修行落點：信心要落在實處——信佛名字，諸佛即救、諸佛即護；心常憶佛、口常稱佛、身常敬佛，才是深信的樣子。",
+            "terms": [
+              {
+                "term": "信受",
+                "explanation": "相信而領受：信是不疑，受理是領納不失，如奉王敕、如遵父命。信受不只是聽過，而是把佛語領受下來作為修行的依據。"
+              },
+              {
+                "term": "我語及諸佛所說",
+                "explanation": "釋迦牟尼佛親自所說的話，與六方諸佛同讚所說的話。兩重見證互相印證，使人無可置疑。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0020_s001": {
+      "sentence_id": "T12n0366_001_p0020_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：勸信之後，轉入勸願，以三時發願明願無虛發，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。信而不願不能往生，所以佛陀在勸信之後立即勸願，把信落實為求生的願力。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "發願",
+                "explanation": "發起求生淨土的願心：依信心發願，願往生阿彌陀佛國。願是信的憑證、行的樞紐，舉願則信行在其中。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0020_s002": {
+      "sentence_id": "T12n0366_001_p0020_s002",
+      "source_text": "若有人已發願、今發願、當發願，欲生阿彌陀佛國者；",
+      "source_hash": "sha256:e52772a5ff41",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "如果有人已經發了願、現在發願、將來發願，想要往生阿彌陀佛國土的；",
+            "colloquial_translation": "佛陀說：不管是過去已經發願的人、現在正在發願的人、還是將來才會發願的人，只要他想要往生阿彌陀佛的國土，就是下文所說的對象。",
+            "dharma_analysis": "此句以過去、現在、未來三時發願，表明有願者無一不生。《要解》說，已發願者即已生，今發願者即今生，當發願者即當生，正顯依信所發之願，願無虛發、必剋果也；非信則不能發願，雖信而不發願亦不能生，故殷勤再勸發願。《圓中鈔》說，發願是因、得生是果，有願必生、萬無一失。修行落點：願要真切具體——不是含糊地想往生，而是把往生極樂定為今生最要緊的心願，讓每一聲佛號都帶著歸家的方向。",
+            "terms": [
+              {
+                "term": "發願",
+                "explanation": "發起求生淨土的願心：依信心發願，願往生阿彌陀佛國。願是信的憑證、行的樞紐，舉願則信行在其中。"
+              },
+              {
+                "term": "阿彌陀佛國",
+                "explanation": "阿彌陀佛的極樂世界：從娑婆世界往西，經過十萬億佛土的清淨國土，往生者皆得不退轉、究竟成佛。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0020_s003": {
+      "sentence_id": "T12n0366_001_p0020_s003",
+      "source_text": "是諸人等，皆得不退轉於阿耨多羅三藐三菩提，於彼國土若已生、若今生、若當生。",
+      "source_hash": "sha256:d9417c6bcdbc",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "這些人全都得到不退轉，趣向無上正等正覺，在那個國土或者已經往生、或者現在往生、或者將來往生。",
+            "colloquial_translation": "這樣的人，都能在成佛的路上永不退轉，並且在極樂國土中，或者已經往生、或者正在往生、或者將來必定往生。",
+            "dharma_analysis": "此句明發願的果：不退菩提與往生淨土同時成就。《要解》釋今生有二義：通約一期名今，則現生發願持名、臨終決定得生；局約剎那名今，則一念相應一念生、念念相應念念生，只今信願持名，便非娑婆界內人矣。《疏鈔》說，先言不退菩提、後云往生，是明發願者現世已順覺路，何況既得往生。修行落點：往生不必等到臨終才算數，當下這一念信願持名與佛相應，便已是淨土中人；行者當在念念相應上用功。",
+            "terms": [
+              {
+                "term": "不退轉",
+                "explanation": "在修行路上只進不退、永不退墮。發願往生者現世已順覺路，往生後更蒙佛護念，於無上菩提永不退轉。"
+              },
+              {
+                "term": "已生、今生、當生",
+                "explanation": "三時往生：已發願者已生，今發願者今生，當發願者當生。今生有二義：一期名今是現生發願臨終得生，剎那名今是一念相應一念生。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0020_s004": {
+      "sentence_id": "T12n0366_001_p0020_s004",
+      "source_text": "是故舍利弗！",
+      "source_hash": "sha256:d81a0984f637",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "所以說，舍利弗啊！",
+            "colloquial_translation": "佛陀總結三時發願的道理，再次呼喚舍利弗，準備作最後的勸願。",
+            "dharma_analysis": "「是故」承上三時發願、有願必生的道理，轉入下文總結信願的第四重勸。《疏鈔》說，上言有願必生則因果歷然，只恐不信與信而不願，故總結信願。呼告在此把前文的道理收束成最後的勸告。修行落點：道理聽到這裡，行者當自問：我信了嗎？信了，我發願了嗎？把自問化成當下的發願，便是這一呼告的目的。",
+            "terms": [
+              {
+                "term": "是故",
+                "explanation": "承上起下的連接詞，意思是因此、所以。經中以此二字把三時發願的道理收束起來，轉入下文的總結勸願。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0020_s005": {
+      "sentence_id": "T12n0366_001_p0020_s005",
+      "source_text": "諸善男子、善女人若有信者，應當發願生彼國土。",
+      "source_hash": "sha256:39e543fa0f7d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "各位善男子、善女人，如果有信心的人，應當發願往生那個國土。",
+            "colloquial_translation": "佛陀勸大家：只要你有信心，就應當發願，願自己往生到極樂國土去。",
+            "dharma_analysis": "此句是第四重勸、總結信願。《疏鈔》說，從初而再皆明發願求生，至此復明願從信起；今言三時但有願者無一不生，方知願力廣大，焉可不信、焉可不願。《要解》說，願者信之券、而行之樞，尤為要務，舉願則信行在其中矣。《圓中鈔》引孤山說，若有信者應當發願，是揀出無信之人。修行落點：信而不願是半途而廢，行者當把信心落實為一句真切的發願：願我命終往生極樂、親近彌陀、究竟成佛，願發之後念念守住。",
+            "terms": [
+              {
+                "term": "若有信者",
+                "explanation": "有信心的人。經中說若有信者應當發願，是把無信之人揀出：信是發願的前提，無信則願無從生起。"
+              },
+              {
+                "term": "發願生彼國土",
+                "explanation": "發願往生阿彌陀佛的極樂國土。願是信的憑證、行的樞紐，舉願則信行在其中，是淨土三資糧的要務。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0021_s001": {
+      "sentence_id": "T12n0366_001_p0021_s001",
+      "source_text": "「舍利弗！",
+      "source_hash": "sha256:c1e982126836",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，提醒他專心聽接下來的話。",
+            "dharma_analysis": "這句呼告是佛陀在六方同讚段落中一再喚起當機者注意：勸願之後，佛陀引諸佛回讚釋迦，以難事敦信，舍利弗是智慧第一的聲聞弟子，佛陀偏偏對他說這部難信之法，正是要借他的智慧來承接、來驗證。《要解》判此段為六方諸佛同讚護念，呼告越頻繁，越顯佛陀的殷勤叮嚀。我讚諸佛、諸佛讚我，互相印證，把全經的信心推向最高點：說此難信之法的人，正是諸佛共同稱讚的難事能行者。修行落點：聽法先把心收回來，如舍利弗般專注承接，不讓散亂心把法音漏掉。",
+            "terms": [
+              {
+                "term": "難信之法",
+                "explanation": "一切世間難以相信的法：持名往生、不退成佛之法，超越常情思議，惟有大智方能諦信。佛陀在五濁惡世說此法，是諸佛所讚的甚難希有之事。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0021_s002": {
+      "sentence_id": "T12n0366_001_p0021_s002",
+      "source_text": "如我今者，稱讚諸佛不可思議功德；",
+      "source_hash": "sha256:bbc56bb58e79",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "就像我現在這樣，稱讚諸佛那深廣到思議不及的功德；",
+            "colloquial_translation": "佛陀說：我現在稱讚諸佛那無法想像的廣大功德，這是事情的一面。",
+            "dharma_analysis": "此句與下句構成互讚：釋迦稱讚諸佛，諸佛亦稱說釋迦。《要解》判此段為引諸佛稱讚難事敦信流通——諸佛功德智慧雖皆平等，施化則有難易：於淨土成菩提易，於濁世成菩提難；為濁世眾生說漸法猶易，說此淨土橫超頓法尤難。互讚不是客套，而是以諸佛的共同見證來敦促信心。修行落點：行者當體會諸佛互相印證的深意——自己所信的法門，是十方諸佛共同稱讚的正道，信心由此更堅固。",
+            "terms": [
+              {
+                "term": "稱讚諸佛",
+                "explanation": "釋迦牟尼佛稱讚十方諸佛的不可思議功德。諸佛功德智慧平等，施化難易不同，互讚是諸佛互相印證、共同敦促眾生信心的表示。"
+              },
+              {
+                "term": "不可思議",
+                "explanation": "深廣到心思量度不到、言語描摹不盡。《要解》舉五意：橫超三界不必先斷惑、西方一土橫具四土不必漸證、但持名號不必假借禪觀等方便、一七日為期不必多劫多生、持一佛名即蒙諸佛護念。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0021_s003": {
+      "sentence_id": "T12n0366_001_p0021_s003",
+      "source_text": "彼諸佛等，亦稱說我不可思議功德，而作是言：『釋迦牟尼佛能為甚難希有之事，能於娑婆國土五濁惡世，劫濁、見濁、煩惱濁、眾生濁、命濁中，得阿耨多羅三藐三菩提，為諸眾生說是一切世間難信之法。』",
+      "source_hash": "sha256:78c969af7659",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那些諸佛也稱說我那深廣到思議不及的功德，說出這樣的話：『釋迦牟尼佛能做非常艱難、世間稀有的事，能在娑婆國土這個五濁惡世裡，在劫濁、見濁、煩惱濁、眾生濁、命濁之中，證得無上正等正覺，為眾生說這一切世間難以相信的法。』",
+            "colloquial_translation": "諸佛也反過來稱讚釋迦牟尼佛，說：釋迦牟尼佛做了最難、最稀有的事——他能在這個充滿五種混濁的娑婆世界裡成佛，還把這個世人難以相信的淨土法門說出來度眾生。",
+            "dharma_analysis": "此句是諸佛讚釋迦的正文，難事有二：一是於五濁惡世得菩提，二是為眾生說難信之法。《疏鈔》說，言二難者，於五濁得菩提是一難，於五濁說此淨土法門是二難，二事兼行，是為最上難行、希有罕見之事。《圓中鈔》說，釋迦之所以稱能仁，正因能於剛強濁惡不解之土而說此妙法。修行落點：行者身處五濁，正是佛陀成道說法的現場；不必等環境清淨才修行，當下這念佛號便是在濁世中行難事、承佛恩。異文註記：元明二本「國」作「土」，宋元明三本「說」作「讚」、「功德」下多「之利」，明本「劫」字下文有異，今依大正本譯。",
+            "terms": [
+              {
+                "term": "娑婆國土",
+                "explanation": "釋迦牟尼佛所教化的世界，意譯堪忍：此土眾生堪能忍受三毒煩惱、輪迴生死而不厭離，故名堪忍世界。"
+              },
+              {
+                "term": "五濁惡世",
+                "explanation": "五種混濁交擾、渾濁真性的世界：劫濁是時世災難頻仍，見濁是邪見熾盛，煩惱濁是貪瞋癡等煩惱增盛，眾生濁是眾生身心粗劣多苦，命濁是壽命短促。無五濁者名善世，有五濁者名惡世。"
+              },
+              {
+                "term": "難信之法",
+                "explanation": "一切世間難以相信的法：持名往生、不退成佛之法超越常情，惟智慧深遠者始信不疑。《疏鈔》舉十種難信，如疑彼國莊嚴、疑但持名號便得往生、疑七日便得生彼等。"
+              },
+              {
+                "term": "甚難希有之事",
+                "explanation": "非常艱難而世間稀有的事：於五濁惡世得菩提是一難，為眾生說難信之法是二難，二事兼行惟佛能之，故稱甚難希有。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0021_s004": {
+      "sentence_id": "T12n0366_001_p0021_s004",
+      "source_text": "舍利弗！",
+      "source_hash": "sha256:4c5d61d793d5",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "舍利弗啊！",
+            "colloquial_translation": "佛陀呼喚舍利弗，要他親自印證諸佛所讚的難事。",
+            "dharma_analysis": "諸佛讚釋迦之後，佛陀呼舍利弗親自作結：當知我於五濁惡世行此難事。呼告在此是從諸佛之讚轉入釋迦自結的樞紐，諸佛所讚與釋迦自述互相符合。《疏鈔》說，述諸佛語重為申明，見此二難，古佛不虛為讚辭，今佛非濫膺美譽，實語實行兩相符合。修行落點：行者當如舍利弗般，把諸佛的讚歎聽進心裡，化成對佛恩的感念與對法門的決信。",
+            "terms": [
+              {
+                "term": "舍利弗",
+                "explanation": "佛陀十大弟子之一，智慧第一。佛陀在此呼其名，是要他印證諸佛所讚的難事、承接自結之言。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0021_s005": {
+      "sentence_id": "T12n0366_001_p0021_s005",
+      "source_text": "當知我於五濁惡世行此難事，得阿耨多羅三藐三菩提，為一切世間說此難信之法，是為甚難！」",
+      "source_hash": "sha256:8ba847c97552",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "應當知道，我在五濁惡世裡做成這件難事，證得無上正等正覺，為一切世間說這難以相信的法，這實在是非常艱難的事啊！」",
+            "colloquial_translation": "佛陀說：你們要知道，我在這個五濁惡世裡成佛，又把這個難以相信的法說出來，這真的是最難的事了。",
+            "dharma_analysis": "此句是釋迦自結歎難信，與諸佛之讚相呼應。《疏鈔》說，得道之難有二：善世得道未足為難，今於惡世；惡世得小果猶未為難，今得無上菩提。說法之難亦二：惡世說易信者未足為難，今說難信之法。《圓中鈔》引孤山說，五濁界中行難行之行而得菩提其事已難，復說此難信之法，二事兼行是甚難也。修行落點：佛陀以難事成就此法，行者當以難信能信回應——越是難信，越要提起全副信心，一句佛號念念不捨，便是對佛恩最好的報答。",
+            "terms": [
+              {
+                "term": "行此難事",
+                "explanation": "在五濁惡世做成難事：於濁世得無上菩提、為眾生說難信之法，二事兼行。佛陀自結此語，與諸佛之讚互相符合。"
+              },
+              {
+                "term": "五濁惡世",
+                "explanation": "五種混濁交擾的世界：劫濁、見濁、煩惱濁、眾生濁、命濁。於此惡世得道說法，難於淨土千萬倍，故諸佛同讚。"
+              },
+              {
+                "term": "難信之法",
+                "explanation": "一切世間難以相信的法：持名往生之法超越常情，惟大智方能諦信。佛陀說此法是難事中之難事，行者能信即是難信能信。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0022_s001": {
+      "sentence_id": "T12n0366_001_p0022_s001",
+      "source_text": "佛說此經已，舍利弗及諸比丘，一切世間天、人、阿修羅等，聞佛所說，歡喜信受，作禮而去。",
+      "source_hash": "sha256:668f745891f3",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie",
+            "lianchi_mituo_shuchao",
+            "chuandeng_mituo_yuanzhongchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "佛陀說完這部經之後，舍利弗和各位比丘，以及一切世間的天、人、阿修羅等，聽聞佛陀所說的話，心中歡喜、相信領受，行禮之後便離去了。",
+            "colloquial_translation": "佛陀講完這部經，在場的舍利弗、比丘們，還有天、人、阿修羅等一切聽眾，都歡喜地相信領受，向佛行禮後各自回去修行。",
+            "dharma_analysis": "此句是流通分的結尾：法必流通，以佛說法為普度眾生故。《疏鈔》說，經初明眾聽法，經終明眾受法；獨舉舍利弗以當機故，難信之法唯智能信。歡喜是慶所聞，信受是領所聞，作禮是重所聞，去是聞已退而修持——聞而信即信資糧，信而受即願資糧，受而去即行資糧。修行落點：聽法之後要「去」——退而修持，把歡喜信受落實為日常的持名功課，入耳出口不算信受，行持不輟才是真信受。",
+            "terms": [
+              {
+                "term": "歡喜信受",
+                "explanation": "歡喜是慶幸聽聞此法：多劫飄零正因未聞此法，今知持名往生如久客聞家信，欣幸不勝。信受是領納佛語不疑不失，如奉王敕。兩者合起來是聞法的完整反應。"
+              },
+              {
+                "term": "作禮而去",
+                "explanation": "向佛行禮後離去修持。作禮是感激重法，去是退而修道於己；古人進而聞道於師、退而修道於己，不是聽過就算了。"
+              },
+              {
+                "term": "阿修羅",
+                "explanation": "六道之一，意譯非天：福樂同於天道而無天行，多瞋好鬥。此處舉天、人、阿修羅，代表一切世間聽眾悉皆奉行。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0023_s001": {
+      "sentence_id": "T12n0366_001_p0023_s001",
+      "source_text": "佛說阿彌陀經",
+      "source_hash": "sha256:4ddc776a6968",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "佛陀所說的阿彌陀經",
+            "colloquial_translation": "這是經的題目：由佛陀親口宣說、以阿彌陀佛為主角的經典。",
+            "dharma_analysis": "卷尾重出經題，是流通收束的標記。《要解》釋名說，此經正名是稱讚不可思議功德一切諸佛所護念經，鳩摩羅什順此方好略之機，譯作佛說阿彌陀經；玄奘譯作稱讚淨土佛攝受經，文有詳略、義無增減。短題雖略，阿彌陀一名已攝盡無量光壽之德，佛說二字標明此經是佛親口所說、非人天所能擬議。修行落點：見經題如見佛面，持名時憶念經題所攝的信願行三要，讓每一次稱名都與全經的旨意相應。",
+            "terms": [
+              {
+                "term": "佛說阿彌陀經",
+                "explanation": "經題：佛說標明此經由釋迦牟尼佛親口宣說，阿彌陀是極樂世界教主無量光、無量壽之名，經是佛所說的教法。完整原名是稱讚不可思議功德一切諸佛所護念經。"
+              },
+              {
+                "term": "阿彌陀",
+                "explanation": "梵語音譯，意為無量光、無量壽：彼佛光明無量照十方國無所障礙，壽命無量與人民無量，故號阿彌陀。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0024_s001": {
+      "sentence_id": "T12n0366_001_p0024_s001",
+      "source_text": "無量壽佛說往生淨土呪：",
+      "source_hash": "sha256:ce700e4ec201",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "無量壽佛所說的、能使人往生淨土的咒語如下：",
+            "colloquial_translation": "接下來是附在經後的一段咒語，標題說這是無量壽佛所說的往生淨土咒。",
+            "dharma_analysis": "此句是附文的標題：經本正文已畢，此下是附在經後的往生淨土呪。《疏鈔》結釋呪意說，以呪附經，經得呪而彌顯；以經先呪，呪得經而愈靈，交相為用。此呪又名拔一切業障根本得生淨土陀羅尼，持之能滅罪往生。附文雖非經本正文，卻與經的持名法門顯密圓通：經是顯說信願行，呪是密持佛名，兼持雙美、單舉交攝。修行落點：持名為正、持呪為助，行者當以經義為準繩，不可捨經逐呪、本末倒置。",
+            "terms": [
+              {
+                "term": "往生淨土呪",
+                "explanation": "附在經後的咒語，又名拔一切業障根本得生淨土陀羅尼。持誦此呪能拔除業障根本、得生阿彌陀佛極樂國土，與經中持名法門顯密圓通。"
+              },
+              {
+                "term": "無量壽佛",
+                "explanation": "即阿彌陀佛，壽命無量之佛。此呪以無量壽佛為說主，表明持呪往生正是蒙阿彌陀佛的攝受。"
+              },
+              {
+                "term": "呪",
+                "explanation": "陀羅尼的別稱，意譯總持：總統攝持佛的功德、更無遺失。咒語多以梵音誦持，不逐字翻譯，依古法持誦即得利益。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0025_s001": {
+      "sentence_id": "T12n0366_001_p0025_s001",
+      "source_text": "南無阿彌多婆夜哆他伽哆夜哆地夜他阿彌唎都婆毘阿彌唎哆悉耽婆毘阿彌唎哆毘迦蘭哆伽彌膩伽伽那抧多迦隸莎婆訶",
+      "source_hash": "sha256:5f2f4a9f10d1",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "南無阿彌多婆夜哆他伽哆夜哆地夜他阿彌唎都婆毘阿彌唎哆悉耽婆毘阿彌唎哆毘迦蘭哆伽彌膩伽伽那抧多迦隸莎婆訶（陀羅尼咒音，義譯見名相）",
+            "colloquial_translation": "這是往生淨土咒的咒音原文，照梵音誦念，不逐字翻譯。",
+            "dharma_analysis": "此句是陀羅尼咒音，依古法不翻：神呪不翻略有五意，如王密旨勿妄宣傳、一語廣含多義、此方所無、順古文、尊重故。《疏鈔》說，諸本句讀稍異，不必苦究是非，但依一本至心誦持，自成利益。咒音雖不拆字義譯，咒義卻與稱名一貫：南無是皈命，阿彌多婆夜是無量光，哆他伽哆夜是如來，整咒即皈命無量光如來、願生淨土之意。持咒與持名同蒙佛攝受，佛常住其頂、任運往生。修行落點：誦咒當至心專一，不必邊誦邊想字義，讓咒音攝心如持名一般，念念歸向阿彌陀佛。",
+            "terms": [
+              {
+                "term": "南無",
+                "explanation": "梵語音譯，意為皈命、敬禮：把身心性命全然歸向佛。咒首南無與稱名南無阿彌陀佛的皈命之意相同，是持咒持名的共同心行。"
+              },
+              {
+                "term": "阿彌多婆夜",
+                "explanation": "梵音，意譯無量光、無量壽：指阿彌陀佛光明壽命無量。咒中稱此名，即是稱念阿彌陀佛的萬德洪名。"
+              },
+              {
+                "term": "哆他伽哆夜",
+                "explanation": "梵音，意譯如來：乘如實之道來成正覺者。咒中稱如來，是皈命無量光如來的完整表述。"
+              },
+              {
+                "term": "哆地夜他",
+                "explanation": "梵音，意為即說咒曰：以下便是咒語的密語正文。此後諸句是密語，依古法不翻，至心誦持即得利益。"
+              },
+              {
+                "term": "莎婆訶",
+                "explanation": "梵音，意為成就、吉祥圓滿：咒語結尾的成就語，表所願成就、功德圓滿之意。"
+              },
+              {
+                "term": "陀羅尼",
+                "explanation": "梵語意譯總持：總統攝持一切功德、更無遺失。咒語以簡短音聲總持佛的無量功德，持者即得滅罪往生之益。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0026_s001": {
+      "sentence_id": "T12n0366_001_p0026_s001",
+      "source_text": "誦此呪者，阿彌陀佛常住其頂，命終之後任運往生。",
+      "source_hash": "sha256:81a38a905f36",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "誦持這個咒語的人，阿彌陀佛時常住在他頭頂之上，命終之後自然而然往生淨土。",
+            "colloquial_translation": "誰持誦這個咒，阿彌陀佛就常在他頭頂護持他；他命終之後，自然就往生到淨土去。",
+            "dharma_analysis": "此句明持咒的利益：佛常住其頂、命終任運往生。《疏鈔》引傳文說，誦此呪者阿彌陀佛常住其頂，日夜擁護，無令怨家得其便，現世常得安隱，臨命終時任運往生。常住其頂與經中護念之義相通：念佛之人佛常放光明攝受此人，持咒持名同蒙攝受。任運往生是說不必刻意造作，蒙佛攝受自然生彼國土。修行落點：持咒持名皆當信佛常住其頂——行住坐臥憶念佛在頂上護持，臨終便無恐懼，任運往生。",
+            "terms": [
+              {
+                "term": "常住其頂",
+                "explanation": "阿彌陀佛時常住在持咒持名者頭頂之上護持。經中說念佛之人阿彌陀佛常住其頂、常放光明攝受此人，是佛護念的具體表現。"
+              },
+              {
+                "term": "任運往生",
+                "explanation": "自然而然往生淨土：蒙佛攝受，不必刻意造作，命終之後隨佛願力自然生彼國土。任運是不假造作、隨順佛力的意思。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0027_s001": {
+      "sentence_id": "T12n0366_001_p0027_s001",
+      "source_text": "龍樹菩薩願生安養，夢感此呪。",
+      "source_hash": "sha256:3034fbd0ca5d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "龍樹菩薩發願往生安養淨土，在夢中感得這個咒語。",
+            "colloquial_translation": "龍樹菩薩一心想往生極樂世界，結果在夢中感應得到了這個咒語。",
+            "dharma_analysis": "此句明此咒的感應來源：龍樹菩薩願生安養，夢感此呪。龍樹是印度大乘論師，著《毗婆沙論》說佛法有無量門，易行疾至應當念佛，稱其名號、阿彌陀佛本願如是；他本人發願往生安養而夢感此咒，正顯持咒與持名同歸一源。附文載此感應，是要後人知道此咒有聖者感得的來歷，不是無稽之談。修行落點：龍樹尚且發願求生、夢感咒語，行者當效法其求生之切，把往生之願發得真切，感應自在其中。",
+            "terms": [
+              {
+                "term": "龍樹菩薩",
+                "explanation": "印度大乘佛教論師，中觀學派的開創者，著《中論》《大智度論》等。他發願往生安養淨土，夢中感得往生淨土呪，是淨土法門的重要祖師。"
+              },
+              {
+                "term": "安養",
+                "explanation": "指阿彌陀佛的極樂世界：對娑婆八苦交煎所養者非安而言：對娑婆八苦交煎所養者非安而言，彼國安樂清泰、眾生皆得安養，故名安養。"
+              },
+              {
+                "term": "夢感",
+                "explanation": "在夢中感應得受：龍樹菩薩發願往生，至誠感通，於夢中感得此咒。感應是願心至誠與佛力相應的結果。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s001": {
+      "sentence_id": "T12n0366_001_p0028_s001",
+      "source_text": "耶舍三藏誦此呪，天平寺銹法師從耶舍三藏口受此呪。",
+      "source_hash": "sha256:883b4af80a9b",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "耶舍三藏誦持這個咒語，天平寺的銹法師從耶舍三藏口中親自受得這個咒語。",
+            "colloquial_translation": "耶舍三藏親自誦持這個咒，天平寺的銹法師是從耶舍三藏口中親耳受傳下來的。",
+            "dharma_analysis": "此句明此咒的傳受源流：耶舍三藏誦此呪，銹法師從其口受。三藏是通達經律論的法師，口受是師徒面對面親口傳授，表明此咒的傳承有據、不是道聽塗說。附文詳載傳受，是要後人信受有憑：咒語既經聖者夢感、又經三藏口傳，持者可以安心受持。修行落點：學法當重師承，咒語的誦法、受持法都有傳承依據，行者依傳受之法如法持誦，不自創異說。異文註記：大字本「寺」作「等」，今依大正本譯。",
+            "terms": [
+              {
+                "term": "耶舍三藏",
+                "explanation": "通達經、律、論三藏的法師，是此咒在中國的傳受源頭。銹法師從他口中親受此咒，傳承有據。"
+              },
+              {
+                "term": "口受",
+                "explanation": "師徒面對面親口傳授：法師親口誦傳、弟子親耳受受，保證咒音與受持法不致訛傳，是佛法傳承的重要方式。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s002": {
+      "sentence_id": "T12n0366_001_p0028_s002",
+      "source_text": "其人云：「經本外國不來。",
+      "source_hash": "sha256:1c3d955a2cf8",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "那個人說：「經的原本還沒有從外國傳來。",
+            "colloquial_translation": "那位受咒的人說：這部經的原本，還沒有從外國傳到中國來。",
+            "dharma_analysis": "此句承上明咒先於經傳入中國：經本外國不來，咒語先由耶舍口傳。《疏鈔》說以呪附經、經得呪而彌顯，以經先呪、呪得經而愈靈——此處所說經本未來的情形，正說明咒語傳入在前、後來附於經後流傳。附文保存這段傳受記載，是讓後人明白經咒合流的歷史因緣。修行落點：經咒雖有先後傳入之別，所詮同是往生淨土一門，行者當經咒兼持、以經為主，不必在先後上生分別心。",
+            "terms": [
+              {
+                "term": "經本外國不來",
+                "explanation": "經的原本尚未從外國傳來：此咒傳入中國時，《阿彌陀經》的原本還未傳到，咒語先由耶舍三藏口傳，後來才附在經後流傳。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s003": {
+      "sentence_id": "T12n0366_001_p0028_s003",
+      "source_text": "受持呪法，日夜六時各誦三七遍；",
+      "source_hash": "sha256:19c002e17ab3",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "受持咒語的方法：白天夜晚六個時辰，每個時辰各誦二十一遍；",
+            "colloquial_translation": "持咒的方法是：一天分六個時段，每個時段誦咒二十一遍。",
+            "dharma_analysis": "此句明受持咒法的時數：日夜六時各誦三七遍。六時是晝三時、夜三時，把一天分成六個修持時段；三七遍是二十一遍。《疏鈔》引傳文說，日夜各持三七遍，滅五逆、謗法等罪。定時定數的受持法，是要行者把持咒落實為日常功課，不是想起來才誦幾遍。修行落點：修行貴在恒常，六時分段、遍數分明，行者可依此定課持咒持名，讓佛號咒音貫穿晝夜、不令間斷。",
+            "terms": [
+              {
+                "term": "日夜六時",
+                "explanation": "把晝夜分成六個時段：晝三時、夜三時。每個時段都誦咒修持，使一天晝夜不間斷地憶念佛法。"
+              },
+              {
+                "term": "三七遍",
+                "explanation": "三個七遍，即二十一遍。持咒以二十一遍為一課，六時各誦二十一遍，是受持此咒的定課遍數。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s004": {
+      "sentence_id": "T12n0366_001_p0028_s004",
+      "source_text": "晨夜澡漱，嚼楊枝，然香火，於形象前跪，合掌誦三七遍。",
+      "source_hash": "sha256:3bb5bf25fdd9",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "早晨夜晚洗漱潔淨，嚼楊枝清潔牙齒，點燃香火，在佛像面前跪下，合掌誦二十一遍。",
+            "colloquial_translation": "清晨和夜晚先洗漱乾淨，嚼楊枝潔牙，點上香火，跪在佛像面前合掌，誦咒二十一遍。",
+            "dharma_analysis": "此句明受持前的儀軌：晨夜澡漱、嚼楊枝、然香火、於形象前跪合掌誦三七遍。澡漱潔身、楊枝潔口、香火供佛、跪拜合掌，是身口意三業清淨恭敬的表示。咒語的靈驗不在儀式本身，而在至誠恭敬的心；儀軌是攝心的方便，令行者誦咒時身心端嚴、不雜散亂。修行落點：持名持咒前先整肅身心——淨口、淨手、端身、正意，以恭敬心誦念，功德自然殊勝。異文註記：大字本「澡」作「藻」、「楊」作「揚」，今依大正本譯。",
+            "terms": [
+              {
+                "term": "嚼楊枝",
+                "explanation": "古代潔牙的方法：嚼楊柳枝條清潔牙齒口腔。誦咒前嚼楊枝，是淨口的儀軌，表口業清淨、恭敬持誦。"
+              },
+              {
+                "term": "形象前跪",
+                "explanation": "在佛像面前跪下合掌：身業恭敬的表示。於佛像前跪誦，如對佛面，令心生恭敬、不敢散亂。"
+              },
+              {
+                "term": "三七遍",
+                "explanation": "三個七遍，即二十一遍。此處是晨夜儀軌中合掌誦咒的遍數，與六時各誦三七遍的定課相應。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s005": {
+      "sentence_id": "T12n0366_001_p0028_s005",
+      "source_text": "日日恒爾，即滅四重、五逆、十惡，謗方等罪悉得除滅。",
+      "source_hash": "sha256:dbe32f8ca892",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "天天這樣恒常不間斷地做，就能消滅四重罪、五逆罪、十惡業，連毀謗方等大乘經典的罪也全都除滅。",
+            "colloquial_translation": "如果天天堅持這樣持咒，連最重的罪業都能消滅，毀謗大乘經典的罪也能除掉。",
+            "dharma_analysis": "此句明持咒滅罪的功德：日日恒爾，即滅四重、五逆、十惡、謗方等罪。《疏鈔》結釋呪意說，此呪名拔一切業障根本：業障以煩惱為因、報應為果，持呪則煩惱不起，是拔業障根本，如根絕不生芽。滅罪的關鍵在恒常與至誠：日日不間斷，罪業的根本被拔除，枝葉花果自然不生。修行落點：罪業深重者不必絕望，持名持咒能滅重罪，行者當以恒常功課拔除業障根本，不再造新業。",
+            "terms": [
+              {
+                "term": "四重",
+                "explanation": "四種最重的罪：殺生、偷盜、邪淫、妄語四種根本重罪，是出家戒中的四波羅夷，在家戒中亦為重罪。"
+              },
+              {
+                "term": "五逆",
+                "explanation": "五種逆天大罪：殺父、殺母、殺阿羅漢、出佛身血、破和合僧。此五罪逆理悖德，果報在無間地獄，是最重的罪業。"
+              },
+              {
+                "term": "十惡",
+                "explanation": "十種惡業：身三殺生、偷盜、邪淫，口四妄語、兩舌、惡口、綺語，意三貪欲、瞋恚、邪見。十惡是三惡道的業因。"
+              },
+              {
+                "term": "謗方等罪",
+                "explanation": "毀謗方等大乘經典的罪：方等是方正平等的大乘教法，毀謗大乘經是謗法重罪。持咒能滅此罪，顯佛力攝受不可思議。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s006": {
+      "sentence_id": "T12n0366_001_p0028_s006",
+      "source_text": "現在不為一切諸邪鬼神之所惱亂，命終之後任運往生阿彌陀國。",
+      "source_hash": "sha256:d3b38c4a1ca7",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "現在就不會被一切邪惡的鬼神所惱亂，命終之後自然而然往生阿彌陀佛的國土。",
+            "colloquial_translation": "持咒的人現在就不會被邪鬼邪神騷擾，命終之後自然往生到阿彌陀佛的國土。",
+            "dharma_analysis": "此句明持咒的現世與來世利益：現世不為邪鬼神惱亂，命終任運往生。現世安隱是佛常住其頂、日夜擁護的結果；命終往生是業障既空、隨願得生的結果。《疏鈔》說，輪迴娑婆皆由業障，業障既空，穢土種滅，隨願往生，故得生阿彌陀佛極樂國土。修行落點：持名持咒者當信佛力護持，現世不畏邪擾、臨終不畏命終，把心安住在佛號咒音中，任運往生。",
+            "terms": [
+              {
+                "term": "邪鬼神惱亂",
+                "explanation": "邪惡的鬼神騷擾惱害。持咒者蒙佛常住其頂、日夜擁護，無令怨家得其便，故不為邪鬼神所惱亂，現世常得安隱。"
+              },
+              {
+                "term": "任運往生",
+                "explanation": "自然而然往生淨土：業障既空、穢土種滅，蒙佛攝受隨願往生，不必刻意造作，命終自然生彼國土。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0028_s007": {
+      "sentence_id": "T12n0366_001_p0028_s007",
+      "source_text": "何況晝夜受持誦讀功德不可思議！」",
+      "source_hash": "sha256:0f6aeaedc6cf",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "lianchi_mituo_shuchao"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "何況晝夜受持誦讀的功德，更是深廣到思議不及呢！」",
+            "colloquial_translation": "更何況是晝夜不停地受持誦讀呢？那功德更是無法想像了！",
+            "dharma_analysis": "此句以何況二字收束附文的受持功德：六時定課已能滅重罪、得往生，晝夜受持誦讀的功德更不可思議。《疏鈔》結釋呪意雖讚持呪，卻又偏讚持名：專持名號猶勝持呪——呪云誦三十萬遍則見佛，持名則一日一心即佛現前；呪云六時三七遍滅五逆罪，持名則至心一聲即滅八十億劫生死重罪。經呪相聯、顯密圓通，而持名為正。修行落點：行者當以持名為正課、持呪為助課，晝夜精進不間斷，讓不可思議功德落在自己的念念相續中。",
+            "terms": [
+              {
+                "term": "受持誦讀",
+                "explanation": "領受持守並誦讀：受是領納不失，持是持守不忘，誦讀是口誦心讀。晝夜受持誦讀是把經咒落實為不間斷的日常功課。"
+              },
+              {
+                "term": "不可思議功德",
+                "explanation": "深廣到思議不及的功德：持名持咒能滅重罪、得往生、不退成佛，超越常情思議，故稱不可思議。"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "T12n0366_001_p0029_s001": {
+      "sentence_id": "T12n0366_001_p0029_s001",
+      "source_text": "佛說阿彌陀經卷第一",
+      "source_hash": "sha256:43ef0fc67a9d",
+      "active_version_id": "v3_muse_1",
+      "locked_by_human": false,
+      "versions": [
+        {
+          "version_id": "v3_muse_1",
+          "provider": "muse",
+          "model": "muse-spark",
+          "prompt_version": "v3.0",
+          "referenced_masters": [
+            "ouyi_mituo_yaojie"
+          ],
+          "created_at": "2026-12-16",
+          "content": {
+            "literal_translation": "佛陀所說的阿彌陀經，第一卷到此結束",
+            "colloquial_translation": "這是卷尾的題目，標明《佛說阿彌陀經》第一卷到這裡結束。",
+            "dharma_analysis": "卷尾題與卷首經題首尾呼應，標明全經一卷圓滿。《要解》釋名總綱說，此經以信願持名為宗要，經題佛說阿彌陀經五字已攝盡全經：佛說是能說之佛，阿彌陀是所讚之佛，經是所說之法。卷尾重出經題，是流通的收束——經文雖畢，法門的流通才剛開始，讀者受持弘揚正是流通的延續。修行落點：合上經卷不是結束，而是把經義帶進日常持名：卷可終、願不可終，念念佛號即是經義的活流通。",
+            "terms": [
+              {
+                "term": "卷第一",
+                "explanation": "全經共一卷，此為第一卷的卷尾標記。卷尾重出經題，與卷首呼應，標明經文圓滿結束、流通由此展開。"
+              },
+              {
+                "term": "佛說阿彌陀經",
+                "explanation": "經題：佛說標明此經由釋迦牟尼佛親口宣說，阿彌陀是極樂教主無量光無量壽之名。此經以信願持名為宗要，經題已攝盡全經旨意。"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
