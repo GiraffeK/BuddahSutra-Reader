@@ -182,6 +182,23 @@ body {
   display: none;
 }
 
+.help-menu-trigger > .uico {
+  display: none;
+}
+
+.help-menu-trigger::before {
+  content: "?";
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .topbar-help-menu-list {
   position: absolute;
   top: calc(100% + 8px);
@@ -415,6 +432,10 @@ body {
   position: relative;
   display: flex;
   align-items: center;
+}
+
+.engine-select-wrap[hidden] {
+  display: none;
 }
 
 .engine-select-icon {
@@ -1049,16 +1070,6 @@ body {
   background: #efe0bd;
   border-color: var(--accent);
   color: #543111;
-}
-
-.ai-auto-translate-toggle {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .ai-auto-translate-toggle {
-    display: inline-flex;
-  }
 }
 
 .ai-panel-header-left .badge-lock {

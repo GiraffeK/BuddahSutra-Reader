@@ -79,7 +79,6 @@ const state = {
   followTtsTranslation: safeLocalGet(FOLLOW_TTS_TRANS_KEY) !== "0",
   translatingSet: new Set(),
   commentaryGuides: {}, // para_id -> record
-  hoverTimer: null,
   kbSearchTimer: null,
   llmStatus: null,
 };
@@ -108,7 +107,6 @@ const els = {
   commFullBody: document.getElementById("commFullBody"),
   providerSelect: document.getElementById("providerSelect"),
   llmStatusBadge: document.getElementById("llmStatusBadge"),
-  autoHoverTranslate: document.getElementById("autoHoverTranslate"),
   searchBoxWrap: document.getElementById("searchBoxWrap"),
   searchInput: document.getElementById("searchInput"),
   kbSearchDropdown: document.getElementById("kbSearchDropdown"),
@@ -7819,12 +7817,6 @@ function renderSutraContent() {
       }
 
       span.addEventListener("mouseenter", () => handleSentenceHover(sent.sentence_id));
-      span.addEventListener("mouseleave", () => {
-        if (state.hoverTimer) {
-          clearTimeout(state.hoverTimer);
-          state.hoverTimer = null;
-        }
-      });
       span.addEventListener("click", () => handleSentenceClick(sent.sentence_id));
 
       textDiv.appendChild(span);
@@ -7868,24 +7860,14 @@ function handleSentenceHover(sentenceId) {
   syncSentenceHighlight();
   renderAnalysisPanel();
   alignCommentaryToSentence(sentenceId);
-
-  if (state.bundle?.translations?.[sentenceId]) return;
-
-  if (els.autoHoverTranslate.checked) {
-    if (state.hoverTimer) clearTimeout(state.hoverTimer);
-    state.hoverTimer = setTimeout(() => {
-      triggerTranslateSentence(sentenceId, false);
-    }, 500);
-  }
 }
 
 function handleSentenceClick(sentenceId) {
   const isUntranslated = !state.bundle?.translations?.[sentenceId];
-  const clickToTranslate = !els.autoHoverTranslate.checked;
 
   if (state.lockedSentenceId === sentenceId) {
-    if (clickToTranslate && isUntranslated) {
-      // 未勾選自動翻譯且尚無譯文時，再次點擊同一句直接重試翻譯（解除鎖定可點上方「已鎖定」鈕）
+    if (isUntranslated) {
+      // 尚無譯文時，再次點擊同一句直接重試翻譯（解除鎖定可點上方「已鎖定」鈕）
       triggerTranslateSentence(sentenceId, false);
       return;
     }
@@ -7903,7 +7885,7 @@ function handleSentenceClick(sentenceId) {
   if (state.lockedSentenceId === sentenceId) saveLastRead(sentenceId);
   guideNotify("sentence");
 
-  if (clickToTranslate && state.lockedSentenceId === sentenceId && isUntranslated) {
+  if (state.lockedSentenceId === sentenceId && isUntranslated) {
     triggerTranslateSentence(sentenceId, false);
   }
 
@@ -9842,9 +9824,7 @@ function renderAnalysisPanel(errorMsg = null) {
             : `設定你自己的免費 AI 金鑰後，就能點一句譯一句（約 2 分鐘）。` +
               `<br><button type="button" class="secondary-btn apikey-entry-btn" id="apiKeyGuideEntryBtn">${UICO.key}設定金鑰後可譯此句</button>`;
     } else {
-      actionHint = els.autoHoverTranslate.checked
-        ? `游標停留 0.5 秒將自動由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫。`
-        : `請直接<strong>點擊左側經句</strong>，即由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫（或勾選頂部「游標停留自動 AI 翻譯」）。`;
+      actionHint = `請直接<strong>點擊左側經句</strong>，由 <strong>${escapeHtml(engName)}</strong> 翻譯並存入本機知識庫。`;
     }
     const guideHtml = buildPreloadedGuideHtml(sid, true);
     if (guideHtml) {

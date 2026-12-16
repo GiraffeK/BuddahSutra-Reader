@@ -43,7 +43,7 @@
 
     <div class="topbar-right">
       <details id="topbarHelpMenu" class="topbar-help-menu">
-        <summary class="header-icon-btn help-menu-trigger" aria-label="說明與讀經引導" title="說明與讀經引導">
+        <summary class="header-icon-btn help-menu-trigger" aria-label="幫助：進階功能說明與讀經引導" title="幫助：進階功能說明與讀經引導">
           <svg class="uico uico-solo dharma-wheel-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 1h2v8h-2zm0 14h2v8h-2zM1 11h8v2H1zm14 0h8v2h-8zM4.2 5.6l1.4-1.4 5.7 5.7-1.4 1.4zm9.9 9.9 1.4-1.4 5.7 5.7-1.4 1.4zm4.3-11.3 1.4 1.4-5.7 5.7-1.4-1.4zm-9.9 9.9 1.4 1.4-5.7 5.7-1.4-1.4z"/></svg>
         </summary>
         <div class="topbar-help-menu-list" role="group" aria-label="說明與讀經引導">
@@ -58,8 +58,7 @@
         </div>
       </details>
       <div class="llm-picker">
-        <label class="engine-select-label" for="providerSelect">AI 引擎</label>
-        <div class="engine-select-wrap">
+        <div class="engine-select-wrap" hidden>
           <svg class="uico uico-solo engine-select-icon dharma-wheel-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="12" r="8.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 1h2v8h-2zm0 14h2v8h-2zM1 11h8v2H1zm14 0h8v2h-8zM4.2 5.6l1.4-1.4 5.7 5.7-1.4 1.4zm9.9 9.9 1.4-1.4 5.7 5.7-1.4 1.4zm4.3-11.3 1.4 1.4-5.7 5.7-1.4-1.4zm-9.9 9.9 1.4 1.4-5.7 5.7-1.4-1.4z"/></svg>
           <select id="providerSelect" aria-label="AI 引擎">
             <option value="gemini" selected>Gemini API</option>
@@ -231,11 +230,6 @@
                 <label id="followTtsTransWrap" class="follow-tts-toggle" title="勾選後，朗讀到哪一句就自動顯示該句翻譯與註疏；回經文點選別句即改從該句起讀並看翻譯">
                   <input type="checkbox" id="followTtsTransChk" checked />
                   <span>隨讀看翻譯</span>
-                </label>
-                <label class="follow-tts-toggle ai-auto-translate-toggle" title="電腦版滑鼠停留在未翻譯經句 0.5 秒後自動呼叫 AI 翻譯並存入本地知識庫">
-                  <svg class="uico uico-solo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v18l4.8-4.7 3.1 6.2 2.2-1.1-3.1-6.1 6.8-.5L4 2.5z"/></svg>
-                  <input type="checkbox" id="autoHoverTranslate" />
-                  <span>滑鼠懸停自動翻譯</span>
                 </label>
                 <button id="readFromSentenceBtn" class="badge-lock" type="button" style="display:none;" title="從目前顯示的這一句開始朗讀"><svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>從此句朗讀</button>
               </div>
@@ -554,7 +548,7 @@
                 <li><strong>iPhone：</strong>Safari 開啟網址 → 點下方「分享（□↑）」→ 選「加入主畫面」。</li>
                 <li><strong>Android：</strong>Chrome 開啟網址 → 點右上「⋮」→ 選「加到主畫面」。</li>
                 <li><strong>金色底線：</strong>經句底下有金色底線代表已譯好存庫，點一下 0 秒秒開，不耗額度。</li>
-                <li><strong>指句預覽與鎖定：</strong>電腦版把游標移到經句上，右側即時顯示該句譯文與古大德註疏；點一下經句可鎖定，譯文與註疏固定停在該句。尚無譯文的句子，點句或在 AI 白話翻譯框勾選「滑鼠懸停自動翻譯」即可翻譯，譯後自動存入本機知識庫。</li>
+                <li><strong>指句預覽與鎖定：</strong>電腦版把游標移到經句上，右側即時顯示該句譯文與古大德註疏；點一下經句可鎖定，譯文與註疏固定停在該句。尚無譯文的句子，點擊經句即可翻譯，譯後自動存入本機知識庫。</li>
                 <li><strong>捲動原文凍結：</strong>點開 AI 翻譯往下滑讀解說時，上方原文會自動固定在頂部方便對照。</li>
                 <li><strong>內建 4 部預載經典第 1 卷：</strong>《大方廣佛華嚴經（八十華嚴）》《楞嚴經》《金剛般若波羅蜜經》《般若波羅蜜多心經》之第 1 卷已預載於網站內，開啟即秒讀且<strong>無法真正刪除</strong>（僅可於本機隱藏）；第 2 卷起與其餘經典則是在點選後自動從 CBETA 下載存於您自己的瀏覽器中（並自動對上預置 AI 翻譯），可隨時清除。</li>
                 <li><strong>雙搜尋分工：</strong>目錄框內搜「經名／部別」；頂部 🔍 搜「本卷內文」並用 ▲▼ 跳轉。</li>
