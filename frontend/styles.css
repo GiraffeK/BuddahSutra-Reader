@@ -92,7 +92,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* 頂部列：知識庫使用提示（原經名下方說明列，精簡後併入此處；過長以省略號截斷，滑鼠停留看全文） */
 .topbar-left {
   flex-shrink: 0;
 }
@@ -108,19 +107,14 @@ body {
   flex-shrink: 0;
 }
 
-.topbar .topbar-hint {
-  flex: 1 1 auto;
-  flex-shrink: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 12px;
-  color: #4a3417;
-  background: rgba(255, 253, 248, 0.55);
-  padding: 4px 10px;
-  border-radius: 6px;
-  cursor: help;
+/* Ver1.78：說明條移除後右群無可縮元素，中寬度改換行避免溢出裁切 */
+@media (max-width: 1400px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+  .llm-picker label {
+    display: none;
+  }
 }
 
 .brand-icon {
@@ -152,7 +146,7 @@ body {
 }
 
 .search-input {
-  width: 175px;
+  width: clamp(175px, 18vw, 260px);
   padding: 5px 10px;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 6px;
@@ -2448,15 +2442,26 @@ mark.comm-hit {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   }
 
-  .search-box-wrap,
-  .topbar-right {
+  .search-box-wrap {
     display: none;
   }
 
-  .topbar .topbar-hint,
-  .toggle-auto,
-  .llm-picker label {
+  /* Ver1.78：「？」移至頂欄右端後，手機版右群僅留「？」絕對定位於右上角，其餘隱藏 */
+  .topbar-right {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .topbar-right .toggle-auto,
+  .topbar-right .advanced-nav-btn,
+  .topbar-right .llm-picker {
     display: none;
+  }
+
+  .topbar-left {
+    padding-right: 38px;
   }
 
   .llm-picker {
