@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="大藏經閱讀" />
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
-  <link rel="stylesheet" href="./styles.css?v=Ver1.73" />
+  <link rel="stylesheet" href="./styles.css?v=Ver1.74" />
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
@@ -21,6 +21,8 @@
       <span id="mobileBrandSutraTitle" class="mobile-brand-sutra">大正新脩大藏經</span>
       <button id="mobileSearchTriggerBtn" type="button" class="mobile-only-btn mobile-search-trigger-btn" aria-label="搜尋本卷內文" title="搜尋本卷經文">🔍</button>
       <button id="mobileSettingsBtn" type="button" class="mobile-only-btn mobile-settings-btn" aria-label="AI 引擎與本機設定" title="切換 AI 引擎、管理 API 金鑰與知識庫">⚙️</button>
+      <button id="homeNavBtn" type="button" class="home-nav-btn" aria-label="回首頁" title="回首頁">⌂</button>
+      <button id="guideReplayBtn" type="button" class="home-nav-btn" aria-label="重看讀經引導" title="重看讀經引導">？</button>
       <div class="search-box-wrap" id="searchBoxWrap">
         <input
           id="searchInput"
@@ -42,6 +44,7 @@
         <span>游標停留自動 AI 翻譯</span>
       </label>
 
+      <button id="advancedNavBtn" type="button" class="advanced-nav-btn" title="進階功能說明：放桌面、API 金鑰、鎖屏、備份">進階功能說明</button>
       <div class="llm-picker">
         <label for="providerSelect">LLM 引擎：</label>
         <select id="providerSelect">
@@ -69,7 +72,60 @@
     <button id="mobileInTextCloseBtn" type="button" class="mini-btn" aria-label="關閉搜尋">✕</button>
   </div>
 
-  <div class="app-shell">
+  <!-- 首頁（Ver1.74 混合式：第一次來落首頁，讀過的人回上次位置） -->
+  <section id="homeView" class="home-view" style="display:none;">
+    <div class="home-inner">
+      <div class="home-card">
+        <div class="home-sec">每日一句</div>
+        <button type="button" id="homeDailyBtn" class="home-daily-btn" title="點此進該經該句閱讀">
+          <div class="home-daily-quote" id="homeDailyQuote"></div>
+          <div class="home-daily-plain" id="homeDailyPlain"></div>
+          <div class="home-daily-src" id="homeDailySrc"></div>
+        </button>
+      </div>
+      <div class="home-card" id="homeGuideCard">
+        <div class="home-sec">第一次讀經？三步就好</div>
+        <div class="home-steps">
+          <div class="home-step"><b>① 點一句</b>看白話、法義與名相解釋</div>
+          <div class="home-step"><b>② 開註疏</b>古大德註解自動對齊該句</div>
+          <div class="home-step"><b>③ 按朗讀</b>從你選的句子開始唸</div>
+        </div>
+        <button type="button" class="home-adv-link" id="homeAdvLink">進階功能說明 →</button>
+      </div>
+      <div class="home-card home-resume" id="homeResumeCard" style="display:none;">
+        <div class="home-resume-where" id="homeResumeWhere"></div>
+        <button type="button" class="home-go-btn" id="homeResumeBtn">接著讀</button>
+      </div>
+      <div class="home-sec home-sec-lg" id="homeSutrasTitle">已譯經典</div>
+      <div class="home-grid" id="homeSutraGrid"></div>
+      <div class="home-sec home-sec-lg" id="homeCatalogTitle">大藏經目錄</div>
+      <div class="home-card">
+        <input id="homeCatalogSearch" class="home-search" type="text" placeholder="🔍 搜尋經名或經號，例如：阿彌陀、T12" autocomplete="off" />
+        <div class="home-chips" id="homeCatalogChips"></div>
+        <div id="homeCatalogRows"></div>
+        <button type="button" id="homeCatalogMoreBtn" class="home-more-btn">開啟完整目錄 →</button>
+        <div class="home-hint">標「雲端原文」的經尚未翻譯：點入可讀 CBETA 原文，也能用自己的 API 金鑰逐句譯經（見<button type="button" id="homeAdvApiLink" class="home-inline-link">進階功能說明</button>）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 進階功能說明頁（內容與設定「幫助」分頁共用同一份） -->
+  <section id="advancedView" class="home-view" style="display:none;">
+    <div class="home-inner">
+      <button type="button" id="advancedBackBtn" class="home-back-btn">← 返回</button>
+      <div class="home-adv-title">進階功能說明</div>
+      <div class="home-card">
+        <div class="home-adv-intro">這裡彙整進階功能：把網站放上手機桌面、申請免費 AI 金鑰自己譯經、鎖屏聽經、譯文備份等。點各節標題展開步驟。</div>
+      </div>
+      <div id="advancedHelpMount"></div>
+      <div class="home-card">
+        <h4 class="home-privacy-title">ℹ️ 系統與隱私說明</h4>
+        <p class="home-privacy-body">本站為純前端讀經工具；Gemini 與 NVIDIA NIM 各自使用獨立的 API Key，所有個人金鑰與翻譯記錄僅儲存於您本機瀏覽器（LocalStorage / IndexedDB），絕不上傳至第三方伺服器。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell">
     <!-- 手機版側邊目錄遮罩 -->
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop"></div>
 
@@ -254,7 +310,7 @@
   <div id="byokModal" class="modal-backdrop" style="display:none;">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.73</span></h3>
+        <h3>⚙️ 系統設定 <span id="appVersionBadge" style="font-size:12px;font-weight:600;color:#8c5a2b;background:#f4ebd6;border:1px solid #d5be92;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;">Ver1.74</span></h3>
         <button id="closeByokModalBtn" class="modal-close-btn">&times;</button>
       </div>
       <div class="settings-main-tabs" role="tablist" aria-label="設定分類">
@@ -454,7 +510,9 @@
 
         <!-- 分頁 4：幫助（內建使用說明書） -->
         <div id="settingsPaneHelp" data-settings-pane="help" style="display:none;">
-          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.73）</h4>
+          <div id="settingsHelpMount">
+          <div id="helpContentShared">
+          <h4 style="margin-top:0;">📖 使用說明書與實戰技巧（Ver1.74）</h4>
           <p class="modal-desc" style="font-size:12.5px; margin-bottom:10px;">
             點選下列各節標題即可展開／收合詳細步驟；本說明書亦已備妥 Word 完整版（<code>docs/大正新脩大藏經AI閱讀系統_使用說明書.docx</code>）。
           </p>
@@ -549,6 +607,8 @@
               </ul>
             </div>
           </details>
+          </div>
+          </div>
         </div>
 
         <!-- 分頁 5：關於 -->
@@ -710,6 +770,19 @@
     }, 8000);
   </script>
   <div id="bootErrorBox" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;white-space:pre-wrap;box-shadow:0 4px 18px rgba(0,0,0,.35);"></div>
-  <script src="./app.js?v=Ver1.73"></script>
+  <!-- 讀經畫面首次引導（Ver1.74：四步做中學，可跳過，右上角「？」重看） -->
+  <div id="readerGuide" class="reader-guide" style="display:none;" role="dialog" aria-label="讀經引導">
+    <div class="reader-guide-title" id="readerGuideTitle"></div>
+    <div class="reader-guide-body" id="readerGuideBody"></div>
+    <div class="reader-guide-row">
+      <span class="reader-guide-dots" id="readerGuideDots"></span>
+      <span class="reader-guide-actions">
+        <button type="button" id="readerGuideSkipBtn" class="reader-guide-skip">跳過引導</button>
+        <button type="button" id="readerGuideNextBtn" class="reader-guide-next">下一步</button>
+      </span>
+    </div>
+  </div>
+
+  <script src="./app.js?v=Ver1.74"></script>
 </body>
 </html>
