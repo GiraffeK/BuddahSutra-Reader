@@ -36,6 +36,34 @@
     ],
     "hongyi_shilun_dazhi": [
       1
+    ],
+    "zhixu_lengqie_yishu": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "zhengshou_lengqie_jizhu": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "guangmo_lengqie_canding": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hanshan_lengqie_ji": [
+      1
+    ],
+    "jiaohong_lengqie_pinglin": [
+      1
     ]
   },
   "default_juan_map": {
@@ -77,6 +105,87 @@
     },
     "yanpei_tanjing_jiangji": {
       "1": 2
+    },
+    "hanshan_lengqie_ji": {
+      "1": 1,
+      "2": 3,
+      "3": 5,
+      "4": 7
+    },
+    "hanshi_lengqie_xinyin": {
+      "1": 1,
+      "2": 3,
+      "3": 5,
+      "4": 7
+    },
+    "zengfengyi_lengqie_zongtong": {
+      "1": 1,
+      "2": 3,
+      "3": 5,
+      "4": 7
+    },
+    "tongrun_lengqie_hezhe": {
+      "1": 1,
+      "2": 3,
+      "3": 5,
+      "4": 7
+    },
+    "guangmo_lengqie_canding": {
+      "1": 1,
+      "2": 3,
+      "3": 5,
+      "4": 7
+    },
+    "shanyue_lengqie_tongyi": {
+      "1": 1,
+      "2": 2,
+      "3": 4,
+      "4": 5
+    },
+    "zhixu_lengqie_yishu": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4
+    },
+    "zongle_ruqi_lengqie_zhujie": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4
+    },
+    "zhengshou_lengqie_jizhu": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4
+    },
+    "yangyanguo_lengqie_zuan": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4
+    },
+    "deqing_lengqie_buyi": {
+      "1": 1
+    },
+    "zhixu_lengqie_xuanyi": {
+      "1": 1
+    },
+    "jiaohong_lengqie_pinglin": {
+      "1": 1
+    },
+    "zhiyan_lengqie_zhu": {
+      "1": 1,
+      "2": 2,
+      "3": 5,
+      "4": 5
+    },
+    "yiming_lengqie_shu": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 2
     }
   }
 }
