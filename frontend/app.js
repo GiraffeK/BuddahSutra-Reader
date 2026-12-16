@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.74";
+const APP_VERSION = "Ver1.75";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -3695,7 +3695,43 @@ function isMobileViewport() {
 
 function toggleMobileDrawer(open) {
   const next = typeof open === "boolean" ? open : !document.body.classList.contains("mobile-drawer-open");
+  // Ver1.75：抽屜（遮罩＋側欄）住在 #appShell 內，首頁/進階頁時 appShell 被 display:none，
+  // 連 position:fixed 的抽屜也一併消失（首頁點 ☰ 無反應的根因）。
+  // 開抽屜時若 appShell 被隱藏，先把抽屜節點搬到 body 讓它浮在首頁之上；
+  // 關閉後（等滑出動畫結束）再搬回 appShell 原位，桌面版面不受影響。
+  if (next) {
+    const shell = document.getElementById("appShell");
+    if (shell && shell.style.display === "none") relocateDrawerToBody();
+  }
   document.body.classList.toggle("mobile-drawer-open", next);
+  if (!next && drawerRelocated) {
+    setTimeout(() => {
+      if (!document.body.classList.contains("mobile-drawer-open")) restoreDrawerToShell();
+    }, 260);
+  }
+}
+
+let drawerRelocated = false;
+
+function relocateDrawerToBody() {
+  const backdrop = els.mobileDrawerBackdrop;
+  const sidebar = document.getElementById("sidebar");
+  if (!backdrop || !sidebar) return;
+  if (backdrop.parentElement !== document.body) document.body.appendChild(backdrop);
+  if (sidebar.parentElement !== document.body) document.body.appendChild(sidebar);
+  drawerRelocated = true;
+}
+
+function restoreDrawerToShell() {
+  if (!drawerRelocated) return;
+  const shell = document.getElementById("appShell");
+  const backdrop = els.mobileDrawerBackdrop;
+  const sidebar = document.getElementById("sidebar");
+  if (!shell || !backdrop || !sidebar) return;
+  const main = document.getElementById("mainArea");
+  shell.insertBefore(backdrop, main);
+  shell.insertBefore(sidebar, main);
+  drawerRelocated = false;
 }
 
 function setMobileTab(tab) {
@@ -10003,6 +10039,7 @@ function onFascicleLoadedForHome(sutraId, fascicle) {
 function showHome() {
   homeState.currentView = "home";
   hideReaderGuide();
+  toggleMobileDrawer(false);
   const home = homeEl("homeView");
   const adv = homeEl("advancedView");
   const shell = homeEl("appShell");
@@ -10038,6 +10075,7 @@ function openAdvanced(openApiSection = false) {
   homeState.viewBeforeAdvanced = homeState.currentView === "advanced" ? "home" : homeState.currentView;
   homeState.currentView = "advanced";
   hideReaderGuide();
+  toggleMobileDrawer(false);
   mountHelpContent("advanced");
   const home = homeEl("homeView");
   const adv = homeEl("advancedView");
@@ -10359,10 +10397,68 @@ function replayReaderGuide() {
   }
 }
 
+// ---------- 分享網站（Ver1.75） ----------
+// 站台無經別 deep-link 參數，分享一律用站台網址；讀經畫面時分享文字帶目前經名。
+function siteShareUrl() {
+  try {
+    return window.location.origin + window.location.pathname;
+  } catch {
+    return "https://giraffek.github.io/BuddahSutra-Reader/";
+  }
+}
+
+async function copyTextFallback(text) {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // 落到下方舊式複製
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+async function shareSite() {
+  const url = siteShareUrl();
+  const inReader = homeState.currentView === "reader" && state.currentSutraId;
+  const sutraName = inReader ? homeSutraDisplayName(state.currentSutraId) : "";
+  const title = "BuddahSutra-Reader 讀經網站";
+  const text = sutraName
+    ? `我在 BuddahSutra-Reader 讀《${sutraName}》，逐句白話、法義與古大德註疏對照，一起來讀經：`
+    : "BuddahSutra-Reader：大藏經逐句白話、法義與古大德註疏對照的讀經網站，一起來讀經：";
+  try {
+    if (navigator.share && typeof navigator.share === "function") {
+      await navigator.share({ title, text, url });
+      return;
+    }
+  } catch (err) {
+    if (err && err.name === "AbortError") return; // 使用者取消分享，不打擾
+    // 其他錯誤落到複製連結退回路徑
+  }
+  const copied = await copyTextFallback(url);
+  showCbetaToast(copied ? "🔗 連結已複製，貼到 LINE／訊息就能分享。" : `請複製這個網址分享：${url}`, 5);
+}
+
 // ---------- 首頁 UI 綁定 ----------
 function initHomeUi() {
   homeEl("homeNavBtn")?.addEventListener("click", () => showHome());
   homeEl("guideReplayBtn")?.addEventListener("click", () => replayReaderGuide());
+  homeEl("shareSiteBtn")?.addEventListener("click", () => shareSite());
   homeEl("advancedNavBtn")?.addEventListener("click", () => openAdvanced());
   homeEl("homeAdvLink")?.addEventListener("click", () => openAdvanced());
   homeEl("homeAdvApiLink")?.addEventListener("click", () => openAdvanced(true));

@@ -3474,6 +3474,7 @@ mark.comm-hit {
   flex-shrink: 0;
 }
 .home-nav-btn:hover { background: rgba(255, 253, 248, 0.3); }
+.share-nav-btn svg { display: block; margin: 0 auto; }
 .advanced-nav-btn {
   border: 1px solid rgba(255, 253, 248, 0.55);
   background: rgba(255, 253, 248, 0.16);
