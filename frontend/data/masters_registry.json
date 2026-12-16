@@ -370,7 +370,7 @@
       "total_juans": 10,
       "target_edition": "T09n0262",
       "target_edition_label": "七卷法華",
-      "description": "天台三大部之一，以因緣、約教、本跡、觀心四釋逐文消解，為歷代研究法華經最權威的標準註疏；普門品段專註見《觀音義疏》。",
+      "description": "天台三大部之一，以因緣、約教、本跡、觀心四釋逐文消解，為歷代研究法華經最權威的標準註疏；普門品段註疏框預設《會義》，專註《觀音義疏》可在選單切換。",
       "default_selected": true
     },
     {
@@ -385,8 +385,18 @@
       "total_juans": 7,
       "target_edition": "T09n0262",
       "target_edition_label": "七卷法華",
-      "description": "會通天台智者《玄義》《文句》精義，文字精煉、脈絡分明。",
-      "default_selected": false
+      "description": "會通天台智者《玄義》《文句》精義，文字精煉、脈絡分明。普門品段逐句牒文消文，為該段註疏框預設（Ver1.92 落點實測：視窗覆蓋≥8 達 91.1%、落點順序一致 100%，勝《觀音義疏》科判錨點）。",
+      "default_selected": false,
+      "chapter_default_overrides": [
+        {
+          "sutra_id": "T09n0262",
+          "fascicle": 7,
+          "para_from": 28,
+          "para_to": 47,
+          "chapter": "觀世音菩薩普門品第二十五",
+          "reason": "會義逐句牒文對齊精確（稱名句落卷7第92段）；觀音義疏科判錨點較泛，保留切換選單"
+        }
+      ]
     },
     {
       "master_id": "jiehuan_fahua_yaojie",
