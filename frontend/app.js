@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.91";
+const APP_VERSION = "Ver1.92";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -69,6 +69,7 @@ const state = {
   expandedFascicleSutraId: null,
   bundle: null, // { sutra, masters, commentaries, translations, fascicle_count, local_fascicles }
   selectedMasterId: null,
+  masterSelectionManual: false, // 使用者手動切換註疏後為 true，品級預設覆寫不再自動改選（切經重置）
   commFull: null, // { master, juan, total_juans, paragraphs, local_juans, fetched_from_cbeta }
   commCursorIdx: 0,
   commAlignedIdx: null,
@@ -6626,9 +6627,17 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
   // 決定預設精讀的單一古大德（依據大師 role=basis 不進註疏框，如夢參講述）
   const displayableMasters = (bundle.masters || []).filter(isDisplayableMaster);
   const validIds = new Set(displayableMasters.map((m) => m.master_id));
+  if (sutraChanged) state.masterSelectionManual = false;
   if (sutraChanged || !state.selectedMasterId || !validIds.has(state.selectedMasterId)) {
     const defMaster = displayableMasters.find((m) => m.default_selected) || displayableMasters[0];
     state.selectedMasterId = defMaster ? defMaster.master_id : null;
+    state.masterSelectionManual = false;
+  }
+  // Ver1.92 品級預設：未手動選過註疏時，依目標句所在品段預選（如普門品段預選《會義》），
+  // 避免先載全經預設註疏再被對齊流程改選；無目標句時維持全經預設，點句後由對齊流程接手。
+  if (!state.masterSelectionManual && targetSentenceId) {
+    const desiredId = resolveDefaultMasterIdForSentence(targetSentenceId);
+    if (desiredId && validIds.has(desiredId)) state.selectedMasterId = desiredId;
   }
 
   const mobileBrandSutra = document.getElementById("mobileBrandSutraTitle");
@@ -6764,6 +6773,7 @@ async function searchDynamicCbetaCommentaries(sutraId, sutraTitle) {
           state.bundle.masters.push(dynMaster);
         }
         state.selectedMasterId = dynMaster.master_id;
+        state.masterSelectionManual = true; // 手動選入動態註疏後品級預設不再自動改選
         renderMastersChips();
         loadCommentaryFulltext(dynMaster.master_id, null).catch(() => {});
       });
@@ -6828,6 +6838,78 @@ function isDisplayableMaster(m) {
   return Boolean(m) && m.role !== "basis";
 }
 
+// ---------- 品級註疏預設覆寫（Ver1.92：普門品段預設《會義》） ----------
+// masters_registry 的 master 可帶 chapter_default_overrides：
+// [{ sutra_id, fascicle, para_from, para_to, chapter }]，句落入該段時註疏框預設改選該 master。
+// 使用者手動切換後（masterSelectionManual）不再自動改選；切經重置。未命中覆寫的段落回全經預設。
+let _commDefaultSwitchBusy = false;
+let _commDefaultSwitchPendingId = null;
+
+function parseSentencePosition(sentenceId) {
+  const m = /^(.+)_(\d{3})_p(\d{4})_s\d{3}$/.exec(String(sentenceId || ""));
+  if (!m) return null;
+  return { sutraId: m[1], fascicle: Number(m[2]), para: Number(m[3]) };
+}
+
+function getChapterDefaultMasterId(sentenceId) {
+  const pos = parseSentencePosition(sentenceId);
+  if (!pos) return null;
+  for (const m of (state.bundle?.masters || []).filter(isDisplayableMaster)) {
+    for (const ov of m.chapter_default_overrides || []) {
+      if (
+        ov.sutra_id === pos.sutraId &&
+        Number(ov.fascicle) === pos.fascicle &&
+        pos.para >= Number(ov.para_from) &&
+        pos.para <= Number(ov.para_to)
+      ) {
+        return m.master_id;
+      }
+    }
+  }
+  return null;
+}
+
+function getSutraDefaultMasterId() {
+  const displayable = (state.bundle?.masters || []).filter(isDisplayableMaster);
+  const def = displayable.find((m) => m.default_selected) || displayable[0];
+  return def ? def.master_id : null;
+}
+
+function resolveDefaultMasterIdForSentence(sentenceId) {
+  return getChapterDefaultMasterId(sentenceId) || getSutraDefaultMasterId();
+}
+
+// 依目前句的品級預設自動改選註疏；回傳 true 表示已改選（新註疏載入完成時會自行對齊），
+// 呼叫端不需再以舊註疏對齊。手動選過註疏時不介入。
+async function applyChapterCommentaryDefault(sentenceId) {
+  if (!sentenceId || state.masterSelectionManual) return false;
+  const desired = resolveDefaultMasterIdForSentence(sentenceId);
+  if (!desired || desired === state.selectedMasterId) return false;
+  if (_commDefaultSwitchBusy) {
+    _commDefaultSwitchPendingId = sentenceId;
+    return true;
+  }
+  _commDefaultSwitchBusy = true;
+  try {
+    state.selectedMasterId = desired;
+    state.commCursorIdx = 0;
+    state.commAlignedIdx = null;
+    state.commMatchedPhrase = null;
+    renderMastersChips();
+    await loadCommentaryFulltext(desired, null);
+  } catch {
+    // 載入失敗由 loadCommentaryFulltext 顯示錯誤；不回退選取，避免對齊舊註疏造成誤解
+  } finally {
+    _commDefaultSwitchBusy = false;
+    const pending = _commDefaultSwitchPendingId;
+    _commDefaultSwitchPendingId = null;
+    if (pending && pending === state.activeSentenceId) {
+      applyChapterCommentaryDefault(pending).catch(() => {});
+    }
+  }
+  return true;
+}
+
 function renderMastersChips() {
   if (!state.bundle) return;
   els.mastersChips.innerHTML = "";
@@ -6848,6 +6930,7 @@ function renderMastersChips() {
       closeMasterPopup();
       if (state.selectedMasterId === m.master_id) return;
       state.selectedMasterId = m.master_id;
+      state.masterSelectionManual = true; // 手動切換後品級預設不再自動改選
       state.commCursorIdx = 0;
       state.commAlignedIdx = null;
       state.commMatchedPhrase = null;
@@ -7523,6 +7606,9 @@ function alignStaticChapterCommentary(sentenceId) {
 }
 
 async function alignCommentaryToSentence(sentenceId, opts = {}) {
+  // Ver1.92 品級預設：句落入覆寫段（如普門品段）且未手動選過註疏時，先改選該段預設註疏
+  // （普門品段→《會義》），新註疏載入完成會自行對齊本句，不再以舊註疏落點。
+  if (await applyChapterCommentaryDefault(sentenceId)) return;
   if (!state.commFull || !state.commFull.paragraphs?.length) return;
 
   if (state.commFull.master && state.commFull.master.align_mode === "chapter") {
