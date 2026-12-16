@@ -1,8 +1,8 @@
 {
-  "sutra_count": 10,
+  "sutra_count": 11,
   "fascicle_count": 5,
-  "translation_count": 41993,
-  "total_bytes": 137873498,
+  "translation_count": 42109,
+  "total_bytes": 138134463,
   "by_sutra": {
     "T10n0279": {
       "fascicles": [
@@ -53,6 +53,10 @@
     "T17n0839": {
       "fascicles": [],
       "translations": 741
+    },
+    "T12n0366": {
+      "fascicles": [],
+      "translations": 116
     }
   }
 }
