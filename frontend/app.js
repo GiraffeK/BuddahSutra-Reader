@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.87";
+const APP_VERSION = "Ver1.88";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -10252,7 +10252,6 @@ const prayerState = {
   particles: [],
   intensity: 1,
   gateMode: false,
-  drawnThisOpen: false,
 };
 // Ver1.83：三稱佛號節奏——首句 800ms、句距 1200ms、第三句停留 2000ms 再進開示（總長 5200ms）
 const PRAYER_CHANT_FIRST_MS = 800;
@@ -10376,7 +10375,9 @@ function openPrayer(gateMode = false) {
   view.style.display = "block";
   prayerState.open = true;
   prayerState.gateMode = gateMode;
-  prayerState.drawnThisOpen = false;
+  // Ver1.88：以今日受持句播種「上一支」，重進祈請頁第一抽不重複剛受持的那一句
+  const keptToday = readTodayKeptStick();
+  if (keptToday && keptToday.stick_no != null) prayerState.lastStickNo = keptToday.stick_no;
   // 開站第一頁模式：以「直接進入讀經 →」取代返回鈕（點擊標記今日完成，避免反覆攔截）
   const closeBtn = homeEl("prayerCloseBtn");
   if (closeBtn) closeBtn.style.display = gateMode ? "none" : "";
@@ -10405,9 +10406,8 @@ function closePrayer() {
 
 function runPrayerRitual() {
   if (prayerState.busy) return;
-  // Ver1.83：每次進祈請頁的第一支即今日一句（日期種子定支、同日重進同一支）；「再祈請一句」才隨機抽新支
-  const stick = prayerState.drawnThisOpen ? drawPrayerStick() : (prayerTodayStick() || drawPrayerStick());
-  prayerState.drawnThisOpen = true;
+  // Ver1.88：每次祈請都加權隨機抽（中 50%/上 35%/上上 15%、不連續重複上一支）；今日一句僅供首頁框1 顯示
+  const stick = drawPrayerStick();
   const content = homeEl("prayerContent");
   const go = homeEl("prayerGoBtn");
   const keep = homeEl("prayerKeepBtn");
