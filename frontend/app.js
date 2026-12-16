@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.72";
+const APP_VERSION = "Ver1.73";
 const FOLLOW_TTS_TRANS_KEY = "buddhasutra_follow_tts_trans";
 
 // 安全讀取 localStorage：舊裝置或封鎖 Cookie 時存取可能直接拋錯，
@@ -475,9 +475,13 @@ const dbHelper = {
     });
   },
 
-  // 本機資料管理盤點（2026-12-16 使用者要求刪除舊資料由他選擇）：
+  // 本機資料管理盤點（2026-12-16 使用者要求刪除舊資料由他選擇；同日整合修復）：
   // 讀原始 translations store 全量分組，盤點路徑不過濾 AI V1（看得到才刪得到）；
   // 顯示/合併路徑維持 isAiV1Version 過濾（T17），兩者分明。
+  // 形狀無關盤點：無 version_id 的舊版版本、無 versions 陣列的舊格式單版紀錄、
+  // 空紀錄一律分組列出（舊版盤點會跳過這些形態，導致 V1 看不到也刪不到）；
+  // BYOK 時間戳版本（v_byok_*）依經＋provider＋model 合併分組，避免清單被逐句群組淹沒。
+  // 回傳 { groups, totals }：totals 供 UI 與儲存統計（紀錄數）對帳。
   async listTranslationVersionInventory() {
     const db = await this.open();
     return new Promise((resolve, reject) => {
@@ -485,6 +489,14 @@ const dbHelper = {
       const req = tx.objectStore("translations").getAll();
       req.onsuccess = () => {
         const groups = {};
+        const totals = {
+          records: 0,
+          records_with_versions: 0,
+          version_instances: 0,
+          legacy_records: 0,
+          empty_records: 0,
+          user_instances: 0,
+        };
         const byteLen = (obj) => {
           try {
             return new Blob([JSON.stringify(obj)]).size;
@@ -492,68 +504,166 @@ const dbHelper = {
             return 0;
           }
         };
+        const addGroup = (key, init) => {
+          if (!groups[key]) {
+            groups[key] = { ...init, sentences: 0, records: 0, bytes: 0, delete_keys: [] };
+          }
+          return groups[key];
+        };
         for (const item of req.result || []) {
+          totals.records += 1;
           const entry = item && item.entry;
-          const versions = entry && Array.isArray(entry.versions) ? entry.versions : [];
-          for (const ver of versions) {
-            if (!ver || typeof ver !== "object" || !ver.version_id) continue;
-            const key = `${item.sutra_id}|${ver.version_id}`;
-            if (!groups[key]) {
+          const sutraId = (item && item.sutra_id) || (entry && entry.sutra_id) || "（未知經）";
+          const rawVersions = entry && Array.isArray(entry.versions) ? entry.versions : [];
+          const objVersions = rawVersions
+            .map((ver, vIdx) => ({ ver, vIdx }))
+            .filter((x) => x.ver && typeof x.ver === "object");
+          if (objVersions.length) {
+            totals.records_with_versions += 1;
+            const seenGroups = new Set();
+            for (const { ver, vIdx } of objVersions) {
+              totals.version_instances += 1;
               const builtin = isBuiltinVersion(ver);
-              groups[key] = {
-                sutra_id: item.sutra_id,
-                version_id: ver.version_id,
+              const aiOld = isAiV1Version(ver);
+              if (!builtin) totals.user_instances += 1;
+              const versionId = ver.version_id || "";
+              let kind;
+              let key;
+              if (versionId && versionId.startsWith("v_byok_")) {
+                kind = "byok_family";
+                key = `${sutraId}|byok|${ver.provider || ""}|${ver.model || ""}`;
+              } else if (versionId) {
+                kind = "version";
+                key = `${sutraId}|${versionId}`;
+              } else {
+                kind = "legacy_version";
+                key = `${sutraId}|legacyver|${ver.provider || ""}|${ver.model || ""}|${ver.prompt_version || ""}`;
+              }
+              const g = addGroup(key, {
+                sutra_id: sutraId,
+                kind,
+                version_id: versionId,
                 provider: ver.provider || "",
                 model: ver.model || "",
                 prompt_version: ver.prompt_version || "",
                 is_builtin: builtin,
                 // AI 舊版預譯 = AI V1 世代（現行 V2/V3 內建不算舊版）
-                is_ai_old: isAiV1Version(ver),
-                sentences: 0,
-                bytes: 0,
-              };
+                is_ai_old: aiOld,
+              });
+              g.sentences += 1;
+              g.bytes += byteLen(ver);
+              if (!seenGroups.has(key)) {
+                g.records += 1;
+                seenGroups.add(key);
+              }
+              g.delete_keys.push({ record_id: item.id, version_index: vIdx });
             }
-            groups[key].sentences += 1;
-            groups[key].bytes += byteLen(ver);
+          } else if (
+            entry &&
+            (entry.literal_translation || entry.colloquial_translation || entry.dharma_analysis || entry.content)
+          ) {
+            // 舊格式單版紀錄：entry 本身即譯文內容、無 versions 陣列，整筆刪除
+            totals.legacy_records += 1;
+            const g = addGroup(`${sutraId}|legacyentry`, {
+              sutra_id: sutraId,
+              kind: "legacy_entry",
+              version_id: "",
+              provider: entry.provider || "",
+              model: entry.model || "",
+              prompt_version: entry.prompt_version || "",
+              is_builtin: false,
+              is_ai_old: false,
+            });
+            g.sentences += 1;
+            g.records += 1;
+            g.bytes += byteLen(entry);
+            g.delete_keys.push({ record_id: item.id, version_index: null });
+          } else {
+            // 空紀錄：無可用譯文內容，仍須列出以便清理並與統計對帳
+            totals.empty_records += 1;
+            const g = addGroup(`${sutraId}|empty`, {
+              sutra_id: sutraId,
+              kind: "empty",
+              version_id: "",
+              provider: "",
+              model: "",
+              prompt_version: "",
+              is_builtin: false,
+              is_ai_old: false,
+            });
+            g.sentences += 1;
+            g.records += 1;
+            g.bytes += byteLen(item);
+            g.delete_keys.push({ record_id: item.id, version_index: null });
           }
         }
-        resolve(Object.values(groups));
+        resolve({ groups: Object.values(groups), totals });
       };
       req.onerror = (e) => reject(e.target.error);
     });
   },
 
-  // 以 (sutra_id, version_id) 精確刪除勾選的譯文版本；同經其他版本不受影響。
+  // 以盤點產生的 delete_keys（record_id＋version_index；version_index 為 null 表整筆刪除）
+  // 精確刪除勾選項目；同經其他版本不受影響。
   // 某句版本刪光則刪整筆紀錄；active 被刪時改以 builtinVersionRank 最高者為 active。
-  // 回傳對帳數字：刪前/刪後版本實例總數與實際刪除數。
-  async deleteTranslationVersions(keys) {
-    const keySet = new Set((keys || []).map((k) => `${k.sutra_id}|${k.version_id}`));
-    if (!keySet.size) return { deleted: 0, before: 0, after: 0, removed_records: 0 };
+  // 回傳對帳數字：刪前/刪後版本實例與紀錄數、實際刪除數。
+  async deleteTranslationVersions(deleteKeys) {
+    const byRecord = new Map();
+    for (const k of deleteKeys || []) {
+      if (!k || !k.record_id) continue;
+      if (!byRecord.has(k.record_id)) byRecord.set(k.record_id, { whole: false, indices: new Set() });
+      const slot = byRecord.get(k.record_id);
+      if (k.version_index == null) slot.whole = true;
+      else slot.indices.add(k.version_index);
+    }
+    const emptyResult = {
+      deleted_instances: 0,
+      deleted_records: 0,
+      before_instances: 0,
+      after_instances: 0,
+      before_records: 0,
+      after_records: 0,
+    };
+    if (!byRecord.size) return emptyResult;
     const db = await this.open();
     return new Promise((resolve, reject) => {
       const tx = db.transaction("translations", "readwrite");
       const store = tx.objectStore("translations");
       const req = store.getAll();
-      let before = 0;
-      let deleted = 0;
-      let removedRecords = 0;
+      let beforeInstances = 0;
+      let deletedInstances = 0;
+      let deletedRecords = 0;
+      let beforeRecords = 0;
       req.onsuccess = () => {
-        for (const item of req.result || []) {
+        const items = req.result || [];
+        beforeRecords = items.length;
+        for (const item of items) {
           const entry = item && item.entry;
           const versions = entry && Array.isArray(entry.versions) ? entry.versions : [];
-          before += versions.length;
-          const kept = versions.filter((v) => v && !keySet.has(`${item.sutra_id}|${v.version_id}`));
+          const objCount = versions.filter((v) => v && typeof v === "object").length;
+          beforeInstances += objCount;
+          const slot = byRecord.get(item.id);
+          if (!slot) continue;
+          if (slot.whole) {
+            store.delete(item.id);
+            deletedRecords += 1;
+            deletedInstances += objCount;
+            continue;
+          }
+          const kept = versions.filter((v, i) => !slot.indices.has(i));
           if (kept.length === versions.length) continue;
-          deleted += versions.length - kept.length;
+          deletedInstances += versions.length - kept.length;
           if (!kept.length) {
             store.delete(item.id);
-            removedRecords += 1;
+            deletedRecords += 1;
             continue;
           }
           let activeId = entry.active_version_id;
-          if (!kept.some((v) => v.version_id === activeId)) {
-            const best = [...kept].sort((a, b) => builtinVersionRank(b) - builtinVersionRank(a))[0];
-            activeId = best.version_id;
+          if (!kept.some((v) => v && v.version_id === activeId)) {
+            const best = [...kept]
+              .filter((v) => v && typeof v === "object")
+              .sort((a, b) => builtinVersionRank(b) - builtinVersionRank(a))[0];
+            activeId = best ? best.version_id : activeId;
           }
           store.put({
             ...item,
@@ -562,7 +672,15 @@ const dbHelper = {
           });
         }
       };
-      tx.oncomplete = () => resolve({ deleted, before, after: before - deleted, removed_records: removedRecords });
+      tx.oncomplete = () =>
+        resolve({
+          deleted_instances: deletedInstances,
+          deleted_records: deletedRecords,
+          before_instances: beforeInstances,
+          after_instances: beforeInstances - deletedInstances,
+          before_records: beforeRecords,
+          after_records: beforeRecords - deletedRecords,
+        });
       tx.onerror = (e) => reject(e.target.error);
     });
   },
@@ -4549,33 +4667,8 @@ function initByokModal() {
     }
   });
 
-  document.getElementById("clearCustomSutrasBtn")?.addEventListener("click", async () => {
-    if (!confirm("確定要清除瀏覽器中所有「從雲端入庫的佛經分卷」嗎？\n（不會刪除您的 AI 翻譯、API 金鑰與自訂正音表）")) return;
-    try {
-      await dbHelper.clearStores(["custom_fascicles"]);
-      await updateKbModalStats();
-      await loadCatalog();
-      alert("✓ 已清除所有雲端入庫佛經快取。");
-    } catch (err) {
-      alert(`清除失敗：${err.message}`);
-    }
-  });
-
-  document.getElementById("clearAllIdbBtn")?.addEventListener("click", async () => {
-    if (!confirm("⚠️ 確定要清除瀏覽器中全部 IndexedDB 資料嗎？（含個人 AI 經句翻譯、古大德導讀與雲端入庫佛經）\n\n建議先按「匯出個人知識庫備份 (JSON)」保存！\n（此動作不會刪除您的 API 金鑰與自訂正音表）")) return;
-    try {
-      await dbHelper.clearStores(["translations", "commentary_guides", "custom_fascicles"]);
-      state.commentaryGuides = {};
-      await updateKbModalStats();
-      await loadCatalog();
-      if (state.bundle) {
-        await loadFascicle(state.currentSutraId, state.currentFascicle);
-      }
-      alert("✓ 已清除全部本機 IndexedDB 資料。");
-    } catch (err) {
-      alert(`清除失敗：${err.message}`);
-    }
-  });
+  // 清除類按鈕已整合進「本機資料管理」區（renderLocalDataManager 動態渲染並綁定）：
+  // 經文快取／導讀快取／全部清除皆在該區依範圍分組，此處不再綁定舊的獨立清除按鈕。
 }
 
 function switchSettingsMainTab(tabName = "ai") {
@@ -4786,57 +4879,114 @@ function localDataSutraTitle(sutraId) {
 
 function localDataVersionLabel(g) {
   const modelTag = compactModelFamilyTag({ model: g.model, provider: g.provider });
-  if (g.is_builtin) {
-    const pv = String(g.prompt_version || "").toLowerCase();
-    const vid = String(g.version_id || "").toLowerCase();
-    const vTag = pv.startsWith("v3") || vid.startsWith("v3") ? "V3" : pv.startsWith("v2") || vid.startsWith("v2") ? "V2" : "V1";
-    return `${vTag}${modelTag}`;
-  }
+  if (g.kind === "empty") return "空紀錄（無譯文內容）";
+  if (g.kind === "legacy_entry") return `舊格式譯文（單版）${modelTag}`;
+  const pv = String(g.prompt_version || "").toLowerCase();
+  const vid = String(g.version_id || "").toLowerCase();
+  const vTag = pv.startsWith("v3") || vid.startsWith("v3") ? "V3" : pv.startsWith("v2") || vid.startsWith("v2") ? "V2" : "V1";
+  if (g.kind === "legacy_version") return `舊格式·${vTag}${modelTag}`;
+  if (g.is_builtin) return `${vTag}${modelTag}`;
   return `自譯${modelTag || (g.provider ? `(${g.provider})` : "")}`;
+}
+
+function localDataGroupIsUser(g) {
+  // 自譯保護對象：非內建且有實際譯文內容的群組（空紀錄不算自譯）
+  return !g.is_builtin && g.kind !== "empty";
 }
 
 async function renderLocalDataManager() {
   const box = document.getElementById("localDataManager");
   if (!box) return;
-  box.innerHTML = `<div class="storage-card-loading">盤點本機譯文版本中...</div>`;
-  let groups = [];
+  box.innerHTML = `<div class="storage-card-loading">盤點本機資料中...</div>`;
+  let inventory;
+  let stats;
   try {
-    groups = await dbHelper.listTranslationVersionInventory();
+    [inventory, stats] = await Promise.all([dbHelper.listTranslationVersionInventory(), dbHelper.getStats()]);
   } catch (err) {
     box.innerHTML = `<div class="local-data-empty">盤點失敗：${escapeHtml(err.message || String(err))}</div>`;
     return;
   }
-  if (!groups.length) {
-    box.innerHTML = `<div class="local-data-empty">本機尚無儲存的譯文版本資料。</div>`;
-    return;
-  }
+  const groups = inventory.groups || [];
+  const totals = inventory.totals || {
+    records: 0,
+    records_with_versions: 0,
+    version_instances: 0,
+    legacy_records: 0,
+    empty_records: 0,
+    user_instances: 0,
+  };
+  state._localDataGroups = groups;
+  state._localDataTotals = totals;
   groups.sort((a, b) => {
     if (a.is_ai_old !== b.is_ai_old) return a.is_ai_old ? -1 : 1;
     if (a.is_builtin !== b.is_builtin) return a.is_builtin ? -1 : 1;
     const t = localDataSutraTitle(a.sutra_id).localeCompare(localDataSutraTitle(b.sutra_id), "zh-Hant");
-    return t !== 0 ? t : a.version_id.localeCompare(b.version_id);
+    if (t !== 0) return t;
+    const la = localDataVersionLabel(a);
+    const lb = localDataVersionLabel(b);
+    return la !== lb ? la.localeCompare(lb, "zh-Hant") : String(a.version_id).localeCompare(String(b.version_id));
   });
-  const rows = groups
-    .map((g) => {
-      const label = localDataVersionLabel(g);
-      const srcBadge = g.is_builtin
-        ? `<span class="local-data-badge ai">AI 預譯${g.is_ai_old ? "（舊版）" : ""}</span>`
-        : `<span class="local-data-badge user">自譯</span>`;
-      return `<label class="local-data-row${g.is_builtin ? "" : " is-user"}">
-        <input type="checkbox" class="local-data-check" data-sutra-id="${escapeHtml(g.sutra_id)}" data-version-id="${escapeHtml(g.version_id)}" data-ai-old="${g.is_ai_old ? "1" : "0"}" data-is-user="${g.is_builtin ? "0" : "1"}" data-label="${escapeHtml(`${localDataSutraTitle(g.sutra_id)} ${label}`)}" data-sentences="${g.sentences}" />
+  // 對帳說明：統計「新增譯文」以紀錄（每句一筆）計，清單以版本實例分組（同句多版本各計一次）
+  const reconParts = [
+    `本機譯文紀錄共 ${totals.records} 筆（與上方統計「新增譯文 ${stats.translations} 句」同口徑：每句一筆紀錄）`,
+    `含版本紀錄 ${totals.records_with_versions} 筆、版本實例合計 ${totals.version_instances}（同一句多個版本各計一次，故實例數可大於紀錄數）`,
+  ];
+  if (totals.legacy_records) reconParts.push(`舊格式單版紀錄 ${totals.legacy_records} 筆`);
+  if (totals.empty_records) reconParts.push(`空紀錄 ${totals.empty_records} 筆`);
+  reconParts.push(`清單共 ${groups.length} 組，涵蓋全部紀錄`);
+  const reconHtml = `<div class="local-data-recon">📋 對帳：${reconParts.join("；")}。</div>`;
+
+  let versionHtml;
+  if (!groups.length) {
+    versionHtml = `<div class="local-data-empty">本機尚無儲存的譯文版本資料。</div>`;
+  } else {
+    const rows = groups
+      .map((g, idx) => {
+        const label = localDataVersionLabel(g);
+        const srcBadge = g.is_builtin
+          ? `<span class="local-data-badge ai">AI 預譯${g.is_ai_old ? "（舊版）" : ""}</span>`
+          : g.kind === "empty"
+            ? `<span class="local-data-badge empty">空紀錄</span>`
+            : `<span class="local-data-badge user">自譯</span>`;
+        return `<label class="local-data-row${localDataGroupIsUser(g) ? " is-user" : ""}">
+        <input type="checkbox" class="local-data-check" data-group-idx="${idx}" data-ai-old="${g.is_ai_old ? "1" : "0"}" data-is-user="${localDataGroupIsUser(g) ? "1" : "0"}" data-label="${escapeHtml(`${localDataSutraTitle(g.sutra_id)} ${label}`)}" data-sentences="${g.sentences}" />
         <span class="local-data-main"><strong>${escapeHtml(localDataSutraTitle(g.sutra_id))}</strong> <span class="local-data-ver">${escapeHtml(label)}</span> ${srcBadge}</span>
         <span class="local-data-meta">${g.sentences} 句 · 約 ${formatBytes(g.bytes)}（估算）</span>
       </label>`;
-    })
-    .join("");
-  box.innerHTML = `
+      })
+      .join("");
+    versionHtml = `
     <div class="modal-action-row local-data-actions">
       <button type="button" class="secondary-btn" id="localDataSelectAiOldBtn">全選 AI 舊版預譯</button>
       <button type="button" class="secondary-btn" id="localDataClearSelBtn">清除勾選</button>
       <button type="button" class="danger-btn" id="localDataDeleteBtn">🗑️ 刪除所選</button>
     </div>
     <div class="local-data-list">${rows}</div>
-    <div class="local-data-note">大小為 JSON 序列化估算，實際占用以瀏覽器壓縮後為準。自譯為您自己的譯文，刪除前會額外警示。</div>`;
+    <div class="local-data-note">大小為 JSON 序列化估算，實際占用以瀏覽器壓縮後為準。自譯為您自己的譯文，刪除前會額外警示；建議刪除前先用本頁上方「匯出個人知識庫備份」保存。</div>`;
+  }
+
+  box.innerHTML = `
+    ${reconHtml}
+    <div class="local-data-subsection">
+      <h5>譯文版本（勾選刪除）</h5>
+      ${versionHtml}
+    </div>
+    <div class="local-data-subsection">
+      <h5>經文與註疏快取</h5>
+      <div class="local-data-cache-row">
+        <span>雲端入庫經文快取：${stats.custom_fascicles} 卷 · 約 ${formatBytes(stats.custom_fascicles_bytes)}（刪除後開啟該卷需重新從 CBETA 下載，不影響譯文）</span>
+        <button type="button" class="secondary-btn" id="clearFascicleCacheBtn">清除經文快取</button>
+      </div>
+      <div class="local-data-cache-row">
+        <span>AI 導讀快取：${stats.commentary_guides} 筆 · 約 ${formatBytes(stats.commentary_guides_bytes)}（刪除後導讀需重新生成，不影響譯文）</span>
+        <button type="button" class="secondary-btn" id="clearGuideCacheBtn">清除導讀快取</button>
+      </div>
+    </div>
+    <div class="local-data-subsection local-data-danger-zone">
+      <h5>全部清除（最後手段）</h5>
+      <p class="modal-desc" style="font-size:12.5px;">刪除全部本機 IndexedDB 資料：譯文紀錄（含自譯）、雲端入庫經文快取與 AI 導讀快取。API 金鑰與自訂正音表存於 localStorage，不受影響。建議先匯出備份再清除。</p>
+      <button type="button" class="danger-btn" id="clearAllIdbBtn">🗑️ 清除全部本機資料</button>
+    </div>`;
   document.getElementById("localDataSelectAiOldBtn")?.addEventListener("click", () => {
     box.querySelectorAll('.local-data-check[data-ai-old="1"]').forEach((cb) => {
       cb.checked = true;
@@ -4850,6 +5000,15 @@ async function renderLocalDataManager() {
   document.getElementById("localDataDeleteBtn")?.addEventListener("click", () => {
     handleDeleteSelectedLocalData(box).catch((err) => alert(`刪除失敗：${err.message || err}`));
   });
+  document.getElementById("clearFascicleCacheBtn")?.addEventListener("click", () => {
+    handleClearFascicleCache().catch((err) => alert(`清除失敗：${err.message || err}`));
+  });
+  document.getElementById("clearGuideCacheBtn")?.addEventListener("click", () => {
+    handleClearGuideCache().catch((err) => alert(`清除失敗：${err.message || err}`));
+  });
+  document.getElementById("clearAllIdbBtn")?.addEventListener("click", () => {
+    handleClearAllLocalData().catch((err) => alert(`清除失敗：${err.message || err}`));
+  });
 }
 
 async function handleDeleteSelectedLocalData(box) {
@@ -4858,10 +5017,14 @@ async function handleDeleteSelectedLocalData(box) {
     alert("尚未勾選任何項目。");
     return;
   }
-  const keys = checked.map((cb) => ({ sutra_id: cb.dataset.sutraId, version_id: cb.dataset.versionId }));
-  const totalSentences = checked.reduce((n, cb) => n + (Number(cb.dataset.sentences) || 0), 0);
-  const listText = checked.map((cb) => `・${cb.dataset.label}（${cb.dataset.sentences} 句）`).join("\n");
-  const hasUser = checked.some((cb) => cb.dataset.isUser === "1");
+  const groups = state._localDataGroups || [];
+  const selected = checked.map((cb) => groups[Number(cb.dataset.groupIdx)]).filter(Boolean);
+  const deleteKeys = selected.flatMap((g) => g.delete_keys || []);
+  const totalSentences = selected.reduce((n, g) => n + (g.sentences || 0), 0);
+  const listText = selected
+    .map((g) => `・${localDataSutraTitle(g.sutra_id)} ${localDataVersionLabel(g)}（${g.sentences} 句）`)
+    .join("\n");
+  const hasUser = selected.some((g) => localDataGroupIsUser(g));
   if (!confirm(`確定要刪除以下本機譯文版本嗎？\n\n${listText}\n\n合計 ${totalSentences} 句。此動作只刪除勾選版本，不影響其他版本與經文原文。`)) return;
   if (hasUser) {
     if (!confirm("⚠️ 所選項目包含「自譯」譯文，這是您自己的翻譯成果，刪除後無法復原（除非已匯出備份）。\n\n確定要刪除自譯譯文嗎？")) return;
@@ -4869,17 +5032,68 @@ async function handleDeleteSelectedLocalData(box) {
   // 記錄目前顯示版本，刪除後若被刪則提示已自動切換
   const curEntry = state.activeSentenceId ? state.bundle?.translations?.[state.activeSentenceId] : null;
   const curActiveId = curEntry?.active_version_id || "";
-  const deletedCurrent = keys.some((k) => k.sutra_id === state.currentSutraId && k.version_id === curActiveId);
-  const result = await dbHelper.deleteTranslationVersions(keys);
+  const deletedCurrent = selected.some(
+    (g) => g.sutra_id === state.currentSutraId && g.version_id && g.version_id === curActiveId
+  );
+  const result = await dbHelper.deleteTranslationVersions(deleteKeys);
   await renderLocalDataManager();
   await updateKbModalStats();
   if (state.bundle) {
     await loadFascicle(state.currentSutraId, state.currentFascicle);
   }
   alert(
-    `✓ 已刪除 ${result.deleted} 個版本實例（整筆移除 ${result.removed_records} 句），對帳：刪前 ${result.before} → 刪後 ${result.after}。` +
+    `✓ 已刪除 ${result.deleted_instances} 個版本實例（整筆移除 ${result.deleted_records} 筆紀錄），對帳：版本實例刪前 ${result.before_instances} → 刪後 ${result.after_instances}、紀錄刪前 ${result.before_records} → 刪後 ${result.after_records}。` +
       (deletedCurrent ? "\n目前顯示的版本已刪除，已自動切換至內建版本顯示。" : "")
   );
+}
+
+async function handleClearFascicleCache() {
+  const stats = await dbHelper.getStats();
+  if (!confirm(`確定要清除雲端入庫經文快取（${stats.custom_fascicles} 卷）嗎？\n\n刪除後開啟該卷需重新從 CBETA 下載，不影響譯文與自譯。`)) return;
+  await dbHelper.clearStores(["custom_fascicles"]);
+  await renderLocalDataManager();
+  await updateKbModalStats();
+  await loadCatalog();
+  alert("✓ 已清除雲端入庫經文快取。");
+}
+
+async function handleClearGuideCache() {
+  const stats = await dbHelper.getStats();
+  if (!confirm(`確定要清除 AI 導讀快取（${stats.commentary_guides} 筆）嗎？\n\n刪除後導讀需重新生成，不影響譯文與自譯。`)) return;
+  await dbHelper.clearStores(["commentary_guides"]);
+  state.commentaryGuides = {};
+  await renderLocalDataManager();
+  await updateKbModalStats();
+  alert("✓ 已清除 AI 導讀快取。");
+}
+
+async function handleClearAllLocalData() {
+  const [inventory, stats] = await Promise.all([dbHelper.listTranslationVersionInventory(), dbHelper.getStats()]);
+  const totals = inventory.totals || {};
+  const lines = [
+    `・譯文紀錄 ${totals.records || 0} 筆（版本實例 ${totals.version_instances || 0}，含自譯 ${totals.user_instances || 0} 句）`,
+    `・雲端入庫經文快取 ${stats.custom_fascicles} 卷`,
+    `・AI 導讀快取 ${stats.commentary_guides} 筆`,
+    `合計約 ${formatBytes(stats.total_bytes)}`,
+  ];
+  if (
+    !confirm(
+      `⚠️ 確定要清除全部本機 IndexedDB 資料嗎？將刪除：\n\n${lines.join("\n")}\n\n建議先按本頁上方「匯出個人知識庫備份 (JSON)」保存自譯，刪除後無法復原。\n（API 金鑰與自訂正音表存於 localStorage，不受影響）\n\n確定要全部清除嗎？`
+    )
+  )
+    return;
+  if ((totals.user_instances || 0) > 0) {
+    if (!confirm(`⚠️ 將刪除的內容含您的自譯譯文 ${totals.user_instances} 句，刪除後無法復原（除非已匯出備份）。\n\n確定要連自譯一併清除嗎？`)) return;
+  }
+  await dbHelper.clearStores(["translations", "commentary_guides", "custom_fascicles"]);
+  state.commentaryGuides = {};
+  await renderLocalDataManager();
+  await updateKbModalStats();
+  await loadCatalog();
+  if (state.bundle) {
+    await loadFascicle(state.currentSutraId, state.currentFascicle);
+  }
+  alert("✓ 已清除全部本機 IndexedDB 資料。");
 }
 
 function toggleMasterPopup() {
@@ -5858,6 +6072,7 @@ async function findDynamicCommentariesForSutra(sutraId, sutraTitle) {
 }
 
 const PRELOADED_CANON_TRANSLATION_DIRS = {
+  T16n0670: "T_09_經集部/T16n0670_楞伽阿跋多羅寶經",
   T10n0279: "T_05_華嚴部/T10n0279_大方廣佛華嚴經（八十華嚴）",
   T19n0945: "T_10_密教部/T19n0945_楞嚴經",
   T08n0235: "T_03_般若部/T08n0235_金剛般若波羅蜜經",
@@ -9260,7 +9475,7 @@ function isAiV1Version(ver) {
   const vid = String(ver.version_id || "").toLowerCase();
   const prov = String(ver.provider || "").toLowerCase();
   const model = String(ver.model || "").toLowerCase();
-  const v1Gen = pv.startsWith("v1") || vid.startsWith("v_muse_") || vid.startsWith("v1");
+  const v1Gen = pv.startsWith("v1") || vid.startsWith("v_muse_") || vid.startsWith("v1") || /(^|_)v1(_|$)/.test(vid);
   const aiSrc =
     prov === "muse" || prov === "seed_kb" || model.includes("muse") || model.includes("initial_curated") ||
     vid.startsWith("v_muse_") || vid.startsWith("v1_muse") || vid.startsWith("v_seed");
