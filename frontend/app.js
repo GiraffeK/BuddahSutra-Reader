@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.82";
+const APP_VERSION = "Ver1.83";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -4281,6 +4281,10 @@ async function init() {
   }
   if (!resumed) {
     showHome();
+  }
+  // Ver1.83：每天第一次開站先顯示祈請頁（今日已受持/直接進入者不再攔截，續讀邏輯不變）
+  if (!prayerGateDoneToday()) {
+    openPrayer(false, true);
   }
 }
 
@@ -10009,7 +10013,7 @@ async function loadHomeData() {
   } catch (e) {
     console.warn("home data load failed:", e);
   }
-  loadPrayerBg(); // Ver1.82：佛像提前預載，使用者點合掌祈請前先就緒（失敗會在開啟時重試）
+  loadPrayerBg(); // Ver1.83：佛像提前預載，使用者點合掌祈請前先就緒（失敗會在開啟時重試）
 }
 
 // ---------- 閱讀位置保存 ----------
@@ -10203,6 +10207,23 @@ function pickDailySentence() {
 
 // ---------- Ver1.81 祈請開示 ----------
 const PRAYER_KEPT_KEY = "buddhasutra_prayer_kept";
+const PRAYER_GATE_KEY = "buddhasutra_prayer_gate_date";
+// Ver1.83：祈請頁為開站第一頁——每天第一次開站先祈請，受持或「直接進入讀經」後標記今日完成
+function prayerTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function prayerGateDoneToday() {
+  return safeLocalGet(PRAYER_GATE_KEY) === prayerTodayKey();
+}
+function markPrayerGateDone() {
+  safeLocalSet(PRAYER_GATE_KEY, prayerTodayKey());
+}
+function prayerTodayStick() {
+  const sticks = fortuneSticks();
+  if (!sticks.length) return null;
+  return sticks[dailyHash(prayerTodayKey()) % sticks.length];
+}
 const PRAYER_GRADE_WEIGHTS = [
   { grade: "中籤", weight: 0.5 },
   { grade: "上籤", weight: 0.35 },
@@ -10220,8 +10241,10 @@ const prayerState = {
   particles: [],
   intensity: 1,
   listOpen: false,
+  gateMode: false,
+  drawnThisOpen: false,
 };
-// Ver1.82：三稱佛號節奏——首句 800ms、句距 1200ms、第三句停留 2000ms 再進開示（總長 5200ms）
+// Ver1.83：三稱佛號節奏——首句 800ms、句距 1200ms、第三句停留 2000ms 再進開示（總長 5200ms）
 const PRAYER_CHANT_FIRST_MS = 800;
 const PRAYER_CHANT_STEP_MS = 1200;
 const PRAYER_CHANT_DWELL_MS = 2000;
@@ -10317,7 +10340,7 @@ async function loadPrayerBg() {
   const view = homeEl("prayerView");
   if (!img) return;
   prayerState.bgLoading = true;
-  // Ver1.82 修復：舊版 fetch 失敗（CDN 傳播期 404 等）會落到未推送的 jpg 退回路徑，
+  // Ver1.83 修復：舊版 fetch 失敗（CDN 傳播期 404 等）會落到未推送的 jpg 退回路徑，
   // 且無條件標記 bgLoaded，整場黑屏且永不重試。新版：最多 3 次重試（遞增退避＋換快取參數）、
   // b64 解碼為 Blob URL、img onload 且 naturalWidth>0 才算載入成功；成功前顯示微光佔位。
   const markReady = () => {
@@ -10327,7 +10350,14 @@ async function loadPrayerBg() {
   };
   const waitImg = (src) => new Promise((resolve) => {
     const done = (ok) => { img.onload = null; img.onerror = null; resolve(ok); };
-    img.onload = () => done(img.naturalWidth > 0);
+    img.onload = () => {
+      // Ver1.83：onload 後再等 decode() 完成，避免「已載入但未解碼」的黑屏競態
+      if (typeof img.decode === "function") {
+        img.decode().then(() => done(img.naturalWidth > 0), () => done(img.naturalWidth > 0));
+      } else {
+        done(img.naturalWidth > 0);
+      }
+    };
     img.onerror = () => done(false);
     img.src = src;
   });
@@ -10372,16 +10402,30 @@ function renderPrayerIdle() {
   prayerState.busy = false;
 }
 
-function openPrayer(showList = false) {
+function openPrayer(showList = false, gateMode = false) {
   const view = homeEl("prayerView");
   if (!view) return;
   view.style.display = "block";
   prayerState.open = true;
+  prayerState.gateMode = gateMode;
+  prayerState.drawnThisOpen = false;
+  // 開站第一頁模式：以「直接進入讀經 →」取代返回鈕（點擊標記今日完成，避免反覆攔截）
+  const closeBtn = homeEl("prayerCloseBtn");
+  if (closeBtn) closeBtn.style.display = gateMode ? "none" : "";
+  const skipBtn = homeEl("prayerSkipBtn");
+  if (skipBtn) skipBtn.style.display = gateMode ? "" : "none";
   loadPrayerBg();
   renderPrayerIdle();
   updatePrayerCounts();
   if (showList) togglePrayerList(true);
   startPrayerSmoke();
+}
+
+function finishPrayerGate() {
+  markPrayerGateDone();
+  prayerState.gateMode = false;
+  closePrayer();
+  showHome();
 }
 
 function closePrayer() {
@@ -10395,7 +10439,9 @@ function closePrayer() {
 
 function runPrayerRitual() {
   if (prayerState.busy) return;
-  const stick = drawPrayerStick();
+  // Ver1.83：每次進祈請頁的第一支即今日一句（日期種子定支、同日重進同一支）；「再祈請一句」才隨機抽新支
+  const stick = prayerState.drawnThisOpen ? drawPrayerStick() : (prayerTodayStick() || drawPrayerStick());
+  prayerState.drawnThisOpen = true;
   const content = homeEl("prayerContent");
   const go = homeEl("prayerGoBtn");
   const keep = homeEl("prayerKeepBtn");
@@ -11323,6 +11369,7 @@ function initHomeUi() {
     if (!stick) return;
     keepPrayerStick(stick);
     updatePrayerCounts();
+    if (prayerState.gateMode) { finishPrayerGate(); return; }
     const keep = homeEl("prayerKeepBtn");
     if (keep) {
       keep.disabled = true;
@@ -11330,6 +11377,7 @@ function initHomeUi() {
     }
     if (prayerState.listOpen) togglePrayerList(true);
   });
+  homeEl("prayerSkipBtn")?.addEventListener("click", () => finishPrayerGate());
   homeEl("homeResumeBtn")?.addEventListener("click", () => {
     const rec = readLastRead();
     if (rec) openSutraFromHome(rec.sutra_id, rec.fascicle, rec.sentence_id);
