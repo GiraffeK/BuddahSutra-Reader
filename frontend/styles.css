@@ -3815,3 +3815,99 @@ mark.comm-hit {
   /* Ver1.76：手機 toast 抬高避開底部導覽列 */
   .cbeta-toast { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* 未譯經 API 金鑰導引（Ver1.77） */
+.apikey-notice {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  width: min(560px, calc(100vw - 24px));
+  background: #fef3dc;
+  border: 1px solid #f0d9a8;
+  color: #6b4a13;
+  border-radius: 12px;
+  padding: 12px 14px;
+  z-index: 119;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+}
+.apikey-notice-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.apikey-notice-body { font-size: 13px; line-height: 1.65; }
+.apikey-notice-row { display: flex; gap: 8px; margin-top: 10px; }
+.apikey-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.apikey-btn-ghost {
+  background: #fffdf8;
+  color: var(--accent);
+  border: 1px solid #e5dcc5;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.apikey-notice-row .apikey-btn-primary,
+.apikey-notice-row .apikey-btn-ghost { flex: 1; }
+.apikey-guide-card { max-width: 560px; }
+.apikey-provider-row { display: flex; gap: 8px; margin: 4px 0 12px; }
+.apikey-provider-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 9px;
+  border: 1px solid #e5dcc5;
+  background: #faf5e8;
+  color: #766a59;
+  font-size: 13px;
+  cursor: pointer;
+}
+.apikey-provider-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.apikey-steps { display: flex; flex-direction: column; gap: 8px; }
+.apikey-step {
+  border: 1px solid #e5dcc5;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  background: #faf5e8;
+  opacity: 0.55;
+}
+.apikey-step.active { opacity: 1; border-color: var(--accent); outline: 1px solid var(--accent); }
+.apikey-step.done { opacity: 1; background: #e6f4ec; border-color: #bfe3cf; }
+.apikey-step b { display: block; font-size: 14px; margin-bottom: 2px; }
+.apikey-step-act { margin-top: 7px; }
+.apikey-link-btn { display: inline-block; text-decoration: none; }
+.apikey-guide-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #e5dcc5;
+  background: #fffdf8;
+  color: #2d261e;
+  font-size: 14px;
+  margin-top: 7px;
+  box-sizing: border-box;
+}
+.apikey-guide-status { font-size: 13px; margin-top: 7px; line-height: 1.6; }
+.apikey-guide-status.ok { color: #2c6e49; }
+.apikey-guide-status.err { color: #a33b2e; }
+.apikey-guide-status.warn { color: #9a5b13; }
+.apikey-guide-skiprow { text-align: center; margin-top: 12px; }
+.apikey-guide-skip {
+  background: none;
+  border: none;
+  color: #766a59;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.apikey-entry-btn { margin-top: 8px; }
+@media (max-width: 768px) {
+  .apikey-notice { bottom: 72px; }
+}
