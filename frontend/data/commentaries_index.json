@@ -186,6 +186,36 @@
       "2": 2,
       "3": 2,
       "4": 2
+    },
+    "zhanran_wenju_ji": {
+      "1": 1,
+      "2": 3,
+      "3": 4,
+      "4": 6,
+      "5": 7,
+      "6": 8,
+      "7": 10
+    },
+    "zhiyi_fahua_xuanyi": {
+      "1": 1,
+      "2": 3,
+      "3": 4,
+      "4": 6,
+      "5": 7,
+      "6": 8,
+      "7": 10
+    },
+    "zhiyi_guanyin_yishu": {
+      "7": 1
+    },
+    "zhiyi_guanyin_xuanyi": {
+      "7": 1
+    },
+    "zhili_guanyin_yishuji": {
+      "7": 1
+    },
+    "zhili_guanyin_xuanyiji": {
+      "7": 1
     }
   }
 }

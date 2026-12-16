@@ -356,7 +356,7 @@
       "target_edition": "T09n0262",
       "target_edition_label": "七卷法華",
       "description": "提綱挈領、直示一心三觀大旨，七卷與《妙法蓮華經》卷次逐一對應，極適合現代人精讀對照。",
-      "default_selected": true
+      "default_selected": false
     },
     {
       "master_id": "zhiyi_fahua_wenju",
@@ -370,8 +370,8 @@
       "total_juans": 10,
       "target_edition": "T09n0262",
       "target_edition_label": "七卷法華",
-      "description": "天台三大部之一，以因緣、約教、本跡、觀心四釋逐文消解，為歷代研究法華經最權威的標準註疏。",
-      "default_selected": false
+      "description": "天台三大部之一，以因緣、約教、本跡、觀心四釋逐文消解，為歷代研究法華經最權威的標準註疏；普門品段專註見《觀音義疏》。",
+      "default_selected": true
     },
     {
       "master_id": "ouyi_fahua_huiyi",
@@ -1799,6 +1799,96 @@
       "target_edition": "T32n1666",
       "target_edition_label": "大乘起信論",
       "description": "清續法會閱，疏記合編對讀，十卷彙集諸家判釋以便參照。",
+      "default_selected": false
+    },
+    {
+      "master_id": "zhanran_wenju_ji",
+      "sutra_id": "T09n0262",
+      "sutra_family": "lotus",
+      "dynasty": "唐",
+      "name": "湛然大師（荊溪尊者）",
+      "work_title": "《法華文句記》",
+      "cbeta_id": "T34n1719",
+      "primary_work": "T1719",
+      "total_juans": 10,
+      "target_edition": "T09n0262",
+      "target_edition_label": "七卷法華",
+      "description": "湛然釋智顗《文句》之記，決疑疏通文句科判與四釋判義，十卷與文句逐卷對應，文句難處所決。",
+      "default_selected": false
+    },
+    {
+      "master_id": "zhiyi_fahua_xuanyi",
+      "sutra_id": "T09n0262",
+      "sutra_family": "lotus",
+      "dynasty": "隋",
+      "name": "智顗大師（天台智者大師）",
+      "work_title": "《法華玄義》",
+      "cbeta_id": "T33n1716",
+      "primary_work": "T1716",
+      "total_juans": 10,
+      "target_edition": "T09n0262",
+      "target_edition_label": "七卷法華",
+      "description": "天台三大部之一，以名、體、宗、用、教五重玄義總釋全經大旨，判五時八教、開權顯實，為法華義理綱領。",
+      "default_selected": false
+    },
+    {
+      "master_id": "zhiyi_guanyin_yishu",
+      "sutra_id": "T09n0262",
+      "sutra_family": "lotus",
+      "dynasty": "隋",
+      "name": "智顗大師（天台智者大師）",
+      "work_title": "《觀音義疏》",
+      "cbeta_id": "T34n1728",
+      "primary_work": "T1728",
+      "total_juans": 2,
+      "target_edition": "T09n0262",
+      "target_edition_label": "七卷法華",
+      "description": "智顗專釋普門品之疏，逐句判釋觀音名義、稱名救苦與三十二應，為普門品段的專註主疏。",
+      "default_selected": false
+    },
+    {
+      "master_id": "zhiyi_guanyin_xuanyi",
+      "sutra_id": "T09n0262",
+      "sutra_family": "lotus",
+      "dynasty": "隋",
+      "name": "智顗大師（天台智者大師）",
+      "work_title": "《觀音玄義》",
+      "cbeta_id": "T34n1726",
+      "primary_work": "T1726",
+      "total_juans": 2,
+      "target_edition": "T09n0262",
+      "target_edition_label": "七卷法華",
+      "description": "智顗以五重玄義總釋普門品，判觀音感應道交與一心三觀之旨，為普門品義理綱領。",
+      "default_selected": false
+    },
+    {
+      "master_id": "zhili_guanyin_yishuji",
+      "sutra_id": "T09n0262",
+      "sutra_family": "lotus",
+      "dynasty": "宋",
+      "name": "知禮大師（四明尊者）",
+      "work_title": "《觀音義疏記》",
+      "cbeta_id": "T34n1729",
+      "primary_work": "T1729",
+      "total_juans": 4,
+      "target_edition": "T09n0262",
+      "target_edition_label": "七卷法華",
+      "description": "知禮記智顗《觀音義疏》，疏通普門品科判與感應判釋，四卷為義疏難處所決。",
+      "default_selected": false
+    },
+    {
+      "master_id": "zhili_guanyin_xuanyiji",
+      "sutra_id": "T09n0262",
+      "sutra_family": "lotus",
+      "dynasty": "宋",
+      "name": "知禮大師（四明尊者）",
+      "work_title": "《觀音玄義記》",
+      "cbeta_id": "T34n1727",
+      "primary_work": "T1727",
+      "total_juans": 4,
+      "target_edition": "T09n0262",
+      "target_edition_label": "七卷法華",
+      "description": "知禮記智顗《觀音玄義》，決普門品五重玄義與山外之爭，四卷為玄義判釋所決。",
       "default_selected": false
     }
   ]
