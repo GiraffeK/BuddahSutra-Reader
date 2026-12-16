@@ -2454,12 +2454,13 @@ mark.comm-hit {
     display: none;
   }
 
-  /* Ver1.78：「？」移至頂欄右端後，手機版右群僅留「？」絕對定位於右上角，其餘隱藏 */
+  /* Ver1.80：⚙ 設定移至頂欄最右——手機版右群留「？＋⚙」兩鈕絕對定位於右上角，其餘隱藏；左群右側留白加寬容納兩鈕 */
   .topbar-right {
     position: absolute;
     right: 10px;
     top: 50%;
     transform: translateY(-50%);
+    gap: 6px;
   }
 
   .topbar-right .toggle-auto,
@@ -2469,7 +2470,7 @@ mark.comm-hit {
   }
 
   .topbar-left {
-    padding-right: 38px;
+    padding-right: 78px;
   }
 
   .llm-picker {
