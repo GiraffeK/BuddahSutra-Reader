@@ -2234,7 +2234,8 @@
           "model": "muse-spark",
           "prompt_version": "v2.0",
           "referenced_masters": [
-            "dingfubao_tanjing_jianzhu"
+            "dingfubao_tanjing_jianzhu",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -3423,7 +3424,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -5788,7 +5790,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -10376,7 +10379,8 @@
           "model": "muse-spark",
           "prompt_version": "v2.0",
           "referenced_masters": [
-            "dingfubao_tanjing_jianzhu"
+            "dingfubao_tanjing_jianzhu",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -14694,7 +14698,8 @@
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
             "yanpei_tanjing_jiangji",
-            "xushengke_tanjing_jieyi"
+            "xushengke_tanjing_jieyi",
+            "huiyuan_weimo_yiji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -14837,7 +14842,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "fazang_qixin_yiji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -15523,7 +15529,9 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "lianchi_mituo_shuchao",
+            "lianchi_zheng_e_ji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -16006,7 +16014,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "lianchi_zheng_e_ji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -17302,7 +17311,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "yanpei_tanjing_jiangji",
-            "xushengke_tanjing_jieyi"
+            "xushengke_tanjing_jieyi",
+            "zhili_guanjing_miaozong"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -18643,7 +18653,8 @@
           "model": "muse-spark",
           "prompt_version": "v2.0",
           "referenced_masters": [
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -20660,7 +20671,8 @@
           "model": "muse-spark",
           "prompt_version": "v2.0",
           "referenced_masters": [
-            "dingfubao_tanjing_jianzhu"
+            "dingfubao_tanjing_jianzhu",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -20694,7 +20706,8 @@
           "model": "muse-spark",
           "prompt_version": "v2.0",
           "referenced_masters": [
-            "dingfubao_tanjing_jianzhu"
+            "dingfubao_tanjing_jianzhu",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -27500,7 +27513,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "huiyuan_wuliangshou_yishu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -27535,7 +27549,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "huiyuan_wuliangshou_yishu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -27780,7 +27795,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "xushengke_tanjing_jieyi"
+            "xushengke_tanjing_jieyi",
+            "jiehuan_fahua_yaojie"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -28025,7 +28041,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "fazang_qixin_yiji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -28060,7 +28077,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "fazang_qixin_yiji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -38122,7 +38140,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -38157,7 +38176,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -38222,7 +38242,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -39292,7 +39313,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -39428,7 +39450,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -42482,7 +42505,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -43065,7 +43089,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "fazang_qixin_yiji"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -43235,7 +43260,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
@@ -43339,7 +43365,8 @@
           "prompt_version": "v2.0",
           "referenced_masters": [
             "dingfubao_tanjing_jianzhu",
-            "yanpei_tanjing_jiangji"
+            "yanpei_tanjing_jiangji",
+            "zongmi_chanyuan_du_xu"
           ],
           "created_at": "2026-12-16",
           "content": {
