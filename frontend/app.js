@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.94";
+const APP_VERSION = "Ver1.95";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -5266,6 +5266,14 @@ function rerenderSutraPreservingScroll() {
     const el = document.querySelector(`.sentence[data-sentence-id="${ttsState.speakingSentenceId}"]`);
     if (el) el.classList.add("speaking");
   }
+  // Ver1.95：跳轉定位待校正期間，非同步重渲染（注音字典/g2pW/發音詞典）改變版面高度，
+  // 保留舊像素 scrollTop 會把目標句推離可視區——改以目標句重新定位。
+  if (pendingSentencePositionId && Date.now() < pendingSentencePositionUntil) {
+    const pendingId = pendingSentencePositionId;
+    const token = sentencePositionToken;
+    requestAnimationFrame(() => attemptSentencePositioning(pendingId, token));
+    return;
+  }
   if (els.sutraContent) els.sutraContent.scrollTop = prevTop;
 }
 
@@ -7007,8 +7015,8 @@ async function jumpToSearchResult(sutraId, fascicle, sentenceId = null) {
       syncSentenceHighlight();
       renderAnalysisPanel();
       alignCommentaryToSentence(sentenceId);
-      const el = document.querySelector(`[data-sentence-id="${CSS.escape(sentenceId)}"]`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Ver1.95：同卷搜尋跳轉與跨卷載入共用定位排程（版面穩定後定位校正）
+      scheduleSentencePositioning(sentenceId);
     }
     return;
   }
@@ -7572,6 +7580,8 @@ function showCbetaToast(baseMsg, seconds = 5) {
 
 // ---------- 載入經卷 ----------
 async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options = {}) {
+  // Ver1.95：新載入取代舊跳轉待校正（有目標句時於渲染後重新排程）
+  cancelSentencePositioning();
   // Ver1.74：載入經文即回到閱讀畫面；引導進行中切卷/切經 → 中止引導並標完成（不卡死）
   ensureReaderVisible();
   if (guideState.active) finishReaderGuide(true);
@@ -7721,8 +7731,9 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     state.lockedSentenceId = targetSentenceId;
     renderAnalysisPanel();
     syncSentenceHighlight();
-    const targetEl = document.querySelector(`[data-sentence-id="${CSS.escape(targetSentenceId)}"]`);
-    if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    // Ver1.95：不在此立刻捲動——手機分頁/句列/非同步重渲染尚未穩定，
+    // 改以共用定位排程在版面穩定後定位並延遲校正（框1/接著讀/搜尋同一路徑）。
+    scheduleSentencePositioning(targetSentenceId);
   } else {
     const mainStartId = findMainSutraStartSentenceId(bundle.sutra?.paragraphs);
     const firstCachedId = Object.keys(bundle.translations || {})[0];
@@ -7744,9 +7755,8 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
     setMobileTab("sutra");
   }
   if (anchoredByText) {
-    // 等抽屜收起、版面穩定後再捲到章節開頭並閃爍提示
-    const anchorId = targetSentenceId;
-    setTimeout(() => scrollBackToSentence(anchorId), 150);
+    // Ver1.95：章節錨點與一般跳轉共用定位排程（抽屜收起後版面穩定再定位校正）
+    scheduleSentencePositioning(targetSentenceId);
     showCbetaToast(`📍 已跳到〈${options.chapterLabel || "章節"}〉開頭。`, 3);
   }
 
@@ -7790,6 +7800,9 @@ async function loadFascicle(sutraId, fascicle, targetSentenceId = null, options 
       searchDynamicCbetaCommentaries(sutraId, sutraTitleStr);
     });
   }
+
+  // Ver1.95：註疏等非同步載入完成後再校正定位一次（使用者已手動捲動取消者不生效）
+  if (targetSentenceId) reassertSentencePositioning(targetSentenceId);
 
   // Ver1.74：記錄閱讀位置（切卷時機）並在首次進閱讀畫面啟動引導
   onFascicleLoadedForHome(sutraId, fascicle);
@@ -9029,6 +9042,8 @@ function handleSentenceHover(sentenceId) {
 }
 
 function handleSentenceClick(sentenceId) {
+  // Ver1.95：使用者已親手點句，取消跳轉待校正，不再把畫面搶回原目標句
+  if (pendingSentencePositionId && pendingSentencePositionId !== sentenceId) cancelSentencePositioning();
   const isUntranslated = !state.bundle?.translations?.[sentenceId];
 
   if (state.lockedSentenceId === sentenceId) {
@@ -11103,22 +11118,112 @@ function initAiCommSplitter() {
   });
 }
 
+// ---------- Ver1.95 跳轉定位統一 ----------
+// 背景（2026-12-17 使用者截圖）：受持後點首頁框1 進讀經頁，目標句未捲入可視區；
+// 回首頁「接著讀」再進卻正確。根因是舊路徑在 renderSutraContent 後立刻 smooth 捲動，
+// 其後手機分頁切換、底部句列開啟、注音字典/g2pW 非同步重渲染（只保留像素 scrollTop）
+// 與字型載入都會改變版面高度，把目標句推離可視區；第二次進入時版面已穩定故正確。
+// 修復：所有跳轉（框1/接著讀/搜尋/章節錨點/返回句）共用 scheduleSentencePositioning——
+// 渲染後雙 rAF 先定位，再以延遲校正（350ms/1600ms）與字型就緒校正兜底；
+// 非同步重渲染期間以 pending 目標句重新定位（不保留舊像素位置）；
+// 使用者手動捲動/點句即取消待校正，不把畫面搶回。
+let sentencePositionToken = 0;
+let pendingSentencePositionId = null;
+let pendingSentencePositionUntil = 0;
+let sentencePositionCancelBound = false;
+
+function sentenceElById(sentenceId) {
+  if (!sentenceId) return null;
+  return document.querySelector(`.sentence[data-sentence-id="${CSS.escape(sentenceId)}"]`);
+}
+
+function isSentenceInCenterBand(el) {
+  if (!el || !el.isConnected || !els.sutraContent) return false;
+  const rect = el.getBoundingClientRect();
+  const box = els.sutraContent.getBoundingClientRect();
+  if (!rect.height || !box.height) return false;
+  let visibleBottom = box.bottom;
+  const bar = els.mobileSentenceBar;
+  if (bar && bar.style.display !== "none") {
+    const br = bar.getBoundingClientRect();
+    if (br.height > 0 && br.top < visibleBottom) visibleBottom = Math.max(box.top, br.top);
+  }
+  const visibleHeight = visibleBottom - box.top;
+  if (visibleHeight <= 0) return false;
+  const center = rect.top + rect.height / 2;
+  const rel = (center - box.top) / visibleHeight;
+  return rel >= 0.2 && rel <= 0.8 && rect.bottom > box.top && rect.top < visibleBottom;
+}
+
+function attemptSentencePositioning(sentenceId, token) {
+  if (token !== sentencePositionToken || pendingSentencePositionId !== sentenceId) return;
+  const el = sentenceElById(sentenceId);
+  if (!el) return;
+  syncSentenceHighlight();
+  updateMobileSentenceBar();
+  if (!isSentenceInCenterBand(el)) {
+    el.scrollIntoView({ behavior: "auto", block: "center", inline: "nearest" });
+  }
+}
+
+function cancelSentencePositioning() {
+  sentencePositionToken += 1;
+  pendingSentencePositionId = null;
+  pendingSentencePositionUntil = 0;
+}
+
+function bindSentencePositionCancel() {
+  if (sentencePositionCancelBound || !els.sutraContent) return;
+  sentencePositionCancelBound = true;
+  const cancel = () => {
+    if (pendingSentencePositionId) cancelSentencePositioning();
+  };
+  els.sutraContent.addEventListener("wheel", cancel, { passive: true });
+  els.sutraContent.addEventListener("touchstart", cancel, { passive: true });
+}
+
+function scheduleSentencePositioning(sentenceId) {
+  if (!sentenceId) return;
+  bindSentencePositionCancel();
+  const token = ++sentencePositionToken;
+  pendingSentencePositionId = sentenceId;
+  pendingSentencePositionUntil = Date.now() + 4000;
+  const attempt = () => attemptSentencePositioning(sentenceId, token);
+  requestAnimationFrame(() => requestAnimationFrame(attempt));
+  setTimeout(attempt, 350);
+  setTimeout(attempt, 1600);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(attempt).catch(() => {});
+  }
+  setTimeout(() => {
+    if (token === sentencePositionToken) {
+      pendingSentencePositionId = null;
+      pendingSentencePositionUntil = 0;
+    }
+  }, 4000);
+}
+
+// 非同步載入（註疏等）完成後再校正一次：僅在待定位未被使用者取消時生效
+function reassertSentencePositioning(sentenceId) {
+  if (!sentenceId || pendingSentencePositionId !== sentenceId) return;
+  pendingSentencePositionUntil = Date.now() + 2500;
+  const token = sentencePositionToken;
+  requestAnimationFrame(() => attemptSentencePositioning(sentenceId, token));
+  setTimeout(() => attemptSentencePositioning(sentenceId, token), 400);
+}
+
 // 由 AI 面板返回左側經文中此句所在之處（手機版先切回經文分頁），並短暫閃爍標示
 function scrollBackToSentence(sentenceId) {
-  const go = () => {
-    const el = document.querySelector(`.sentence[data-sentence-id="${sentenceId}"]`);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (isMobileViewport() && mobileUiState.tab !== "sutra") {
+    setMobileTab("sutra");
+  }
+  scheduleSentencePositioning(sentenceId);
+  const el = sentenceElById(sentenceId);
+  if (el) {
     el.classList.remove("back-jump-flash");
     void el.offsetWidth; // 重新觸發動畫
     el.classList.add("back-jump-flash");
     setTimeout(() => el.classList.remove("back-jump-flash"), 1800);
-  };
-  if (isMobileViewport() && mobileUiState.tab !== "sutra") {
-    setMobileTab("sutra");
-    setTimeout(go, 60);
-  } else {
-    go();
   }
 }
 
