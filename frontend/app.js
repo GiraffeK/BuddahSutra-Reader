@@ -12490,7 +12490,7 @@ function siteShareUrl() {
   try {
     return window.location.origin + window.location.pathname;
   } catch {
-    return "https://giraffek.github.io/BuddahSutra-Reader/";
+    return "https://giraffek.github.io/BuddhaSutra-Reader/";
   }
 }
 
@@ -12524,10 +12524,10 @@ async function shareSite() {
   const url = siteShareUrl();
   const inReader = homeState.currentView === "reader" && state.currentSutraId;
   const sutraName = inReader ? homeSutraDisplayName(state.currentSutraId) : "";
-  const title = "BuddahSutra-Reader 讀經網站";
+  const title = "BuddhaSutra-Reader 讀經網站";
   const text = sutraName
-    ? `我在 BuddahSutra-Reader 讀《${sutraName}》，逐句白話、法義與古大德註疏對照，一起來讀經：`
-    : "BuddahSutra-Reader：大藏經逐句白話、法義與古大德註疏對照的讀經網站，一起來讀經：";
+    ? `我在 BuddhaSutra-Reader 讀《${sutraName}》，逐句白話、法義與古大德註疏對照，一起來讀經：`
+    : "BuddhaSutra-Reader：大藏經逐句白話、法義與古大德註疏對照的讀經網站，一起來讀經：";
   try {
     if (navigator.share && typeof navigator.share === "function") {
       await navigator.share({ title, text, url });
