@@ -95,7 +95,8 @@
       "1": 1
     },
     "tanluan_wangsheng_lunzhu": {
-      "1": 1
+      "1": 1,
+      "2": 1
     },
     "lingcheng_dizang_kezhu": {
       "1": 1
@@ -274,6 +275,54 @@
     },
     "dunhuang_yaoshi_shu_2766": {
       "1": 1
+    },
+    "gyeongheung_wuliangshou_shuwenchan": {
+      "1": 2,
+      "2": 3
+    },
+    "huiyuan_wuliangshou_yishu": {
+      "1": 1,
+      "2": 2
+    },
+    "jizang_wuliangshou_yishu": {
+      "1": 1,
+      "2": 1
+    },
+    "wonhyo_wuliangshou_zongyao": {
+      "1": 1,
+      "2": 1
+    },
+    "xuanyi_wuliangshou_ji": {
+      "1": 1,
+      "2": 1
+    },
+    "dunhuang_wuliangshou_yiji": {
+      "1": 1,
+      "2": 1
+    },
+    "pengjiqing_wuliangshou_qixinlun": {
+      "1": 2,
+      "2": 3
+    },
+    "wangengxin_wuliangshou_zhonglun": {
+      "1": 1,
+      "2": 1
+    },
+    "jiacai_jingtu_lun": {
+      "1": 2,
+      "2": 2
+    },
+    "huaigan_qunyi_lun": {
+      "1": 1,
+      "2": 7
+    },
+    "shandao_guanjing_shu": {
+      "1": 2,
+      "2": 1
+    },
+    "tanluan_luelun": {
+      "1": 1,
+      "2": 1
     }
   }
 }
