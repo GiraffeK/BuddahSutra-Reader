@@ -354,12 +354,13 @@
     "tongda_note": "通達判別只出現在 QA 報告與複核文件，絕不寫入譯文條目、不上站"
   },
   "quality_evaluation": {
-    "adopted": "2026-12-17 使用者採用 Claude v1.1 修訂版（佛經 AI 翻譯品質評鑑標準 v1.1 併入）",
+    "adopted": "2026-12-17 依外部評閱8點修訂為v1.2（處置見files/品質評鑑v1.2修訂報告-20261217.md）",
     "benchmark": {
       "blind_dir": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/benchmark_blind/",
       "blind_rule": "盲測題不進任何提示詞/few-shot/規則調校；每季及重大變更後跑；未建題前不宣稱盲測成績",
       "regression_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/benchmark/benchmark_cases.json",
-      "sur001_locations": "當=對：子璿T39n1799卷1之二別推心見科（義海X12n0281卷4同文）；能推窮者：憨山X12n0279卷1議曰pp.541a14-541a21；奢摩他/空觀之體：同段pp.541a01-541a02；交光X12n0275卷9pp.347a15-348a08"
+      "sur001_locations": "當=對：子璿T39n1799卷1之二別推心見科（義海X12n0281卷4同文）；能推窮者：憨山X12n0279卷1議曰pp.541a14-541a21；奢摩他/空觀之體：同段pp.541a01-541a02；交光X12n0275卷9pp.347a15-348a08",
+      "neg001": "hidden_files/sqa/benchmark/NEG-001.md（否定作用域錯誤辨識，與T46單位檢對應）"
     },
     "benchmark_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/benchmark/benchmark_cases.json",
     "citation_type": {
@@ -469,7 +470,7 @@
       "S2": "一般：語句不自然/語意過度簡化/註解不完整/術語不一致→修正後重新評分",
       "S3": "文字改善：用字/流暢度/可讀性→可接受列改善建議"
     },
-    "full_standard": "~/workspace/goals/buddahsutra-reader/files/佛經AI翻譯品質評鑑標準-v1.1-20261217.md",
+    "full_standard": "~/workspace/goals/buddahsutra-reader/files/佛經AI翻譯品質評鑑標準-v1.2-20261217.md",
     "grades": {
       "丁": "60-69 不佳",
       "丙": "70-79 普通",
@@ -479,10 +480,10 @@
       "甲上": "95-100 高品質定稿候選"
     },
     "negation_scan": {
-      "double_negation": "無不/非不/未嘗不/莫不計偶數",
-      "false_positive_management": "每批記錄標記數/複判成立數/誤報率；>50%須調校並附校準紀錄",
-      "method": "奇偶比對（T46）",
-      "whitelist": [
+      "method": "作用域錨點配對（T46，v1.2）",
+      "double_negation": "無不/莫不/靡不/未嘗不為全稱肯定；非X非不X為雙重否定並列",
+      "false_positive_management": "每批記錄標記數/複判成立數/誤報率；漏報以抽查與Benchmark回測；調校須雙向評估",
+      "whitelist_pure": [
         "無明",
         "無為",
         "無我",
@@ -493,7 +494,14 @@
         "無漏",
         "無間",
         "不二",
-        "不空如來藏"
+        "不空如來藏",
+        "南無"
+      ],
+      "whitelist_context": [
+        "無生",
+        "無滅",
+        "無住",
+        "無相（小句末謂語位置計否定）"
       ]
     },
     "pass_thresholds": {
@@ -513,22 +521,21 @@
     "review_independence": {
       "calibration_set": "每部經≥20句盲評，報告一致率與Cohen's κ（初始門檻κ≥0.6待校準）",
       "cross_family_review": "樞紐句與S0/S1爭議跨模型家族複審",
-      "external_review": "宗派判釋/Benchmark答案/S0S1爭議須外部審定，未審標待外審"
+      "external_review": "宗派判釋/Benchmark答案/S0S1爭議須外部審定，未審標待外審",
+      "revision_rereview": "審查者修正版須再經獨立複核（另一審查者或跨家族），不得自審修正版"
     },
     "s0_s1_boundary": "成品結論與經義相反=S0；核心概念混同/論證對象誤置但結論方向未反=S1；一般混同=S2；同型≥3處或≥2%升級一級",
     "sampling": {
-      "escalation": [
-        "同型錯誤≥3處",
-        "隨機層句級不合格率>5%",
-        "審查一致率<90%"
-      ],
-      "pilot_batch": "每部經第一批隨機層加倍 max(30, ceil(10%))，樞紐句全審",
-      "random_layer_per_batch": "max(15, ceil(5%*batch_body_sentences))",
+      "population": "隨機層母體=扣除樞紐句與標記句後之正文句（≥6字）",
+      "random_layer_per_batch": "n=max(15, ceil(5%*母體))；母體<n時全查",
+      "pilot_batch": "每部經第一批 n=max(30, ceil(10%*母體))；母體<30全查；樞紐句全審",
+      "pass_condition": "隨機層初評句級不合格率≤5%且無S0/S1",
+      "escalation_table": "升級條件集中於標準§3.10決策表",
       "seed_required": true,
-      "stratified_by": "卷品，各層≥1句",
+      "stratified_by": "卷品，比例分配，各層≥1句，層母體<2併入相鄰層",
       "zero_defect_upper_bound": "1-0.05^(1/n)（95%）"
     },
-    "scoring_method": "句級計分＋分層彙總（樞紐全評/標記全評/隨機抽樣，依層母體加權）；一缺陷一扣分（主項歸屬表見05 §1.1）；句級不合格=有S0/S1或句級A<20或B<20",
+    "scoring_method": "句級計分（不適用項不計分母）＋分層彙總（樞紐全評/標記全評/隨機抽樣，依層母體加權）；A5全書項解耦；一缺陷一扣分；句級不合格=有S0/S1或句級A<20或B<20",
     "separation_of_translation_and_review": true,
     "t43_baseline_file": "~/workspace/goals/buddahsutra-reader/hidden_files/sqa/t43_baseline.json",
     "tongda_mapping": {
@@ -538,12 +545,69 @@
       "達意": "D+C4"
     },
     "tongda_metrics": {
-      "final_pass_rate": "重寫後，上架閘門100%，不作品質訊號",
-      "historical_missing": "未記錄者標未記錄，不回填推測",
-      "initial_pass_rate": "自檢首次通過/批句數",
-      "review_agreement_rate": "審查判定與自檢相同比例；<90%（初始值待校準）改逐句判別"
+      "review_state_five": "審查狀態五項分別列出（生產者自檢通過率/獨立語意審查覆蓋率/獨立審查初評缺陷率/已發現問題修正完成率/待查與未獨立審查句數）",
+      "shipping_gate": "處置完成率100%（已發現問題全數修正，或經裁決暫緩並載明）；不再以終局通達率100%作品質訊號",
+      "stop_condition": "同一爭議反覆重寫≥3輪未決→人工裁決或暫緩，不得以AI最後判定結案",
+      "revision_rereview": "審查者修正版須再經獨立複核，不得自審修正版",
+      "review_agreement_rate": "自檢與獨立審查判定相同比例；<90%（初始值待校準）依§3.10決策表升級",
+      "historical_missing": "未記錄者標未記錄，不回填推測"
     },
-    "version": "v1.1"
+    "version": "v1.2",
+    "work_types": {
+      "main": "漢譯佛典白話轉譯",
+      "basis_statement": "以所選漢譯底本為直接依據，不宣稱重建原始語文原義",
+      "cross_language": "跨語翻譯另訂要求，本站現不從事",
+      "dharma_analysis": "法義解析須註明依據",
+      "teaching_supplement": "教學補充（修行指點）與譯文區分，須標明依據"
+    },
+    "purpose_and_acceptance": {
+      "purpose": "幫助未悟者開悟為全書教學宗旨，不作逐句成效宣稱",
+      "per_sentence": "逐句檢忠實/有據/連貫/達意；具修行義涵句另檢修行指點",
+      "practice_relevance": "每句標記直接/間接/不適用；不適用句不得強行引申（強行引申扣B5）",
+      "tradition_scope": "明心見性等判準依本經思想體系與所採詮釋傳統適用"
+    },
+    "scoring": {
+      "method": "句級計分＋分層彙總",
+      "na_rule": "exclude_from_denominator",
+      "na_detail": "不適用項不計入分母；句級維度分=Σ適用項得分/Σ適用項滿分×維度配分；QA總表列各項適用句數",
+      "whole_book_items": "A5以全書證據評分一次計入A（A1-A4逐句彙總21分+A5全書4分）；E4版本紀錄面以全書計一次"
+    },
+    "negation_check": {
+      "method": "scope_anchor",
+      "detail": "否定對象與命題對應：否定實例作用錨點一對一配對；強標記（疑似遺漏）與作用域標記baseline管理，新增即FAIL；語意對應交審查層",
+      "parity_role": "奇偶計數僅輔助統計，不作通過依據",
+      "whitelist_context": "純詞彙名相不計否定；無生/無滅/無住/無相小句末謂語位置計為否定；無有為存在否定；音譯名與句末不疑問助詞守衛；無不為全稱肯定，非X非不X區分",
+      "fp_fn_monitoring": "同時監控誤報與漏報；調閾值/白名單須雙向評估附校準紀錄；NEG-001回測召回",
+      "benchmark_card": "hidden_files/sqa/benchmark/NEG-001.md"
+    },
+    "citation_verification": {
+      "gates": [
+        "存在",
+        "對位",
+        "支持該主張"
+      ],
+      "record_fields": [
+        "master_id",
+        "locator",
+        "citation_type",
+        "supports_claim",
+        "gate_status"
+      ],
+      "structure": "審查紀錄層逐筆登記為正本；譯文JSON新增選填citations[]（向後相容，referenced_masters/citation_type保留為摘要），新條目自v1.2起必填；legacy分期遷移（機械回填master/locator/type，supports_claim隨各經下次訂正補齊）",
+      "coverage_split": {
+        "alignment_coverage": "註疏對位覆蓋率（程式對位聯集，開譯門檻≥99%）",
+        "claim_support_rate": "主張有據率（受查主張中有文獻支持比例，目標100%）",
+        "verification_result": "核驗結果（受查主張忠實呈現來源比例）"
+      },
+      "commentary_policy": "盤點相關註疏，核對主要解釋與實質異說；古註全數登錄，逐句以主要解釋定譯、實質異說並陳"
+    },
+    "review_state_metrics": [
+      "生產者自檢通過率",
+      "獨立語意審查覆蓋率",
+      "獨立審查初評缺陷率",
+      "已發現問題修正完成率",
+      "待查與未獨立審查句數"
+    ]
   },
   "reading_ux": {
     "never_start_from_preface": true,
