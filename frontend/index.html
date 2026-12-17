@@ -10,6 +10,28 @@
   <link rel="manifest" href="./manifest.json" />
   <title>大正新脩大藏經｜AI 白話翻譯與古大德註疏系統</title>
   <link rel="stylesheet" href="./styles.css?v=Ver2.02" />
+  <script>
+    // Ver2.02 修復（2026-12-17）：版本自檢防混合版本供檔。推送後 Pages 傳播期間，
+    // 瀏覽器快取可能拿到舊 index/app.js 而資料檔已更新（徽章舊版、首頁卡缺漏、譯文未載入）。
+    // 以 no-cache 讀 builtin_stats 的 site_version 與本頁版本比對，不一致則帶破快取參數重載一次。
+    (function () {
+      var PAGE_VERSION = "Ver2.02";
+      try {
+        fetch("./data/builtin_stats.json", { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (s) {
+            if (!s || !s.site_version || s.site_version === PAGE_VERSION) return;
+            var guardKey = "ver_reload_guard";
+            var guard = "";
+            try { guard = sessionStorage.getItem(guardKey) || ""; } catch (e) {}
+            if (guard === s.site_version) return;
+            try { sessionStorage.setItem(guardKey, s.site_version); } catch (e) {}
+            location.replace(location.pathname + "?v=" + encodeURIComponent(s.site_version) + "&t=" + Date.now());
+          })
+          .catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="mobile-tab-sutra">
   <!-- 頂部導覽列 -->
