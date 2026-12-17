@@ -1932,7 +1932,17 @@
       "target_edition": "T16n0676",
       "target_edition_label": "解深密經（品八後段）",
       "total_juans": 1,
-      "work_title": "《解深密經疏（觀空還譯）補篇》"
+      "work_title": "《解深密經疏（觀空還譯）補篇》",
+      "chapter_default_overrides": [
+        {
+          "sutra_id": "T16n0676",
+          "fascicle": 5,
+          "para_from": 14,
+          "para_to": 81,
+          "chapter": "如來成所作事品第八（後段）",
+          "reason": "圓測漢文疏止於卷5 p0013_s003（化身方便善巧），其後言音差別以下唯還譯補篇有逐句釋文；後段點句預設補篇對齊精確（Ver1.96 線上實測：穢土八事句落補篇第545段、觀待道理句落第254段），品八前段仍圓測原疏"
+        }
+      ]
     },
     {
       "cbeta_id": "T30n1579",
