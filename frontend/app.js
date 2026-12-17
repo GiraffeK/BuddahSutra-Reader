@@ -1,6 +1,6 @@
 // 大正新脩大藏經｜AI 翻譯與古大德註疏全文同步對齊 前端主邏輯
 // 支援雙模運作：本機後端模式 (FastAPI) 與 雲端純前端模式 (Firebase Hosting + BYOK Gemini + IndexedDB)
-const APP_VERSION = "Ver1.96";
+const APP_VERSION = "Ver1.97";
 // Ver1.81：統一實心 SVG 圖示（深棕 #5d3c1a；容器米白 #fdf6e3），與 index.html 同一套路徑
 const UICO = {
   gear: '<svg class="uico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.6h2.6l.5 3.1c.6.2 1.1.5 1.6.8l2.9-1.2 1.8 1.8-1.2 2.9c.3.5.6 1 .8 1.6l3.1.5v2.6l-3.1.5c-.2.6-.5 1.1-.8 1.6l1.2 2.9-1.8 1.8-2.9-1.2c-.5.3-1 .6-1.6.8l-.5 3.1h-2.6l-.5-3.1c-.6-.2-1.1-.5-1.6-.8l-2.9 1.2-1.8-1.8 1.2-2.9c-.3-.5-.6-1-.8-1.6l-3.1-.5v-2.6l3.1-.5c.2-.6.5-1.1.8-1.6L3.9 7.1l1.8-1.8 2.9 1.2c.5-.3 1-.6 1.6-.8l.5-3.1zM12 8.5A3.5 3.5 0 1 0 12 15.5 3.5 3.5 0 0 0 12 8.5z"/></svg>',
@@ -7910,7 +7910,7 @@ function isDisplayableMaster(m) {
   return Boolean(m) && m.role !== "basis";
 }
 
-// ---------- 品級註疏預設覆寫（Ver1.92：普門品段預設《會義》） ----------
+// ---------- 品級註疏預設覆寫（Ver1.92：普門品段預設《會義》；Ver1.97：解深密品八後段預設還譯補篇） ----------
 // masters_registry 的 master 可帶 chapter_default_overrides：
 // [{ sutra_id, fascicle, para_from, para_to, chapter }]，句落入該段時註疏框預設改選該 master。
 // 使用者手動切換後（masterSelectionManual）不再自動改選；切經重置。未命中覆寫的段落回全經預設。
