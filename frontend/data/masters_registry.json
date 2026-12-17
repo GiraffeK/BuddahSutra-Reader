@@ -2018,6 +2018,66 @@
       "target_edition_label": "解深密經",
       "total_juans": 9,
       "work_title": "《解深密經語體釋》"
+    },
+    {
+      "cbeta_id": "T37n1744",
+      "default_selected": true,
+      "description": "三論宗祖師吉藏的勝鬘經注疏集大成之作，自序明言捃拾古今、搜撿經論，逐章逐句消文判釋；一乘、如來藏、法身與二乘執破的判釋最為完整，是本經譯文的義理骨幹。",
+      "dynasty": "隋",
+      "master_id": "jizang_shengman_baoku",
+      "name": "吉藏大師（嘉祥大師，三論宗祖師）",
+      "primary_work": "T1744",
+      "sutra_family": "shengman",
+      "sutra_id": "T12n0353",
+      "target_edition": "T12n0353",
+      "target_edition_label": "勝鬘經",
+      "total_juans": 3,
+      "work_title": "《勝鬘寶窟》"
+    },
+    {
+      "cbeta_id": "X19n0353",
+      "default_selected": false,
+      "description": "日本聖德太子三經義疏之一的勝鬘經疏，唐大曆七年傳入揚州，明空法師作疏義私鈔疏解之，疏鈔合編六卷。牒文逐句緊扣經文，覆蓋本經九成以上句子，是逐句對位最密的一部。",
+      "dynasty": "日本飛鳥・唐",
+      "master_id": "shoutoku_shengman_yishu",
+      "name": "聖德太子疏・明空法師私鈔",
+      "primary_work": "X0353",
+      "sutra_family": "shengman",
+      "sutra_id": "T12n0353",
+      "target_edition": "T12n0353",
+      "target_edition_label": "勝鬘經",
+      "total_juans": 6,
+      "work_title": "《勝鬘經疏義私鈔》"
+    },
+    {
+      "cbeta_id": "X19n0352",
+      "default_selected": false,
+      "description": "慈恩窺基大師講述、義令記錄的勝鬘經疏記，十五章齊全。以唯識宗判釋對校本經的如來藏與一乘義，與解深密、楞伽的唯識線相接，可見法相宗如何會通如來藏說。",
+      "dynasty": "唐",
+      "master_id": "kuiji_shengman_shuji",
+      "name": "窺基大師（慈恩大師，法相宗祖師）",
+      "primary_work": "X0352",
+      "sutra_family": "shengman",
+      "sutra_id": "T12n0353",
+      "target_edition": "T12n0353",
+      "target_edition_label": "勝鬘經",
+      "total_juans": 2,
+      "work_title": "《勝鬘經述記》"
+    },
+    {
+      "cbeta_id": "X19n0351",
+      "default_selected": false,
+      "description": "淨影慧遠大師的勝鬘經義記，隋代地論學派的判釋，存二卷。對攝受正法、一乘與如來藏的疏解可與吉藏互校，見南北朝末期義學的共同問題意識。",
+      "dynasty": "隋",
+      "master_id": "huiyuan_shengman_yiji",
+      "name": "慧遠大師（淨影法師）",
+      "primary_work": "X0351",
+      "sutra_family": "shengman",
+      "sutra_id": "T12n0353",
+      "target_edition": "T12n0353",
+      "target_edition_label": "勝鬘經",
+      "total_juans": 2,
+      "work_title": "《勝鬘經義記》"
     }
   ]
 }
